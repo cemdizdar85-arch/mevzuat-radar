@@ -9,6 +9,7 @@
 //    node arac/onarim-hatti.js teslim <klasör>          bulutta koşanı atla · yedek · yaz · ambara yükle · geri oku · elle ret
 //    node arac/onarim-hatti.js hakem <plan.json...>     planlardaki pilotId kayıtları elle retteyse: ambarda
 //                                                       hakem EVET → listeden çıkar · HAYIR → kalır, gerekçeye yazılır
+//    node arac/onarim-hatti.js geri-al <yedek> <e/kp…> [--kuru]  teslim yedeğinden eski kaydı ambara geri yaz + retten çıkar (30.11)
 //    node arac/onarim-hatti.js --sinav                  öz-sınav (ağ yok)
 //  KURALLAR (ölçülerek konuldu, 30.09):
 //   · Beyan edilmeyen yolda fark varsa kayıt REDDEDİLİR (aynı soruya iki parça dokunduğunda üstüne yazmayı önler; 4 vakada yakaladı).
@@ -212,7 +213,7 @@ const GERCEK_IO = {
   kosan: () => new Set((ps(['-File', 'arac/bulut-kosan-etiketler.ps1', '-Kati']).stdout || '').split(/\s+/).filter(Boolean)),
   anahtar, ambarSatir, fabrika: path.join(KOK, 'veri', 'fabrika'), yedekKok: 'C:\\TETIKTE-YEDEK',
   yukle: (e, sinav) => ps(['-File', 'arac/parti-senkron.ps1', '-Yukle', '-Etiket', e, '-Sinav', sinav, '-Yaz']).status,
-  retYaz: fn => retYaz(fn), log: (...a) => console.log(...a),
+  retYaz: fn => retYaz(fn), retOku: () => okuJ(RET).j, log: (...a) => console.log(...a),
 };
 async function teslim(K, opt = {}) {
   const io = { ...GERCEK_IO, ...(opt.io || {}) }; const ad = path.basename(K); const pf = e => path.join(io.fabrika, 'kalip-parti-' + e + '.json');
@@ -233,6 +234,8 @@ async function teslim(K, opt = {}) {
   // yedek: yerel + AMBAR kopyası (teslimden önceki ambar hâli artık her teslimde saklanır)
   const Y = path.join(io.yedekKok, `onarim-${ad}-${kuru.zaman.replace(/[:.]/g, '')}`); fs.mkdirSync(Y, { recursive: true });
   for (const e of kuru.etiketler) { fs.copyFileSync(pf(e), path.join(Y, 'kalip-parti-' + e + '.json')); fs.writeFileSync(path.join(Y, 'ambar-' + e + '.json'), JSON.stringify(amb[e], null, 1)); }
+  // 30.11 (Cem "geri al EVET"): ret listesinin teslim ÖNCESİ hâli de saklanır; geri-al kaydın listedeki eski durumunu buradan kurar.
+  try { if (io.retOku) fs.writeFileSync(path.join(Y, 'ret-once.json'), JSON.stringify(io.retOku(), null, 1)); } catch (x) { }
   // (3) YARIŞ KAPISI
   const yaris = []; for (const e of kuru.etiketler) { const A2 = await io.ambarSatir(e, Kk); if (!A2 || A2.guncelleme !== amb[e].guncelleme) yaris.push(e); }
   if (yaris.length) { io.log(`⛔ TESLİM DURDU — tazelik okumasından sonra ambara başka yazan oldu: ${yaris.join(', ')}. HİÇBİR ŞEY YAZILMADI.`); return { durum: 'yaris', yaris }; }
@@ -258,6 +261,69 @@ async function teslim(K, opt = {}) {
   for (const r of u.red) if (!/hic fark yok/.test(r)) io.log('  RED ' + r);
   for (const l of ahKorunduSatir(u)) io.log(l);
   return { durum: 'yazildi', yuk, dog: [...dog], uys, ah_korundu: u.ah_korundu };
+}
+
+// ============================================================================
+// 30.11.2026 (Cem "ONARIM YOLU (a) EVET: geri al adımı eklensin — yedekten eski kaydı ambara geri yazar + retten çıkarır").
+//   Neden: teslim eski kaydı ambarda ONARIM hâliyle değiştiriyor; hakem HAYIR derse soru elle rette kalıyor, eski hâline dönmüyordu
+//   ("hakemden geçmeyen soru sitede ESKİ HÂLİYLE kalmalı"). geri-al, teslim yedeğindeki (C:\TETIKTE-YEDEK\onarim-<klasör>-<zaman>\)
+//   ambar-<etiket>.json'dan (teslim ÖNCESİ ambar) yalnız istenen kayıtları ambara geri yazar.
+//   KAPILAR (teslimle aynı): yalnız istenen kayıt değişir, öteki kayıtlar AMBARDAKİ bugünkü hâliyle gider (birlestir) · yarış kapısı ·
+//   geri okuma. RET: yedekte ret-once.json varsa kaydın teslim öncesi durumu kurulur (önceden listede değilse çıkar, listedeyse aynen
+//   kalır); yoksa yalnız onarım hattının kendi kaydı (kaynak onarim-rehakem / gerekçe "onarim ") çıkar. Cem/kontrol elle kilitli kayıt
+//   robotça ÇIKARILMAZ (ELLE_KILIT). Geri okuma tutmayan kayıt listede KALIR (güvenli yön). --kuru: okur, yazmaz.
+// 🚫 GÖRMEZ: geri alınan kaydın kendi içerik doğruluğu (eski hâli neyse odur) · yedeğin doğru teslime ait olduğu (çağıran verir).
+// ============================================================================
+async function geriAl(Y, hedefler, opt = {}) {
+  const io = { ...GERCEK_IO, ...(opt.io || {}) }; const pf = e => path.join(io.fabrika, 'kalip-parti-' + e + '.json');
+  if (!fs.existsSync(Y)) throw new Error('yedek klasörü yok: ' + Y);
+  const etk = [...new Set(hedefler.map(h => h.split('/')[0]))];
+  const sinav = opt.io ? 'SMMM' : retSec(etk);
+  const retOnceYol = path.join(Y, 'ret-once.json'); const retOnce = fs.existsSync(retOnceYol) ? JSON.parse(fs.readFileSync(retOnceYol, 'utf8')) : null;
+  const Kk = io.anahtar(); const amb = {}, eski = {}, sorun = [];
+  for (const e of etk) {
+    const yp = path.join(Y, 'ambar-' + e + '.json'); if (!fs.existsSync(yp)) { sorun.push(e + ': yedekte ambar-' + e + '.json yok'); continue; }
+    const yed = JSON.parse(fs.readFileSync(yp, 'utf8')); eski[e] = (yed && yed.icerik) || {};
+    const A = await io.ambarSatir(e, Kk); if (!A) { sorun.push(e + ': ambarda satır yok'); continue; } amb[e] = A;
+  }
+  for (const h of hedefler) { const [e, kp] = h.split('/'); if (eski[e] && !eski[e][kp]) sorun.push(h + ': yedekte bu kayıt yok'); }
+  if (sorun.length) { io.log('⛔ GERİ AL DURDU — HİÇBİR ŞEY YAZILMADI.\n  ' + sorun.join('\n  ')); return { durum: 'durdu', sorun }; }
+  const ayni = h => { const [e, kp] = h.split('/'); return esit(notrModel(amb[e].icerik[kp]), notrModel(eski[e][kp])); };
+  const zaten = hedefler.filter(ayni); const yap = hedefler.filter(h => !zaten.includes(h));
+  if (opt.kuru) { io.log('KURU geri-al: geri yazılacak ' + yap.length + (zaten.length ? ' · zaten eski hâlinde ' + zaten.join(',') : '') + ' · ambara/ret listesine yazılmadı.'); return { durum: 'kuru', yap, zaten }; }
+  // geri-al öncesi ambar da yedeklenir (geri-alın da geri alınabilmesi için)
+  const Y2 = path.join(io.yedekKok, 'geri-al-' + path.basename(Y) + '-' + new Date().toISOString().replace(/[:.]/g, '')); fs.mkdirSync(Y2, { recursive: true });
+  for (const e of etk) fs.writeFileSync(path.join(Y2, 'ambar-' + e + '.json'), JSON.stringify(amb[e], null, 1));
+  const yaris = []; for (const e of etk) { const A2 = await io.ambarSatir(e, Kk); if (!A2 || A2.guncelleme !== amb[e].guncelleme) yaris.push(e); }
+  if (yaris.length) { io.log('⛔ GERİ AL DURDU — okumadan sonra ambara başka yazan oldu: ' + yaris.join(', ') + '. HİÇBİR ŞEY YAZILMADI.'); return { durum: 'yaris', yaris }; }
+  const yuk = [];
+  for (const e of etk) {
+    const kpler = yap.filter(h => h.startsWith(e + '/')).map(h => h.split('/')[1]); if (!kpler.length) continue;
+    const birlesik = birlestir(amb[e].icerik, eski[e], kpler);
+    const bom = fs.existsSync(pf(e)) ? okuJ(pf(e)).bom : false; fs.writeFileSync(pf(e), (bom ? '\ufeff' : '') + JSON.stringify(birlesik, null, 4));
+    yuk.push({ e, kpler, cikis: io.yukle(e, sinav) });
+  }
+  const dog = new Set(), uys = []; const onb = {};
+  for (const h of yap) {
+    const [e, kp] = h.split('/'); if (!onb[e]) onb[e] = (await io.ambarSatir(e, Kk) || {}).icerik || {};
+    if (esit(notrModel(onb[e][kp]), notrModel(eski[e][kp]))) dog.add(h); else uys.push(h);
+  }
+  const kilitli = [], kalan = [];
+  const rr = io.retYaz(kay => {
+    let cikan = 0;
+    for (const h of hedefler) {
+      if (!kay[h]) continue;
+      if (!dog.has(h) && !zaten.includes(h)) { kalan.push(h + ' (geri okuma uyuşmaz)'); continue; }
+      if (elleKilitli(kay[h])) { kilitli.push(h); continue; }
+      const onceVardi = retOnce ? !!(retOnce.kayitlar && retOnce.kayitlar[h]) : null;
+      const onarimKaydi = String(kay[h].kaynak || '') === 'onarim-rehakem' || /^onarim /.test(String(kay[h].gerekce || ''));
+      if (onceVardi === true) { kay[h] = retOnce.kayitlar[h]; kalan.push(h + ' (teslimden önce de listedeydi)'); continue; }
+      if (onceVardi === false || onarimKaydi) { delete kay[h]; cikan++; } else kalan.push(h + ' (onarım kaydı değil)');
+    }
+    return { cikan };
+  });
+  io.log('geri-al: istenen ' + hedefler.length + ' · geri yazılan ' + yap.length + ' (geri okuma ' + dog.size + '/' + yap.length + (uys.length ? ' · UYUŞMAZ ' + uys.join(',') : '') + ')' + (zaten.length ? ' · zaten eski ' + zaten.length : '') + ' · elle ret ' + rr.once + '→' + rr.sonra + ' (çıkan ' + rr.cikan + ')' + (kilitli.length ? ' · ELLE KİLİT ' + kilitli.join(',') : '') + (kalan.length ? ' · listede kalan ' + kalan.join(', ') : '') + ' · yedek ' + Y2);
+  return { durum: 'yazildi', yuk, dog: [...dog], uys, zaten, kilitli, kalan, Y2 };
 }
 
 // SAHTE DENEME (ağ yok, gerçek ambar/ret listesi/fabrika yok): geçici klasörde 3 kayıtlı sahte parti + 1 açıklama onarımı taslağı.
@@ -306,6 +372,39 @@ async function sahteDeneme(sessiz) {
       S.push(['01.11 KURU teslim → "AH TEMIZ korundu (onarım öncesi metin) — smmm-ah-yalniz ustune_yaz gerekir" satırı, ah_korundu kp-01', rk.durum === 'kuru' && L.some(satir) && rk.ah_korundu && rk.ah_korundu[e + '/kp-01'] === 'uretim']);
       S.push(['01.11 gerçek teslim → aynı satır yazılır, ambara giden kp-01 kararı onarim_sonrasi izli', ry.durum === 'yazildi' && L2.some(satir) && g['kp-01'] && g['kp-01'].aciklama_hakem && g['kp-01'].aciklama_hakem.karar === 'TEMIZ' && !!g['kp-01'].aciklama_hakem.onarim_sonrasi]);
     } finally { if (es === undefined) delete process.env.ONARIM_AH_SIL; else process.env.ONARIM_AH_SIL = es; } }
+  { // 6) 30.11 GERİ AL: kök onarımı teslim (rehakem, retine eklenir) → geri-al eski kaydı ambara yazar, retten çıkarır, öteki kayıtlar ambardaki hâliyle
+    const tamK = taban()['kp-02']; tamK.soru = 'Kök 2 ONARILDI';
+    fs.writeFileSync(path.join(K, '_tam', e + '__kp-02.tam.json'), JSON.stringify(tamK)); fs.writeFileSync(path.join(K, e + '__kp-02.json'), JSON.stringify({ degisen_alanlar: ['soru'], kok_degisti: true }));
+    const amb = taban(); amb['kp-01'].hakem.model = 'model-b'; amb['kp-02'].hakem.model = 'model-b';
+    const t = kur(amb, ['d1']); const ret = { kayitlar: {} };
+    t.io.retYaz = fn => { const once = Object.keys(ret.kayitlar).length; const not = fn(ret.kayitlar, { kaynak: 'x', tarih: 'x' }); return { once, sonra: Object.keys(ret.kayitlar).length, ...not }; };
+    t.io.retOku = () => JSON.parse(JSON.stringify(ret));
+    const r1 = await teslim(K, { io: t.io });
+    const yed = fs.readdirSync(Y).filter(d => d.startsWith('onarim-onarim-sahte-')).map(d => path.join(Y, d)).sort().pop();
+    const retteMi = !!ret.kayitlar[e + '/kp-02'];
+    const ambarOnarim = (t.giden[t.giden.length - 1] || {})['kp-02'];
+    // ambar sonra başka bir kaydı (kp-03) bulutta değiştirmiş olsun → geri-al kp-03'ü EZMEMELİ
+    t.giden[t.giden.length - 1]['kp-03'].soru = 'Kök 3 (bulutta sonradan)';
+    const r2 = await geriAl(yed, [e + '/kp-02'], { io: t.io }); const g = t.giden[t.giden.length - 1] || {};
+    S.push(['30.11 GERİ AL: teslim kök onarımını yazdı + retine ekledi', r1.durum === 'yazildi' && retteMi && ambarOnarim && ambarOnarim.soru === 'Kök 2 ONARILDI' && !!fs.existsSync(path.join(yed, 'ret-once.json'))]);
+    S.push(['30.11 GERİ AL: eski kayıt ambara döndü (kök + hakem dahil), retten çıktı', r2.durum === 'yazildi' && g['kp-02'] && g['kp-02'].soru === 'Kök 2' && g['kp-02'].hakem && g['kp-02'].hakem.karar === 'EVET' && !ret.kayitlar[e + '/kp-02'] && r2.dog.length === 1]);
+    S.push(['30.11 GERİ AL: öteki kayıtlar AMBARDAKİ bugünkü hâliyle (kp-03 bulut değişikliği korunur, kp-01 aynı)', g['kp-03'] && g['kp-03'].soru === 'Kök 3 (bulutta sonradan)' && esit(g['kp-01'], (t.giden[t.giden.length - 2] || {})['kp-01'])]);
+    // ikinci kez geri-al → zaten eski, yazma yok
+    const n0 = t.giden.length; const r3 = await geriAl(yed, [e + '/kp-02'], { io: t.io });
+    S.push(['30.11 GERİ AL: ikinci çağrı → "zaten eski", ambara yazma yok', r3.zaten.length === 1 && t.giden.length === n0]);
+    // Cem kilitli kayıt robotça çıkmaz
+    ret.kayitlar[e + '/kp-02'] = { gerekce: 'x', kaynak: 'Cem 30.11 kararı' };
+    const r4 = await geriAl(yed, [e + '/kp-02'], { io: t.io });
+    S.push(['30.11 GERİ AL: Cem elle kilitli ret kaydı ÇIKARILMAZ', !!ret.kayitlar[e + '/kp-02'] && r4.kilitli.length === 1]);
+    // yarış: damga değişirse yazma yok
+    const t5 = kur(amb, ['d1', 'd2']); const n5 = t5.giden.length; const r5 = await geriAl(yed, [e + '/kp-02'], { io: t5.io });
+    S.push(['30.11 GERİ AL: yarış (damga değişti) → DURUR, yazma yok', r5.durum === 'yaris' && t5.giden.length === n5]);
+    // yedekte olmayan kayıt → DURUR
+    const r6 = await geriAl(yed, [e + '/kp-99'], { io: t.io });
+    S.push(['30.11 GERİ AL: yedekte olmayan kayıt → DURUR', r6.durum === 'durdu']);
+    try { fs.unlinkSync(path.join(K, '_tam', e + '__kp-02.tam.json')); fs.unlinkSync(path.join(K, e + '__kp-02.json')); } catch (x) { }
+  }
+
   fs.rmSync(T, { recursive: true, force: true });
   return S;
 }
@@ -445,5 +544,7 @@ if (require.main === module) {
   else if (kmt === 'uygula') { const u = uygula(path.resolve(arg), yaz === '--yaz'); console.log(JSON.stringify({ aciklama: u.aciklama.length, rehakem: u.rehakem.length, red: u.red, atlanan: u.atlanan.length, ah_korundu: Object.keys(u.ah_korundu).length })); for (const l of ahKorunduSatir(u)) console.log(l); }
   else if (kmt === 'teslim') teslim(path.resolve(arg), { kuru: yaz === '--kuru' }).then(r => process.exit(r && (r.durum === 'bayat' || r.durum === 'yaris') ? 3 : 0)).catch(e => { console.error(e.message); process.exit(1); });
   else if (kmt === 'hakem') hakem(process.argv.slice(3)).catch(e => { console.error(e.message); process.exit(1); });
-  else { console.log('komut: uygula|teslim|hakem|--sinav'); process.exit(2); }
+  else if (kmt === 'geri-al') { const L = process.argv.slice(4).filter(x => x !== '--kuru'); if (!L.length) { console.log('kullanım: geri-al <yedek klasörü> <etiket/kp> [...] [--kuru]'); process.exit(2); }
+    geriAl(path.resolve(arg), L, { kuru: process.argv.includes('--kuru') }).then(r => process.exit(r && (r.durum === 'durdu' || r.durum === 'yaris') ? 3 : 0)).catch(e => { console.error(e.message); process.exit(1); }); }
+  else { console.log('komut: uygula|teslim|hakem|geri-al|--sinav'); process.exit(2); }
 }
