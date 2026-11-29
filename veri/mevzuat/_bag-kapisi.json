@@ -1,5 +1,5 @@
 {
-  "olcum": "2026-11-27T07:00:13",
+  "olcum": "2026-11-29T07:32:02",
   "aciklama": "motor/mevzuat-yut.ps1 BAG KAPISI: ad degisimi soru bagini (kalip_parti kaynak_adlar; SMMM/SGS/KGK) koparacagi icin YAZILMAYAN kaynaklar ve ayni kosuda bag tasinan kaynaklar (son kosu).",
   "duran": [
     {
@@ -10,6 +10,15 @@
       "bagli_ad": 92,
       "kayit": 2689,
       "eslesmeyen": 9
+    },
+    {
+      "slug": "aatuhk",
+      "ad": "AATUHK (6183 s.K.)",
+      "neden": "9 kopan ada 85 soru kaydi bagli (BAG_TASI yok)",
+      "kopan": 25,
+      "bagli_ad": 9,
+      "kayit": 85,
+      "eslesmeyen": 0
     },
     {
       "slug": "otv",

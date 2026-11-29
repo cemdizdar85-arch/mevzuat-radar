@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261128210215
-Username: ip-10-0-137-240\runner
-RunAs User: ip-10-0-137-240\runner
+Start time: 20261129073341
+Username: runnervm3lb7s\runner
+RunAs User: runnervm3lb7s\runner
 Configuration Name: 
-Machine: ip-10-0-137-240 (Unix 7.0.0.1018)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/d9835294-5111-4398-bc82-648b1539ba3f.ps1'
-Process ID: 11756
+Machine: runnervm3lb7s (Unix 7.0.0.1020)
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/cce0051c-9605-46f4-acd4-138881c6bf9f.ps1'
+Process ID: 11876
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -17,11 +17,15 @@ PSRemotingProtocolVersion: 2.4
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-Degisen madde : 0
+Degisen madde : 1
 Haritadaki sayfa: 28
+  ayristirilan cift: 0
+  AYRISTIRILAMAYAN 1 kayit (gozden kacmasin diye yaziliyor):
+     KVK GUT (1 Seri No) b.10.6.3
 
-TEMIZ: degisen madde yok, etkilenen sayfa yok.
+Degisen madde var ama HICBIR SAYFA onlara yaslanmiyor - sayfa tarafi temiz.
+(Sorular ayri korunuyor: madde damgasi -uygula ile onlari yayindan cekiyor.)
 **********************
 PowerShell transcript end
-End time: 20261128210215
+End time: 20261129073341
 **********************
