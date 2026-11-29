@@ -1,13 +1,13 @@
 {
-  "olcum": "28.11.2026 15:46",
+  "olcum": "29.11.2026 15:49",
   "durum": "KIRMIZI",
   "neden": "12 artifact SIFRESIZ dosya tasiyor (public repoda herkes indirebilir): kor-sonuc, kor-sonuc, kor-sonuc, kor-sonuc, kor-sonuc, kor-sonuc, kor-sonuc, kor-sonuc, kor-sonuc, kor-sonuc, kor-sonuc, kor-sonuc. Silme komutlari raporda (veri/artifact-nobeti.json).",
   "aciklama": "Depodaki artifactler: github-pages kamu, izinli adlar kamu ilan verisi, gerisi yalniz .enc icermeli. ACIK = sifresiz dosya tasiyan artifact; public repoda herkes indirir.",
   "sayim": {
-    "toplam": 155,
+    "toplam": 164,
     "acik": 12,
-    "sifreli": 120,
-    "kamu": 23
+    "sifreli": 122,
+    "kamu": 30
   },
   "acik": [
     {
@@ -120,37 +120,178 @@
     }
   ],
   "hukumler": {
-    "15269217920": {
+    "15317321643": {
+      "ad": "alacak-kasa-yedek-19",
+      "hukum": "sifreli",
+      "dosyalar": [
+        "alacak-kasa-20261129-1533.json.enc",
+        "alacak-kasa-20261129-1533.json.k.enc"
+      ]
+    },
+    "15317107653": {
       "ad": "github-pages",
       "hukum": "site",
       "dosyalar": []
     },
-    "15267252179": {
+    "15315121490": {
       "ad": "github-pages",
       "hukum": "site",
       "dosyalar": []
     },
-    "15263041867": {
+    "15313989391": {
       "ad": "github-pages",
       "hukum": "site",
       "dosyalar": []
     },
-    "15262920978": {
+    "15313256555": {
       "ad": "github-pages",
       "hukum": "site",
       "dosyalar": []
     },
-    "15259688606": {
+    "15310052893": {
       "ad": "github-pages",
       "hukum": "site",
       "dosyalar": []
     },
-    "15258382958": {
+    "15309850519": {
       "ad": "github-pages",
       "hukum": "site",
       "dosyalar": []
     },
-    "15257624074": {
+    "15309302259": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15308558627": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15307881633": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15307269014": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15305856829": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15305005592": {
+      "ad": "soru-ambar-yedek-90",
+      "hukum": "sifreli",
+      "dosyalar": [
+        "soru-ambar-20261129-0852-elci_indirim.ndjson.gz.enc",
+        "soru-ambar-20261129-0852-ihale_kutuk.ndjson.gz.enc",
+        "soru-ambar-20261129-0852-dokumanlar.ndjson.gz.enc",
+        "soru-ambar-20261129-0852-bedel_kaydi.ndjson.gz.enc",
+        "soru-ambar-20261129-0852-ihale_sonuc.ndjson.gz.enc",
+        "soru-ambar-20261129-0852-kalip_parti.ndjson.gz.enc",
+        "soru-ambar-20261129-0852-konu_karti.ndjson.gz.enc",
+        "soru-ambar-20261129-0852-konu_koprusu.ndjson.gz.enc",
+        "soru-ambar-20261129-0852-konu_semasi.ndjson.gz.enc",
+        "soru-ambar-20261129-0852-kunye.json.gz.enc",
+        "soru-ambar-20261129-0852-marka_ayna.ndjson.gz.enc",
+        "soru-ambar-20261129-0852-marka_ayna_dilim.ndjson.gz.enc"
+      ]
+    },
+    "15303535073": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15302869727": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15302612210": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15301049080": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15300879638": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15300750166": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15300512029": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15300306145": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15299807439": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15299640093": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15294096698": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15293636417": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15293110954": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15292479123": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15291410567": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15291396072": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15291196292": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15290771551": {
+      "ad": "github-pages",
+      "hukum": "site",
+      "dosyalar": []
+    },
+    "15288963466": {
       "ad": "github-pages",
       "hukum": "site",
       "dosyalar": []
@@ -173,26 +314,6 @@
         "soru-ambar-20261128-0857-marka_ayna_dilim.ndjson.gz.enc"
       ]
     },
-    "15256911143": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15256240723": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15255929385": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15255230607": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
     "15254357971": {
       "ad": "supabase-yedek-32",
       "hukum": "sifreli",
@@ -200,66 +321,6 @@
         "supabase-yedek.tgz.enc",
         "supabase-yedek.tgz.k.enc"
       ]
-    },
-    "15246369017": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15245413715": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15238496690": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15237252597": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15236172367": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15235372486": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15231996265": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15229586901": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15226908862": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15224778329": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15223181269": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
-    },
-    "15215791918": {
-      "ad": "github-pages",
-      "hukum": "site",
-      "dosyalar": []
     },
     "15189930146": {
       "ad": "soru-ambar-yedek-88",
