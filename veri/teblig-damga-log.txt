@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261129224938
+Start time: 20261130082330
 Username: runnervm3lb7s\runner
 RunAs User: runnervm3lb7s\runner
 Configuration Name: 
 Machine: runnervm3lb7s (Unix 7.0.0.1020)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/0831770c-f4c1-46fa-943d-44cceea33542.ps1'
-Process ID: 15211
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/5c56729e-0b18-471b-830e-583cf57eb308.ps1'
+Process ID: 11886
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -19,11 +19,13 @@ WSManStackVersion: 3.0
 **********************
 Izlenecek teblig: 172 mevzuatNo  (175 teblig no)
   ...10/172
+PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
   ...20/172
   ...30/172
   ...40/172
   ...50/172
   ...60/172
+PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
   ...70/172
   ...80/172
   ...90/172
@@ -35,14 +37,16 @@ Izlenecek teblig: 172 mevzuatNo  (175 teblig no)
   ...150/172
   ...160/172
   ...170/172
-  gercekten olculen (PDF geldi) : 172
+  gercekten olculen (PDF geldi) : 170
   OLCULEMEDI (PDF gelmedi)      : 0
-  inemeyen (istek dustu)        : 0
+  inemeyen (istek dustu)        : 2
+     10813 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
+     24425 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
   yazildi: teblig-damga.json
 -> veri/teblig-damga.json
 
-TEMIZ: olculen 172 tebligin hicbiri degismemis - gtip-durum.json guncel.
+TEMIZ: olculen 170 tebligin hicbiri degismemis - gtip-durum.json guncel.
 **********************
 PowerShell transcript end
-End time: 20261129232028
+End time: 20261130085604
 **********************
