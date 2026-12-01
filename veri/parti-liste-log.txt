@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261130084946
+Start time: 20261201162414
 Username: runnervm3lb7s\runner
 RunAs User: runnervm3lb7s\runner
 Configuration Name: 
 Machine: runnervm3lb7s (Unix 7.0.0.1020)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/bb7bdc47-cddb-45fd-a244-85f24bd86299.ps1'
-Process ID: 2205
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/261ba627-a435-4a5e-95db-d2d57db6e1e5.ps1'
+Process ID: 2190
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -33,6 +33,30 @@ Parti listesi cekiliyor (GET /v1/messages/batches)...
 TOPLAM 1000 parti bulundu.
 
 KIMLIK                         DURUM           BITEN     HATA OLUSTURULDU
+msgbatch_01KuZ2usBtZpKnbN8zodYK72 ended               1        0 12/01/2026 15:58:23
+msgbatch_01QNae8LMp2XzExRSdo3RLMf ended               1        0 12/01/2026 11:40:39
+msgbatch_016uQcLrLHxYWJUfxCnp3sW5 ended              20        0 12/01/2026 10:32:16
+msgbatch_017NcRmMJcJemJrAFMLddf7E ended               1        0 12/01/2026 10:09:09
+msgbatch_01Y1RwrhczyCyBFjaCGaQWPx ended              20        0 12/01/2026 10:02:17
+msgbatch_01Ec8zU2HS6MqU12eHnMnibJ ended              20        0 12/01/2026 09:32:17
+msgbatch_01Mk8qzDueuJEdJJ4SgWMz47 ended              20        0 12/01/2026 09:02:16
+msgbatch_018eTSZYuKmoyVhyYABc58fL ended              20        0 12/01/2026 08:32:16
+msgbatch_017maN6zEsBBD4c5KANwEkyQ ended              20        0 12/01/2026 08:02:19
+msgbatch_017crR1NY578Yk3fwbbnvfVi ended              20        0 12/01/2026 00:32:21
+msgbatch_017gu9RLZ6FjYiz2xJqi5YXE ended              20        0 12/01/2026 00:02:19
+msgbatch_01N1LvUVsnLVCHX82a2bWnuD ended              20        0 11/30/2026 23:32:20
+msgbatch_01ENTZdCY3eYLYfnymcGVWqL ended              20        0 11/30/2026 23:02:20
+msgbatch_01RdBNLtzGtHePMLVsEYAgS9 ended              20        0 11/30/2026 22:32:20
+msgbatch_016Ggkj8CVE8NNrnjGZf6en2 ended              20        0 11/30/2026 22:02:19
+msgbatch_019PjqmfiF2hPEmH3jypPqc5 ended              20        0 11/30/2026 21:32:18
+msgbatch_014PFwyPbNJ2cs9grVSaD6Gw ended              20        0 11/30/2026 21:02:18
+msgbatch_016cCvWxuqqkftXooCU4qSEQ ended              20        0 11/30/2026 20:32:18
+msgbatch_01Lnq1KFRYauMHFw3sur8QnM ended              20        0 11/30/2026 20:02:19
+msgbatch_018HuesVdsLxL92Y2jgUcpuW ended              20        0 11/30/2026 19:32:19
+msgbatch_01R1FH7riuEXFRykXvMJnjgM ended              20        0 11/30/2026 19:02:22
+msgbatch_01HhdVDcvgXbxcrCGRsGZDpt ended              20        0 11/30/2026 18:31:12
+msgbatch_01EVCExvmMwfPuAVq7sck5NY ended              20        0 11/30/2026 13:02:19
+msgbatch_016r2JUeTqmiQYTXM5pnTRXj ended              20        0 11/30/2026 12:30:24
 msgbatch_01TAR6bYnsv7kNS7srMnvTdA ended               1        0 11/30/2026 08:04:49
 msgbatch_01KHgkST1sEhFVyELPeGRDAt ended              20        0 11/30/2026 07:02:18
 msgbatch_01SZQvGf1X8kikP2aHJJC8Gd ended              20        0 11/30/2026 06:32:19
@@ -1009,34 +1033,10 @@ msgbatch_01RF5VeLxTsV6R6vV89Y2CBd ended               1        0 11/11/2026 04:2
 msgbatch_01PkLNXvpuhvQY9fBJ2pNgpg ended               1        0 11/11/2026 04:25:14
 msgbatch_01XXwRhiCyTYWQyP97kDg5i1 ended               1        0 11/11/2026 04:23:17
 msgbatch_012W5ZXG9gmUcgLCAg5zQyd3 ended               1        0 11/11/2026 04:23:11
-msgbatch_01EP1xCrWZ93SSWbDzWBnj8p ended               1        0 11/11/2026 04:19:50
-msgbatch_01LRPH1jnKyjreWehVDQQuKf ended               1        0 11/11/2026 04:19:44
-msgbatch_01HqzYGaJ3uehZRVYbsGR1yw ended               1        0 11/11/2026 04:17:43
-msgbatch_01AkXsAWWYenkF7KS43vBvV9 ended               1        0 11/11/2026 04:17:40
-msgbatch_01AMBuD9LUFCb1tJYBfWNyjm ended               1        0 11/11/2026 04:15:59
-msgbatch_01RBRn41eJtN1B3o6rfkNfNv ended               1        0 11/11/2026 04:15:59
-msgbatch_01XsrTgRhNpf7WG8cYTsyjzk ended              20        0 11/11/2026 04:02:06
-msgbatch_011eVA8web1zNRZJjcskewDt ended               1        0 11/11/2026 02:40:39
-msgbatch_01LZYvhAfo35qdD6HyVVFwUD ended               1        0 11/11/2026 01:27:54
-msgbatch_01F2mo7X6p9rEgbsCSyN5xgS ended               1        0 11/10/2026 21:35:59
-msgbatch_01VAkBLgY5stnUveMJ38HwEJ ended               1        0 11/10/2026 21:35:55
-msgbatch_01QDHwfvB87MSHnF1ET3ATMV ended               2        0 11/10/2026 21:35:51
-msgbatch_01ASFnsqsbU1t1qfTLDXzPbn ended              20        0 11/10/2026 21:32:20
-msgbatch_0173UUKbJhsLcJkUwehdf11J ended               1        0 11/10/2026 21:28:57
-msgbatch_01JzoCh6aXNMrrVMQ991Urse ended              13        0 11/10/2026 21:09:39
-msgbatch_01CKHkuRNKGEQHkv5ArK9koF ended               4        0 11/10/2026 21:07:18
-msgbatch_01Sys4E2w17D4siE1p89EJmJ ended               1        0 11/10/2026 21:05:04
-msgbatch_01Tabo9nqUDWruaaUyFKowpg ended               1        0 11/10/2026 21:04:17
-msgbatch_01Cmfufi9SRdFnpdsML9GuVe ended               1        0 11/10/2026 21:04:17
-msgbatch_016kZGWYFGmuX6Fr9ew8gPGT ended               5        0 11/10/2026 21:03:13
-msgbatch_016xRYVGVRDjAzfJPAtHktLk ended               5        0 11/10/2026 21:02:54
-msgbatch_01V8CU6AjxXcgkKi8UVnF71x ended               3        0 11/10/2026 21:02:49
-msgbatch_01PAZJ5RQjUAZNRGtFiKzahR ended              20        0 11/10/2026 21:02:22
-msgbatch_01NDwjquVPP83PwM4jB2zEML ended               1        0 11/10/2026 21:02:00
 
 -> veri/parti-listesi.json (1000 kayit)
 HASADA HAZIR (ended + basarili>0): 1000 parti,  sonuc
 **********************
 PowerShell transcript end
-End time: 20261130084949
+End time: 20261201162417
 **********************
