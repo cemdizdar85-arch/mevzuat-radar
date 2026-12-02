@@ -1,25 +1,22 @@
 {
-  "tarih": "02.12.2026 16:17",
+  "tarih": "03.12.2026 01:37",
   "durum": "ALARM",
-  "kirmizi": 1,
-  "kurtarma": 5,
+  "kirmizi": 4,
+  "kurtarma": 2,
   "izlenen_robot": 20,
   "izlenen_veri": 5,
   "maddeler": [
-    "ESKALASYON: Kasa Sayimi -> kurtarma ise yaramadi (Vitrin kanit sayilari damgasi 30.09.2026 (1,528 saat eski; esik 48s)). Actions loguna bak."
+    "ESKALASYON: Kaynak Nobetcisi (ihale+kaynaklar) -> kurtarma ise yaramadi (son basarili kosu 1,683.4 saat once (esik 30s)). Actions loguna bak.",
+    "ESKALASYON: Gunluk Kanun Aynasi -> kurtarma ise yaramadi (son basarili kosu 599.7 saat once (esik 30s)). Actions loguna bak.",
+    "ESKALASYON: Smoke Nobetcisi -> kurtarma ise yaramadi (son basarili kosu 1,673.2 saat once (esik 30s)). Actions loguna bak.",
+    "ESKALASYON: Kaynak Nobetcisi -> kurtarma ise yaramadi (Yurt ici ihale beslemesi damgasi 23.09.2026 19:17 (1,686 saat eski; esik 36s)). Actions loguna bak."
   ],
   "kurtarilan": [
-    "Kaynak Nobetcisi (ihale+kaynaklar) -> son basarili kosu 1,674.0 saat once (esik 30s) -> kurtarma: tetiklendi",
-    "Gunluk Kanun Aynasi -> son basarili kosu 590.4 saat once (esik 30s) -> kurtarma: tetiklendi",
-    "Smoke Nobetcisi -> son basarili kosu 1,663.8 saat once (esik 30s) -> kurtarma: tetiklendi",
-    "Kurum Duyuru Nobetcisi (gunluk) -> son basarili kosu 47.7 saat once (esik 30s) -> kurtarma: tetiklendi",
-    "Kaynak Nobetcisi -> Yurt ici ihale beslemesi damgasi 23.09.2026 19:17 (1,677 saat eski; esik 36s) -> kurtarma: zaten-kosuyor"
+    "Olu Link Nobetcisi -> son basarili kosu 30.1 saat once (esik 30s) -> kurtarma: zaten-kosuyor",
+    "Kasa Sayimi -> Vitrin kanit sayilari damgasi 30.09.2026 (1,538 saat eski; esik 48s) -> kurtarma: tetiklendi"
   ],
   "kurtarilan_anahtar": [
-    "KOSU:kaynak.yml",
-    "KOSU:mevzuat.yml",
-    "KOSU:smoke.yml",
-    "KOSU:duyuru-nobetcisi.yml",
-    "VERI:ihale-yurtici.json"
+    "KOSU:link.yml",
+    "VERI:vitrin-sayilar.json"
   ]
 }
