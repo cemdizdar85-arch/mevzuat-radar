@@ -1,0 +1,157 @@
+-- ============================================================================
+-- SMMM YETERLİLİK 28.11.2026 KANIT SAYFASI (Cem 02.12: "evet kur 129 sayfayı"; Instagram 129/160 Reels'inin inişi)
+-- Sayfa: yeterlilik-28-kasim-2026-129.html. 8 ders × 20 = 160 sorunun 129'unun bilgisi Tetikte'de vardı (118 birebir + 11 eleme).
+-- Mevcut kapı kanit_sorusu(p_liste, p_n) AYNEN kullanılır (2026-11-23-sgs-kanit-84-sinir.sql): yalnız kanit_soru'ya yeni liste
+-- 'smmm-2026-3' satırları eklenir. n = ders sırası × 100 + soru no (101–820). paket_soru RLS / ucretsiz bayrağı DEĞİŞMEZ.
+-- 128 satır: Meslek Hukuku 13'ün tek dayanağı (sgs-c5-meslek-zor-r1/kp-05) iç çelişki taşıdığı için listede YOK; sayfa o satırda
+-- "düzeltilince açılacak" yazar. Düzeltilince yeni göçle (713) eklenir.
+-- Eşleşme kaynağı: _yerel-veri-kasasi/smmm-2026-3-eslesme/kanit-129.json (kanit-sec.js; iki turda da adı geçen + alıntısı aynen
+-- bulunan kimlik öncelikli; düzeltme adayları dışarıda). 02.12.2026'da 128 kimliğin 128'i canlıda, alıntıların hepsi yerinde.
+-- Öz-sınav göç içinde.
+-- ============================================================================
+delete from public.kanit_soru where liste = 'smmm-2026-3';
+insert into public.kanit_soru (liste, n, id) values
+  ('smmm-2026-3', 101, 'smmm-w11-3-fmuh-cokzor/kp-12'),
+  ('smmm-2026-3', 102, 'smmm-w5-fmuh-zor/kp-41'),
+  ('smmm-2026-3', 103, 'sgs-c2-fmuh-kolay-r1/kp-01'),
+  ('smmm-2026-3', 104, 'smmm-w14-2-fmuh-cokzor/kp-01'),
+  ('smmm-2026-3', 106, 'smmm-w10-4-fmuh-cokzor/kp-10'),
+  ('smmm-2026-3', 107, 'smmm-gm4-2-fmuh-zor/kp-01'),
+  ('smmm-2026-3', 108, 'sgs-k5-fmuh-zor/kp-13'),
+  ('smmm-2026-3', 109, 'smmm-gm5-21-fmuh-zor/kp-09'),
+  ('smmm-2026-3', 110, 'smmm-gm5-19-fmuh-zor/kp-04'),
+  ('smmm-2026-3', 111, 'smmm-4k-a-fmuh-zor-r7/kp-01'),
+  ('smmm-2026-3', 112, 'smmm-4k-a-fmuh-cokzor-r4/kp-01'),
+  ('smmm-2026-3', 113, 'smmm-4k-a-fmuh-kolay-r1/kp-14'),
+  ('smmm-2026-3', 114, 'smmm-gm4-1-fmuh-zor/kp-02'),
+  ('smmm-2026-3', 115, 'smmm-w4-fmuh-kolay/kp-24'),
+  ('smmm-2026-3', 116, 'smmm-gm5-4-fmuh-zor/kp-01'),
+  ('smmm-2026-3', 117, 'smmm-4k-a-fmuh-kolay-r9/kp-03'),
+  ('smmm-2026-3', 118, 'sgs-k10-fmuh-zor/kp-04'),
+  ('smmm-2026-3', 119, 'sgs-t1-fmuh-zor/kp-07'),
+  ('smmm-2026-3', 120, 'sgs-k5-fmuh-zor/kp-19'),
+  ('smmm-2026-3', 201, 'smmm-4k-a-yfta-kolay-r1/kp-10'),
+  ('smmm-2026-3', 202, 'smmm-gm2-1-yfta-kolay/kp-01'),
+  ('smmm-2026-3', 203, 'smmm-gm2-1-yfta-cokzor/kp-01'),
+  ('smmm-2026-3', 204, 'smmm-gm4-8-yfta-kolay/kp-01'),
+  ('smmm-2026-3', 205, 'kgk-t3-fy-g4-kolay/kp-04'),
+  ('smmm-2026-3', 206, 'smmm-4k-a-yfta-kolay-r4/kp-15'),
+  ('smmm-2026-3', 207, 'smmm-4k-a-yfta-kolay-r7/kp-22'),
+  ('smmm-2026-3', 208, 'smmm-4k-a-yfta-kolay-r4/kp-17'),
+  ('smmm-2026-3', 209, 'smmm-4k-a-yfta-kolay-r3/kp-21'),
+  ('smmm-2026-3', 210, 'smmm-gm3-4-yfta-zor/kp-01'),
+  ('smmm-2026-3', 211, 'smmm-4k-a-yfta-zor-r8/kp-01'),
+  ('smmm-2026-3', 212, 'smmm-4k-a-yfta-kolay-r1/kp-23'),
+  ('smmm-2026-3', 213, 'smmm-w6-yfta-cokzor/kp-04'),
+  ('smmm-2026-3', 214, 'smmm-w2-yfta-kolay/kp-01'),
+  ('smmm-2026-3', 215, 'smmm-4k-a-yfta-zor-r2/kp-13'),
+  ('smmm-2026-3', 216, 'smmm-4k-a-yfta-zor-r2/kp-10'),
+  ('smmm-2026-3', 217, 'smmm-w3-yfta-zor/kp-35'),
+  ('smmm-2026-3', 218, 'smmm-4k-a-yfta-zor-r4/kp-02'),
+  ('smmm-2026-3', 219, 'smmm-4k-a-yfta-cokzor-r1/kp-01'),
+  ('smmm-2026-3', 220, 'smmm-w14-9-yfta-zor/kp-02'),
+  ('smmm-2026-3', 301, 'smmm-w6-fmuh-zor/kp-25'),
+  ('smmm-2026-3', 302, 'smmm-ab2-a-maliyet/kp-56'),
+  ('smmm-2026-3', 303, 'smmm-4k-a-maliyet-kolay-r3/kp-20'),
+  ('smmm-2026-3', 304, 'sgs-k1-fmuh-cokzor/kp-12'),
+  ('smmm-2026-3', 305, 'smmm-4k-a-maliyet-kolay-r3-2/kp-12'),
+  ('smmm-2026-3', 306, 'smmm-4k-a-maliyet-kolay-r3/kp-05'),
+  ('smmm-2026-3', 307, 'smmm-w10-2-fmuh-zor/kp-09'),
+  ('smmm-2026-3', 308, 'smmm-4k-a-maliyet-cokzor-r1/kp-01'),
+  ('smmm-2026-3', 309, 'smmm-4k-a-maliyet-kolay-r2/kp-12'),
+  ('smmm-2026-3', 310, 'smmm-4k-a-maliyet-kolay-r10/kp-10'),
+  ('smmm-2026-3', 311, 'smmm-4k-a-maliyet-zor-r3/kp-16'),
+  ('smmm-2026-3', 312, 'smmm-gm4-12-maliyet-cokzor/kp-01'),
+  ('smmm-2026-3', 313, 'smmm-4k-a-maliyet-kolay-r9/kp-10'),
+  ('smmm-2026-3', 314, 'smmm-4k-a-maliyet-zor-r1/kp-10'),
+  ('smmm-2026-3', 315, 'smmm-4k-a-maliyet-kolay-r7/kp-07'),
+  ('smmm-2026-3', 317, 'smmm-w7-1-maliyet-zor/kp-02'),
+  ('smmm-2026-3', 318, 'smmm-4k-a-maliyet-zor-r4/kp-20'),
+  ('smmm-2026-3', 319, 'smmm-w4-fmuh-zor-2/kp-12'),
+  ('smmm-2026-3', 320, 'smmm-4k-a-maliyet-kolay-r2/kp-04'),
+  ('smmm-2026-3', 401, 'smmm-gm5-24-ydenetim-zor/kp-01'),
+  ('smmm-2026-3', 402, 'smmm-4k-a-ydenetim-kolay-r9/kp-18'),
+  ('smmm-2026-3', 403, 'smmm-4k-a-ydenetim-kolay-r5/kp-23'),
+  ('smmm-2026-3', 405, 'kgk-t1-tms-g1-zor/kp-05'),
+  ('smmm-2026-3', 406, 'smmm-w3-ydenetim-zor/kp-27'),
+  ('smmm-2026-3', 407, 'kgk-t6-tds-g2-kolay/kp-03'),
+  ('smmm-2026-3', 408, 'smmm-gm5-8-ydenetim-zor/kp-01'),
+  ('smmm-2026-3', 409, 'kgk-t4-tds-g4-cokzor/kp-03'),
+  ('smmm-2026-3', 410, 'smmm-4k-a-ydenetim-kolay-r2-2/kp-02'),
+  ('smmm-2026-3', 413, 'smmm-d1-ydenetim-cokzor-r1/kp-06'),
+  ('smmm-2026-3', 414, 'smmm-gm5-12-ydenetim-zor/kp-02'),
+  ('smmm-2026-3', 415, 'kgk-d1b-tds-kolay-2/kp-03'),
+  ('smmm-2026-3', 416, 'kgk-t4-tds-g4-kolay/kp-06'),
+  ('smmm-2026-3', 417, 'smmm-gm5-1-ydenetim-zor/kp-03'),
+  ('smmm-2026-3', 418, 'kgk-d1b-tds-kolay-1/kp-01'),
+  ('smmm-2026-3', 419, 'kgk-o2-tds-kolay/kp-05'),
+  ('smmm-2026-3', 420, 'kgk-d1-tds-kolay-1/kp-14'),
+  ('smmm-2026-3', 501, 'smmm-gm7-1-yvergi-zor/kp-01'),
+  ('smmm-2026-3', 502, 'smmm-dog1-vergi/kp-07'),
+  ('smmm-2026-3', 507, 'smmm-s20-yvergi-g1-cokzor/kp-03'),
+  ('smmm-2026-3', 508, 'smmm-s20-yvergi-g3-cokzor/kp-03'),
+  ('smmm-2026-3', 509, 'smmm-w2-yvergi-zor/kp-06'),
+  ('smmm-2026-3', 510, 'sgs-t4-vergi-kolay/kp-07'),
+  ('smmm-2026-3', 511, 'smmm-4k-a-yvergi-zor-r4/kp-12'),
+  ('smmm-2026-3', 512, 'smmm-gm5-27-yvergi-zor/kp-01'),
+  ('smmm-2026-3', 513, 'smmm-s20-yvergi-g2-zor/kp-02'),
+  ('smmm-2026-3', 514, 'smmm-gm5-8-yvergi-zor/kp-02'),
+  ('smmm-2026-3', 515, 'smmm-s20-yvergi-g4-kolay/kp-01'),
+  ('smmm-2026-3', 518, 'smmm-4k-a-yvergi-zor-r10/kp-09'),
+  ('smmm-2026-3', 519, 'smmm-4k-a-yvergi-kolay-r3/kp-24'),
+  ('smmm-2026-3', 604, 'smmm-4k-a-yhukuk-kolay-r6-2/kp-01'),
+  ('smmm-2026-3', 606, 'sgs-c5-issgk-zor-r1/kp-10'),
+  ('smmm-2026-3', 608, 'smmm-4k-a-yhukuk-kolay-r6/kp-25'),
+  ('smmm-2026-3', 609, 'sgs-d2-issgk-cokzor-r2/kp-01'),
+  ('smmm-2026-3', 610, 'sgs-p-issgk-cokzor-r1/kp-02'),
+  ('smmm-2026-3', 611, 'sgs-k13b-issgk-zor/kp-01'),
+  ('smmm-2026-3', 612, 'sgs-c5-issgk-cokzor-r1/kp-04'),
+  ('smmm-2026-3', 615, 'sgs-t5-ticaret-kolay/kp-08'),
+  ('smmm-2026-3', 619, 'smmm-4k-a-yhukuk-kolay-r6/kp-15'),
+  ('smmm-2026-3', 702, 'smmm-w3-ymeslek-zor/kp-09'),
+  ('smmm-2026-3', 703, 'smmm-4k-a-ymeslek-kolay-r6/kp-05'),
+  ('smmm-2026-3', 704, 'smmm-4k-a-ymeslek-zor-r3/kp-16'),
+  ('smmm-2026-3', 705, 'smmm-4k-a-ymeslek-kolay-r2-2/kp-09'),
+  ('smmm-2026-3', 707, 'smmm-4k-a-ymeslek-kolay-r5/kp-13'),
+  ('smmm-2026-3', 708, 'smmm-4k-a-ydenetim-kolay-r10/kp-02'),
+  ('smmm-2026-3', 709, 'smmm-4k-a-ymeslek-kolay-r10/kp-12'),
+  ('smmm-2026-3', 710, 'smmm-4k-a-ymeslek-zor-r2/kp-25'),
+  ('smmm-2026-3', 711, 'sgs-k12-meslek-zor/kp-01'),
+  ('smmm-2026-3', 712, 'smmm-4k-a-ymeslek-kolay-r3/kp-02'),
+  ('smmm-2026-3', 714, 'smmm-gm5-29-ymeslek-zor/kp-01'),
+  ('smmm-2026-3', 715, 'smmm-gm2-1-ymeslek-kolay/kp-02'),
+  ('smmm-2026-3', 716, 'smmm-4k-a-ymeslek-kolay-r1/kp-26'),
+  ('smmm-2026-3', 717, 'smmm-4k-a-ymeslek-kolay-r4/kp-27'),
+  ('smmm-2026-3', 720, 'smmm-4k-a-ymeslek-kolay-r7/kp-11'),
+  ('smmm-2026-3', 801, 'smmm-w1-yspk-kolay/kp-07'),
+  ('smmm-2026-3', 802, 'smmm-4k-a-yspk-kolay-r9/kp-05'),
+  ('smmm-2026-3', 804, 'smmm-4k-a-yspk-zor-r3/kp-24'),
+  ('smmm-2026-3', 805, 'smmm-4k-a-yspk-kolay-r4-2/kp-04'),
+  ('smmm-2026-3', 806, 'smmm-4k-a-yspk-kolay-r8/kp-13'),
+  ('smmm-2026-3', 807, 'smmm-4k-a-yspk-cokzor-r1/kp-02'),
+  ('smmm-2026-3', 809, 'kgk-t8-spk-g10-cokzor/kp-01'),
+  ('smmm-2026-3', 810, 'kgk-t2-spk-g3-zor/kp-04'),
+  ('smmm-2026-3', 811, 'smmm-4k-a-yspk-zor-r5/kp-22'),
+  ('smmm-2026-3', 812, 'smmm-gm15-1-yspk-kolay/kp-02'),
+  ('smmm-2026-3', 813, 'kgk-t8-spk-g8-kolay/kp-05'),
+  ('smmm-2026-3', 816, 'smmm-gm4-6-yspk-cokzor/kp-02'),
+  ('smmm-2026-3', 817, 'smmm-4k-a-yspk-zor-r3/kp-12'),
+  ('smmm-2026-3', 818, 'smmm-4k-a-yspk-kolay-r2/kp-23'),
+  ('smmm-2026-3', 819, 'kgk-t2-spk-g3-cokzor/kp-06'),
+  ('smmm-2026-3', 820, 'kgk-t2-spk-g3-kolay/kp-05');
+
+do $t$
+declare r jsonb; c integer;
+begin
+  select count(*) into c from public.kanit_soru k join public.paket_soru p on p.id = k.id where k.liste = 'smmm-2026-3';
+  if c <> 128 then raise exception 'KANIT 129: kasada % satır (128 bekleniyordu)', c; end if;
+  r := public.kanit_sorusu('smmm-2026-3', 217);
+  if r->>'id' is distinct from 'smmm-w3-yfta-zor/kp-35' then raise exception 'KANIT 129: 217 açılmadı'; end if;
+  r := public.kanit_sorusu('smmm-2026-3', 713);
+  if r->>'hata' is distinct from 'listede yok' then raise exception 'KANIT 129: 713 (düzeltme bekleyen) açıldı'; end if;
+  r := public.kanit_sorusu('smmm-2026-3', 105);
+  if r->>'hata' is distinct from 'listede yok' then raise exception 'KANIT 129: liste dışı 105 açıldı'; end if;
+  r := public.kanit_sorusu('sgs-2026-3', 54);
+  if r->>'id' is null then raise exception 'KANIT 129: SGS listesi bozuldu'; end if;
+  raise notice 'KANIT 129 öz-sınav: 128 satır kasada, 217 açık, 713 ve 105 kapalı, SGS 54 açık';
+end $t$;
