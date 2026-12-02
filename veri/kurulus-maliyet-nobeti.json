@@ -1,6 +1,6 @@
 {
-  "olcum": "08.09.2026 05:05",
-  "durum": "YESIL",
+  "olcum": "02.12.2026 02:30",
+  "durum": "KIRMIZI",
   "sabitDosyasi": "veri/kurulus-maliyet.json",
   "sabitGuncelleme": "08.09.2026",
   "kaynaklar": [
@@ -8,10 +8,10 @@
       "ad": "ITO 2026 sicil tarifesi (PDF)",
       "url": "https://www.ito.org.tr/documents/Ticaret-Sicil/onemli_bilgiler_ve_duyurular/harc.pdf",
       "tur": "pdf",
-      "durum": "YESIL",
-      "not": "PDF ayni",
-      "sha256": "4a6d39bb7ab9b2495a6b108fcc06ad20622770be6066f4660e7f7662a778dd83",
-      "boyut": 156277
+      "durum": "KIRMIZI",
+      "not": "PDF degisti (onceki 4a6d39bb7ab9...) - tarifeyi oku, veri/kurulus-maliyet.json'u guncelle, sonra -Taban ile kos",
+      "sha256": "41a81ff715ce9dc57f0dfd6aadb486bf4c1c30373e900e72df6b5cbb9ac03466",
+      "boyut": 156948
     },
     {
       "ad": "TURMOB 2026 ucret tarifesi (PDF)",
