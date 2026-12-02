@@ -4,13 +4,13 @@
 Bekleyen not = ambardaki resmî metinde YENİ görülen değişiklik notu; okunup `--onayla <kimlik> --not "…"` ile kapanana kadar `--kati` KIRMIZI.
 Okuma sırası: madde metnini oku → eski kural / yeni kural → bankada etkilenen soru var mı (`veri/sinav/KANUN-DEGISIKLIGI-TARAMA-20261010.md` yöntemi) → gerekirse `arac/eski-kurallar.json` + onarım kuyruğu.
 
-Son tarama: 2026-11-27T09:10:10.671Z
+Son tarama: 2026-12-02T08:54:08.794Z
 
-DEĞİŞİKLİK NÖBETİ: 923 dosya · 44473 belge · 7877 not · yeni 0 · bekleyen 5 · eski tarihli yeniden görünen (otomatik bilinen) 0 · kütükte olup metinde artık görülmeyen 224
+DEĞİŞİKLİK NÖBETİ: 923 dosya · 44473 belge · 7882 not · yeni 4 · bekleyen 9 · eski tarihli yeniden görünen (otomatik bilinen) 3 · kütükte olup metinde artık görülmeyen 226
 
 Bankada atıf: **KÖR** (veri/fabrika bu makinede/koşucuda yok — yerelde `--tara` koşunca dolar).
 
-## Bekleyen (5)
+## Bekleyen (9)
 
 | Kimlik | Dosya | Madde | Biçim | Tür | Tarih – sayı | Banka atıf | Not (ilk 160) |
 |---|---|---|---|---|---|---|---|
@@ -19,3 +19,7 @@ Bankada atıf: **KÖR** (veri/fabrika bu makinede/koşucuda yok — yerelde `--t
 | `52e296b3fd3b4d2a` | internet | İnternet K. (5651 s.K.) ek m.4 | satir | Ek | 22/4/2026 – 7578 | KÖR | (Ek:22/4/2026-7578/22 md.)63 Sosyal ağ sağlayıcı; açık, anlaşılır ve kullanıma elverişli ebeveyn kontrol araçları sağlar. Ebeveyn kontrol araçları; a) Hesap aya |
 | `8542645eb6660d38` | internet | İnternet K. (5651 s.K.) ek m.4 | satir | Ek cümleler | 22/4/2026 – 7578 | KÖR | (Ek cümleler:22/4/2026-7578/22 md.) Verilen idari para cezasının tebliğinden itibaren otuz gün içinde yükümlülüğün yerine getirilmemesi hâlinde Başkan tarafında |
 | `1e05ed95152779e6` | internet | İnternet K. (5651 s.K.) ek m.5 | satir | Ek | 22/4/2026 – 7578 | KÖR | (Ek:22/4/2026-7578/23 md.) (1) Oyun platformu usulüne uygun olarak derecelendirilmeyen oyunları sunamaz. Ancak derecelendirilmeyen oyunları en yüksek yaş kriter |
+| `310b58b6dd571541` | kamulast | Kamulaştırma K. (2942 s.K.) gec. m.8 (yargı kararı; madde kayabilir) | karar | Anayasa Mahkemesi kararı | 13/5/2026 – E.2025/164 K.2026/105 | KÖR | Anayasa Mahkemesinin 13/5/2026 tarihli ve E.: 2025/164; K.: 2026/105 sayılı Kararı ile bu fıkra iptal edilmiştir. Kararın Resmî Gazete’de yayımlanmasından başla |
+| `90ca476386f28ab4` | leasing | Fin. Kiralama-Faktoring K. (6361 s.K.) m.54 (yargı kararı; madde kayabilir) | karar | Anayasa Mahkemesi kararı | 28/7/2026 – E.2026/64 K.2026/180 | KÖR | Anayasa Mahkemesinin 28/7/2026 tarihli ve E.: 2026/64; K.: 2026/180 sayılı Kararı Geçici Madde 9 2/12/2026 |
+| `19f04a9c453503ec` | sgk5510 | 5510 s. SGK Kanunu ek m.21 (dipnot; madde kayabilir) | dipnot | değiştirilmiştir | 24/7/2026 – 7590 | KÖR | 24/7/2026 tarihli ve 7590 sayılı Kanunun 16 ncı maddesiyle bu fıkranın birinci cümlesinde yer alan “20.000” ibaresi “23.552” şeklinde değiştirilmiştir |
+| `4ff51c881e636f1a` | sgk5510 | 5510 s. SGK Kanunu ek m.6 (dipnot; madde kayabilir) | dipnot | değiştirilmiştir | 4/12/2025 – 7566 | KÖR | 4/12/2025 tarihli ve 7566 sayılı Kanunun 22 nci maddesiyle bu fıkrada yer alan “%32,5’i” ibaresi “%33,5’i”, “%20’si” ibaresi “%21’i” şeklinde değiştirilmiştir |
