@@ -1,17 +1,17 @@
 {
-  "olcum": "03.12.2026 01:35",
+  "olcum": "03.12.2026 05:52",
   "aciklama": "Ozel adi kayip yuklenici kayitlari. Olcut: firma adi JENERIK bir sirket ekiyle BASLIYOR (Ticaret/Sanayi/Limited...). Kisalik tek basina kusur DEGILDIR - sahis firmalari ('Mehmet ...') normaldir. Onarim: her kaydin IKN'lerinin sonuc ilani yeniden okunmali.",
   "kaynak": "veri/ihale-firma-ozet.json",
-  "taranan": 63954,
+  "taranan": 63998,
   "kusurlu": 552,
   "sinif_coklu_yuklenici": 35,
   "sinif_is_ortakligi": 0,
   "sinif_sahis_eki": 12,
   "sinif_SADE_KESIK": 505,
-  "sade_kesik_ihale": 13993.0,
-  "sade_kesik_bedel": 69949679245.74997,
-  "etkilenen_ihale": 14257.0,
-  "etkilenen_bedel": 156484134077.62,
+  "sade_kesik_ihale": 14035.0,
+  "sade_kesik_bedel": 69953603202.04996,
+  "etkilenen_ihale": 14301.0,
+  "etkilenen_bedel": 156492223508.91995,
   "kayitlar": [
     {
       "ad": "Yapı Merkezi İnşaat ve Sanayi Anonim Şirketi, YSE Yapı Sanayi ve Ticaret Anonim Şirketi İş Ortaklığı",
@@ -21,19 +21,19 @@
     },
     {
       "ad": "Ticaret Limited Şirketi",
-      "ihaleSayisi": 4061,
-      "toplamBedel": 22214012241.3,
+      "ihaleSayisi": 4065,
+      "toplamBedel": 22214942826.24,
       "ikn": [
-        "2025/2450387",
-        "2025/2460556",
-        "2025/1669301",
         "2025/1741901",
-        "2025/2461732",
+        "2025/2450387",
         "2025/2459752",
-        "2024/1342895",
-        "2024/1446161",
+        "2025/2460556",
+        "2025/2461732",
+        "2025/1669301",
         "2024/1745430",
-        "2024/1773584"
+        "2024/1773584",
+        "2024/1774093",
+        "2024/1899596"
       ]
     },
     {
@@ -78,19 +78,19 @@
     },
     {
       "ad": "Ticaret Anonim Şirketi",
-      "ihaleSayisi": 705,
-      "toplamBedel": 3797326169.47,
+      "ihaleSayisi": 706,
+      "toplamBedel": 3797441419.79,
       "ikn": [
         "2026/230799",
         "2025/2502935",
-        "2024/1482124",
         "2024/1215341",
-        "2023/1073377",
+        "2024/1482124",
         "2023/1219883",
+        "2023/1073377",
         "2023/836545",
-        "2024/746067",
         "2024/744435",
-        "2026/468558"
+        "2024/746067",
+        "2026/469298"
       ]
     },
     {
@@ -176,8 +176,8 @@
     },
     {
       "ad": "Taahhüt Sanayi ve Ticaret Limited Şirketi",
-      "ihaleSayisi": 183,
-      "toplamBedel": 837427078.29,
+      "ihaleSayisi": 184,
+      "toplamBedel": 837500058.29,
       "ikn": [
         "2024/1419950",
         "2024/1215341",
@@ -234,8 +234,8 @@
     },
     {
       "ad": "İthalat İhracat Limited Şirketi",
-      "ihaleSayisi": 578,
-      "toplamBedel": 511100641.13,
+      "ihaleSayisi": 601,
+      "toplamBedel": 511742951.93,
       "ikn": [
         "2024/1215341",
         "2023/687371",
@@ -269,19 +269,19 @@
     },
     {
       "ad": "Sanayi Anonim Şirketi",
-      "ihaleSayisi": 505,
-      "toplamBedel": 439885261.9,
+      "ihaleSayisi": 506,
+      "toplamBedel": 439956301.9,
       "ikn": [
-        "2024/1387324",
         "2024/1215341",
+        "2024/1387324",
         "2026/1251795",
-        "2026/1251813",
-        "2026/1251816",
-        "2026/1251818",
-        "2026/1251819",
-        "2026/1251820",
-        "2026/1251809",
-        "2026/1251823"
+        "2026/1251826",
+        "2026/1251827",
+        "2026/1251830",
+        "2026/1251837",
+        "2026/1251843",
+        "2026/1251844",
+        "2026/1251851"
       ]
     },
     {
@@ -594,6 +594,23 @@
       "ikn": []
     },
     {
+      "ad": "Hizmetleri Enerji Sanayi ve Ticaret Anonim Şirketi",
+      "ihaleSayisi": 190,
+      "toplamBedel": 128659802.4,
+      "ikn": [
+        "2026/771686",
+        "2026/771536",
+        "2026/771533",
+        "2026/771529",
+        "2026/771526",
+        "2026/771524",
+        "2026/771517",
+        "2026/771514",
+        "2026/771511",
+        "2026/771507"
+      ]
+    },
+    {
       "ad": "İthalat İhracat Sanayi Ticaret Limited Şirketi",
       "ihaleSayisi": 133,
       "toplamBedel": 127636299.6,
@@ -615,23 +632,6 @@
       "ihaleSayisi": 7,
       "toplamBedel": 127502714.09,
       "ikn": []
-    },
-    {
-      "ad": "Hizmetleri Enerji Sanayi ve Ticaret Anonim Şirketi",
-      "ihaleSayisi": 180,
-      "toplamBedel": 126619062.16,
-      "ikn": [
-        "2026/771686",
-        "2026/771536",
-        "2026/771533",
-        "2026/771529",
-        "2026/771526",
-        "2026/771524",
-        "2026/771517",
-        "2026/771514",
-        "2026/771511",
-        "2026/771507"
-      ]
     },
     {
       "ad": "Taahhüt Otomotiv Petrol Nakliye Madencilik Temizlik Sanayi ve Ticaret Limited Şirketi",
@@ -818,19 +818,19 @@
     },
     {
       "ad": "Danışmanlık Hizmetleri Ticaret ve Sanayi İthalat ve İhracat Limited Şirketi",
-      "ihaleSayisi": 483,
-      "toplamBedel": 75010630.86,
+      "ihaleSayisi": 484,
+      "toplamBedel": 75015630.86,
       "ikn": [
         "2026/1251772",
+        "2026/1251893",
         "2026/1251776",
         "2026/1251858",
         "2026/1251865",
-        "2026/1251893",
         "2024/28147",
-        "2026/1757871",
-        "2026/1757884",
-        "2026/1757879",
-        "2026/1757873"
+        "2026/1757848",
+        "2026/1757842",
+        "2026/1757840",
+        "2026/1757839"
       ]
     },
     {
@@ -923,6 +923,23 @@
       "ikn": []
     },
     {
+      "ad": "Medikal-İş Hastahane Labaratuvar Cihaz ve Aletleri İthalat Taahhüt Mümessillik Ticaret Limited Şirketi",
+      "ihaleSayisi": 168,
+      "toplamBedel": 58459449.14,
+      "ikn": [
+        "2026/747818",
+        "2026/1151496",
+        "2025/316140",
+        "2026/427533",
+        "2025/631990",
+        "2025/1016909",
+        "2026/565567",
+        "2026/311283",
+        "2026/1928473",
+        "2026/509691"
+      ]
+    },
+    {
       "ad": "Lojistik Yatırım Anonim Şirketi",
       "ihaleSayisi": 3,
       "toplamBedel": 55700000.0,
@@ -939,23 +956,6 @@
       "ihaleSayisi": 19,
       "toplamBedel": 54538584.93,
       "ikn": []
-    },
-    {
-      "ad": "Medikal-İş Hastahane Labaratuvar Cihaz ve Aletleri İthalat Taahhüt Mümessillik Ticaret Limited Şirketi",
-      "ihaleSayisi": 166,
-      "toplamBedel": 54293974.14,
-      "ikn": [
-        "2026/747818",
-        "2026/1151496",
-        "2025/316140",
-        "2026/427533",
-        "2025/631990",
-        "2025/1016909",
-        "2026/565567",
-        "2026/311283",
-        "2026/1928473",
-        "2026/1081137"
-      ]
     },
     {
       "ad": "Medikal İş Hast.Lab.Cihaz ve Alet.İth.Taah.Müm.Tic.Ltd.Şti.",
@@ -1095,8 +1095,8 @@
     },
     {
       "ad": "İhracat Sanayi ve Ticaret Anonim Şirketi",
-      "ihaleSayisi": 182,
-      "toplamBedel": 42499289.0,
+      "ihaleSayisi": 183,
+      "toplamBedel": 42545339.0,
       "ikn": [
         "2024/1215341",
         "2026/1757918",
@@ -2931,8 +2931,8 @@
       "ikn": []
     },
     {
-      "ad": "Gıda Taşımacılık İnşaat Sanayi Ticaret Limited Şirketi",
-      "ihaleSayisi": 1,
+      "ad": "İnşaat İthalat İhracat Sanayi ve Ticaret Limited Şirketi",
+      "ihaleSayisi": 3,
       "toplamBedel": 1000000.0,
       "ikn": []
     },
@@ -2943,8 +2943,8 @@
       "ikn": []
     },
     {
-      "ad": "İnşaat İthalat İhracat Sanayi ve Ticaret Limited Şirketi",
-      "ihaleSayisi": 3,
+      "ad": "Gıda Taşımacılık İnşaat Sanayi Ticaret Limited Şirketi",
+      "ihaleSayisi": 1,
       "toplamBedel": 1000000.0,
       "ikn": []
     },
@@ -3495,13 +3495,13 @@
       "ikn": []
     },
     {
-      "ad": "Tekstil Turizm Sanayi ve Ticaret Limited Şirketi",
+      "ad": "Hizmetleri İnşaat Turizm Nakliye Sanayi ve Ticaret Limited Şirketi",
       "ihaleSayisi": 1,
       "toplamBedel": 84000.0,
       "ikn": []
     },
     {
-      "ad": "Hizmetleri İnşaat Turizm Nakliye Sanayi ve Ticaret Limited Şirketi",
+      "ad": "Tekstil Turizm Sanayi ve Ticaret Limited Şirketi",
       "ihaleSayisi": 1,
       "toplamBedel": 84000.0,
       "ikn": []
