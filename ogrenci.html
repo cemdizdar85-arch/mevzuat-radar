@@ -265,6 +265,7 @@
 .op-sb{flex:1;width:100%;display:flex;align-items:flex-end}.op-sutun i{display:block;width:100%;border-radius:6px 6px 2px 2px}.op-sutun small{font-size:11.5px;font-weight:800;color:var(--ink)}.op-sutun em{font-style:normal;font-size:11px;color:var(--muted)}
 .op-dt-dk{margin-top:12px;background:var(--panel);border-radius:10px;padding:12px 12px 4px;border-left:4px solid var(--red)}
 .op-dt-dk>b{display:block;font-size:14px;margin:0 0 4px}
+.op-dt-ses{border-left-color:var(--amber-dolgu);margin:12px 0}.op-dt-ses .op-dt-dks{border:0;padding-top:0}.op-dt-ses b{font-size:15px}
 .op-dt-dks{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
 .op-k-ik{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--amber-dolgu) 14%,transparent);color:var(--amber)}
 .op-k-ik svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1608,6 +1609,12 @@
             +'<div class="op-sutunlar">'+SR.map(function(x){ var o=orn(x), rk=o>=70?'var(--green)':o>=55?'var(--amber-dolgu)':'var(--red)';
               return '<div class="op-sutun" title="Set '+(+x.set||'')+' · '+(+x.dogru||0)+' doğru / '+(+x.yanlis||0)+' yanlış'+(x.puan!=null?' · '+x.puan+' puan':'')+'"><span class="op-sb"><i style="height:'+Math.max(4,o)+'%;background:'+rk+'"></i></span><small>%'+o+'</small><em>S'+(+x.set||'')+'</em></div>'; }).join('')+'</div></div>'; }
         dkHtml=setHtml+dkHtml;
+        /* 05.12 Cem "burdan göster burdan bulayım": sesli Nöbetçi dersi olan sorular (soru_dersi_liste, paket kapılı) → ders sayfası
+           ?sesli=1 yalnız o soruları getirir (kasa-yukle.js sesliSuz). Sayı okunamazsa satır çıkmaz. */
+        var sesN=window.OP_SESLI&&r.sayfa?+OP_SESLI[r.sayfa]||0:0;
+        if(sesN) ust+='<div class="op-dt-dk op-dt-ses"><div class="op-dt-dks"><span><b>🔊 Sesli anlatımı olan sorular · '+sesN+'</b>'
+          +'<small class="op-dt-alt">Soruyu çöz; cevabın altında "Nöbetçi sesli anlatsın" düğmesi çıkar, soruyu okuyup kâğıtta çözer.</small></span>'
+          +'<a class="og-btn op-coz" href="'+esc(r.sayfa)+'?sesli=1">Dinle</a></div></div>';
         if(OZET===null) return ust+'<p class="og-alt" style="margin:0">Konular okunuyor…</p>'+dkHtml;
         if(!KK.length) return ust+'<p class="og-alt" style="margin:0">Bu dersten henüz soru çözmedin. Çözmeye başlayınca konu konu doğru oranın burada görünür.</p>'+dkHtml;
         return ust+'<table class="op-tablo op-dt"><tr><th>Konu</th><th class="s op-gizle-m">Çözülen</th><th>Doğru</th><th class="op-gizle-m">Durum</th></tr>'
@@ -1617,6 +1624,14 @@
           +'<p class="og-alt op-not">Konu durumu en az 5 cevapta hesaplanır; altı "az veri". Zayıflar en üstte.</p>'+dkHtml;
       };
       window.OP_ACIK=window.OP_ACIK||{};
+      /* 05.12 sesli ders sayısı: ders başına bir okuma (Yeterlilik üye ders sayfaları); gelince açık ders panelini yeniler. */
+      window.OP_SESLI=window.OP_SESLI||{};
+      if(yet&&window.__pkSb&&window.__pkSb.rpc) satir.forEach(function(r){
+        if(!r.sayfa||!/^kaydir\/smmm\//.test(r.sayfa)||r.sayfa in OP_SESLI) return; OP_SESLI[r.sayfa]=0;
+        window.__pkSb.rpc('soru_dersi_liste',{p_sayfa:r.sayfa}).then(function(x){ var n=(x&&!x.error&&Array.isArray(x.data))?x.data.length:0; if(!n) return; OP_SESLI[r.sayfa]=n;
+          try{ var b=[].filter.call($('opDersler').querySelectorAll('.op-ac'),function(e){ return e.getAttribute('data-ders')===r.ad; })[0];
+            if(b&&OP_ACIK[s+'|'+ad(r.ad)]) b.closest('tr').nextElementSibling.firstChild.innerHTML=detay(r); }catch(e){} },function(){});
+      });
       $('opDersler').innerHTML=!liste.length&&!D.length?'<p class="og-alt" style="margin:0">Ders listesi şu an okunamadı.</p>'
         :'<table class="op-tablo"><tr><th>Ders</th><th class="s op-gizle-m">Çözülen</th><th>Doğru</th><th class="op-gizle-m">Durum</th><th></th></tr>'
         +satir.map(function(r,j){ var du=durum(r.d), ac=!!OP_ACIK[s+'|'+ad(r.ad)], sy=sinavYazi(r);

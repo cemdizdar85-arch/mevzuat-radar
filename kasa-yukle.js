@@ -221,6 +221,22 @@
     window.__KASA_KONU = kf[0].konu;
     return kf.filter(function (f) { return !coz[f.id]; }).concat(kf.filter(function (f) { return coz[f.id]; }));
   }
+  /* 05.12 SESLİ DERS ÇALIŞMASI (Cem "burdan göster burdan bulayım"): Hesabım'daki "🔊 Sesli anlatımı olan sorular" → aynı ders
+     sayfası ?sesli=1. Sıra yalnız sesli Nöbetçi dersi olan sorular (soru_dersi_liste, paket kapılı); konu şeridi aynı yoldan çıkar.
+     Liste boş/okunamazsa bütün ders açılır (fail-open). Önce çözülmemişler (konuSuz ile aynı kural). */
+  async function sesliSuz(sb, sira) {
+    if (!/[?&]sesli=1/.test(location.search) || !sb || !sb.rpc) return sira;
+    var sayfa = document.documentElement.getAttribute('data-kasa-sayfa'); if (!sayfa) return sira;
+    var ids = [];
+    try { var r = await sb.rpc('soru_dersi_liste', { p_sayfa: sayfa }); ids = (r && !r.error && r.data) || []; } catch (e) { ids = []; }
+    if (!ids.length) return sira;
+    var v = {}; ids.forEach(function (id) { v[id] = 1; });
+    var kf = sira.filter(function (f) { return v[f.id]; });
+    if (!kf.length) return sira;
+    var coz = {}; try { (JSON.parse(localStorage.getItem('kc_kayit') || '[]') || []).forEach(function (x) { if (x && x.id) coz[x.id] = 1; }); } catch (e) {}
+    window.__KASA_KONU = '🔊 Sesli anlatımı olan sorular';
+    return kf.filter(function (f) { return !coz[f.id]; }).concat(kf.filter(function (f) { return coz[f.id]; }));
+  }
   /* 18.10 (Cem "1.2.3" madde 1 "kaldığın yerden devam her cihazda"): ders sayfası soru KONUMU saklamıyordu, her açılışta baştan
      başlıyordu. Rakip kalıbı ("unused questions first"): ÇÖZMEDİĞİN SORULAR ÖNCE - hesaptaki bütün cevaplar
      (uye_cozdugum_sorular, 2026-10-18 SQL; en çok 1,5 sn beklenir) + bu cihazdaki kc_kayit. Çözülenler sona, iki grupta da seviye
@@ -266,7 +282,7 @@
         'Hesabındaki paket bu dersi kapsamıyor. Ders eklemek için paketini güncelleyebilirsin.',
         dugme('../../satin-al.html', 'Paketi güncelle'));
     }
-    var sira = konuSuz(seviyeSirala(fih)), yuklu = {}, imlec = 0, bekliyor = null, durdu = false;
+    var sira = await sesliSuz(k.sb, konuSuz(seviyeSirala(fih))), yuklu = {}, imlec = 0, bekliyor = null, durdu = false;
     if (!window.__KASA_KONU) sira = cozulmemisOnce(sira, await hesapP);
     if (window.__KASA_HEPSI) setTimeout(function () { hepsiGordu(fih[0] && fih[0].ders); }, 1200);
     function siradakiIdler(adet) {
