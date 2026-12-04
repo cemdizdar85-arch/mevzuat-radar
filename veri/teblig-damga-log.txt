@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261203174338
-Username: runnervm5g69j\runner
-RunAs User: runnervm5g69j\runner
+Start time: 20261204011246
+Username: runnervm3lb7s\runner
+RunAs User: runnervm3lb7s\runner
 Configuration Name: 
-Machine: runnervm5g69j (Unix 7.0.0.1020)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/e7858eba-c487-4458-a8b8-c9731748ea62.ps1'
-Process ID: 11768
+Machine: runnervm3lb7s (Unix 7.0.0.1020)
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/253954f3-a707-42f5-96bf-cff154182546.ps1'
+Process ID: 11787
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -25,6 +25,7 @@ Izlenecek teblig: 172 mevzuatNo  (175 teblig no)
   ...50/172
   ...60/172
   ...70/172
+PS>TerminatingError(Invoke-WebRequest): "Name or service not known"
   ...80/172
   ...90/172
   ...100/172
@@ -35,14 +36,15 @@ Izlenecek teblig: 172 mevzuatNo  (175 teblig no)
   ...150/172
   ...160/172
   ...170/172
-  gercekten olculen (PDF geldi) : 172
+  gercekten olculen (PDF geldi) : 171
   OLCULEMEDI (PDF gelmedi)      : 0
-  inemeyen (istek dustu)        : 0
+  inemeyen (istek dustu)        : 1
+     24675 (Name or service not known (www.mevzuat.gov.tr:443))
   yazildi: teblig-damga.json
 -> veri/teblig-damga.json
 
-TEMIZ: olculen 172 tebligin hicbiri degismemis - gtip-durum.json guncel.
+TEMIZ: olculen 171 tebligin hicbiri degismemis - gtip-durum.json guncel.
 **********************
 PowerShell transcript end
-End time: 20261203181555
+End time: 20261204020313
 **********************
