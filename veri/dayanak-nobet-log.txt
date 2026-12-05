@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261205071542
-Username: ip-10-0-134-231\runner
-RunAs User: ip-10-0-134-231\runner
+Start time: 20261205075228
+Username: runnervm5g69j\runner
+RunAs User: runnervm5g69j\runner
 Configuration Name: 
-Machine: ip-10-0-134-231 (Unix 7.0.0.1018)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/5915b42e-43bf-4b1d-b8ac-ec3c1b751e94.ps1'
-Process ID: 11889
+Machine: runnervm5g69j (Unix 7.0.0.1020)
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/ad6865ce-a880-4f0b-ba3d-b22019e8b9ed.ps1'
+Process ID: 11908
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -17,18 +17,11 @@ PSRemotingProtocolVersion: 2.4
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-Degisen madde : 5
+Degisen madde : 0
 Haritadaki sayfa: 28
-  ayristirilan cift: 1
-  AYRISTIRILAMAYAN 4 kayit (gozden kacmasin diye yaziliyor):
-     İnternet K. (5651 s.K.) ek m.4 [1/12] (gec/ek serisi - normal madde ile eslestirilmedi)
-     İnternet K. (5651 s.K.) ek m.5 [1/3] (gec/ek serisi - normal madde ile eslestirilmedi)
-     İnternet K. (5651 s.K.) gec. m.3 (gec/ek serisi - normal madde ile eslestirilmedi)
-     KVK GUT (1 Seri No) b.10.6.3
 
-Degisen madde var ama HICBIR SAYFA onlara yaslanmiyor - sayfa tarafi temiz.
-(Sorular ayri korunuyor: madde damgasi -uygula ile onlari yayindan cekiyor.)
+TEMIZ: degisen madde yok, etkilenen sayfa yok.
 **********************
 PowerShell transcript end
-End time: 20261205071542
+End time: 20261205075228
 **********************
