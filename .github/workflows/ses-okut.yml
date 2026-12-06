@@ -1,0 +1,75 @@
+# .github/workflows/ses-okut.yml — SESLİ DERS OKUTMA BULUTTA
+#
+# 06.12.2026, Cem: "benim bilgisayarımda değil başka yerde basalım; düzgün sorularda basmaya başla".
+# Ses: Gemini 3.8 Flash TTS · Puck · "netflix" yönergesi (Cem 4 sesli kıyasta seçti).
+#
+# NE YAPAR: gizli `ses-is` kovasındaki ders paketini (ders metinleri + betikler; depoya GİRMEZ) indirir,
+# her parça kendi payındaki dersleri sırayla okutur → yazıya döküp denetler (yönerge sızıntısı, süre
+# sapması, yarım kalma; kusurluysa 2 kez yeniden) → temizse cizim-ses-paket kovası + soru_dersi'ne yükler.
+# Sitede zaten sesli dersi olan atlanır: yarıda kalan koşu aynı girdiyle yeniden başlatılabilir.
+#
+# ⛔ DEPO HERKESE AÇIK: kayda yalnız ders kimliği ve sayılar düşer; ders içeriği yazılmaz, artifact YOK.
+#    Sonuç dosyası gizli ses-is/sonuc/ altına yazılır.
+# ⛔ ELLE TETİKLENİR. cron YOK — para harcayan akış kendiliğinden koşmaz.
+#    Bedel (ai.google.dev/pricing, 06.12): ses çıkışı 9 $/1M jeton (25 jeton/sn); 1 Ocak 2027'den 2 katı.
+name: Ses Okutma (sesli ders)
+run-name: "Ses Okutma | ${{ inputs.parca }} parça | sınır ${{ inputs.sinir }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      parca:
+        description: "Paralel parça sayısı (1-10)"
+        required: true
+        default: "8"
+      sinir:
+        description: "Parça başına en çok ders (0 = sınırsız)"
+        required: true
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      parcalar: ${{ steps.p.outputs.parcalar }}
+    steps:
+      - id: p
+        run: |
+          N=${{ inputs.parca }}
+          echo "parcalar=$(node -e "console.log(JSON.stringify([...Array(Math.min(10,Math.max(1,+process.argv[1]))).keys()]))" "$N")" >> "$GITHUB_OUTPUT"
+
+  okut:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: ${{ fromJSON(needs.hazirla.outputs.parcalar) }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Ders paketini indir (gizli kova)
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          mkdir -p kasa && cd kasa
+          curl -sf -o paket.tgz "https://bjrleanjpyujtajmazxn.supabase.co/storage/v1/object/ses-is/ses-paket.tgz" \
+            -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY"
+          tar xzf paket.tgz && rm paket.tgz
+          echo "dosya: $(find . -type f | wc -l)"
+      - name: Okut + denetle + yükle
+        working-directory: kasa
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PARCA: ${{ matrix.parca }}
+          TOPLAM_PARCA: ${{ inputs.parca }}
+          SINIR: ${{ inputs.sinir != '0' && inputs.sinir || '' }}
+        run: node konu-dersi/cozum/_is/bulut-ses.js
