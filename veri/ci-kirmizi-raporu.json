@@ -1,14 +1,14 @@
 {
-  "olcum_tarihi": "2026-12-06T13:43:03.5180557+00:00",
+  "olcum_tarihi": "2026-12-07T15:42:18.9756014+00:00",
   "esik_ust_uste": 2,
   "esik_oran": "3/10",
   "hatirlatma_gun": 7,
-  "workflow_toplam": 211,
-  "workflow_alinan": 211,
-  "aktif_workflow": 211,
-  "bakilan": 209,
+  "workflow_toplam": 212,
+  "workflow_alinan": 212,
+  "aktif_workflow": 212,
+  "bakilan": 210,
   "olculemeyen": 0,
-  "kalici_kirmizi": 21,
+  "kalici_kirmizi": 22,
   "gun_pencere": 14,
   "uyuyan_kirmizi": 8,
   "uyuyanlar": [
@@ -69,27 +69,27 @@
       "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/41298349575"
     }
   ],
-  "yeni_bildirim": 11,
+  "yeni_bildirim": 9,
   "seriler": [
     {
       "ad": "Artifact Nobetcisi",
       "dosya": "artifact-nobeti.yml",
       "tur": "ust_uste",
-      "ust_uste": 35,
+      "ust_uste": 36,
       "oran": "10/10",
-      "son_sha": "4c37da99",
+      "son_sha": "ca4acadc",
       "son_ne": "Artifact Nobetcisi",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47538819145"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47669821696"
     },
     {
       "ad": "Canli Tarama",
       "dosya": "canli-tarama.yml",
       "tur": "ust_uste",
-      "ust_uste": 53,
+      "ust_uste": 56,
       "oran": "10/10",
-      "son_sha": "94ec2d6a",
+      "son_sha": "e30d0dd6",
       "son_ne": "Canli Tarama",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47556154154"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47687524022"
     },
     {
       "ad": "CI Kirmizi Nobetcisi",
@@ -97,19 +97,19 @@
       "tur": "ust_uste",
       "ust_uste": 100,
       "oran": "10/10",
-      "son_sha": "3079fff3",
+      "son_sha": "12043dba",
       "son_ne": "CI Kirmizi Nobetcisi",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47525064169"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47656100546"
     },
     {
       "ad": "Damping Kiyas Nobeti",
       "dosya": "damping-kiyas.yml",
-      "tur": "oran",
-      "ust_uste": 1,
+      "tur": "ust_uste",
+      "ust_uste": 2,
       "oran": "6/10",
-      "son_sha": "bccfdd1c",
+      "son_sha": "706bfd40",
       "son_ne": "Damping Kiyas Nobeti",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47531185321"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47661517568"
     },
     {
       "ad": "Dogrulama Kapisi",
@@ -117,49 +117,49 @@
       "tur": "ust_uste",
       "ust_uste": 91,
       "oran": "10/10",
-      "son_sha": "c9fc1faf",
-      "son_ne": "Hesabim sesli ders kutusu: oturum beklenir, bos donen ders yeniden so…",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47624604950"
+      "son_sha": "fcacf1ec",
+      "son_ne": "ses-okut: sesli ders okutma bulutta (Gemini Puck, denetimli, elle tet…",
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47687721129"
     },
     {
       "ad": "Duyuru Nobetcisi (0 USD)",
       "dosya": "duyuru-nobetcisi.yml",
       "tur": "oran",
-      "ust_uste": 1,
-      "oran": "6/10",
-      "son_sha": "971f3c5d",
+      "ust_uste": 0,
+      "oran": "5/10",
+      "son_sha": "430c9147",
       "son_ne": "Duyuru Nobetcisi (0 USD)",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47646086986"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47829745471"
     },
     {
       "ad": "Edge Nobetcisi",
       "dosya": "edge-nobeti.yml",
       "tur": "ust_uste",
-      "ust_uste": 45,
+      "ust_uste": 46,
       "oran": "10/10",
-      "son_sha": "29b55c21",
+      "son_sha": "7ff5d84f",
       "son_ne": "Edge Nobetcisi",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47536531854"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47667610762"
     },
     {
       "ad": "Gorev nobeti (yerel robotlar yasiyor mu)",
       "dosya": "gorev-nobeti.yml",
       "tur": "oran",
-      "ust_uste": 0,
+      "ust_uste": 1,
       "oran": "6/10",
-      "son_sha": "a62fc8c7",
+      "son_sha": "ee28cde2",
       "son_ne": "Gorev nobeti (yerel robotlar yasiyor mu)",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47553017101"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47683205264"
     },
     {
       "ad": "Ihale bulten tamligi (gunluk)",
       "dosya": "ihale-gunluk-tamlik.yml",
       "tur": "ust_uste",
-      "ust_uste": 45,
+      "ust_uste": 46,
       "oran": "7/7",
-      "son_sha": "12043dba",
+      "son_sha": "f906cedd",
       "son_ne": "Ihale bulten tamligi (gunluk)",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47652958619"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47847786301"
     },
     {
       "ad": "Kaynak Nobetcisi",
@@ -167,19 +167,19 @@
       "tur": "ust_uste",
       "ust_uste": 100,
       "oran": "10/10",
-      "son_sha": "4c8882d5",
+      "son_sha": "4b930531",
       "son_ne": "Kaynak Nobetcisi",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47640614743"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47816097066"
     },
     {
       "ad": "Marka Bulteni",
       "dosya": "marka-bulten.yml",
       "tur": "ust_uste",
-      "ust_uste": 40,
+      "ust_uste": 41,
       "oran": "10/10",
-      "son_sha": "aea7a94a",
+      "son_sha": "fa539aa5",
       "son_ne": "Marka Bulteni",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47603504768"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47744849179"
     },
     {
       "ad": "Günlük Kanun Aynası",
@@ -187,9 +187,9 @@
       "tur": "ust_uste",
       "ust_uste": 100,
       "oran": "10/10",
-      "son_sha": "4c8882d5",
+      "son_sha": "4b930531",
       "son_ne": "Günlük Kanun Aynası",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47640620957"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47816111057"
     },
     {
       "ad": "Nabiz Nobetcisi",
@@ -197,29 +197,29 @@
       "tur": "ust_uste",
       "ust_uste": 100,
       "oran": "10/10",
-      "son_sha": "4c8882d5",
+      "son_sha": "4b930531",
       "son_ne": "Nabiz Nobetcisi",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47640578503"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47816033838"
     },
     {
       "ad": "Ithalat Rejimi Nobeti",
       "dosya": "rejim.yml",
       "tur": "ust_uste",
-      "ust_uste": 72,
+      "ust_uste": 73,
       "oran": "10/10",
-      "son_sha": "fd9139e9",
+      "son_sha": "22391908",
       "son_ne": "Ithalat Rejimi Nobeti",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47526313346"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47657527772"
     },
     {
       "ad": "SMMM Kapsama Tablosu (0 USD)",
       "dosya": "smmm-kapsama.yml",
       "tur": "ust_uste",
-      "ust_uste": 73,
+      "ust_uste": 74,
       "oran": "10/10",
-      "son_sha": "29b55c21",
+      "son_sha": "7ff5d84f",
       "son_ne": "SMMM Kapsama Tablosu (0 USD)",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47531771320"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47662138064"
     },
     {
       "ad": "Smoke Nobetcisi",
@@ -227,9 +227,19 @@
       "tur": "ust_uste",
       "ust_uste": 100,
       "oran": "10/10",
-      "son_sha": "4c8882d5",
+      "son_sha": "4b930531",
       "son_ne": "Smoke Nobetcisi",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47640629281"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47816130525"
+    },
+    {
+      "ad": "Soru Ambari Yedegi (bulut, sifreli)",
+      "dosya": "soru-ambar-yedek.yml",
+      "tur": "oran",
+      "ust_uste": 1,
+      "oran": "3/10",
+      "son_sha": "76321a4c",
+      "son_ne": "Soru Ambari Yedegi (bulut, sifreli)",
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47795109886"
     },
     {
       "ad": "Tuzak nobetcisi (CI kapisi)",
@@ -237,9 +247,9 @@
       "tur": "ust_uste",
       "ust_uste": 98,
       "oran": "9/9",
-      "son_sha": "759f1e20",
-      "son_ne": "5 ornek soru sayfasi (Cem 26.11 'once 1 ve 2'yi yap'): masaustunde ce…",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/45706191538"
+      "son_sha": "fcacf1ec",
+      "son_ne": "ses-okut: sesli ders okutma bulutta (Gemini Puck, denetimli, elle tet…",
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47687721028"
     },
     {
       "ad": "Veri Ezici Taramasi",
@@ -255,21 +265,21 @@
       "ad": "Veri Kapisi",
       "dosya": "veri-kapisi.yml",
       "tur": "ust_uste",
-      "ust_uste": 3,
+      "ust_uste": 5,
       "oran": "6/10",
-      "son_sha": "c7afd1b0",
+      "son_sha": "e053375b",
       "son_ne": "Veri Kapisi",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47627530019"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47787774932"
     },
     {
       "ad": "Yan Veri Nobeti",
       "dosya": "yanveri.yml",
       "tur": "oran",
       "ust_uste": 0,
-      "oran": "5/10",
-      "son_sha": "3079fff3",
+      "oran": "4/10",
+      "son_sha": "12043dba",
       "son_ne": "Yan Veri Nobeti",
-      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47525309265"
+      "url": "https://github.com/cemdizdar85-arch/mevzuat-radar/actions/runs/47656607737"
     },
     {
       "ad": "yetki-devri-denetcisi",
@@ -284,130 +294,136 @@
   ],
   "bildirilen": {
     "yetki-devri.yml": {
+      "seri_kok": 41353334177,
       "son_bildirim": "2026-12-06T13:43:03.5180557+00:00",
-      "sebep": "yeni seri",
-      "seri": 100,
-      "seri_kok": 41353334177
+      "sebep": "bildirildi",
+      "seri": 100
     },
     "ci-kirmizi-nobeti.yml": {
-      "son_bildirim": "2026-12-06T13:43:03.5180557+00:00",
+      "seri_kok": 33191177098,
+      "son_bildirim": "2026-12-07T15:42:18.9756014+00:00",
       "sebep": "yeni seri",
-      "seri": 100,
-      "seri_kok": 33087059338
+      "seri": 100
     },
     "smoke.yml": {
-      "son_bildirim": "2026-12-06T13:43:03.5180557+00:00",
+      "seri_kok": 41720518215,
+      "son_bildirim": "2026-12-07T15:42:18.9756014+00:00",
       "sebep": "yeni seri",
-      "seri": 100,
-      "seri_kok": 41543802715
+      "seri": 100
     },
     "kaynak.yml": {
-      "son_bildirim": "2026-12-06T13:43:03.5180557+00:00",
+      "seri_kok": 42686116468,
+      "son_bildirim": "2026-12-07T15:42:18.9756014+00:00",
       "sebep": "yeni seri",
-      "seri": 100,
-      "seri_kok": 42452571269
+      "seri": 100
     },
     "mevzuat.yml": {
-      "son_bildirim": "2026-12-06T13:43:03.5180557+00:00",
+      "seri_kok": 43380280717,
+      "son_bildirim": "2026-12-07T15:42:18.9756014+00:00",
       "sebep": "yeni seri",
-      "seri": 100,
-      "seri_kok": 43180766905
+      "seri": 100
     },
     "nabiz.yml": {
-      "son_bildirim": "2026-12-06T13:43:03.5180557+00:00",
+      "seri_kok": 43064121792,
+      "son_bildirim": "2026-12-07T15:42:18.9756014+00:00",
       "sebep": "yeni seri",
-      "seri": 100,
-      "seri_kok": 42859976139
+      "seri": 100
     },
     "tuzak-nobeti.yml": {
-      "son_bildirim": "2026-12-05T13:31:40.6953397+00:00",
-      "sebep": "bildirildi",
-      "seri": 98,
-      "seri_kok": 40494445579
+      "seri_kok": 40496014558,
+      "son_bildirim": "2026-12-07T15:42:18.9756014+00:00",
+      "sebep": "yeni seri",
+      "seri": 98
     },
     "dogrula.yml": {
-      "son_bildirim": "2026-12-06T13:43:03.5180557+00:00",
+      "seri_kok": 45261789033,
+      "son_bildirim": "2026-12-07T15:42:18.9756014+00:00",
       "sebep": "yeni seri",
-      "seri": 91,
-      "seri_kok": 45260628466
+      "seri": 91
     },
     "smmm-kapsama.yml": {
+      "seri_kok": 35847720212,
       "son_bildirim": "2026-12-06T13:43:03.5180557+00:00",
-      "sebep": "7 gundur suruyor",
-      "seri": 73,
-      "seri_kok": 35847720212
+      "sebep": "bildirildi",
+      "seri": 74
     },
     "rejim.yml": {
+      "seri_kok": 35981421468,
       "son_bildirim": "2026-12-06T13:43:03.5180557+00:00",
-      "sebep": "7 gundur suruyor",
-      "seri": 72,
-      "seri_kok": 35981421468
+      "sebep": "bildirildi",
+      "seri": 73
     },
     "canli-tarama.yml": {
+      "seri_kok": 45316577705,
       "son_bildirim": "2026-12-03T04:00:46.8490443+00:00",
       "sebep": "bildirildi",
-      "seri": 53,
-      "seri_kok": 45316577705
+      "seri": 56
     },
     "edge-nobeti.yml": {
+      "seri_kok": 41067965874,
       "son_bildirim": "2026-12-06T13:43:03.5180557+00:00",
-      "sebep": "7 gundur suruyor",
-      "seri": 45,
-      "seri_kok": 41067965874
+      "sebep": "bildirildi",
+      "seri": 46
     },
     "ihale-gunluk-tamlik.yml": {
+      "seri_kok": 34829480091,
       "son_bildirim": "2026-12-05T13:31:40.6953397+00:00",
       "sebep": "bildirildi",
-      "seri": 45,
-      "seri_kok": 34829480091
+      "seri": 46
     },
     "marka-bulten.yml": {
+      "seri_kok": 40616747091,
       "son_bildirim": "2026-12-05T13:31:40.6953397+00:00",
       "sebep": "bildirildi",
-      "seri": 40,
-      "seri_kok": 40616747091
+      "seri": 41
     },
     "artifact-nobeti.yml": {
+      "seri_kok": 41203478655,
       "son_bildirim": "2026-12-05T13:31:40.6953397+00:00",
       "sebep": "bildirildi",
-      "seri": 35,
-      "seri_kok": 41203478655
+      "seri": 36
     },
     "veri-ezici-taramasi.yml": {
+      "seri_kok": 35840395950,
       "son_bildirim": "2026-12-05T13:31:40.6953397+00:00",
       "sebep": "bildirildi",
-      "seri": 12,
-      "seri_kok": 35840395950
+      "seri": 12
     },
     "veri-kapisi.yml": {
+      "seri_kok": 47500049282,
       "son_bildirim": "2026-12-06T13:43:03.5180557+00:00",
-      "sebep": "yeni seri",
-      "seri": 3,
-      "seri_kok": 47500049282
-    },
-    "duyuru-nobetcisi.yml": {
-      "son_bildirim": "2026-12-03T04:00:46.8490443+00:00",
       "sebep": "bildirildi",
-      "seri": 1,
-      "seri_kok": "oran-328849182"
+      "seri": 5
     },
     "damping-kiyas.yml": {
-      "son_bildirim": "2026-12-03T04:00:46.8490443+00:00",
-      "sebep": "bildirildi",
-      "seri": 1,
-      "seri_kok": "oran-345919859"
+      "seri_kok": 47531185321,
+      "son_bildirim": "2026-12-07T15:42:18.9756014+00:00",
+      "sebep": "yeni seri",
+      "seri": 2
     },
     "gorev-nobeti.yml": {
+      "seri_kok": "oran-345572876",
       "son_bildirim": "2026-12-05T13:31:40.6953397+00:00",
       "sebep": "bildirildi",
-      "seri": 0,
-      "seri_kok": "oran-345572876"
+      "seri": 1
     },
-    "yanveri.yml": {
+    "soru-ambar-yedek.yml": {
+      "seri_kok": "oran-356300065",
+      "son_bildirim": "2026-12-07T15:42:18.9756014+00:00",
+      "sebep": "yeni seri",
+      "seri": 1
+    },
+    "duyuru-nobetcisi.yml": {
+      "seri_kok": "oran-328849182",
       "son_bildirim": "2026-12-03T04:00:46.8490443+00:00",
       "sebep": "bildirildi",
-      "seri": 0,
-      "seri_kok": "oran-335801797"
+      "seri": 0
+    },
+    "yanveri.yml": {
+      "seri_kok": "oran-335801797",
+      "son_bildirim": "2026-12-03T04:00:46.8490443+00:00",
+      "sebep": "bildirildi",
+      "seri": 0
     }
   }
 }
