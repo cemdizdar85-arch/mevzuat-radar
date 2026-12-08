@@ -20,6 +20,38 @@ hepsi ❌ → TR-IP'li sunucu şart.
 > Aynı sınav mevzuat.gov.tr'ye de uygulandı: o **iki araçla da inmedi**.
 > Yani TR-IP ihtiyacı gerçek, ama **tek kaynağa** iniyor.
 
+## Koşu 2026-12-08 16:59 UTC · çıkış IP `172.169.238.201`
+
+| # | Hedef | HTTP | İçerik tipi | Bayt | İmza | Sonuç |
+|---|---|---|---|---:|---|---|
+| 1 | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) | 200 | application/pdf | 196727 | PDF (beklenen PDF) | ✅ İNDİ |
+| 2 | mevzuat.gov.tr MevzuatMetin (SPKn 6362) | 200 | application/pdf | 1551050 | PDF (beklenen PDF) | ✅ İNDİ |
+| 3 | resmigazete.gov.tr ana sayfa | 200 | text/html | 199862 | HTML (beklenen HTML) | ✅ İNDİ |
+| 4 | resmigazete.gov.tr fihrist (gunluk tarama kaynagi) | 200 | text/html | 199862 | HTML (beklenen HTML) | ✅ İNDİ |
+| 5 | ekap.kik.gov.tr bulten indirme (IHALE kaynagi) | 200 | text/html | 5534 | HTML (beklenen HTML) | ✅ İNDİ |
+| 6 | api.ted.europa.eu arama (yurtdisi ihale) | 405 | application/json | 64 | JSON (beklenen JSON) | ⚠️ ERİŞİM VAR — kod 405, imza JSON (istek düzeltilmeli) |
+| 7 | mevzuat.spk.gov.tr API (Search/All) | 200 | application/json | 374951 | JSON (beklenen JSON) | ✅ İNDİ |
+| 8 | mevzuat.spk.gov.tr belge (Teblig III-52.1) | 200 | application/pdf | 240744 | PDF (beklenen PDF) | ✅ İNDİ |
+| 9 | spl.com.tr calisma notu sayfasi | 200 | text/html | 474156 | HTML (beklenen HTML) | ✅ İNDİ |
+| 10 | spl.com.tr calisma notu PDF (1001) | 200 | application/pdf | 3248913 | PDF (beklenen PDF) | ✅ İNDİ |
+| 11 | tspb.org.tr Meslek Kurallari PDF | 200 | application/pdf | 55746 | PDF (beklenen PDF) | ✅ İNDİ |
+| 12 | spk.gov.tr dosya arama | 200 | text/html | 32765 | HTML (beklenen HTML) | ✅ İNDİ |
+| 13 | kgk.gov.tr standart PDF (TFRS 10, Kirmizi Kitap) | 200 | application/pdf | 538837 | PDF (beklenen PDF) | ✅ İNDİ |
+| 14 | kgk.gov.tr denetim standardi (BDS 200) | 200 | application/pdf | 1258943 | PDF (beklenen PDF) | ✅ İNDİ |
+| 15 | mevzuat.gov.tr ana sayfa (domainin TAMAMI mi engelli) | 200 | text/html | 551561 | HTML (beklenen HTML) | ✅ İNDİ |
+| 16 | mevzuat.gov.tr TLS'siz (http) | 200 | text/html | 551561 | HTML (beklenen HTML) | ✅ İNDİ |
+| 17 | TBMM kanun metni (OZGUN hal - konsolide DEGIL) | 200 | text/html | 63799 | HTML (beklenen HTML) | ✅ İNDİ |
+| 18 | resmigazete arsiv sayfasi (ozgun yayim) | 200 | text/html | 791106 | HTML (beklenen HTML) | ✅ İNDİ |
+| 19 | gib.gov.tr mevzuat (vergi tarafi) | 404 | text/html | 25862 | HTML (beklenen HTML) | ⚠️ ERİŞİM VAR — kod 404, imza HTML (istek düzeltilmeli) |
+| 20 | mevzuat.adalet.gov.tr | 200 | text/html | 1235 | HTML (beklenen HTML) | ✅ İNDİ |
+| 21 | ilan.gov.tr AdsByFilter (ALACAK+IHALE kaynagi) | 403 |  | 0 | bilinmiyor (POST) | ⚠️ ERİŞİM VAR — kod 403 (gövde/parametre düzeltilmeli) |
+| 22 | api.ted.europa.eu arama (yurtdisi ihale) | 200 | application/json | 4468 | JSON (POST) | ✅ İNDİ (POST) |
+| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
+| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
+| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
+| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
+| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
+
 ## Koşu 2026-12-08 05:45 UTC · çıkış IP `3.42.157.162`
 
 | # | Hedef | HTTP | İçerik tipi | Bayt | İmza | Sonuç |
@@ -51,6 +83,11 @@ hepsi ❌ → TR-IP'li sunucu şart.
 | — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
 | — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
 | — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
+| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
+| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
+| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
+| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
+| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
 
 ## Koşu 2026-12-07 17:23 UTC · çıkış IP `3.41.210.70`
 
@@ -88,6 +125,11 @@ hepsi ❌ → TR-IP'li sunucu şart.
 | — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
 | — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
 | — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
+| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
+| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
+| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
+| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
+| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
 
 ## Koşu 2026-12-06 23:31 UTC · çıkış IP `4.242.29.133`
 
@@ -130,6 +172,11 @@ hepsi ❌ → TR-IP'li sunucu şart.
 | — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
 | — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
 | — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
+| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
+| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
+| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
+| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
+| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
 
 ## Koşu 2026-12-06 14:36 UTC · çıkış IP `20.189.190.134`
 
@@ -177,6 +224,11 @@ hepsi ❌ → TR-IP'li sunucu şart.
 | — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
 | — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
 | — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
+| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
+| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
+| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
+| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
+| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
 
 ## Koşu 2026-12-05 23:23 UTC · çıkış IP `128.85.69.196`
 
@@ -229,6 +281,11 @@ hepsi ❌ → TR-IP'li sunucu şart.
 | — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
 | — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
 | — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
+| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
+| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
+| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
+| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
+| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
 
 ## Koşu 2026-12-05 14:37 UTC · çıkış IP `135.119.111.86`
 
@@ -286,6 +343,11 @@ hepsi ❌ → TR-IP'li sunucu şart.
 | — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
 | — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
 | — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
+| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
+| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
+| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
+| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
+| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
 
 ## Koşu 2026-12-05 00:00 UTC · çıkış IP `20.64.182.54`
 
@@ -348,6 +410,11 @@ hepsi ❌ → TR-IP'li sunucu şart.
 | — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
 | — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
 | — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
+| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
+| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
+| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
+| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
+| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
 
 ## Koşu 2026-12-04 06:12 UTC · çıkış IP `51.57.160.152`
 
@@ -415,80 +482,13 @@ hepsi ❌ → TR-IP'li sunucu şart.
 | — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
 | — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
 | — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
+| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
+| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
+| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
+| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
+| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199862 | HTML | ✅ İNDİ |
 
 ## Koşu 2026-12-03 19:00 UTC · çıkış IP `20.109.38.239`
-
-| # | Hedef | HTTP | İçerik tipi | Bayt | İmza | Sonuç |
-|---|---|---|---|---:|---|---|
-| 1 | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) | 200 | application/pdf | 196072 | PDF (beklenen PDF) | ✅ İNDİ |
-| 2 | mevzuat.gov.tr MevzuatMetin (SPKn 6362) | 200 | application/pdf | 1551050 | PDF (beklenen PDF) | ✅ İNDİ |
-| 3 | resmigazete.gov.tr ana sayfa | 200 | text/html | 207295 | HTML (beklenen HTML) | ✅ İNDİ |
-| 4 | resmigazete.gov.tr fihrist (gunluk tarama kaynagi) | 200 | text/html | 207295 | HTML (beklenen HTML) | ✅ İNDİ |
-| 5 | ekap.kik.gov.tr bulten indirme (IHALE kaynagi) | 200 | text/html | 5534 | HTML (beklenen HTML) | ✅ İNDİ |
-| 6 | api.ted.europa.eu arama (yurtdisi ihale) | 405 | application/json | 64 | JSON (beklenen JSON) | ⚠️ ERİŞİM VAR — kod 405, imza JSON (istek düzeltilmeli) |
-| 7 | mevzuat.spk.gov.tr API (Search/All) | 200 | application/json | 374951 | JSON (beklenen JSON) | ✅ İNDİ |
-| 8 | mevzuat.spk.gov.tr belge (Teblig III-52.1) | 200 | application/pdf | 240744 | PDF (beklenen PDF) | ✅ İNDİ |
-| 9 | spl.com.tr calisma notu sayfasi | 200 | text/html | 474156 | HTML (beklenen HTML) | ✅ İNDİ |
-| 10 | spl.com.tr calisma notu PDF (1001) | 200 | application/pdf | 3248913 | PDF (beklenen PDF) | ✅ İNDİ |
-| 11 | tspb.org.tr Meslek Kurallari PDF | 200 | application/pdf | 55746 | PDF (beklenen PDF) | ✅ İNDİ |
-| 12 | spk.gov.tr dosya arama | 200 | text/html | 32765 | HTML (beklenen HTML) | ✅ İNDİ |
-| 13 | kgk.gov.tr standart PDF (TFRS 10, Kirmizi Kitap) | 200 | application/pdf | 538837 | PDF (beklenen PDF) | ✅ İNDİ |
-| 14 | kgk.gov.tr denetim standardi (BDS 200) | 200 | application/pdf | 1258943 | PDF (beklenen PDF) | ✅ İNDİ |
-| 15 | mevzuat.gov.tr ana sayfa (domainin TAMAMI mi engelli) | 200 | text/html | 552460 | HTML (beklenen HTML) | ✅ İNDİ |
-| 16 | mevzuat.gov.tr TLS'siz (http) | 200 | text/html | 552460 | HTML (beklenen HTML) | ✅ İNDİ |
-| 17 | TBMM kanun metni (OZGUN hal - konsolide DEGIL) | 200 | text/html | 63245 | HTML (beklenen HTML) | ✅ İNDİ |
-| 18 | resmigazete arsiv sayfasi (ozgun yayim) | 200 | text/html | 791106 | HTML (beklenen HTML) | ✅ İNDİ |
-| 19 | gib.gov.tr mevzuat (vergi tarafi) | 404 | text/html | 37072 | HTML (beklenen HTML) | ⚠️ ERİŞİM VAR — kod 404, imza HTML (istek düzeltilmeli) |
-| 20 | mevzuat.adalet.gov.tr | 200 | text/html | 1235 | HTML (beklenen HTML) | ✅ İNDİ |
-| 21 | ilan.gov.tr AdsByFilter (ALACAK+IHALE kaynagi) | 403 |  | 0 | bilinmiyor (POST) | ⚠️ ERİŞİM VAR — kod 403 (gövde/parametre düzeltilmeli) |
-| 22 | api.ted.europa.eu arama (yurtdisi ihale) | 200 | application/json | 4468 | JSON (POST) | ✅ İNDİ (POST) |
-| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
-| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
-| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
-| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 207295 | HTML | ✅ İNDİ |
-| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 207295 | HTML | ✅ İNDİ |
-| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
-| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
-| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
-| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 207938 | HTML | ✅ İNDİ |
-| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 207938 | HTML | ✅ İNDİ |
-| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
-| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196727 | PDF | ✅ İNDİ |
-| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
-| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 204067 | HTML | ✅ İNDİ |
-| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 204067 | HTML | ✅ İNDİ |
-| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
-| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
-| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
-| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 204059 | HTML | ✅ İNDİ |
-| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 204059 | HTML | ✅ İNDİ |
-| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
-| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196727 | PDF | ✅ İNDİ |
-| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
-| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199657 | HTML | ✅ İNDİ |
-| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199657 | HTML | ✅ İNDİ |
-| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
-| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196727 | PDF | ✅ İNDİ |
-| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
-| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199665 | HTML | ✅ İNDİ |
-| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199665 | HTML | ✅ İNDİ |
-| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
-| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
-| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
-| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199878 | HTML | ✅ İNDİ |
-| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199878 | HTML | ✅ İNDİ |
-| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
-| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196727 | PDF | ✅ İNDİ |
-| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
-| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199878 | HTML | ✅ İNDİ |
-| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199878 | HTML | ✅ İNDİ |
-| — | ilan.gov.tr AdsByFilter — **üretim aracı (pwsh/.NET)** | — | — | — | — | ❌ İNMEDİ (Response status code does not indicate success: 403 (Forbidden).) |
-| — | mevzuat.gov.tr GeneratePdf (Teblig III-39.1) — **üretim aracı (pwsh/.NET)** | 200 | — | 196072 | PDF | ✅ İNDİ |
-| — | mevzuat.gov.tr MevzuatMetin (SPKn 6362) — **üretim aracı (pwsh/.NET)** | 200 | — | 1551050 | PDF | ✅ İNDİ |
-| — | resmigazete.gov.tr ana sayfa — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
-| — | resmigazete.gov.tr fihrist (gunluk taramanin kaynagi) — **üretim aracı (pwsh/.NET)** | 200 | — | 199858 | HTML | ✅ İNDİ |
-
-## Koşu 2026-12-03 05:25 UTC · çıkış IP `128.203.191.199`
 
 | # | Hedef | HTTP | İçerik tipi | Bayt | İmza | Sonuç |
 |---|---|---|---|---:|---|---|
