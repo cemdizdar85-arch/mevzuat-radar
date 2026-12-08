@@ -1,7 +1,9 @@
 # .github/workflows/ses-okut.yml — SESLİ DERS OKUTMA BULUTTA
 #
 # 06.12.2026, Cem: "benim bilgisayarımda değil başka yerde basalım; düzgün sorularda basmaya başla".
-# Ses: Gemini 3.8 Flash TTS · Puck · "netflix" yönergesi (Cem 4 sesli kıyasta seçti).
+# Ses (09.12 Cem): ElevenLabs Mert sesi · eleven_v4_turbo · yükseltme/bas ayarı ("bu iyi olmuş").
+#   Betik: turbo-ses.js (okut → ses işle → tahta zamanı ElevenLabs harf saniyesinden → yazıya döküp denetle → yükle).
+#   Eski Gemini/Puck yolu (bulut-ses.js) emekli.
 #
 # NE YAPAR: gizli `ses-is` kovasındaki ders paketini (ders metinleri + betikler; depoya GİRMEZ) indirir,
 # her parça kendi payındaki dersleri sırayla okutur → yazıya döküp denetler (yönerge sızıntısı, süre
@@ -11,9 +13,10 @@
 # ⛔ DEPO HERKESE AÇIK: kayda yalnız ders kimliği ve sayılar düşer; ders içeriği yazılmaz, artifact YOK.
 #    Sonuç dosyası gizli ses-is/sonuc/ altına yazılır.
 # ⛔ ELLE TETİKLENİR. cron YOK — para harcayan akış kendiliğinden koşmaz.
-#    Bedel (ai.google.dev/pricing, 06.12): ses çıkışı 9 $/1M jeton (25 jeton/sn); 1 Ocak 2027'den 2 katı.
+#    Bedel: Mert v4 Turbo ≈0,22 ElevenLabs kredisi/karakter (09.12 ölçüm: 1.196 karakter = 263 kredi);
+#    denetim Gemini (yazıya dökme + tahta eşzamanı). Kredi biterse koşu durur, biten dersler yüklenmiş kalır.
 name: Ses Okutma (sesli ders)
-run-name: "Ses Okutma | ${{ inputs.parca }} parça | sınır ${{ inputs.sinir }}"
+run-name: "Ses Okutma (Mert Turbo) | ${{ inputs.parca }} parça x ${{ inputs.es }} | sınır ${{ inputs.sinir }}"
 
 on:
   workflow_dispatch:
@@ -21,7 +24,11 @@ on:
       parca:
         description: "Paralel parça sayısı (1-10)"
         required: true
-        default: "8"
+        default: "5"
+      es:
+        description: "Parça başına eşzamanlı ders (ElevenLabs sınırı aşılırsa 429 → bekler)"
+        required: true
+        default: "3"
       sinir:
         description: "Parça başına en çok ders (0 = sınırsız)"
         required: true
@@ -69,7 +76,9 @@ jobs:
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ES: ${{ inputs.es }}
           PARCA: ${{ matrix.parca }}
           TOPLAM_PARCA: ${{ inputs.parca }}
           SINIR: ${{ inputs.sinir != '0' && inputs.sinir || '' }}
-        run: node konu-dersi/cozum/_is/bulut-ses.js
+        run: node konu-dersi/cozum/_is/turbo-ses.js
