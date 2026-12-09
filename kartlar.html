@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><script src="tema-bas.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="stil.css">
-<title>Günün Hap Kartları - 09.12.2026 | Tetikte</title>
+<title>Günün Hap Kartları - 10.12.2026 | Tetikte</title>
 <meta name="description" content="Bugünün Resmî Gazete değişiklikleri hap bilgi kartları hâlinde: ne oldu, kimi ilgilendiriyor, ne yapmalı.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><style>
 :root{--bg:#06090f;--panel:#0d141e;--line:rgba(255,255,255,.09);--ink:#eef2f7;--muted:#93a1b3;--accent2:#ffc24b;--grad:linear-gradient(135deg,#f5a524 0%,#ffc24b 100%);--red:#ff6b5e;--amber:#ffc24b;--green:#3ddc97}
@@ -33,10 +33,79 @@ h1{font-size:clamp(24px,4.5vw,32px);letter-spacing:-.9px;margin:4px 0 4px;font-w
 </style></head><body><a class="atla" href="#icerik">İçeriğe atla</a><div class="wrap" id="icerik" role="main">
 <div class="top"><span class="logo">T</span><a href="index.html">Tetikte</a> · <a href="gtip.html">GTİP Kontrolü</a> · <a href="destekler.html">Destek Radarı</a> · <a href="radar.html">Bugün RG'de</a> · Günün Kartları · <a href="arsiv/index.html">Arşiv</a></div>
 <h1>Günün Hap Kartları</h1>
-<div class='alt'>Bugün (09.12.2026) kart gerektiren yeni düzenleme çıkmadı. Aşağıda son <b>12</b> kart — en yenisi 05.12.2026 tarihli, 30 saniyede okunur.</div>
+<div class='alt'>Bugün (10.12.2026) 4 yeni düzenleme. Aşağıda son <b>12</b> kart — en yenisi 10.12.2026 tarihli, 30 saniyede okunur.</div>
 <div id="nobet" style="display:none;font-size:12.5px;color:var(--green,#3ddc97);background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.3);border-radius:10px;padding:9px 13px;margin:10px 0 0"></div>
 <script>fetch("veri/kart-durum.json?"+Date.now()).then(r=>r.json()).then(function(d){var e=document.getElementById("nobet");e.style.display="block";e.innerHTML="🟢 Nöbet sürüyor — Resmî Gazete son tarama: <b>"+d.sonTarama+"</b>. Kart gerektiren yeni düzenleme çıkmadığı günlerde liste değişmez.";return fetch("veri/rg-gun-durum.json?"+Date.now()).then(function(r){return r.json()}).then(function(g){if(g&&g.sebep){e.innerHTML+="<br><span style=\"color:var(--dim)\">"+g.gun+" — "+g.sebep+"</span>";}}).catch(function(){});}).catch(function(){});</script>
 <div class="uyari">Kartlar, ekibimizin geliştirdiği çift kontrollü okuma sistemiyle doğrudan Resmî Gazete metninden üretilir; her değer <b>iki bağımsız okuma + anlaşmazlıkta üçüncü kontrol</b> ile doğrulanır. Güvenle doğrulanamayan değer karta yazılmaz. Bilgilendirme amaçlıdır — işlem öncesi kaynak tebliği açın.</div>
+<div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 10.12.2026</span></div>
+<h3>Genel yönetim mali istatistikleri veri toplama ve raporlama usullerinde değişiklik</h3>
+<p><b>Ne oldu:</b> Hazine ve Maliye Bakanlığı, kamu idarelerinin muhasebe verilerini merkezi sisteme (KBS) gönderme zamanlamalarını, sorumluluk tanımlarını ve idari ceza uygulamalarını düzenledi. Mahalli idareler ile diğer kamu birimlerinin veri gönderme tarihleri, kontrol görevlilerinin rol ve yetkileri yeniden tanımlandı.</p>
+<p><b>Hangi tebliğ:</b> Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 71) - Genel Yönetim Mali İstatistikleri sayılı Tebliği değiştiriyor</p>
+<p><b>Neler değişti:</b></p>
+<div class='kiymet'>• 15 inci maddesi yürürlükten kaldırıldı</div>
+<div class='kiymet'>• 7 nci maddesi baştan yazıldı</div>
+<div class='kiymet'>• 14 üncü maddesi başlığı ile birlikte baştan yazıldı</div>
+<p><b>Eskiden → Şimdi</b> <span style='font-size:11px;color:var(--dim)'>(tebliğ metninden, çift okumayla doğrulanmış)</span></p>
+<div class='karsi'><span class='kon'>Değişen ibare</span><span class='hap eski'>Kasım ayı sonuna kadar</span><span class='ok'>→</span><span class='hap yeni'>Ocak-Aralık dönemi verileri ile birlikte</span></div>
+<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
+<div class='kiymet'>• Mahalli idarelerin ara dönem verileri (Ocak-Mart, Ocak-Haziran, Ocak-Eylül) ilgili dönemi takip eden ayın sonuna kadar, yıllık veriler takip eden yılın Nisan ayının 15. günü sonuna kadar Bakanlığa gönderilir (m.7/3).</div>
+<div class='kiymet'>• Bütçe içi fonlar ve özel hesaplar aylık olarak takip eden ayın 7. günü sonuna kadar, yıllık olarak takip eden yılın Ocak ayının 15. günü sonuna kadar raporlanır (m.7/2).</div>
+<div class='kiymet'>• Diğer kamu birimlerinin ara dönem verileri takip eden ayın 7. günü sonuna kadar, yıllık veriler takip eden yılın Ocak ayının 15. günü sonuna kadar girilir (m.7/4).</div>
+<div class='kiymet'>• Veri göndermeyen birim tespit edildiğinde Bakanlık bir ay ek süre verir; ek süreden sonra da gönderilmezse sorumlu yönetici ve muhasebe yetkilisine aylık net ödemeler tutarında idari para cezası uygulanır (m.14/1-b).</div>
+<div class='kiymet'>• Kesin hesap düzeltmeleri Nisan ayının 7. günü sonuna kadar tamamlanır ve KBS'deki veriler güncellenir (m.7/4).</div>
+<div class='kiymet'>• Veri giriş görevlileri Bakanlık tarafından yayımlanan uygulama kılavuzu çerçevesinde veri girer; şifre talepleri defterdarlık muhasebe müdürlüğüne resmî yazıyla bildirilir (m.7/6-7).</div>
+<div class='kiymet'>• Veri giriş süresi son günü saat 23:59'a kadar gönderilen veriler süresinde sayılır; son gün resmî tatil ise takip eden ilk iş günü son tarih olur (m.7/5).</div>
+<div class='kiymet'>• Genel yönetim sektörü kapsamına ilk defa alınan birimler, geçmiş yıllara ait verileri Bakanlık tarafından bildirilen süreler içinde gönderir (m.18/1).</div>
+<div class='kiymet'>• İdari para cezası uygulanması veri gönderme yükümlülüğünü ortadan kaldırmaz; cezalar ilgili defterdarlığa gönderilerek tahsil edilir (m.14/1-c).</div>
+<p><b>Ürün:</b> İçeriği yok - bu tebliğ mal/hizmet ithalatı veya vergilendirilmesi değil, kamu idarelerinin muhasebe verilerinin merkezi toplanması usulünü düzenlemektedir</p>
+<p><b>Kimi ilgilendirir:</b> Genel yönetim sektörü kapsamındaki kamu idareleri (bakanlıklar, kamu kuruluşları, özel hesaplar), mahalli idareler (belediyeleri, valilikleri), muhasebe müdürlükleri, Defterdar ofisleri, mali hizmetler birimleri</p>
+<p><b>Ne yapmalısın:</b> Kuruluşunuz kamu idaresiyse: (1) veri gönderme tarihleri takvimde işaretlenecek - özellikle mahalli idareler için Nisan 15. tarihi ve Ocak 15. tarihi kritik; (2) KBS'ye giriş yetkisi kullananları kontrol et, görevden ayrılanları resmî yazıyla muhasebe müdürlüğüne bildir; (3) veri gönderme kurulu oluştur, Nisan 7. günü kesin hesap düzeltmelerini kapat; (4) veri giriş sorunlarını muhasebe birimi kontrol görevlisine veya il kontrol görevlisine bildir; (5) ek açıklama talepleri gelirse hazırlıklı ol.</p>
+<p><b>Yürürlük:</b> yayımı tarihinde</p>
+<div style='border:1px solid var(--dim);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--dim)'>Ne anlama geliyor (yorum · nötr):</b> Bu tebliğ kamu muhasebeciliği usul ve zamanlamalarını teyit ediyor; mal/hizmet ticareti, vergi oranı veya gümrük işlemleri konusu değil. İthalatçı/ihracatçı firmalar doğrudan etkilenmez.</div>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-10.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
+<div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 10.12.2026</span></div>
+<h3>Türk Ticaret Kanunu cezaları 2027'de yüzde 27,83 oranında artırılıyor</h3>
+<p><b>Ne oldu:</b> Ticaret Bakanlığı, 6102 sayılı Türk Ticaret Kanunu'nda yer alan idari para cezalarını, 2027 yılı yeniden değerleme oranı olan %27,83 oranında artırmıştır. Yeni ceza tutarları 1 Ocak 2027 tarihinden itibaren uygulanacaktır.</p>
+<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
+<div class='kiymet'>• Yeni ceza miktarları 1 Ocak 2027'den 31 Aralık 2027'ye kadar uygulanır (Madde 4/1).</div>
+<div class='kiymet'>• Artırım oranı %27,83'tür; bu oran Vergi Usul Kanunu Genel Tebliği (Sıra No: 599) ile belirlendi (Madde 1/1).</div>
+<p><b>Ürün:</b> Ticari faaliyet ve ticari yükümlülükler</p>
+<p><b>Kimi ilgilendirir:</b> Türk Ticaret Kanunu kapsamında faaliyet gösteren tüm işletmeler, özellikle ticari defter tutma ve muhasebe yükümlülüğü bulunanlar</p>
+<p><b>Ne yapmalısın:</b> Mevcut iş prosedürlerinizi gözden geçiriniz. 2027 yılında uygulanacak yeni ceza tutarlarını yasal risk değerlendirmenizde dikkate alınız. İç kontrol ve uyum mekanizmalarınızın 1 Ocak 2027'ye kadar güncellenmesini sağlayınız.</p>
+<p><b>Yürürlük:</b> 01.01.2027</p>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-11.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
+<div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 10.12.2026</span></div>
+<h3>2026 yeniden değerleme oranı uyarınca gümrük ceza ve ücretleri güncellendi</h3>
+<p><b>Ne oldu:</b> Vergi Usul Kanunu Genel Tebliği çerçevesinde %27,83 yeniden değerleme oranı uygulanarak gümrük usulsüzlük cezaları, gümrük memurlarının fazla çalışma ücretleri ve Gümrük Yönetmeliği'nde yer alan parasal tutarlar yeniden belirlenmiştir.</p>
+<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
+<div class='kiymet'>• Yeniden değerleme oranı %27,83 temel alınarak gümrük ceza ve ücret tutarları 1 Ocak 2027'de yürürlüğe girer (m.5).</div>
+<p><b>Ürün:</b> Gümrük işlemlerine ilişkin genel uygulama</p>
+<p><b>Kimi ilgilendirir:</b> Gümrük müdürlükleri, dış ticaret yapan firmalar, gümrük müşavirleri ve brokerleri</p>
+<p><b>Ne yapmalısın:</b> Yeni ceza tutarlarını ve memur ücretlerini sisteminize işleyin. Gümrük ödemelerinizi ve ilgili belgelerdeki parasal esasları gözden geçirin.</p>
+<p><b>Yürürlük:</b> 01.01.2027</p>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
+<div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 10.12.2026</span></div>
+<h3>Basın İlan Kurumu Yönetmeliğinde reklam sözleşmesi süresi değiştirildi</h3>
+<p><b>Ne oldu:</b> Basın İlan Kurumu Yönetmeliğinin 108. maddesinde reklam sözleşmelerinin süresine ilişkin düzenleme yeniden ele alındı. Önceki 'süresiz ve kesin' ibaresi yerini 'kesin ve en az 48 ay vadeli' ifadesine bıraktı.</p>
+<p><b>Hangi tebliğ:</b> Basın İlan Kurumu Yönetmeliği sayılı Tebliği değiştiriyor</p>
+<p><b>Eskiden → Şimdi</b> <span style='font-size:11px;color:var(--dim)'>(tebliğ metninden, çift okumayla doğrulanmış)</span></p>
+<div class='karsi'><span class='kon'>108 inci madde</span><span class='hap eski'>süresiz ve kesin</span><span class='ok'>→</span><span class='hap yeni'>kesin ve en az kırk sekiz ay (48 ay) vadeli</span></div>
+<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
+<div class='kiymet'>• Basın İlan Kurumu ile yapılan reklam sözleşmeleri artık en az 48 aylık sabit dönemle sınırlı (Madde 1).</div>
+<div class='kiymet'>• Yönetmelik değişikliği yayım tarihinden itibaren geçerli (Madde 2).</div>
+<p><b>Ürün:</b> Basın ve reklam hizmetleri</p>
+<p><b>Kimi ilgilendirir:</b> Basın İlan Kurumu ile reklam sözleşmesi bulunan kurum ve özel işletmeler</p>
+<p><b>Ne yapmalısın:</b> Mevcut sözleşmeler varsa bunların yeni süre düzenlemesiyle uyumlu hale getirilmesi için Basın İlan Kurumu ile iletişime geçilmeli; yeni sözleşme tarihleri takvime işlenmelidir.</p>
+<p><b>Yürürlük:</b> yayımı tarihinde</p>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-9.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
 <div class="kart">
 <div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 05.12.2026</span></div>
 <h3>Tek kullanımlık plastik ürünlerin piyasaya arzı ve tüketiminin düzenlenmesi</h3>
@@ -154,6 +223,19 @@ h1{font-size:clamp(24px,4.5vw,32px);letter-spacing:-.9px;margin:4px 0 4px;font-w
 <div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261204-4.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
 </div>
 <div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 03.12.2026</span></div>
+<h3>Atık taşıyıcılara ilişkin karayolu düzenlemesinde değişiklik</h3>
+<p><b>Ne oldu:</b> Çevre Bakanlığı, atıkların karayoluyla taşınmasına ilişkin tebliğde değişikliğe gitti. 2015'ten bu yana yürürlükte bulunan düzenlemenin 14. maddesinin bir bölümü yürürlükten kaldırıldı.</p>
+<p><b>Hangi tebliğ:</b> Atıkların Karayolunda Taşınmasına İlişkin Tebliğ sayılı Tebliği değiştiriyor</p>
+<p><b>Neler değişti:</b></p>
+<div class='kiymet'>• bir madde yürürlükten kaldırıldı</div>
+<p><b>Ürün:</b> atık taşımacılığı</p>
+<p><b>Kimi ilgilendirir:</b> atık taşıyıcı ve lojistik şirketleri</p>
+<p><b>Ne yapmalısın:</b> Mevcut atık taşıma süreçlerinizi bu değişiklik doğrultusunda gözden geçirin; yürürlükten kaldırılan hükme ilişkin uygulamayı durdurun.</p>
+<p><b>Yürürlük:</b> yayımı tarihinde</p>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261203-3.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
+<div class="kart">
 <div class='etiket' style='color:var(--amber)'>★ FIRSAT PENCERESİ — süreyi kaçırma <span style='color:var(--dim);font-weight:400'>· 03.12.2026</span></div>
 <h3>Vadesi geçmiş vergi borçları için 36-72 taksitle ödeme imkanı</h3>
 <p><b>Ne oldu:</b> Hazine ve Maliye Bakanlığı, 30 Kasım 2026 tarihine kadar vadesi geldiği hâlde ödenmemiş vergi borçlarının yıllık %18 faizle taksitlendirilmesine ilişkin düzenleme yapmaktadır. Borçlunun mali durumu, borcun türü ve hukuki statüsü dikkate alınarak 36 ile 72 ay arasında ödeme planları oluşturulacaktır.</p>
@@ -174,19 +256,6 @@ h1{font-size:clamp(24px,4.5vw,32px);letter-spacing:-.9px;margin:4px 0 4px;font-w
 <p><b>Yürürlük:</b> yayımı tarihinde</p>
 <div style='border:1px solid var(--green);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--green)'>Ne anlama geliyor (yorum · ithalatçı lehine):</b> Tecil faizi oranı yıllık %18'e düşürülmüştür; kaynakta önceki oran belirtilmemekle birlikte, Kanun m.48'de yer alan cari oranlardan daha düşüktür. Ödeme süresinin uzaması (36-72 ay) borçlunun kısa vadeli nakit yükünü azaltmaktadır. Ancak bu tebliğ doğrudan ithalatçıları hedeflememekte olup genel mükellefleri ilgilendirmektedir.</div>
 <div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261203-4.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 03.12.2026</span></div>
-<h3>Atık taşıyıcılara ilişkin karayolu düzenlemesinde değişiklik</h3>
-<p><b>Ne oldu:</b> Çevre Bakanlığı, atıkların karayoluyla taşınmasına ilişkin tebliğde değişikliğe gitti. 2015'ten bu yana yürürlükte bulunan düzenlemenin 14. maddesinin bir bölümü yürürlükten kaldırıldı.</p>
-<p><b>Hangi tebliğ:</b> Atıkların Karayolunda Taşınmasına İlişkin Tebliğ sayılı Tebliği değiştiriyor</p>
-<p><b>Neler değişti:</b></p>
-<div class='kiymet'>• bir madde yürürlükten kaldırıldı</div>
-<p><b>Ürün:</b> atık taşımacılığı</p>
-<p><b>Kimi ilgilendirir:</b> atık taşıyıcı ve lojistik şirketleri</p>
-<p><b>Ne yapmalısın:</b> Mevcut atık taşıma süreçlerinizi bu değişiklik doğrultusunda gözden geçirin; yürürlükten kaldırılan hükme ilişkin uygulamayı durdurun.</p>
-<p><b>Yürürlük:</b> yayımı tarihinde</p>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261203-3.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
 </div>
 <div class="kart">
 <div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 28.11.2026</span></div>
@@ -210,94 +279,6 @@ h1{font-size:clamp(24px,4.5vw,32px);letter-spacing:-.9px;margin:4px 0 4px;font-w
 <p><b>Yürürlük:</b> yayımı tarihinde</p>
 <div style='border:1px solid var(--dim);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--dim)'>Ne anlama geliyor (yorum · nötr):</b> Bu kanun, Türk Kızılay'ın yasal statüsünü ve faaliyet alanını belirlemektedir; ticari dış ticaret boyutu bulunmamakla birlikte, gümrük muafiyetleri ve kamu ihale mevzuatı dışında tutulması, Kızılay ile iş yapan ithalatçılara prosedürel avantaj sağlamaktadır.</div>
 <div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/11/20261128-1.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 27.11.2026</span></div>
-<h3>Tecil faizi yıllık %39'dan %29'a indirildi</h3>
-<p><b>Ne oldu:</b> Hazine ve Maliye Bakanlığı tecil faizi oranını düşürdü. Tebliğin yayım tarihinden itibaren yapılacak yeni başvurulara %29 oranı uygulanacak; bu tarihten önceki başvurularda ise müracaat tarihi ile tebliğ yayım tarihi arasında eski oran, bu tarihten sonrası için ise %29 oranı geçerli olacak.</p>
-<p><b>Hangi tebliğ:</b> Seri:A Sıra No:1 Tahsilat Genel Tebliği sayılı Tebliği değiştiriyor</p>
-<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• Tebliğ yayımı tarihinden itibaren yapılan müracaatlara dayanılarak tecil edilen amme alacaklarına yıllık %29 oranında tecil faizi uygulanacak (Madde 1).</div>
-<div class='kiymet'>• Tebliğ yayımı tarihinden önce yapılan müracaatlara dayanılarak tecil edilecek alacaklar için müracaat tarihinden tebliğ yayım tarihine kadar eski oran, sonrasında %29 oranı geçerli olacak (Madde 1).</div>
-<div class='kiymet'>• Tebliğ yayımı tarihinden önce tecil edilmiş ve ödenmekte olan amme alacaklarının taksiplerine uygulanacak oranın Seri:A Sıra No:1 Tebliğinin ilgili bölümüne göre belirlenmesi gerekmektedir (Madde 1).</div>
-<div class='kiymet'>• Bu Tebliğ yayımı tarihinde yürürlüğe girer (Madde 2).</div>
-<p><b>Ürün:</b> Vergi borcu tecil faizi</p>
-<p><b>Kimi ilgilendirir:</b> Vergi borcunu taksitlendiren tüm mükellefler</p>
-<p><b>Ne yapmalısın:</b> Tecil başvurusunda bulunacaksanız ya da mevcut tecil anlaşmanız devam ediyorsa, taksit tutarlarının hangi orana göre hesaplanacağını muhasebeciniz veya vergi danışmanınızla mutlaka teyit edin. 27 Kasım'dan sonra yapılan başvurular doğrudan %29 oranı üzerinden işleme alınacak.</p>
-<p><b>Yürürlük:</b> yayımı tarihinde</p>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-22.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 27.11.2026</span></div>
-<h3>Güvence Hesabı Yönetmeliğinde Kurum ve Kurul Tanımları Değiştirildi</h3>
-<p><b>Ne oldu:</b> 26 Temmuz 2007 tarihli Güvence Hesabı Yönetmeliği kurumsal yapı açısından değiştirildi. Hazine Müsteşarlığına ilişkin ifadeler Sigortacılık ve Özel Emeklilik Düzenleme ve Denetleme Kurumu ile Kurulu'na dönüştürüldü; Yönetim Komitesi üye belirleme süreçleri yeniden düzenlendi.</p>
-<p><b>Hangi tebliğ:</b> Güvence Hesabı Yönetmeliği sayılı Tebliği değiştiriyor</p>
-<p><b>Eskiden → Şimdi</b> <span style='font-size:11px;color:var(--dim)'>(tebliğ metninden, çift okumayla doğrulanmış)</span></p>
-<div class='karsi'><span class='kon'>5 inci madde</span><span class='hap eski'>Hazine Müsteşarlığının bağlı olduğu Bakan</span><span class='ok'>→</span><span class='hap yeni'>Sigortacılık ve Özel Emeklilik Düzenleme ve Denetleme Kurumu Başkanı</span></div>
-<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• Yönetim Komitesi üyeleri: Birlik Hayat Dışı Yönetim Komitesince seçilen iki üye (faaliyet ruhsatlı sigorta şirketlerinden), Hesap Müdürü, Kurum temsilcisi iki üye olmak üzere toplam beş üyeden oluşur (Madde 2)</div>
-<div class='kiymet'>• Komite üyelerinden biri Komite Başkanı seçilir (Madde 2)</div>
-<div class='kiymet'>• Yönetmelik yayım tarihinde yürürlüğe girer (Madde 4)</div>
-<p><b>Ürün:</b> Sigorta sektörü ve özel emeklilik yönetim kurumları</p>
-<p><b>Kimi ilgilendirir:</b> Zorunlu sigortalarda faaliyet ruhsatına sahip sigorta şirketleri, Güvence Hesabı yönetim organları</p>
-<p><b>Ne yapmalısın:</b> Yönetim Komitesi üyesi seçimlerinde yeni yapıyı dikkate alın; Kurum ile Kurul arasındaki görev ayrımını teyit edin; mevcut Komite üyeliklerinin durumunu kontrol edin.</p>
-<p><b>Yürürlük:</b> yayımı tarihinde</p>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-3.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 26.11.2026</span></div>
-<h3>Çin ve Tayland menşeli bebek ürünleri ithalatında damping önlemlerinin yenilenmesi</h3>
-<p><b>Ne oldu:</b> Orijinal damping soruşturması sonucunda alınan 2020/20 sayılı Tebliğ, nihai gözden geçirme soruşturması neticesinde 2026/33 sayılı Tebliğ ile yenilenmiştir. Kapsamdaki bazı GTİP pozisyonları alt kalemlere ayrılmış, tanımlar revize edilmiş ve önlemler Yönetmeliğin 42. maddesi çerçevesinde uygulanmaya devam etmiştir.</p>
-<p><b>Hangi tebliğ:</b> İthalatta Haksız Rekabetin Önlenmesine İlişkin Tebliğ (Tebliğ No: 2020/20) sayılı Tebliği değiştiriyor</p>
-<p><b>Eskiden → Şimdi</b> <span style='font-size:11px;color:var(--dim)'>(18.08.2020 tarihli RG'deki eski metinle karşılaştırıldı)</span></p>
-<div class='karsi'><span class='kon'>GTIP 3923.21.00.00.11</span><span class='hap eski'>3923.21.00.00.11</span><span class='ok'>→</span><span class='hap yeni'>3923.21.00.00.01 ve 3923.21.00.00.09</span></div>
-<div class='karsi'><span class='kon'>GTIP 3923.29.10.00.11</span><span class='hap eski'>3923.29.10.00.11</span><span class='ok'>→</span><span class='hap yeni'>3923.29.10.00.01 ve 3923.29.10.00.09</span></div>
-<div class='karsi'><span class='kon'>GTIP 8414.10.89.90.00</span><span class='hap eski'>8414.10.89.90.00</span><span class='ok'>→</span><span class='hap yeni'>8414.10.89.90.11 ve 8414.10.89.90.19</span></div>
-<div class='karsi'><span class='kon'>Hukuki dayanak</span><span class='hap eski'>Yönetmeliğin 35. maddesi (ilk uygulamada)</span><span class='ok'>→</span><span class='hap yeni'>Yönetmeliğin 42. maddesi (yenileme)</span></div>
-<div class='karsi'><span class='kon'>Soruşturma türü</span><span class='hap eski'>Başlangıç soruşturması</span><span class='ok'>→</span><span class='hap yeni'>Nihai gözden geçirme soruşturması</span></div>
-<div class='kiymet' style='color:var(--dim)'>+3 değişiklik daha (kelime/atıf düzeltmesi) — tamamı için kaynak tebliğe bakın</div>
-<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• Çin ve Tayland menşeli bebek bakım ürünlerine yönelik dampinge karşı kesin önlem 5 yıl yürürlükte kalır (m.5/4)</div>
-<div class='kiymet'>• Gümrük idareleri söz konusu ürünlerin ithalatında dampinge karşı önlemi madde 4'ün tablosunda belirtilen tutarda tahsil eder (m.5/1)</div>
-<div class='kiymet'>• Önemli ürünlerin TGTC'deki tarife pozisyonunda yapılan değişiklikler bu tebliğin uygulanmasına engel teşkil etmez (m.5/3)</div>
-<div class='kiymet'>• Sona erme tarihinden önce nihai gözden geçirme soruşturması başlatılırsa, önlem sonuçlanana kadar devam eder (m.5/5)</div>
-<p><b>Ürün:</b> Plastikten mamul emzik, biberon, mama kabı, çatal-kaşık seti, diş kaşıyıcı, göğüs pompası, burun aspiratörü ve benzeri bebek beslenme, emzirme ve bakım ürünleri</p>
-<p><b>GTİP:</b><br><span class='gtip'>3923.21.00.00.01</span><span class='gtip'>3923.21.00.00.09</span><span class='gtip'>3923.29.10.00.01</span><span class='gtip'>3923.29.10.00.09</span><span class='gtip'>3923.29.90.00.11</span><span class='gtip'>3923.30.10.00.19</span><span class='gtip'>3924.10.00.00.21</span><span class='gtip'>3924.10.00.00.22</span><span class='gtip'>3924.10.00.00.29</span><span class='gtip'>3924.10.00.00.31</span><span class='gtip'>3924.10.00.00.32</span><span class='gtip'>3924.10.00.00.39</span><span class='gtip'>3924.90.00.00.11</span><span class='gtip'>3924.90.00.00.19</span><span class='gtip'>3926.90.97.90.16</span><span class='gtip'>3926.90.97.90.17</span><span class='gtip'>3926.90.97.90.18</span><span class='gtip'>8414.10.81.90.00</span><span class='gtip'>8414.10.89.90.11</span><span class='gtip'>8414.10.89.90.19</span></p>
-<p><b>Kimi ilgilendirir:</b> Çin ve Tayland'dan bebek bakım ürünü ithal eden üreticiler ve distribütörler</p>
-<p><b>Ne yapmalısın:</b> Mevcut sevkiyatlarınız ve proforma faturalarınız açısından önceki tebliğden (2020/20) devam eden dampinge karşı önlem oranlarını kontrol ediniz. Söz konusu ürünleri ithal ediyorsanız, beyan öncesinde gümrük müşavirinize damping tutarının hesaplanmasını onaylatınız.</p>
-<p><b>Yürürlük:</b> yayımı tarihinde</p>
-<div style='border:1px solid var(--amber);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--amber)'>Ne anlama geliyor (yorum · ithalatçı aleyhine):</b> Damping önlemleri yürürlükte kalmaya devam etmektedir. Önlemlerin yenilenmesi, ithalatçılar için önümüzdeki beş yıl boyunca ek maliyet doğuracaktır.</div>
-<div class='sozluk' style='margin:10px 0;padding:10px 13px;border:1px dashed var(--line);border-radius:10px;font-size:12px;color:var(--dim);line-height:1.6'><b style='color:var(--muted)'>📖 Bu karttaki terimler ne demek?</b> <b>GTİP:</b> Gümrük Tarife İstatistik Pozisyonu; her ürüne gümrükte verilen kimlik numarası gibi bir koddur, hangi ürünün hangi vergiye ve kurala tabi olduğu bu kodla belirlenir. <b>Damping:</b> bir malın Türkiye'ye, kendi ülkesindeki satış fiyatının altında fiyatla satılması; 'dampinge karşı önlem' de bu haksız ucuzluğa karşı yerli üreticiyi korumak için o ülkeden ithalata getirilen ek vergidir. <b>Nihai gözden geçirme:</b> süresi dolmak üzere olan mevcut önlemin kalkıp kalkmayacağının incelenmesi; inceleme bitene kadar önlem yürürlükte kalır. <b>Menşe:</b> ürünün üretildiği/elde edildiği ülke ('Çin menşeli' = Çin'de üretilmiş); ithalatta hangi ülkeye hangi verginin uygulanacağını menşe belirler.</div>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/11/20261126-4.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 24.11.2026</span></div>
-<h3>Vergi Usul Kanunu Genel Tebliği 509'da e-Belge ve fatura uygulamalarında değişiklik yapıldı</h3>
-<p><b>Ne oldu:</b> Hazine ve Maliye Bakanlığı, elektronik belge ve fatura düzenlemelerine ilişkin kuralları güncelledi. Bilgi Fişi tanımı kaldırıldı, e-Arşiv Fatura dışındaki mükelleflere alternatif elektronik düzenleme yolları açıldı; sinema ve eğlence vergisi uygulamalarında basitleştirmeye gidildi.</p>
-<p><b>Hangi tebliğ:</b> Vergi Usul Kanunu Genel Tebliği (Sıra No: 509) sayılı Tebliği değiştiriyor</p>
-<p><b>Neler değişti:</b></p>
-<div class='kiymet'>• bir madde yürürlükten kaldırıldı</div>
-<div class='kiymet'>• bir madde yürürlükten kaldırıldı</div>
-<div class='kiymet'>• bir madde yürürlükten kaldırıldı</div>
-<div class='kiymet'>• bir madde yürürlükten kaldırıldı</div>
-<div class='kiymet'>• bir madde yürürlükten kaldırıldı</div>
-<div class='kiymet'>• bir madde yürürlükten kaldırıldı</div>
-<div class='kiymet'>• bir madde yürürlükten kaldırıldı</div>
-<p><b>Eskiden → Şimdi</b> <span style='font-size:11px;color:var(--dim)'>(tebliğ metninden, çift okumayla doğrulanmış)</span></p>
-<div class='karsi'><span class='kon'>Değişen ibare</span><span class='hap eski'>e-Bilet ve YN ÖKC’den düzenlenecek e-Bilet Bilgi Fişlerinde 2464 sayılı Kanununun</span><span class='ok'>→</span><span class='hap yeni'>e-Biletlerde 2464 sayılı Kanunun</span></div>
-<div class='karsi'><span class='kon'>Değişen ibare</span><span class='hap eski'>; e-Arşiv Fatura kâğıt çıktısı ya da ÖKC’den üretilen fatura bilgi fişinin</span><span class='ok'>→</span><span class='hap yeni'>e-Arşiv Fatura kâğıt çıktısının</span></div>
-<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• e-Arşiv Fatura uygulamasında olmayan mükelleflerin 1/1/2027'den itibaren faturaları Güvenli Mobil Ödeme Sistemi, Taksi Mali Cihazları veya YN ÖKC üzerinden e-Arşiv Fatura olarak düzenlemesi mümkün (Madde 2).</div>
-<div class='kiymet'>• Sinema işletmeleri, yerli ve yabancı film gösteriminde giriş biletlerini e-Bilet olarak düzenlemek zorundadır (Madde 5).</div>
-<div class='kiymet'>• YN ÖKC mali sertifikası ile yapılan elektronik imza, iş sahibinin veya namına imzaya mezun olanların imzası yerine geçer (Madde 6).</div>
-<div class='kiymet'>• Hekim mükelleflerin YN ÖKC ile e-Serbest Meslek Makbuzu düzenlemesi halinde POS cihazı bulundurmasına gerek yoktur (Madde 8).</div>
-<div class='kiymet'>• Bu Tebliğ 1/1/2027 tarihinde yürürlüğe girer (Madde 15).</div>
-<p><b>Ürün:</b> Vergi uygulaması — elektronik belge ve fatura düzenlemesi</p>
-<p><b>Kimi ilgilendirir:</b> e-Arşiv Fatura dışındaki tüm mükellefler; sinema işletmeleri; hekimler (diş hekimleri ve veteriner hekimler dâhil); serbest meslek erbabı; e-Belge uygulaması sağlayan YN ÖKC üreticileri ve ithalatçıları</p>
-<p><b>Ne yapmalısın:</b> Şubat 2027 öncesinde fatura düzenleme yönteminizi gözden geçirin; Güvenli Mobil Ödeme, Taksi Mali Cihazı veya YN ÖKC seçeneklerini değerlendirin. Sinema işletmeciliği yapıyorsanız e-Bilet sistemine geçişi planlayın. Hekim mükellefiyseniz ve YN ÖKC almayı düşünüyorsanız POS cihazı yatırımınızı yeniden hesaplayın.</p>
-<p><b>Yürürlük:</b> 01.01.2027</p>
-<div style='border:1px solid var(--dim);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--dim)'>Ne anlama geliyor (yorum · etkisi karışık):</b> Bilgi Fişi'nin kaldırılması, fatura/belge düzenlemede kâğıt ve basit elektronik araçlara bağımlılığı azaltarak mükelleflere mobil ve YN ÖKC seçenekleri sunuyor. Sinema ve hekimlik alanındaki kurallar sadeleşiyor. Ancak e-Arşiv dışında kalan mükelleflerin 2027'ye kadar sistem değiştirmesi gerekiyor; bu durum beraberinde uyum maliyeti ve zaman zorunluluğu getiriyor.</div>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-2.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
 </div>
 
 <div class="cta"><h3>Bu kartlardan hangisi SENİN kodlarına dokunuyor?</h3>
