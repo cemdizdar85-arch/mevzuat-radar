@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261208211818
-Username: runnervm5g69j\runner
-RunAs User: runnervm5g69j\runner
+Start time: 20261209115727
+Username: ip-10-0-134-164\runner
+RunAs User: ip-10-0-134-164\runner
 Configuration Name: 
-Machine: runnervm5g69j (Unix 7.0.0.1020)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/ef3b6987-8936-4381-872d-a472a2c0f555.ps1'
-Process ID: 2447
+Machine: ip-10-0-134-164 (Unix 7.0.0.1018)
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/7c3cd05f-8fc0-4e81-be00-5162a0c7afeb.ps1'
+Process ID: 2359
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -108,8 +108,8 @@ KASA SAYIMI basliyor... (kuyruk yenileme)
        73x  Finansal Tablolar ve Analizi|dikey yuzde analizi
        71x  Turkce|cumle ogeleri
        63x  Hukuk|belirli süreli iş sözleşmesinin belirsiz süreli hale dönüşümü
-       62x  Finansal Tablolar ve Analizi|asit-test oranı
        62x  Maliyet Muhasebesi|satilan mamul maliyeti
+       62x  Finansal Tablolar ve Analizi|asit-test oranı
        60x  Finansal Muhasebe|supheli alacak karsiligi
        59x  Maliyet Muhasebesi|birim maliyet hesabi
 
@@ -180,5 +180,5 @@ PS>$global:?
 True
 **********************
 PowerShell transcript end
-End time: 20261208211959
+End time: 20261209115855
 **********************
