@@ -1,5 +1,5 @@
 {
-  "tarih": "08.12.2026 11:29",
+  "tarih": "09.12.2026 01:08",
   "olcu": "son git commit zamani",
   "taze": 30,
   "bayat": 25,
@@ -9,198 +9,198 @@
   "bilincli_elleler": [
     {
       "dosya": "veri/hatirlatici-sablonlar.json",
-      "yas_gun": 147.9,
+      "yas_gun": 148.5,
       "dayanak": "veri/otomasyon-borcu.json - Deftere gore: urun metni, veri degil - otomatiklesmesi ANLAMSIZ"
     },
     {
       "dosya": "veri/risk-merkezi.json",
-      "yas_gun": 111.2,
+      "yas_gun": 111.7,
       "dayanak": "veri/otomasyon-borcu.json - Deftere gore: BILINCLI ELLE - hasatci mail atiyor, dosyaya basmiyor"
     },
     {
       "dosya": "veri/canli-deneme.json",
-      "yas_gun": 52.0,
+      "yas_gun": 52.5,
       "dayanak": "veri/otomasyon-borcu.json - Deftere gore: sinav gunune bagli, elle tetiklenmesi BILINCLI"
     },
     {
       "dosya": "veri/alacak-ilan.json",
-      "yas_gun": 148.2,
+      "yas_gun": 148.7,
       "dayanak": "veri/otomasyon-borcu.json - Deftere gore: VKN'li TOHUM dosya; canli besleme alacak-arsiv.json'da"
     }
   ],
   "bayatlar": [
     {
       "dosya": "veri/yerel-indirici-nabiz.json",
-      "yas_saat": 76.4,
-      "yas_gun": 3.2,
+      "yas_saat": 90.1,
+      "yas_gun": 3.8,
       "azami_saat": 30.0,
       "not": "25.09: yerel indirici (TR-IP, 09:30) nabzi - mevzuat-hazir'in tek besleyicisi. Gelmezse bulut aynasi taze metin alamaz."
     },
     {
       "dosya": "veri/alacak-besleme-damga.json",
-      "yas_saat": 1791.5,
-      "yas_gun": 74.6,
+      "yas_saat": 1805.2,
+      "yas_gun": 75.2,
       "azami_saat": 30.0,
       "not": "24.09: Alacak Radari canli beslemesinin gozu. Canli veri git DISINDA (gizli kasa, 19.08) oldugundan veri/alacak-arsiv.json girdisi CI'da hep 'yok' sayiliyordu - 24.09 ilan.gov.tr 403'u sessiz gecti. Damga yalniz basarili hasatta yazilir (motor/alacak-ilan-hasat.ps1); gunde 2 kosu -> 30 saat = en az 2 kosu ust uste dusmus."
     },
     {
       "dosya": "veri/ihale-bulten-ilan.json",
-      "yas_saat": 127.6,
-      "yas_gun": 5.3,
+      "yas_saat": 141.3,
+      "yas_gun": 5.9,
       "azami_saat": 48.0,
       "not": "Ihale Radari bulteni. Olculen: 3141 / 7.339 KB."
     },
     {
       "dosya": "veri/gtip-vergi.json",
-      "yas_saat": 2397.8,
-      "yas_gun": 99.9,
+      "yas_saat": 2411.4,
+      "yas_gun": 100.5,
       "azami_saat": 720.0,
       "not": "GTIP tarife kalbi. Tarife listesi ANI dusmez; tavan dar. Olculen: 14.303 / 482 KB."
     },
     {
       "dosya": "veri/gtip-vergi-ulke.json",
-      "yas_saat": 1754.0,
-      "yas_gun": 73.1,
+      "yas_saat": 1767.6,
+      "yas_gun": 73.6,
       "azami_saat": 720.0,
       "not": "Ulke bazli oranlar. Olculen: 12.650 / 478 KB."
     },
     {
       "dosya": "veri/gtip-durum.json",
-      "yas_saat": 2643.8,
-      "yas_gun": 110.2,
+      "yas_saat": 2657.4,
+      "yas_gun": 110.7,
       "azami_saat": 720.0,
       "not": "Gozetim teblig durumu - GTIP aracinin dayanagi. Olculen: 756 / 281 KB."
     },
     {
       "dosya": "veri/fuar-destek.json",
-      "yas_saat": 2645.4,
-      "yas_gun": 110.2,
+      "yas_saat": 2659.0,
+      "yas_gun": 110.8,
       "azami_saat": 720.0,
       "not": "Destekler sayfasi fuar listesi. Olculen: 1186 / 505 KB."
     },
     {
       "dosya": "veri/bilgi-tabani.json",
-      "yas_saat": 1673.9,
-      "yas_gun": 69.7,
+      "yas_saat": 1687.6,
+      "yas_gun": 70.3,
       "azami_saat": 720.0,
       "not": "Net Cevap bilgi tabani. Olculen: 403 / 316 KB."
     },
     {
       "dosya": "veri/ihale-yurtici.json",
-      "yas_saat": 1814.0,
-      "yas_gun": 75.6,
+      "yas_saat": 1827.7,
+      "yas_gun": 76.2,
       "azami_saat": 48.0,
       "not": "Gunluk ihale ilanlari - gunluk dalgalanma yuksek. Olculen: 250 / 331 KB."
     },
     {
       "dosya": "veri/soru-bankasi.json",
-      "yas_saat": 2174.1,
-      "yas_gun": 90.6,
+      "yas_saat": 2187.8,
+      "yas_gun": 91.2,
       "azami_saat": 2160.0,
       "not": "Deneme sinavi soru havuzu. Olculen: 150 / 445 KB."
     },
     {
       "dosya": "veri/kartlar-guncel.json",
-      "yas_saat": 56.3,
-      "yas_gun": 2.3,
+      "yas_saat": 69.9,
+      "yas_gun": 2.9,
       "azami_saat": 36.0,
       "not": "Ana sayfa gunun kartlari. RG'de o gun duzenleme YOKSA kart sayisi mesru olarak 0'a yakin olabilir - bu yuzden dusus tavani cok genis, asil koruma asgari_kayit=1 (dosya en azindan kunye tasimali) ve bayatlik nobeti."
     },
     {
       "dosya": "veri/ihale-idare-ozet.json",
-      "yas_saat": 127.6,
-      "yas_gun": 5.3,
+      "yas_saat": 141.3,
+      "yas_gun": 5.9,
       "azami_saat": 48.0,
       "not": "Faz 2 - olculen: 7336 kayit / 4024,7 KB (25.08.2026). Yas ritmi BELIRLENMEDI. | TAZELIK (21.09.2026 olcum): Olculen medyan 23,9 sa (15 kosu) - gunluk ihale ozeti."
     },
     {
       "dosya": "veri/siklik-kunyesi.json",
-      "yas_saat": 1924.4,
-      "yas_gun": 80.2,
+      "yas_saat": 1938.0,
+      "yas_gun": 80.8,
       "azami_saat": 168.0,
       "not": "Faz 2 - olculen: 3248 kayit / 428,9 KB (25.08.2026). Yas ritmi BELIRLENMEDI. | TAZELIK (21.09.2026 olcum): Olculen medyan 20,7 sa ama ortalama 71,8 sa - obek obek yazilir; pay genis."
     },
     {
       "dosya": "veri/ihale-firma-ozet.json",
-      "yas_saat": 127.6,
-      "yas_gun": 5.3,
+      "yas_saat": 141.3,
+      "yas_gun": 5.9,
       "azami_saat": 48.0,
       "not": "Faz 2 - olculen: 14054 kayit / 6539,7 KB (25.08.2026). Yas ritmi BELIRLENMEDI. | TAZELIK (21.09.2026 olcum): Olculen medyan 23,9 sa (15 kosu) - gunluk ihale ozeti."
     },
     {
       "dosya": "veri/gecikme-zammi.json",
-      "yas_saat": 3565.3,
-      "yas_gun": 148.6,
+      "yas_saat": 3578.9,
+      "yas_gun": 149.1,
       "azami_saat": 2160.0,
       "not": "Faz 2 - olculen: 4 kayit / 0,2 KB (25.08.2026). Yas ritmi BELIRLENMEDI."
     },
     {
       "dosya": "veri/sgs-analiz.json",
-      "yas_saat": 2062.9,
-      "yas_gun": 86.0,
+      "yas_saat": 2076.6,
+      "yas_gun": 86.5,
       "azami_saat": 168.0,
       "not": "Faz 2 - olculen: 35 kayit / 411 KB (25.08.2026). Yas ritmi BELIRLENMEDI. | TAZELIK (21.09.2026 olcum): Olculen medyan 4,7 sa / ortalama 83,1 sa - sinav analizi obek halinde."
     },
     {
       "dosya": "veri/gtip-igv-ulke.json",
-      "yas_saat": 2668.9,
-      "yas_gun": 111.2,
+      "yas_saat": 2682.6,
+      "yas_gun": 111.8,
       "azami_saat": 2160.0,
       "not": "Faz 2 - olculen: 4592 kayit / 179,7 KB (25.08.2026). Yas ritmi BELIRLENMEDI. | TAZELIK (21.09.2026 olcum): Olculen medyan 910,5 sa (~38 gun) - ulke bazli IGV. 90 gun tavan."
     },
     {
       "dosya": "veri/kgf-paket.json",
-      "yas_saat": 1129.2,
-      "yas_gun": 47.1,
+      "yas_saat": 1142.9,
+      "yas_gun": 47.6,
       "azami_saat": 48.0,
       "not": "Faz 2 - olculen: 32 kayit / 8,7 KB (25.08.2026). Yas ritmi BELIRLENMEDI. | TAZELIK (21.09.2026 olcum): Olculen medyan 23,9 sa (11 kosu) - kaynak.yml gunluk hasat."
     },
     {
       "dosya": "veri/radar-kiymet.json",
-      "yas_saat": 2654.7,
-      "yas_gun": 110.6,
+      "yas_saat": 2668.4,
+      "yas_gun": 111.2,
       "azami_saat": 168.0,
       "not": "Faz 2 - olculen: 136 kayit / 12,9 KB (25.08.2026). Yas ritmi BELIRLENMEDI. | TAZELIK (21.09.2026 olcum): Olculen medyan 1,4 sa / ortalama 78,9 sa. Su an 32,5 gun yasli - ilk kosuda KIRMIZI yanmasi BEKLENIR."
     },
     {
       "dosya": "veri/konu-eslesme.json",
-      "yas_saat": 1924.4,
-      "yas_gun": 80.2,
+      "yas_saat": 1938.0,
+      "yas_gun": 80.8,
       "azami_saat": 168.0,
       "not": "Faz 2 - olculen: 1423 kayit / 393,2 KB (25.08.2026). Yas ritmi BELIRLENMEDI. | TAZELIK (21.09.2026 olcum): Olculen medyan 29,9 sa / ortalama 81,4 sa - ic esleme sozlugu."
     },
     {
       "dosya": "veri/smmm-analiz.json",
-      "yas_saat": 1989.9,
-      "yas_gun": 82.9,
+      "yas_saat": 2003.5,
+      "yas_gun": 83.5,
       "azami_saat": 168.0,
       "not": "Faz 2 - olculen: 144 kayit / 230,8 KB (25.08.2026). Yas ritmi BELIRLENMEDI. | TAZELIK (21.09.2026 olcum): Olculen medyan 4,7 sa / ortalama 94,1 sa - sinav analizi obek halinde."
     },
     {
       "dosya": "veri/sinav-takvimi.json",
-      "yas_saat": 3136.1,
-      "yas_gun": 130.7,
+      "yas_saat": 3149.7,
+      "yas_gun": 131.2,
       "azami_saat": 2160.0,
       "not": "Faz 2 - olculen: 6 kayit / 2,2 KB (25.08.2026). Yas ritmi BELIRLENMEDI. | TAZELIK (21.09.2026 olcum): Olculen medyan 196,5 sa; sinav takvimi donemsel yayimlanir. 90 gun tavan."
     },
     {
       "dosya": "veri/vitrin-sayilar.json",
-      "yas_saat": 1661.5,
-      "yas_gun": 69.2,
+      "yas_saat": 1675.2,
+      "yas_gun": 69.8,
       "azami_saat": 48.0,
       "not": "Faz 2 - olculen: 6 kayit / 0,2 KB (25.08.2026). Yas ritmi BELIRLENMEDI. | TAZELIK (21.09.2026 olcum): Olculen medyan 23,5 sa (15 kosu) - vitrin kanit sayilari."
     },
     {
       "dosya": "veri/gtip-ulke-gruplari.json",
-      "yas_saat": 3579.5,
-      "yas_gun": 149.1,
+      "yas_saat": 3593.2,
+      "yas_gun": 149.7,
       "azami_saat": 2160.0,
       "not": "Faz 2 - olculen: 7 kayit / 0,6 KB (25.08.2026). Yas ritmi BELIRLENMEDI. | TAZELIK (21.09.2026 olcum): Tek commit gecmisi; ulke gruplari nadiren degisir. 90 gun tavan."
     },
     {
       "dosya": "veri/rg-gun-durum.json",
-      "yas_saat": 2704.6,
-      "yas_gun": 112.7,
+      "yas_saat": 2718.3,
+      "yas_gun": 113.3,
       "azami_saat": 48.0,
       "not": "Faz 2 - olculen: 8 kayit / 0,8 KB (25.08.2026). Yas ritmi BELIRLENMEDI. | TAZELIK (21.09.2026 olcum): kartlar.html okuyor; gunluk RG durumu olmasi beklenir. Gecmiste tek commit var - ilk kosuda KIRMIZI yanmasi BEKLENIR, arastirilacak."
     }
