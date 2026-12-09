@@ -1,62 +1,66 @@
 {
-  "olcum": "2026-12-08T07:03:25.468Z",
-  "gun": "2026-12-08",
+  "olcum": "2026-12-09T05:31:12.498Z",
+  "gun": "2026-12-09",
   "sinavlar": {
     "sgs": {
       "ad": "SMMM Staja Giriş (SGS)",
-      "sira": 1,
+      "sira": 2,
       "toplam": 10,
-      "id": "sgs-t1-denetim-cokzor/kp-01",
-      "ders": "Denetim",
-      "konu": "denetim kanıtı yeterliliği",
-      "donem": 9,
-      "teori": false,
+      "id": "sgs-a6e-yabancidil-p1b/kp-01",
+      "ders": "Yabancı Dil",
+      "konu": "cümle tamamlama",
+      "donem": 18,
+      "teori": true,
       "rakamSik": false,
-      "soru": "İşletmenin kayıtlı ticari borç tutarı 940.000 TL'dir. Tedarikçi teyitlerinden 900.000 TL doğrulanmış, teyide yanıt vermeyenler için ödenmemiş faturalardan 75.000 TL ek borç tespit edilmiştir. Dönem içinde iptal edilen sipariş tutarı 5.000 TL'dir. Tespit edilen sapmanın tutarı ve yönü nedir?",
+      "soru": "Although the audit team had full access to all the accounting records, ----.",
       "siklar": {
-        "A": "35.000 az gösterme",
-        "B": "35.000 fazla gösterme",
-        "C": "40.000 az gösterme",
-        "D": "40.000 fazla gösterme",
-        "E": "Sapma yok"
+        "A": "they were able to complete the whole review well ahead of schedule",
+        "B": "the management refused to sign the letter of representation",
+        "C": "they still could not verify the origin of several large payments",
+        "D": "the financial statements had been prepared in line with the standards",
+        "E": "an independent expert was appointed by the board of directors"
       },
-      "dogru": "A",
+      "dogru": "C",
       "tuzak": {
-        "C": {
-          "ad": "Çeldirici Veri Yükleme Tuzağı",
-          "metin": "Soruda geçen iptal edilen sipariş tutarını hesaba dahil ederek 900.000+75.000+5.000-940.000 işlemiyle 40.000 TL bulursun; oysa iptal edilen sipariş kayıtlı borçla ilgisiz bir veridir. Doğrusu: İptal edilen sipariş hesab…"
+        "D": {
+          "ad": "Yön Tuzağı",
+          "metin": "Tabloların standartlara uygun hazırlanmış olması erişimle aynı yönde olumlu bir yargıdır. Doğrusu: zıtlık için olumsuz bir sonuç gerekir."
         },
         "E": {
-          "ad": "Kanıt Karıştırma Tuzağı",
-          "metin": "Teyit ve ödenmemiş fatura farklı kaynaklardan geldiği için birbirini teyit edip sapmayı sıfırladığını düşünürsün; oysa BDS 500 A32 uyarınca farklı kaynaklardan gelen kanıtlar aynı beyanı destekler, birbirini iptal etmez…"
+          "ad": "Bağlantı Tuzağı",
+          "metin": "Bağımsız uzman atanması ayrı bir olaydır, yan cümleyle zıtlık ilişkisi kurmaz. Doğrusu: ana cümle yan cümlenin beklentisini bozmalıdır."
         },
-        "D": {
-          "ad": "Çift Tuzak (Tutar+Yön) Tuzağı",
-          "metin": "Hem çeldirici sipariş tutarını hesaba katıp hem de yönü ters çevirerek 40.000 TL fazla gösterme dersin; bu iki ayrı hatanın üst üste binmesidir. Doğrusu: Doğru hesapta çeldirici veri dışlanır ve yön az göstermedir, sonu…"
+        "A": {
+          "ad": "Zıtlık Tuzağı",
+          "metin": "'Although' iki yargı arasında zıtlık kurar; erişim kolaylığı ile işin erken bitmesi aynı yönde olduğu için zıtlık doğmaz. Doğrusu: yan cümleyle ters düşen bir sonuç gerekir."
         },
         "B": {
-          "ad": "Yön Tersleme Tuzağı",
-          "metin": "Kayıtlı tutarın gerçek tutardan düşük çıktığını görünce bunu 'fazla gösterme' sanırsın, oysa kayıtlı tutarın düşük kalması az gösterme demektir. Doğrusu: Aynı 35.000 TL fark az gösterme yönündedir, fazla gösterme değild…"
+          "ad": "İlgi Tuzağı",
+          "metin": "Yönetimin beyan mektubunu imzalamaması, kayıtlara erişimle mantıksal olarak bağlanmaz. Doğrusu: sonuç, erişim olgusuyla çelişmelidir."
         }
       },
-      "hap": "İhtiyaca uygunluk test yönüne göre değişir; az gösterme şüphesinde kayıtlı olmayan kalemler (ödenmemiş fatura, teyit dışı borç) test edilir, kayıtlı tutar tek başına yeterli değildir.",
+      "hap": "Although gördüğünde ana cümlede beklenenin TERSİNİ ara; iki olumlu yargı yan yana gelmez.",
       "satirlar": [
         [
-          "Gerçek borç toplamı (900.000 + 75.000)",
-          "975.000"
+          "Ne soruluyor",
+          "'Although' ile başlayan yan cümleyi anlamca tamamlayan ana cümle isteniyor."
         ],
         [
-          "Kayıtlı borç - Gerçek toplam farkı (975.000 - 940.000)",
-          "35.000 (az gösterme)"
+          "Kural",
+          "'Although' zıtlık bağlacıdır; yan cümlede beklenen sonucun tersi ana cümlede yer alır. Burada yan cümle 'tüm kayıtlara tam erişim vardı' diyor; beklenen sonuç 'her şey doğrulandı' olurdu."
+        ],
+        [
+          "Doğru şık",
+          "C) they still could not verify the origin of several large payments"
         ]
       ],
-      "dayanak": "BDS 500 p.A31 (ihtiyaca uygunluk ve test yönü); p.A32 (farklı kaynaklardan kanıtın aynı beyanı desteklemesi)",
-      "baglanti": "kaydir/vitrin/sgs.html?vitrin=1&tema=acik#s=1",
+      "dayanak": "Yabancı Dil dilbilgisi kuralı - Zıtlık bağlaçları (although / though / even though): yan cümlede belirtilen durumun doğal sonucu ana cümlede GERÇEKLEŞMEZ. Cümle tamamlamada ilk adım bağlacın kurduğu anlam ilişkisini (zı…",
+      "baglanti": "kaydir/vitrin/sgs.html?vitrin=1&tema=acik#s=2",
       "havuz": {
         "adet": 10,
         "ilk_gun": "2026-10-04",
         "bitis": "2026-10-14",
-        "kalan_gun": -55,
+        "kalan_gun": -56,
         "durum": "DONGU",
         "mail_gunu": false
       },
@@ -69,71 +73,67 @@
     },
     "smmm": {
       "ad": "SMMM Yeterlilik",
-      "sira": 8,
+      "sira": 0,
       "toplam": 9,
-      "id": "smmm-4k-a-yfta-kolay-r6/kp-01",
-      "ders": "Finansal Tablolar ve Analizi",
-      "konu": "stok devir hızı",
-      "donem": 13,
+      "id": "smmm-w3-fmuh-zor/kp-01",
+      "ders": "Finansal Muhasebe",
+      "konu": "amortisman ayırma",
+      "donem": 42,
       "teori": false,
       "rakamSik": true,
-      "soru": "İşletmenin 2026 yılı satılan malın maliyeti 405.000 ₺, net satışları 495.000 ₺'dir. Dönem başı stok tutarı 30.000 ₺, dönem sonu stok tutarı 60.000 ₺'dir. Buna göre stok devir hızı kaçtır? (Devir hızlarında ilgili formüllerde ortalama değeri kullanınız.)",
+      "soru": "İşletme, üretimde kullanmak üzere bir makine satın almıştır. Makinenin fatura bedeli 780.000 ₺, nakliye ve montaj gideri 45.000 ₺'dir. Maliyet bedeli üzerinden %20 normal amortisman uygulanmakta, ayrılan amortismanın %70'i 730 Genel Üretim Giderleri'ne, %30'u 770 Genel Yönetim Giderleri'ne yüklenmektedir. Buna göre, 730 hesabına borç kaydedilecek amortisman tutarı kaç ₺'dir?",
       "siklar": {
-        "A": "4,5",
-        "B": "6,75",
-        "C": "9",
-        "D": "11",
-        "E": "13,5"
+        "A": "46.800",
+        "B": "49.500",
+        "C": "109.200",
+        "D": "115.500",
+        "E": "165.000"
       },
-      "dogru": "C",
+      "dogru": "D",
       "tuzak": {
-        "D": {
-          "ad": "Pay Karıştırma Tuzağı",
-          "metin": "pay (bölünen) olarak satılan malın maliyeti yerine net satışlar kullanılırsa 495.000/45.000=11 çıkar. Doğrusu: pay her zaman satılan malın maliyetidir, satış hasılatı kâr marjı içerdiğinden kullanılmaz; payda ortalama s…"
+        "C": {
+          "ad": "Maliyete Ekleme Atlama Tuzağı",
+          "metin": "Nakliye ve montaj gideri (45.000) maliyete eklenmeden sadece fatura bedeli (780.000) üzerinden hesaplama yapılırsa bu sonuca ulaşılır. Doğrusu: Varlığı kullanıma hazır hale getirme giderleri maliyet bedeline dahildir, t…"
         },
         "E": {
-          "ad": "Dönem Başı Stok Tuzağı",
-          "metin": "Payda olarak yalnız dönem başı stok kullanılırsa 405.000/30.000=13,5 çıkar. Doğrusu: tek bir dönem ucundaki değer değil, ortalama stok esas alınmalıdır."
+          "ad": "Dağıtımsız Yükleme Tuzağı",
+          "metin": "Amortismanın tamamının üretime ait olduğu düşünülüp dağıtım hiç yapılmazsa toplam tutar (165.000) 730 hesabına yazılır. Doğrusu: Amortismanın sadece %70'i üretime aittir, tutar 115.500'dür."
         },
         "A": {
-          "ad": "Toplam Stok Tuzağı",
-          "metin": "Dönem başı ve dönem sonu stok toplanıp doğrudan paydaya yazılırsa 405.000/90.000=4,5 çıkar. Doğrusu: payda iki değerin toplamı değil ortalamasıdır."
+          "ad": "Dağıtım Oranı Ters Kullanma Tuzağı",
+          "metin": "Maliyete nakliye-montaj gideri eklenmeden (780.000) ve dağıtım oranları ters uygulanarak (%30) hesaplama yapıldığında bu tutara ulaşılır. Doğrusu: Maliyet 825.000 üzerinden %20 amortisman ayrılıp %70'i üretime yüklenir,…"
         },
         "B": {
-          "ad": "Dönem Sonu Stok Tuzağı",
-          "metin": "Payda olarak yalnız dönem sonu stok kullanılırsa 405.000/60.000=6,75 çıkar. Doğrusu: kök ortalama değeri istediği için payda ortalama stok (45.000) olmalıdır; kök söylemeseydi, iki dönem verisinde komisyon dönem sonu st…"
+          "ad": "Pay Karıştırma Tuzağı",
+          "metin": "Doğru maliyet (825.000) üzerinden hesaplanan amortismanın üretim yerine yönetim payı (%30) alınırsa bu tutar çıkar. Doğrusu: 730 hesabına yüklenecek pay üretim oranına (%70) göre 115.500'dür."
         }
       },
-      "hap": "Stok devir hızının payı satılan malın maliyetidir, satış hasılatı kullanılmaz; bu soruda kök ortalama istediği için payda ortalama stoktur (kök söylemeseydi, iki dönem verisinde komisyon dönem sonu stoğu da kabul etmiştir, K15).",
+      "hap": "Amortismana esas maliyet bedeli, varlığı kullanıma hazır hale getirmek için yapılan tüm giderleri kapsar ve ayrılan amortisman kullanım alanına göre ilgili gider hesaplarına dağıtılarak 257 hesaba alacak kaydedilir.",
       "satirlar": [
         [
-          "Dönem Başı Stok",
-          "30.000"
+          "Maliyet bedeli (780.000+45.000)",
+          "825.000"
         ],
         [
-          "Dönem Sonu Stok",
-          "60.000"
+          "Yıllık amortisman tutarı (825.000x%20)",
+          "165.000"
         ],
         [
-          "Ortalama Stok",
-          "45.000"
+          "770 Genel Yönetim Giderleri payı (165.000x%30)",
+          "49.500"
         ],
         [
-          "Satılan Malın Maliyeti",
-          "405.000"
-        ],
-        [
-          "Stok Devir Hızı",
-          "9"
+          "730 Genel Üretim Giderleri hesabına borç kaydedilecek tutar (165.000x%70)",
+          "115.500"
         ]
       ],
-      "dayanak": "Mali Analiz Teorisi - Stok Devir Hızı formülü (SMM/Ortalama Stok), mevzuat maddesi yok",
-      "baglanti": "kaydir/vitrin/smmm.html?vitrin=1&tema=acik#s=8",
+      "dayanak": "VUK m.315",
+      "baglanti": "kaydir/vitrin/smmm.html?vitrin=1&tema=acik#s=0",
       "havuz": {
         "adet": 9,
         "ilk_gun": "2026-10-11",
         "bitis": "2026-10-20",
-        "kalan_gun": -49,
+        "kalan_gun": -50,
         "durum": "DONGU",
         "mail_gunu": false
       },
