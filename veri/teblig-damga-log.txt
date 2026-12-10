@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261210061020
+Start time: 20261210072353
 Username: runnervm5g69j\runner
 RunAs User: runnervm5g69j\runner
 Configuration Name: 
 Machine: runnervm5g69j (Unix 7.0.0.1020)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/d0bbf9b5-a149-49a5-96d5-d911a50c8da8.ps1'
-Process ID: 11788
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/4d2fe099-fad1-4255-b9fc-5cd2705f9ca9.ps1'
+Process ID: 11738
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -26,6 +26,7 @@ Izlenecek teblig: 172 mevzuatNo  (175 teblig no)
   ...60/172
   ...70/172
   ...80/172
+PS>TerminatingError(Invoke-WebRequest): "Name or service not known"
   ...90/172
   ...100/172
   ...110/172
@@ -35,14 +36,15 @@ Izlenecek teblig: 172 mevzuatNo  (175 teblig no)
   ...150/172
   ...160/172
   ...170/172
-  gercekten olculen (PDF geldi) : 172
+  gercekten olculen (PDF geldi) : 171
   OLCULEMEDI (PDF gelmedi)      : 0
-  inemeyen (istek dustu)        : 0
+  inemeyen (istek dustu)        : 1
+     34056 (Name or service not known (www.mevzuat.gov.tr:443))
   yazildi: teblig-damga.json
 -> veri/teblig-damga.json
 
-TEMIZ: olculen 172 tebligin hicbiri degismemis - gtip-durum.json guncel.
+TEMIZ: olculen 171 tebligin hicbiri degismemis - gtip-durum.json guncel.
 **********************
 PowerShell transcript end
-End time: 20261210064719
+End time: 20261210075934
 **********************

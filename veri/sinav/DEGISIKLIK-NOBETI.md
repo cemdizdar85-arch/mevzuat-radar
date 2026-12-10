@@ -4,13 +4,13 @@
 Bekleyen not = ambardaki resmî metinde YENİ görülen değişiklik notu; okunup `--onayla <kimlik> --not "…"` ile kapanana kadar `--kati` KIRMIZI.
 Okuma sırası: madde metnini oku → eski kural / yeni kural → bankada etkilenen soru var mı (`veri/sinav/KANUN-DEGISIKLIGI-TARAMA-20261010.md` yöntemi) → gerekirse `arac/eski-kurallar.json` + onarım kuyruğu.
 
-Son tarama: 2026-12-05T08:33:04.749Z
+Son tarama: 2026-12-10T07:59:35.482Z
 
-DEĞİŞİKLİK NÖBETİ: 923 dosya · 44473 belge · 7883 not · yeni 0 · bekleyen 10 · eski tarihli yeniden görünen (otomatik bilinen) 0 · kütükte olup metinde artık görülmeyen 225
+DEĞİŞİKLİK NÖBETİ: 923 dosya · 44473 belge · 7884 not · yeni 1 · bekleyen 11 · eski tarihli yeniden görünen (otomatik bilinen) 0 · kütükte olup metinde artık görülmeyen 225
 
 Bankada atıf: **KÖR** (veri/fabrika bu makinede/koşucuda yok — yerelde `--tara` koşunca dolar).
 
-## Bekleyen (10)
+## Bekleyen (11)
 
 | Kimlik | Dosya | Madde | Biçim | Tür | Tarih – sayı | Banka atıf | Not (ilk 160) |
 |---|---|---|---|---|---|---|---|
@@ -22,5 +22,6 @@ Bankada atıf: **KÖR** (veri/fabrika bu makinede/koşucuda yok — yerelde `--t
 | `e09b61c4f5079e0d` | internet | İnternet K. (5651 s.K.) m.6 (dipnot; madde kayabilir) | dipnot | değiştirilmiştir | 24/7/2026 – 7590 | KÖR | 24/7/2026 tarihli ve 7590 sayılı Kanunun 27 nci maddesiyle bu bentte yer alan “Kuruma” ibareleri “Başkanlığa” şeklinde değiştirilmiştir |
 | `310b58b6dd571541` | kamulast | Kamulaştırma K. (2942 s.K.) gec. m.8 (yargı kararı; madde kayabilir) | karar | Anayasa Mahkemesi kararı | 13/5/2026 – E.2025/164 K.2026/105 | KÖR | Anayasa Mahkemesinin 13/5/2026 tarihli ve E.: 2025/164; K.: 2026/105 sayılı Kararı ile bu fıkra iptal edilmiştir. Kararın Resmî Gazete’de yayımlanmasından başla |
 | `90ca476386f28ab4` | leasing | Fin. Kiralama-Faktoring K. (6361 s.K.) m.54 (yargı kararı; madde kayabilir) | karar | Anayasa Mahkemesi kararı | 28/7/2026 – E.2026/64 K.2026/180 | KÖR | Anayasa Mahkemesinin 28/7/2026 tarihli ve E.: 2026/64; K.: 2026/180 sayılı Kararı Geçici Madde 9 2/12/2026 |
+| `b62e21005b406e65` | meslekiegitim | Mesleki Eğitim K. (3308 s.K.) m.45 (dipnot; madde kayabilir) | dipnot | değiştirilmiştir | 3/12/2026 – 7599 | KÖR | 3/12/2026 tarihli ve 7599 sayılı Kanunun 2 nci maddesi ile bu fıkrada yer alan “Bakanlık ve Türkiye İş Kurumu” ibaresi “Cumhurbaşkanı” şeklinde değiştirilmiştir |
 | `19f04a9c453503ec` | sgk5510 | 5510 s. SGK Kanunu ek m.21 (dipnot; madde kayabilir) | dipnot | değiştirilmiştir | 24/7/2026 – 7590 | KÖR | 24/7/2026 tarihli ve 7590 sayılı Kanunun 16 ncı maddesiyle bu fıkranın birinci cümlesinde yer alan “20.000” ibaresi “23.552” şeklinde değiştirilmiştir |
 | `4ff51c881e636f1a` | sgk5510 | 5510 s. SGK Kanunu ek m.6 (dipnot; madde kayabilir) | dipnot | değiştirilmiştir | 4/12/2025 – 7566 | KÖR | 4/12/2025 tarihli ve 7566 sayılı Kanunun 22 nci maddesiyle bu fıkrada yer alan “%32,5’i” ibaresi “%33,5’i”, “%20’si” ibaresi “%21’i” şeklinde değiştirilmiştir |
