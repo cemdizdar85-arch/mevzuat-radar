@@ -12,3 +12,5 @@ Bir soruya ders bağlamak için bu klasöre:
 | `<ad>__oku-hizalama.json` · `__coz-` · `__kapx-` | ElevenLabs with-timestamps cevabı (`alignment` ya da düz `characters` + `character_start_times_seconds`) |
 
 `<ad>` yalnız harf, rakam, `-`, `_`, `.` içerir. Hizalamada bulunamayan `ifade` konsola yazılır: `window.__canliTahta.eksik`.
+
+- 10.12 ÖLÇÜLDÜ: ElevenLabs hizalama dosyası sesin kendisini de taşıyor (audio_base64, ders başına 1-2 MB) ve canlıda 12 sn indi. Yayına yalnız `{"alignment":{characters, character_start_times_seconds, character_end_times_seconds}}` konur (ders başına ~30-50 KB).
