@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261210183415
-Username: runnervmr193z\runner
-RunAs User: runnervmr193z\runner
+Start time: 20261210231420
+Username: ip-10-0-131-100\runner
+RunAs User: ip-10-0-131-100\runner
 Configuration Name: 
-Machine: runnervmr193z (Unix 7.0.0.1024)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/7660520e-0c98-4689-800f-d238a2ade118.ps1'
-Process ID: 2674
+Machine: ip-10-0-131-100 (Unix 7.0.0.1018)
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/db04b47c-623f-4369-8b76-c8e2f594064f.ps1'
+Process ID: 2786
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -17,12 +17,32 @@ PSRemotingProtocolVersion: 2.4
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-RG gunu      : 10-12-2026
-Kart sayisi  : 5
+RG gunu      : 11-12-2026
+Kart sayisi  : 7
 Izlenen dosya: 12
 
-TEMIZ: bugunku RG kartlarinda hicbir arac verisini ilgilendiren anahtar gecmiyor.
+======================================================================
+  RG'DE ILGILI YAYIN VAR - 3 ARAC VERISI ESKIMIS OLABILIR
+======================================================================
+  veri/gtip-vergi.json   (arac: gtip.html)
+      dayanak: Ithalat Rejimi Karari - Gumruk Vergisi listeleri
+      hasat  : motor/vergi-hasat.ps1 (yerel rejim2026 klasoru)
+      <- PET Cips ithalatında korunma önleminin üç yıl uzatılması ve mali yükümlülüğün belirlenmesi
+  veri/gtip-durum.json   (arac: gtip.html)
+      dayanak: Gozetim / korunma / kayda bagli ithalat tebligleri
+      hasat  : motor/tablo-hasat.ps1
+      <- PET Cips ithalatında korunma önleminin üç yıl uzatılması ve mali yükümlülüğün belirlenmesi
+  veri/gtip-emy-tarim.json   (arac: gtip.html)
+      dayanak: Tarim urunleri - Es Deger Munferit Vergi / EMY
+      hasat  : motor/emy-hasat.ps1
+      <- Tarım ürünleri lisanslı depoculuk cezaları 2027'de %27,83 artırıldı
+
+  YAPILACAK: ilgili kaynagin GUNCEL halini indirip hasat betigini
+  yeniden kosmak. Bu dosyalar otomatik beslenmiyor - elle tazelenir.
+  -> veri/arac-uyari.json
+
+  KOSU BILEREK KIRMIZI: sessiz rapor okunmaz.
 **********************
 PowerShell transcript end
-End time: 20261210183415
+End time: 20261210231420
 **********************

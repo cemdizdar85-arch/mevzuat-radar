@@ -1,8 +1,48 @@
 {
-  "tarih": "10.12.2026 18:34",
-  "rg_gun": "10-12-2026",
-  "kart": 5,
-  "etkilenen_dosya": 0,
+  "tarih": "10.12.2026 23:14",
+  "rg_gun": "11-12-2026",
+  "kart": 7,
+  "etkilenen_dosya": 3,
   "not": "TRIPWIRE - anahtar kelime eslesmesi. Yanlis alarm verebilir, farkli yazilmis basligi kacirabilir. GM her satiri tek tek okur.",
-  "uyarilar": []
+  "uyarilar": [
+    {
+      "dosya": "veri/gtip-vergi.json",
+      "arac": "gtip.html",
+      "kaynak_ad": "Ithalat Rejimi Karari - Gumruk Vergisi listeleri",
+      "hasat": "motor/vergi-hasat.ps1 (yerel rejim2026 klasoru)",
+      "eslesme_sayisi": 1,
+      "eslesmeler": [
+        {
+          "anahtar": "gumruk vergisi",
+          "kart_basligi": "PET Cips ithalatında korunma önleminin üç yıl uzatılması ve mali yükümlülüğün belirlenmesi"
+        }
+      ]
+    },
+    {
+      "dosya": "veri/gtip-durum.json",
+      "arac": "gtip.html",
+      "kaynak_ad": "Gozetim / korunma / kayda bagli ithalat tebligleri",
+      "hasat": "motor/tablo-hasat.ps1",
+      "eslesme_sayisi": 1,
+      "eslesmeler": [
+        {
+          "anahtar": "korunma onlemi",
+          "kart_basligi": "PET Cips ithalatında korunma önleminin üç yıl uzatılması ve mali yükümlülüğün belirlenmesi"
+        }
+      ]
+    },
+    {
+      "dosya": "veri/gtip-emy-tarim.json",
+      "arac": "gtip.html",
+      "kaynak_ad": "Tarim urunleri - Es Deger Munferit Vergi / EMY",
+      "hasat": "motor/emy-hasat.ps1",
+      "eslesme_sayisi": 1,
+      "eslesmeler": [
+        {
+          "anahtar": "tarim urunleri",
+          "kart_basligi": "Tarım ürünleri lisanslı depoculuk cezaları 2027'de %27,83 artırıldı"
+        }
+      ]
+    }
+  ]
 }
