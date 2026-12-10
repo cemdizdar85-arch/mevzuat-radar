@@ -35,6 +35,8 @@
   /* ---------------------------------------------------------------- stil */
   var CSS = [
     '.ctCagri{margin:0 0 12px;display:flex}',
+    /* 10.12 (ses oturumu, Cem): yeni ders varken eski açıklama (adimlar, Nöbetçi kâğıdı, özet, hesap, kartlar) GÖRÜNMEZ; ses inmese de yalnız soru + doğru şık kalır */
+    '.panel.ctDersli>:not(.tutamac):not(.geri):not(.ctCagri):not(.panelBas):not(.sadeSonraki){display:none!important}',
     '.ctAc{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border-radius:14px;cursor:pointer;font:inherit;font-weight:800;text-align:left;',
     ' color:var(--metin);background:color-mix(in srgb,var(--altin) 16%,var(--kart));border:2px solid var(--altin)}',
     '.ctAc .ctAcIk{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--altin);color:var(--kart);font-size:15px}',
@@ -143,6 +145,7 @@
     '.ctAlt input{flex:1;min-width:40px;accent-color:var(--altin)}',
     '.ctSure{flex:0 0 auto;font:600 12px system-ui,sans-serif;color:var(--dim);min-width:3.2em;text-align:right}',
     '.ctNo{flex:0 0 auto;font:800 12.5px system-ui,sans-serif;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--mavi) 14%,transparent);color:var(--mavi);white-space:nowrap;max-width:52%;overflow:hidden;text-overflow:ellipsis}',
+    '@media(max-width:480px){.ctNoAd{display:none}}',
     '.ctBasla{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:4;min-height:56px;padding:14px 26px;border-radius:999px;border:0;background:var(--altin);color:var(--kart);font:800 18px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 24px color-mix(in srgb,var(--metin) 30%,transparent)}',
     '.ctSall{animation:ctSall .35s linear}',
     '@keyframes ctSall{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}',
@@ -644,7 +647,7 @@
       var odakG = odak ? goreli(odak, s.e) : null;
       hedefKay = Math.max(0, (odakG ? odakG.y + odakG.h / 2 + kaydir.clientHeight * 0.1 : enAlt + 28) - kaydir.clientHeight * (odakG ? 0.6 : 0.92));
       if (atla) kaydir.scrollTop = hedefKay;
-      no.textContent = 'Sahne ' + s.no + '/' + S.length + (s.ad ? ' · ' + s.ad : '');
+      no.innerHTML = 'Sahne ' + s.no + '/' + S.length + (s.ad ? '<span class="ctNoAd"> · ' + esc(s.ad) + '</span>' : '');   // telefonda sahne adı gizlenir, başlık okunur
       if (!rng.__surukle) rng.value = t.toFixed(1);
       sure.textContent = sureYaz(t) + ' / ' + sureYaz(TOPLAM);
     }
@@ -699,9 +702,22 @@
       });
     });
   }
+  // Ders listesindeki sorunun eski açıklaması kusurlu olabilir: panel yalnız hüküm + doğru şık (+ seçtiğin şık) gösterir.
+  // Sayfa kartı sıfırlayıp yeniden cevaplatırsa .geri yeniden yazılır; işaret (.dogruSik[data-ct]) yoksa tara() bunu yeniden kurar.
+  function sade(k, s) {
+    var panel = k.querySelector('.panel'), geri = panel && panel.querySelector(':scope>.geri'); if (!panel) return;
+    stilKoy(); panel.classList.add('ctDersli');
+    if (!geri || !geri.textContent.trim() || geri.querySelector('[data-ct]')) return;
+    var sikM = function (x) { var m = String((s.siklar || {})[x] || '').replace(/\s+/g, ' ').trim(); return m.length > 90 ? m.slice(0, 88) + '…' : m; };
+    var sec = k.querySelector('.sik.yanlis'), h = sec ? sec.dataset.h : '';
+    var dogruMu = geri.classList.contains('ok'), sure = geri.querySelector('.sureCip');
+    geri.innerHTML = (dogruMu ? '✅ <b>Doğru.</b> ' : h ? '❌ <b>Yanlış.</b> ' : '🤷 <b>Bilmiyorum dedin.</b> ') + 'Doğru cevap <b class="dogruSik" data-ct="1">' + esc(s.dogru) + ') ' + esc(sikM(s.dogru)) + '</b>'
+      + (sure ? sure.outerHTML : '') + (h ? '<div class="secimNot">Senin seçimin: ' + esc(h) + ') ' + esc(sikM(h)) + '</div>' : '');
+  }
   function karta(k, s) {
     liste().then(function (L) {
       var ad = L && s && L[s.id]; if (!ad || !/^[\w.-]+$/.test(ad)) return;
+      sade(k, s);
       return dersHazirla(ad).then(function (p) {
         var panel = k.querySelector('.panel'); if (!panel || panel.querySelector('.ctCagri')) return;
         stilKoy();
@@ -719,7 +735,8 @@
   function soru(i) { try { return typeof SORULAR !== 'undefined' ? SORULAR[i] : null; } catch (e) { return null; } } // eslint-disable-line no-undef
   function tara() {
     document.querySelectorAll('.kart.cevaplandi').forEach(function (k) {
-      if (k.dataset.ctBakildi) return; k.dataset.ctBakildi = '1';
+      if (k.dataset.ctBakildi) { var pn = k.querySelector('.panel.ctDersli'), g = pn && pn.querySelector(':scope>.geri'); if (g && g.textContent.trim() && !g.querySelector('[data-ct]')) { var s0 = soru(+k.dataset.i); if (s0) sade(k, s0); } return; }
+      k.dataset.ctBakildi = '1';
       var s = soru(+k.dataset.i); if (s) karta(k, s);
     });
   }
