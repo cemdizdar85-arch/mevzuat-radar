@@ -716,7 +716,16 @@
 
   /* ---------------------------------------------------------------- dersin indirilmesi + panele düğme */
   var listeP = null;
-  function liste() { return listeP || (listeP = getJson(KOK + 'liste.json').catch(function () { return {}; })); }
+  // 11.12 (ses oturumu): liste.json bir kez inmezse sayfa boyunca {} saklanıyordu -> o ziyarette düğme hiç çıkmıyordu.
+  // Şimdi 1,5 sn sonra bir kez yeniden denenir; yine inmezse bu çağrı {} döner (düğme sessizce gizli) ama sonuç SAKLANMAZ:
+  // sonraki cevaplanan kart listeyi yeniden ister. Başarılı liste sayfa boyunca saklanır.
+  function liste() {
+    if (listeP) return listeP;
+    var p = getJson(KOK + 'liste.json').catch(function () {
+      return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return getJson(KOK + 'liste.json'); });
+    }).catch(function () { if (listeP === p) listeP = null; return {}; });
+    return (listeP = p);
+  }
   function dersHazirla(ad) {
     if (api.dersler[ad]) return api.dersler[ad];
     return api.dersler[ad] = getJson(KOK + ad + '.json').then(function (ders) {
@@ -729,7 +738,7 @@
         var sn = 0; gerek.forEach(function (b) { sn += hizalamaKur(hiz[b]).son; });
         return { ders: ders, hiz: hiz, sn: sn };
       });
-    });
+    }).catch(function (e) { delete api.dersler[ad]; throw e; });   // inmeyen ders saklanmaz, sonraki kartta yeniden denenir
   }
   // Ders listesindeki sorunun eski açıklaması kusurlu olabilir: panel yalnız hüküm + doğru şık (+ seçtiğin şık) gösterir.
   // Sayfa kartı sıfırlayıp yeniden cevaplatırsa .geri yeniden yazılır; işaret (.dogruSik[data-ct]) yoksa tara() bunu yeniden kurar.
