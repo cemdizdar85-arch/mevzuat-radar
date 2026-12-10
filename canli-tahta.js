@@ -290,7 +290,7 @@
       if (tur === 'halka' || tur === 'x' || tur === 'ustunu_ciz' || tur === 'vurgu') {
         var h = hedefBul(c.hedef);
         if (!h) { api.eksik.push(kim + ' hedef yok: ' + c.hedef); return; }
-        var o = olay(null, c.bolum, t + (tur === 'ustunu_ciz' ? 0.35 : 0), tur === 'vurgu' ? 0.7 : 0.6, 'isaret', { isaret: tur, hedef: h });
+        var o = olay(null, c.bolum, t + (tur === 'ustunu_ciz' ? 0.35 : 0), tur === 'vurgu' ? 0.7 : 0.6, 'isaret', { isaret: tur, hedef: h, dogruAcik: c.dogru });
         if (tur === 'ustunu_ciz') o.salla = { b: c.bolum, lt: t };
         sahne.isaretler.push(o); return;
       }
@@ -517,7 +517,7 @@
           + ' L ' + (L + r) + ' ' + (A + 1) + ' Q ' + L + ' ' + A + ', ' + L + ' ' + (A - r) + ' L ' + (L - 1) + ' ' + (U + r) + ' Q ' + L + ' ' + U + ', ' + (L + r) + ' ' + U + ' L ' + (L + r + 22) + ' ' + (U + 2);
       } else
       d = 'M ' + (cx + rx) + ' ' + cy + ' C ' + (cx + rx) + ' ' + (cy - ry * 1.1) + ', ' + (cx - rx * 1.05) + ' ' + (cy - ry * 1.05) + ', ' + (cx - rx) + ' ' + cy + ' C ' + (cx - rx) + ' ' + (cy + ry * 1.1) + ', ' + (cx + rx * 1.1) + ' ' + (cy + ry) + ', ' + (cx + rx * 0.95) + ' ' + (cy - ry * 0.3);
-      renk = 'var(--ct-turuncu)'; gen = 3.5;
+      renk = o.dogru ? 'var(--yesil)' : 'var(--ct-turuncu)'; gen = 3.5;
     } else if (o.isaret === 'x') {
       d = 'M ' + (g.x - 4) + ' ' + (g.y - 2) + ' L ' + (g.x + g.w + 4) + ' ' + (g.y + g.h + 2) + ' M ' + (g.x - 4) + ' ' + (g.y + g.h + 2) + ' L ' + (g.x + g.w + 4) + ' ' + (g.y - 2); gen = 5;
     } else if (o.isaret === 'ustunu_ciz') {
@@ -554,13 +554,29 @@
   }
 
   /* ---------------------------------------------------------------- oynatıcı */
-  function oynaticiAc(ad, ders, hiz, konu, kapaninca) {
+  /* 11.12 (SGS göz B, ses oturumu): resmî cevabı gösteren halka tuzak turuncusuyla AYNI renkteydi; öğrenci doğru cevabı tuzak
+     sanabilirdi (Cem: cevap şıkkına "tuzak" denmez). Halka doğru şıkkı gösteriyorsa YEŞİL çizilir; tuzak, vurgu ve öteki halkalar
+     turuncu kalır. Ders c.dogru:true/false ile açıkça söyleyebilir; yoksa hedef yazı doğru şıkla karşılaştırılır: şıktaki bütün
+     sayılar hedefte geçmeli, sayısı olmayan şıkta 4+ harfli sözcüklerin en az yarısı (ilk 4 harfiyle) hedefte bulunmalı. */
+  function dogruSikMi(metin, s) {
+    if (!s || !s.siklar || !s.dogru) return false;
+    var norm = function (x) { return String(x || '').toLocaleLowerCase('tr').replace(/\u20ba|tl\b/g, ' '); };
+    var sik = norm(s.siklar[s.dogru]), hed = norm(metin);
+    var say = function (x) { return x.match(/\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g) || []; };
+    var hs = say(hed), ss = say(sik);
+    var kok = function (x) { return (x.match(/[a-zçğıöşü]{4,}/g) || []).map(function (w) { return w.slice(0, 4); }); };
+    var hk = kok(hed), sk = kok(sik), tut = sk.filter(function (w) { return hk.indexOf(w) >= 0; }).length;
+    if (ss.length) return ss.every(function (n) { return hs.indexOf(n) >= 0; }) && (!sk.length || tut === sk.length);
+    return sk.length > 0 && tut * 2 >= sk.length;
+  }
+  function oynaticiAc(ad, ders, hiz, konu, kapaninca, soruN) {
     stilKoy();
     var H = {}, BOL = BOLUMLER.filter(function (b) { return hiz[b]; });
     BOL.forEach(function (b) { H[b] = hizalamaKur(hiz[b]); });
     ders.__ad = ad; api.eksik = [];
     var yap = kur(ders, H), S = yap.sahneler.filter(function (s, i) { return i === 0 || s.olaylar.length; });
     S.forEach(function (s, i) { s.no = i + 1; });
+    S.forEach(function (sh) { sh.isaretler.forEach(function (o) { if (o.isaret === 'halka') o.dogru = o.dogruAcik != null ? !!o.dogruAcik : dogruSikMi(o.hedef.textContent, soruN); }); });
     var DUR = {}, OFS = {}; BOL.forEach(function (b) { DUR[b] = H[b].son + 0.15; });
     function ofsHesapla() { var o = 0; BOL.forEach(function (b) { OFS[b] = o; o += DUR[b]; }); return o; }
     var TOPLAM = ofsHesapla();
@@ -739,7 +755,7 @@
         var yer = panel.querySelector(':scope>.geri') || panel.querySelector(':scope>.tutamac');   // panel flex + order: aynı order ile hemen arkasına
         if (yer) { panel.insertBefore(cg, yer.nextSibling); cg.style.order = getComputedStyle(yer).order; } else panel.insertBefore(cg, panel.firstChild);
         cg.querySelector('.ctAc').addEventListener('click', function () {
-          try { oynaticiAc(ad, p.ders, p.hiz, s.konu, function () { cg.remove(); }); }
+          try { oynaticiAc(ad, p.ders, p.hiz, s.konu, function () { cg.remove(); }, s); }
           catch (e) { if (window.console) console.warn('canlı tahta açılamadı', e); cg.remove(); }
         });
       });
@@ -758,6 +774,6 @@
     new MutationObserver(function () { tara(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
     tara();
   }
-  api.ac = function (i) { var s = soru(i); var k = document.querySelector('.kart[data-i="' + i + '"]'); return liste().then(function (L) { var ad = L[s && s.id]; if (!ad) throw new Error('listede yok'); return dersHazirla(ad).then(function (p) { return oynaticiAc(ad, p.ders, p.hiz, s.konu, null); }); }); };
+  api.ac = function (i) { var s = soru(i); var k = document.querySelector('.kart[data-i="' + i + '"]'); return liste().then(function (L) { var ad = L[s && s.id]; if (!ad) throw new Error('listede yok'); return dersHazirla(ad).then(function (p) { return oynaticiAc(ad, p.ders, p.hiz, s.konu, null, s); }); }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();
