@@ -502,7 +502,20 @@
   function isaretCiz(s, o) {
     var ns = 'http://www.w3.org/2000/svg', g = goreli(o.hedef, s.e), d = '', renk = 'var(--kirmizi)', gen = 4, opak = 1;
     if (o.isaret === 'halka') {
-      var cx = g.x + g.w / 2, cy = g.y + g.h / 2, rx = g.w / 2 + 12, ry = g.h / 2 + 9;
+      // yazıysa halka satır kutusunun değil yazının çevresine (tam genişlik kutu soldaki rakamı kesiyordu); tahtadan taşmaz
+      if (!(o.hedef.classList && o.hedef.classList.contains('ctR'))) {
+        var ks = satirKutulari(o.hedef, s.e), x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        ks.forEach(function (q) { x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x + q.w); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y + q.h); });
+        if (ks.length) g = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+      }
+      var W = s.e.clientWidth || 9999, cx = g.x + g.w / 2, cy = g.y + g.h / 2, rx = Math.min(g.w / 2 + 12, cx - 4, W - 4 - cx), ry = g.h / 2 + 9;
+      if (g.w > W * 0.55) {
+        // geniş hedef: elips köşede rakamı keser -> el çizimi yuvarlak köşeli kutu (tahtanın içinde kalır)
+        var satir = o.hedef.classList && o.hedef.classList.contains('ctR'), px = satir ? 3 : 8, py = satir ? 0 : 6;   // tablo satırı: komşu satıra değmesin
+        var L = Math.max(3, g.x - px), R = Math.min(W - 3, g.x + g.w + px), U = g.y - py, A = g.y + g.h + py, r = Math.min(12, (A - U) / 2);
+        d = 'M ' + (L + r + 6) + ' ' + (U - 1) + ' L ' + (R - r) + ' ' + U + ' Q ' + R + ' ' + U + ', ' + R + ' ' + (U + r) + ' L ' + (R + 1) + ' ' + (A - r) + ' Q ' + R + ' ' + A + ', ' + (R - r) + ' ' + A
+          + ' L ' + (L + r) + ' ' + (A + 1) + ' Q ' + L + ' ' + A + ', ' + L + ' ' + (A - r) + ' L ' + (L - 1) + ' ' + (U + r) + ' Q ' + L + ' ' + U + ', ' + (L + r) + ' ' + U + ' L ' + (L + r + 22) + ' ' + (U + 2);
+      } else
       d = 'M ' + (cx + rx) + ' ' + cy + ' C ' + (cx + rx) + ' ' + (cy - ry * 1.1) + ', ' + (cx - rx * 1.05) + ' ' + (cy - ry * 1.05) + ', ' + (cx - rx) + ' ' + cy + ' C ' + (cx - rx) + ' ' + (cy + ry * 1.1) + ', ' + (cx + rx * 1.1) + ' ' + (cy + ry) + ', ' + (cx + rx * 0.95) + ' ' + (cy - ry * 0.3);
       renk = 'var(--ct-turuncu)'; gen = 3.5;
     } else if (o.isaret === 'x') {
