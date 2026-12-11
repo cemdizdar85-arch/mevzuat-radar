@@ -1020,7 +1020,7 @@ function gcOlay(yol,baslik){ try{ const gc=window.goatcounter; if(gc&&typeof gc.
   if(t==='dark') d.setAttribute('data-theme','dark'); else d.removeAttribute('data-theme');   /* 04.10 Cem (V2 madde 21): varsayılan AÇIK, site ile aynı (tema-bas.js); 24.09 'koyu' kararının yerine */
   if(VITRIN) d.setAttribute('data-vitrin','1');
   if(/\/vitrin\/ornek-/.test(location.pathname)){ d.setAttribute('data-ornek','1');   /* 26.11: 5 örnek soru sayfası (masaüstü tek sütun) */
-    const ct=document.createElement('script'); ct.src='../../canli-tahta.js?v=7'; ct.defer=true; document.head.appendChild(ct); }   /* 10.12 Cem: canlı tahta (sesli ders + sesle çizilen tahta) YALNIZ 5 örnek soru sayfasında; dersi olmayan soruda eski çözüm */
+    const ct=document.createElement('script'); ct.src='../../canli-tahta.js?v=8'; ct.defer=true; document.head.appendChild(ct); }   /* 10.12 Cem: canlı tahta (sesli ders + sesle çizilen tahta) YALNIZ 5 örnek soru sayfasında; dersi olmayan soruda eski çözüm */
   if(TEK) d.setAttribute('data-tek','1');
   { let g=null; try{ g=localStorage.getItem('kc_gorunum'); }catch(e){} if(g!=='ayrintili') d.setAttribute('data-sade','1'); }   /* 27.10 SADE KİP varsayılan (CSS notu) */
   document.addEventListener('DOMContentLoaded',()=>{ const b=document.getElementById('temaB'); if(!b) return;

@@ -4,8 +4,487 @@
  "kart": "fm-gelecek-donem-tahakkuk-kart.md",
  "ad": "Peşin kira ve dönem kârı (soru dersi)",
  "oku": "Bu soruda iki ayrı hata var; yalnız bir tarafa bakarsan şıklardan biri seni hazır bekliyor. Sence hangisi? İşletme bir depo kirasını peşin ödemiş, bir başka kirayı peşin almış; ikisini de tamamen bu yıla yazmış. Soru: iki bin yirmi altı kârı bu yüzden kaç lira yüksek ya da düşük görünüyor?",
- "coz": "Önce kavramı oturtalım. Bir yıllık kirayı peşin veren bir dükkân sahibi düşün: parasının karşılığını aylar boyunca kullanacaktır. Şimdi kirayı peşin alan bir ev sahibi düşün: parayı almıştır ama evi kullandırma borcu sürmektedir. Muhasebede dönem, muhasebe yılıdır; dönem sonu, bilanço günüdür. Gelecek dönemlere ait olarak önceden ödenen giderler de, gelecek dönemlere ait olarak önceden tahsil edilen hasılat da kayıt ve tespit edilir, bilançoda ayrıca gösterilir. Peşin ödenen giderin gelecek döneme ait kısmı gider değildir; peşin tahsil edilen gelirin gelecek döneme ait kısmı da henüz gelir değildir.\n\nÖnce kural. Gelir ve gider, ödeme ya da tahsil gününe göre değil, ait olduğu döneme göre yazılır. Peşin ödenen giderin gelecek döneme ait kısmı Gelecek Aylara Ait Giderler'de, gelecek yıllara ait kısmı Gelecek Yıllara Ait Giderler'de bekler. Peşin tahsil edilen gelirin gelecek döneme ait kısmı Gelecek Aylara Ait Gelirler'de bekler.\n\nÖnce gider. Yüz seksen bin lira, on sekiz aylık kira. Soru ayrı bir başlangıç günü vermediği için kira, ödendiği ay başlar: eylülde. Yüz seksen bini on sekize böl... aylık on bin. Eylül, ekim, kasım, aralık... dört ay. Dört çarpı on bin... kırk bin. Bu yılın gerçek gideri kırk bin; oysa yazılan yüz seksen bin. Yüz seksen bin eksi kırk bin... yüz kırk bin fazla gider. Fazla gider kârı düşürür.\n\nDurdur, gelir tarafını sen hesapla... Altmış bin lira, altı aylık kira; bu kira, kiraya verildiği bir kasımda başlar. Altmış bini altıya böl... aylık on bin. Kasım ve aralık... iki ay. İki çarpı on bin... yirmi bin. Yazılan altmış bin. Altmış bin eksi yirmi bin... kırk bin fazla gelir. Fazla gelir kârı yükseltir.\n\nŞimdi net etki. Yüz kırk bin düşüren, kırk bin yükselten var. Yüz kırk bin eksi kırk bin... yüz bin. Düşüren taraf büyük; kâr yüz bin lira düşük gösterilmiş. Doğru şık E.\n\nDönem sonu düzeltmesi de bunu gösterir. Dönem sonunda ölçü bilanço günüdür: bilanço gününden sonraki on iki ay Gelecek Aylara Ait Giderler'e, ötesi Gelecek Yıllara Ait Giderler'e gider. Fazla giderin ilk parçası iki bin yirmi yedinin on iki ayı. On iki çarpı on bin... yüz yirmi bin; bu Gelecek Aylara Ait Giderler'e. On sekiz aydan bu yılın dört ayını ve iki bin yirmi yedinin on iki ayını çıkar... iki ay kalır, iki bin yirmi sekizin ocak ve şubatı. İki çarpı on bin... yirmi bin; bu Gelecek Yıllara Ait Giderler'e. Kayıt: Gelecek Aylara Ait Giderler borç yüz yirmi bin, Gelecek Yıllara Ait Giderler borç yirmi bin, Genel Yönetim Giderleri alacak yüz kırk bin. Gelir tarafında altı aydan bu yılın iki ayı çıkınca dört ay kalır, iki bin yirmi yedinin ocaktan nisana kadarı. Bu dört ayın kırk bini bilanço gününden sonraki on iki ayın içinde; bu yüzden tamamı Gelecek Aylara Ait Gelirler'e. Kayıt: gelir hesabı borç kırk bin, Gelecek Aylara Ait Gelirler alacak kırk bin.\n\nÖbür şıklar nereden geliyor? Yalnız gider tarafına bakarsan yüz kırk bin düşük; bu D şıkkı. Yalnız gelir tarafına bakarsan kırk bin yüksek; bu A şıkkı. Tutarı doğru bulup yönü ters yazarsan yüz bin yüksek; bu C şıkkı. Gelir tarafını atlayıp yönü de ters çevirirsen yüz kırk bin yüksek; bu B şıkkı.\n\nİki bin yirmi beşin ikinci sınavında, dönem sonu dördüncü maddede de iki kalem vardı: gidere yazılmış kira ile önceki dönemden aktifte gelen sigorta; iki kayıt ters yöndeydi.",
+ "coz": "Önce kavramı oturtalım. Bir yıllık kirayı peşin veren bir dükkân sahibi düşün: parasının karşılığını aylar boyunca kullanacaktır. Şimdi kirayı peşin alan bir ev sahibi düşün: parayı almıştır ama evi kullandırma borcu sürmektedir. Muhasebede dönem, muhasebe yılıdır; dönem sonu, bilanço günüdür.\n\nBunu rakamla çizelim, önce gider tarafı. 1 Aralık'ta on iki aylık bin iki yüz lira sigorta peşin ödendi. Bin iki yüzü on ikiye böl... aylık yüz. Şimdi zaman şeridine bak. Ödeme günü 1 Aralık. Dönem sonu bilanço günü. Ödeme gününden dönem sonuna yalnız aralık var: bir ay; bu ay bu yıla düşer. Dönem sonundan on iki ayın sonuna kalan süre gelecek yıla düşer. Kaç ay? On iki eksi bir... on bir ay. Şimdi tutarlar. Bir çarpı yüz... yüz; bu yılın gideri yüz. Bin iki yüz eksi yüz... bin yüz. Bu bin yüz, peşin ödenen giderin gelecek döneme ait kısmıdır; bu yılın gideri değildir. Bin iki yüzün tamamını gider demek yanlış olur.\n\nŞimdi gelir tarafı. 1 Temmuz'da bir işletme yirmi dört aylık yirmi dört bin lira kirayı peşin tahsil etti. Yirmi dört bini yirmi dörde böl... aylık bin. Zaman şeridine bak. Tahsil günü 1 Temmuz. Dönem sonu yine bilanço günü. Tahsil gününden dönem sonuna temmuzdan aralığa altı ay var; bu altı ay bu yıla düşer. Dönem sonundan yirmi dört ayın sonuna kalan süre gelecek dönemlere düşer. Kaç ay? Temmuzda kirayı tahsil eden bu işletmenin yirmi dört ayından altısı bu yıla düştü: yirmi dört eksi altı... on sekiz ay. Şimdi tutarlar. Altı çarpı bin... altı bin; bu yılın geliri altı bin. Yirmi dört bin eksi altı bin... on sekiz bin. Bu on sekiz bin, peşin tahsil edilen gelirin gelecek döneme ait kısmıdır; henüz gelir değildir. Bilanço gününden sonraki on iki ay: on iki çarpı bin... on iki bin; bu Gelecek Aylara Ait Gelirler'de bekler. On sekiz bin eksi on iki bin... altı bin; bu Gelecek Yıllara Ait Gelirler'de bekler. Gelecek Yıllara Ait Gelirler, peşin tahsil olunan gelirin bir yıldan uzun süreye ait kısmının izlendiği hesaptır.\n\nKısaca tanım. Gelecek dönemlere ait olarak önceden ödenen giderler de, gelecek dönemlere ait olarak önceden tahsil edilen hasılat da kayıt ve tespit edilir, bilançoda ayrıca gösterilir. Peşin ödenen giderin gelecek döneme ait kısmı gider değildir; peşin tahsil edilen gelirin gelecek döneme ait kısmı da henüz gelir değildir. Şimdi soruya dönelim.\n\nÖnce kural. Gelir ve gider, ödeme ya da tahsil gününe göre değil, ait olduğu döneme göre yazılır. Peşin ödenen giderin gelecek döneme ait kısmı Gelecek Aylara Ait Giderler'de, gelecek yıllara ait kısmı Gelecek Yıllara Ait Giderler'de bekler. Peşin tahsil edilen gelirin gelecek döneme ait kısmı Gelecek Aylara Ait Gelirler'de bekler.\n\nÖnce gider. Yüz seksen bin lira, on sekiz aylık kira. Soru ayrı bir başlangıç günü vermediği için kira, ödendiği ay başlar: eylülde. Yüz seksen bini on sekize böl... aylık on bin. Eylül, ekim, kasım, aralık... dört ay. Dört çarpı on bin... kırk bin. Bu yılın gerçek gideri kırk bin; oysa yazılan yüz seksen bin. Yüz seksen bin eksi kırk bin... yüz kırk bin fazla gider. Fazla gider kârı düşürür.\n\nDurdur, gelir tarafını sen hesapla... Altmış bin lira, altı aylık kira; bu kira, kiraya verildiği bir kasımda başlar. Altmış bini altıya böl... aylık on bin. Kasım ve aralık... iki ay. İki çarpı on bin... yirmi bin. Yazılan altmış bin. Altmış bin eksi yirmi bin... kırk bin fazla gelir. Fazla gelir kârı yükseltir.\n\nŞimdi net etki. Yüz kırk bin düşüren, kırk bin yükselten var. Yüz kırk bin eksi kırk bin... yüz bin. Düşüren taraf büyük; kâr yüz bin lira düşük gösterilmiş. Doğru şık E. Baştaki soruya dönelim: yalnız gider tarafına bakan, yüz kırk bin düşük sonucuna varır; tuzak oydu.\n\nDönem sonu düzeltmesi de bunu gösterir. Dönem sonunda ölçü bilanço günüdür: bilanço gününden sonraki on iki ay Gelecek Aylara Ait Giderler'e, ötesi Gelecek Yıllara Ait Giderler'e gider. Fazla giderin ilk parçası iki bin yirmi yedinin on iki ayı. On iki çarpı on bin... yüz yirmi bin; bu Gelecek Aylara Ait Giderler'e. On sekiz aydan bu yılın dört ayını ve iki bin yirmi yedinin on iki ayını çıkar... iki ay kalır, iki bin yirmi sekizin ocak ve şubatı. İki çarpı on bin... yirmi bin; bu Gelecek Yıllara Ait Giderler'e. Kayıt: Gelecek Aylara Ait Giderler borç yüz yirmi bin, Gelecek Yıllara Ait Giderler borç yirmi bin, Genel Yönetim Giderleri alacak yüz kırk bin. Gelir tarafında altı aydan bu yılın iki ayı çıkınca dört ay kalır, iki bin yirmi yedinin ocaktan nisana kadarı. Bu dört ayın kırk bini bilanço gününden sonraki on iki ayın içinde; bu yüzden tamamı Gelecek Aylara Ait Gelirler'e. Kayıt: gelir hesabı borç kırk bin, Gelecek Aylara Ait Gelirler alacak kırk bin.\n\nİki bin yirmi beşin ikinci sınavında, dönem sonu dördüncü maddede de iki kalem vardı: gidere yazılmış kira ile önceki dönemden aktifte gelen sigorta; iki kayıt ters yöndeydi.",
  "kapx": "Toparlayalım. Bu yıla düşmeyen kısım fazla gider ya da fazla gelirdir. Fazla gider kârı düşürür, fazla gelir yükseltir; net etki büyük olanın yönündedir. Şimdi sıra sende: bu konudan bir soru çöz.",
+ "yanlis": {
+  "A": {
+   "ses": "Sen A şıkkını seçtin: kırk bin lira yüksek. Muhtemelen şöyle düşündün: Altmış bini altıya böldün... aylık on bin. Kasımdan aralığa: iki ay. İki çarpı on bin... yirmi bin. Altmış bin eksi yirmi bin... kırk bin fazla gelir. Fazla gelir kârı yükseltir; kırk bin yüksek dedin. Hata şurada: gider tarafını hiç hesaplamadın. İşletme yüz seksen bin lirayı da peşin ödeyip tamamını gidere yazmıştı; gider de ait olduğu döneme göre yazılır. Doğrusu böyle: yüz seksen bini on sekize böl... aylık on bin. Eylül, ekim, kasım, aralık... dört ay. Dört çarpı on bin... kırk bin. Yüz seksen bin eksi kırk bin... yüz kırk bin fazla gider; fazla gider kârı düşürür. Yüz kırk bin eksi kırk bin... yüz bin. Düşüren taraf büyük; kâr yüz bin lira düşük. Doğru şık E. Unutma: bir soruda hem peşin ödeme hem peşin tahsilat varsa ikisini de ait olduğu döneme göre düzelt, sonra netleştir.",
+   "cizim": [
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen A şıkkını seçtin",
+     "tur": "temizle",
+     "sahne": "A şıkkı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen A şıkkını seçtin",
+     "tur": "baslik",
+     "metin": "Seçtiğin: A) 40.000 ₺ yüksek"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Altmış bini altıya böldün",
+     "tur": "yaz",
+     "metin": "60.000 / 6 = 10.000 (aylık)"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Kasımdan aralığa: iki ay",
+     "tur": "yaz",
+     "metin": "kasım–aralık: 2 ay"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "İki çarpı on bin",
+     "tur": "yaz",
+     "metin": "2 × 10.000 = 20.000"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Altmış bin eksi yirmi bin",
+     "tur": "yaz",
+     "metin": "60.000 − 20.000 = 40.000 fazla gelir"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "kırk bin yüksek dedin",
+     "tur": "yaz",
+     "metin": "yalnız gelir → 40.000 yüksek"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Hata şurada",
+     "tur": "x",
+     "hedef": "yalnız gelir → 40.000 yüksek"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "gider tarafını hiç hesaplamadın",
+     "tur": "yaz",
+     "metin": "hata: gider tarafı (180.000, tamamı gider yazıldı) atlandı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "gider tarafını hiç hesaplamadın",
+     "tur": "vurgu",
+     "hedef": "hata: gider tarafı (180.000, tamamı gider yazıldı) atlandı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "gider de ait olduğu döneme göre yazılır",
+     "tur": "yaz",
+     "metin": "gelir de gider de ait olduğu döneme göre yazılır",
+     "kural": true
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "yüz seksen bini on sekize böl",
+     "tur": "yaz",
+     "metin": "180.000 / 18 = 10.000 (aylık)"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Eylül, ekim, kasım, aralık",
+     "tur": "yaz",
+     "metin": "eylül · ekim · kasım · aralık = 4 ay"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Dört çarpı on bin",
+     "tur": "yaz",
+     "metin": "4 × 10.000 = 40.000 (bu yılın gideri)"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Yüz seksen bin eksi kırk bin",
+     "tur": "yaz",
+     "metin": "180.000 − 40.000 = 140.000 fazla gider → kâr düşer"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Yüz kırk bin eksi kırk bin",
+     "tur": "yaz",
+     "metin": "140.000 − 40.000 = 100.000"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "kâr yüz bin lira düşük",
+     "tur": "yaz",
+     "metin": "kâr 100.000 ₺ düşük gösterilmiş → E"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Doğru şık E",
+     "tur": "halka",
+     "hedef": "kâr 100.000 ₺ düşük gösterilmiş → E",
+     "dogru": true
+    }
+   ]
+  },
+  "B": {
+   "ses": "Sen B şıkkını seçtin: yüz kırk bin lira yüksek. Muhtemelen şöyle düşündün: Yüz seksen bini on sekize böldün... aylık on bin. Eylülden aralığa: dört ay. Dört çarpı on bin... kırk bin. Yüz seksen bin eksi kırk bin... yüz kırk bin fazla gider. Gelir tarafına bakmadın ve kâr yüz kırk bin yüksek dedin. Hata şurada, iki yerde. Birincisi, yön ters: fazla gider kârı yükseltmez, düşürür. İkincisi, gelir tarafı atlandı: altmış bin lira da peşin tahsil edilip tamamı gelire yazılmıştı. Doğrusu böyle: yüz kırk bin fazla gider kârı düşürür. Gelir tarafında altmış bini altıya böl... aylık on bin. Kasım ve aralık... iki ay. İki çarpı on bin... yirmi bin. Altmış bin eksi yirmi bin... kırk bin fazla gelir; bu kârı yükseltir. Yüz kırk bin eksi kırk bin... yüz bin. Kâr yüz bin lira düşük. Doğru şık E. Unutma: önce iki tarafı da düzelt; fazla gider kârı düşürür, fazla gelir yükseltir.",
+   "cizim": [
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen B şıkkını seçtin",
+     "tur": "temizle",
+     "sahne": "B şıkkı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen B şıkkını seçtin",
+     "tur": "baslik",
+     "metin": "Seçtiğin: B) 140.000 ₺ yüksek"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Yüz seksen bini on sekize böldün",
+     "tur": "yaz",
+     "metin": "180.000 / 18 = 10.000 (aylık)"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Eylülden aralığa: dört ay",
+     "tur": "yaz",
+     "metin": "eylül–aralık: 4 ay"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Dört çarpı on bin",
+     "tur": "yaz",
+     "metin": "4 × 10.000 = 40.000"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Yüz seksen bin eksi kırk bin",
+     "tur": "yaz",
+     "metin": "180.000 − 40.000 = 140.000 fazla gider"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "kâr yüz kırk bin yüksek dedin",
+     "tur": "yaz",
+     "metin": "gelir atlandı · 140.000 yüksek"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Hata şurada, iki yerde",
+     "tur": "x",
+     "hedef": "gelir atlandı · 140.000 yüksek"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "yön ters",
+     "tur": "yaz",
+     "metin": "hata 1: yön ters (fazla gider kârı düşürür)"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "yön ters",
+     "tur": "vurgu",
+     "hedef": "hata 1: yön ters (fazla gider kârı düşürür)"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "gelir tarafı atlandı",
+     "tur": "yaz",
+     "metin": "hata 2: gelir tarafı (60.000, tamamı gelir yazıldı) atlandı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "gelir tarafı atlandı",
+     "tur": "vurgu",
+     "hedef": "hata 2: gelir tarafı (60.000, tamamı gelir yazıldı) atlandı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "yüz kırk bin fazla gider kârı düşürür",
+     "tur": "yaz",
+     "metin": "140.000 fazla gider → kâr düşer"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "altmış bini altıya böl",
+     "tur": "yaz",
+     "metin": "60.000 / 6 = 10.000 (aylık)"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Kasım ve aralık",
+     "tur": "yaz",
+     "metin": "kasım · aralık = 2 ay"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "İki çarpı on bin",
+     "tur": "yaz",
+     "metin": "2 × 10.000 = 20.000 (bu yılın geliri)"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Altmış bin eksi yirmi bin",
+     "tur": "yaz",
+     "metin": "60.000 − 20.000 = 40.000 fazla gelir → kâr yükselir"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Yüz kırk bin eksi kırk bin",
+     "tur": "yaz",
+     "metin": "140.000 − 40.000 = 100.000"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Kâr yüz bin lira düşük",
+     "tur": "yaz",
+     "metin": "kâr 100.000 ₺ düşük gösterilmiş → E"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Doğru şık E",
+     "tur": "halka",
+     "hedef": "kâr 100.000 ₺ düşük gösterilmiş → E",
+     "dogru": true
+    }
+   ]
+  },
+  "C": {
+   "ses": "Sen C şıkkını seçtin: yüz bin lira yüksek. Muhtemelen şöyle düşündün: Gider tarafında yüz seksen bini on sekize böldün... aylık on bin. Eylülden aralığa: dört ay. Dört çarpı on bin... kırk bin. Yüz seksen bin eksi kırk bin... yüz kırk bin fazla gider. Gelir tarafında altmış bini altıya böldün... aylık on bin. Kasımdan aralığa: iki ay. İki çarpı on bin... yirmi bin. Altmış bin eksi yirmi bin... kırk bin fazla gelir. Yüz kırk bin eksi kırk bin... yüz bin; buraya kadar doğru. Sonra sonucu yüksek diye yazdın. Hata şurada: yön. Gider arttıkça dönem kârı azalır. Fazla yazılan gider kârı düşürür, fazla yazılan gelir kârı yükseltir. Doğrusu böyle: düşüren yüz kırk bin, yükselten kırk bin. Düşüren taraf büyük; kâr yüz bin lira düşük. Doğru şık E. Unutma: tutarı bulunca sor: büyük olan fazla gider mi, fazla gelir mi? Yön ondan gelir.",
+   "cizim": [
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen C şıkkını seçtin",
+     "tur": "temizle",
+     "sahne": "C şıkkı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen C şıkkını seçtin",
+     "tur": "baslik",
+     "metin": "Seçtiğin: C) 100.000 ₺ yüksek"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "yüz seksen bini on sekize böldün",
+     "tur": "yaz",
+     "metin": "180.000 / 18 = 10.000 (aylık)"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Eylülden aralığa: dört ay",
+     "tur": "yaz",
+     "metin": "eylül–aralık: 4 ay"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Dört çarpı on bin",
+     "tur": "yaz",
+     "metin": "4 × 10.000 = 40.000"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Yüz seksen bin eksi kırk bin",
+     "tur": "yaz",
+     "metin": "180.000 − 40.000 = 140.000 fazla gider"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "altmış bini altıya böldün",
+     "tur": "yaz",
+     "metin": "60.000 / 6 = 10.000 (aylık)"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Kasımdan aralığa: iki ay",
+     "tur": "yaz",
+     "metin": "kasım–aralık: 2 ay"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "İki çarpı on bin",
+     "tur": "yaz",
+     "metin": "2 × 10.000 = 20.000"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Altmış bin eksi yirmi bin",
+     "tur": "yaz",
+     "metin": "60.000 − 20.000 = 40.000 fazla gelir"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Yüz kırk bin eksi kırk bin",
+     "tur": "yaz",
+     "metin": "140.000 − 40.000 = 100.000 ✓"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "sonucu yüksek diye yazdın",
+     "tur": "yaz",
+     "metin": "100.000 yüksek"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Hata şurada: yön",
+     "tur": "x",
+     "hedef": "100.000 yüksek"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Hata şurada: yön",
+     "tur": "yaz",
+     "metin": "hata: yön ters"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Hata şurada: yön",
+     "tur": "vurgu",
+     "hedef": "hata: yön ters"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Fazla yazılan gider kârı düşürür",
+     "tur": "yaz",
+     "metin": "gider arttıkça dönem kârı azalır · fazla gider → kâr düşer · fazla gelir → kâr yükselir",
+     "kural": true
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "düşüren yüz kırk bin",
+     "tur": "yaz",
+     "metin": "düşüren: 140.000 · yükselten: 40.000 → düşüren büyük"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "kâr yüz bin lira düşük",
+     "tur": "yaz",
+     "metin": "kâr 100.000 ₺ düşük gösterilmiş → E"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Doğru şık E",
+     "tur": "halka",
+     "hedef": "kâr 100.000 ₺ düşük gösterilmiş → E",
+     "dogru": true
+    }
+   ]
+  },
+  "D": {
+   "ses": "Sen D şıkkını seçtin: yüz kırk bin lira düşük. Muhtemelen şöyle düşündün: Yüz seksen bini on sekize böldün... aylık on bin. Eylülden aralığa: dört ay. Dört çarpı on bin... kırk bin. Yüz seksen bin eksi kırk bin... yüz kırk bin fazla gider. Fazla gider kârı düşürür; yüz kırk bin düşük dedin ve orada durdun. Hata şurada: gelir tarafını hiç hesaplamadın. İşletme altmış bin lirayı da peşin tahsil edip tamamını gelire yazmıştı; gelir de ait olduğu döneme göre yazılır. Doğrusu böyle: altmış bini altıya böl... aylık on bin. Kasım ve aralık... iki ay. İki çarpı on bin... yirmi bin. Altmış bin eksi yirmi bin... kırk bin fazla gelir; fazla gelir kârı yükseltir. Yüz kırk bin eksi kırk bin... yüz bin. Düşüren taraf büyük; kâr yüz bin lira düşük. Doğru şık E. Unutma: bir soruda hem peşin ödeme hem peşin tahsilat varsa ikisini de ait olduğu döneme göre düzelt, sonra netleştir.",
+   "cizim": [
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen D şıkkını seçtin",
+     "tur": "temizle",
+     "sahne": "D şıkkı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen D şıkkını seçtin",
+     "tur": "baslik",
+     "metin": "Seçtiğin: D) 140.000 ₺ düşük"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Yüz seksen bini on sekize böldün",
+     "tur": "yaz",
+     "metin": "180.000 / 18 = 10.000 (aylık)"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Eylülden aralığa: dört ay",
+     "tur": "yaz",
+     "metin": "eylül–aralık: 4 ay"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Dört çarpı on bin",
+     "tur": "yaz",
+     "metin": "4 × 10.000 = 40.000"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Yüz seksen bin eksi kırk bin",
+     "tur": "yaz",
+     "metin": "180.000 − 40.000 = 140.000 fazla gider"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "yüz kırk bin düşük dedin",
+     "tur": "yaz",
+     "metin": "yalnız gider → 140.000 düşük"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Hata şurada",
+     "tur": "x",
+     "hedef": "yalnız gider → 140.000 düşük"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "gelir tarafını hiç hesaplamadın",
+     "tur": "yaz",
+     "metin": "hata: gelir tarafı (60.000, tamamı gelir yazıldı) atlandı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "gelir tarafını hiç hesaplamadın",
+     "tur": "vurgu",
+     "hedef": "hata: gelir tarafı (60.000, tamamı gelir yazıldı) atlandı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "gelir de ait olduğu döneme göre yazılır",
+     "tur": "yaz",
+     "metin": "gelir de gider de ait olduğu döneme göre yazılır",
+     "kural": true
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "altmış bini altıya böl",
+     "tur": "yaz",
+     "metin": "60.000 / 6 = 10.000 (aylık)"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Kasım ve aralık",
+     "tur": "yaz",
+     "metin": "kasım · aralık = 2 ay"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "İki çarpı on bin",
+     "tur": "yaz",
+     "metin": "2 × 10.000 = 20.000 (bu yılın geliri)"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Altmış bin eksi yirmi bin",
+     "tur": "yaz",
+     "metin": "60.000 − 20.000 = 40.000 fazla gelir → kâr yükselir"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Yüz kırk bin eksi kırk bin",
+     "tur": "yaz",
+     "metin": "140.000 − 40.000 = 100.000"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "kâr yüz bin lira düşük",
+     "tur": "yaz",
+     "metin": "kâr 100.000 ₺ düşük gösterilmiş → E"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Doğru şık E",
+     "tur": "halka",
+     "hedef": "kâr 100.000 ₺ düşük gösterilmiş → E",
+     "dogru": true
+    }
+   ]
+  }
+ },
  "cizim": [
   {
    "bolum": "oku",
@@ -130,6 +609,231 @@
    "tur": "yaz",
    "kural": true,
    "metin": "dönem = muhasebe yılı · dönem sonu = bilanço günü"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Bunu rakamla çizelim",
+   "tur": "temizle",
+   "sahne": "Örnek: gider tarafı"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Bunu rakamla çizelim",
+   "tur": "baslik",
+   "metin": "Örnek (gider tarafı): peşin ödenen sigorta"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "1 Aralık'ta on iki aylık bin iki yüz lira sigorta peşin ödendi",
+   "tur": "yaz",
+   "metin": "1 Aralık: 12 aylık sigorta · 1.200 peşin ödendi"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Bin iki yüzü on ikiye böl",
+   "tur": "yaz",
+   "metin": "1.200 / 12 = 100 (aylık)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Şimdi zaman şeridine bak",
+   "tur": "zaman_cizgisi",
+   "id": "z1",
+   "satirlar": [
+    {
+     "id": "z1-o1",
+     "ifade": "Ödeme günü 1 Aralık",
+     "tip": "olay",
+     "metin": "ödeme günü · 1.200 peşin",
+     "tarih": "1 Aralık"
+    },
+    {
+     "id": "z1-o2",
+     "ifade": "Dönem sonu bilanço günü",
+     "tip": "olay",
+     "metin": "dönem sonu = bilanço günü"
+    },
+    {
+     "id": "z1-s1",
+     "ifade": "yalnız aralık var: bir ay",
+     "tip": "sure",
+     "bas": "z1-o1",
+     "bit": "z1-o2",
+     "metin": "bu yıl: aralık = 1 ay"
+    },
+    {
+     "id": "z1-o3",
+     "ifade": "on iki ayın sonuna",
+     "tip": "olay",
+     "metin": "12 ayın sonu"
+    },
+    {
+     "id": "z1-s2",
+     "ifade": "kalan süre gelecek yıla düşer",
+     "tip": "sure",
+     "bas": "z1-o2",
+     "bit": "z1-o3",
+     "metin": "gelecek yıl"
+    }
+   ]
+  },
+  {
+   "bolum": "coz",
+   "ifade": "On iki eksi bir",
+   "tur": "yaz",
+   "metin": "12 − 1 = 11 ay (gelecek yıla)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Bir çarpı yüz",
+   "tur": "yaz",
+   "metin": "1 × 100 = 100 (bu yılın gideri)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Bin iki yüz eksi yüz",
+   "tur": "yaz",
+   "metin": "1.200 − 100 = 1.100 (gelecek döneme ait kısım)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "bu yılın gideri değildir",
+   "tur": "vurgu",
+   "metin": "1.100 → bu yılın gideri değil"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Bin iki yüzün tamamını gider demek yanlış olur",
+   "tur": "yaz",
+   "metin": "1.200 tamamı gider → yanlış"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Bin iki yüzün tamamını gider demek yanlış olur",
+   "tur": "ustunu_ciz",
+   "hedef": "1.200 tamamı gider → yanlış"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Şimdi gelir tarafı",
+   "tur": "temizle",
+   "sahne": "Örnek: gelir tarafı"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Şimdi gelir tarafı",
+   "tur": "baslik",
+   "metin": "Örnek (gelir tarafı): peşin tahsil edilen kira"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "1 Temmuz'da bir işletme yirmi dört aylık yirmi dört bin lira kirayı peşin tahsil etti",
+   "tur": "yaz",
+   "metin": "1 Temmuz: 24 aylık kira · 24.000 peşin tahsil edildi"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Yirmi dört bini yirmi dörde böl",
+   "tur": "yaz",
+   "metin": "24.000 / 24 = 1.000 (aylık)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Zaman şeridine bak",
+   "tur": "zaman_cizgisi",
+   "id": "z2",
+   "satirlar": [
+    {
+     "id": "z2-o1",
+     "ifade": "Tahsil günü 1 Temmuz",
+     "tip": "olay",
+     "metin": "tahsil günü · 24.000 peşin",
+     "tarih": "1 Temmuz"
+    },
+    {
+     "id": "z2-o2",
+     "ifade": "Dönem sonu yine bilanço günü",
+     "tip": "olay",
+     "metin": "dönem sonu = bilanço günü"
+    },
+    {
+     "id": "z2-s1",
+     "ifade": "temmuzdan aralığa altı ay var",
+     "tip": "sure",
+     "bas": "z2-o1",
+     "bit": "z2-o2",
+     "metin": "bu yıl: temmuz–aralık = 6 ay"
+    },
+    {
+     "id": "z2-o3",
+     "ifade": "yirmi dört ayın sonuna",
+     "tip": "olay",
+     "metin": "24 ayın sonu"
+    },
+    {
+     "id": "z2-s2",
+     "ifade": "kalan süre gelecek dönemlere düşer",
+     "tip": "sure",
+     "bas": "z2-o2",
+     "bit": "z2-o3",
+     "metin": "gelecek dönemler"
+    }
+   ]
+  },
+  {
+   "bolum": "coz",
+   "ifade": "yirmi dört eksi altı... on sekiz ay",
+   "tur": "yaz",
+   "metin": "24 − 6 = 18 ay (bu işletmenin gelecek dönemleri)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Altı çarpı bin",
+   "tur": "yaz",
+   "metin": "6 × 1.000 = 6.000 (bu yılın geliri)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Yirmi dört bin eksi altı bin",
+   "tur": "yaz",
+   "metin": "24.000 − 6.000 = 18.000 (gelecek döneme ait kısım)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "henüz gelir değildir",
+   "tur": "vurgu",
+   "metin": "18.000 → henüz gelir değil"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "on iki çarpı bin",
+   "tur": "yaz",
+   "metin": "12 × 1.000 = 12.000 → 380 Gelecek Aylara Ait Gelirler"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "On sekiz bin eksi on iki bin",
+   "tur": "yaz",
+   "metin": "18.000 − 12.000 = 6.000 → 480 Gelecek Yıllara Ait Gelirler"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Gelecek Yıllara Ait Gelirler, peşin tahsil olunan gelirin",
+   "tur": "yaz",
+   "kural": true,
+   "metin": "480 Gelecek Yıllara Ait Gelirler = peşin tahsil olunan gelirin bir yıldan uzun süreye ait kısmı"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Kısaca tanım",
+   "tur": "temizle",
+   "sahne": "Tanım"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Kısaca tanım",
+   "tur": "baslik",
+   "metin": "Tanım"
   },
   {
    "bolum": "coz",
@@ -331,6 +1035,12 @@
   },
   {
    "bolum": "coz",
+   "ifade": "Baştaki soruya dönelim",
+   "tur": "yaz",
+   "metin": "baştaki soru: yalnız gider tarafı → 140.000 düşük (tuzak)"
+  },
+  {
+   "bolum": "coz",
    "ifade": "Dönem sonu düzeltmesi de bunu gösterir",
    "tur": "temizle",
    "sahne": "Dönem sonu kaydı"
@@ -424,66 +1134,6 @@
      "tutar": 40000
     }
    ]
-  },
-  {
-   "bolum": "coz",
-   "ifade": "Öbür şıklar nereden geliyor",
-   "tur": "temizle",
-   "sahne": "Şıklar"
-  },
-  {
-   "bolum": "coz",
-   "ifade": "Öbür şıklar nereden geliyor",
-   "tur": "baslik",
-   "metin": "Şıklar nereden geliyor?"
-  },
-  {
-   "bolum": "coz",
-   "ifade": "Yalnız gider tarafına bakarsan",
-   "tur": "yaz",
-   "metin": "D) yalnız gider: 140.000 düşük"
-  },
-  {
-   "bolum": "coz",
-   "ifade": "bu D şıkkı",
-   "tur": "ustunu_ciz",
-   "hedef": "D) yalnız gider: 140.000 düşük"
-  },
-  {
-   "bolum": "coz",
-   "ifade": "Yalnız gelir tarafına bakarsan",
-   "tur": "yaz",
-   "metin": "A) yalnız gelir: 40.000 yüksek"
-  },
-  {
-   "bolum": "coz",
-   "ifade": "bu A şıkkı",
-   "tur": "ustunu_ciz",
-   "hedef": "A) yalnız gelir: 40.000 yüksek"
-  },
-  {
-   "bolum": "coz",
-   "ifade": "Tutarı doğru bulup yönü ters yazarsan",
-   "tur": "yaz",
-   "metin": "C) doğru tutar, ters yön: 100.000 yüksek"
-  },
-  {
-   "bolum": "coz",
-   "ifade": "bu C şıkkı",
-   "tur": "ustunu_ciz",
-   "hedef": "C) doğru tutar, ters yön: 100.000 yüksek"
-  },
-  {
-   "bolum": "coz",
-   "ifade": "Gelir tarafını atlayıp yönü de ters çevirirsen",
-   "tur": "yaz",
-   "metin": "B) gelir atlandı + ters yön: 140.000 yüksek"
-  },
-  {
-   "bolum": "coz",
-   "ifade": "bu B şıkkı",
-   "tur": "ustunu_ciz",
-   "hedef": "B) gelir atlandı + ters yön: 140.000 yüksek"
   },
   {
    "bolum": "coz",

@@ -570,9 +570,34 @@
     if (ss.length) return ss.every(function (n) { return hs.indexOf(n) >= 0; }) && (!sk.length || tut === sk.length);
     return sk.length > 0 && tut * 2 >= sk.length;
   }
-  function oynaticiAc(ad, ders, hiz, konu, kapaninca, soruN) {
+  /* 11.12 (Cem: "hangi şıkkı seçtiyse ve o yanlış ise tek onu ona ayrıntılı, sen böyle anlamışsın, böyle olacak diye anlatalım"):
+     ders.yanlis = { "<harf>": { ses, cizim } } doğru şık dışındaki her şık için. Öğrencinin seçtiği şık YANLIŞSA coz'dan sonra, kapx'ten
+     önce yalnız o harfin bölümü çalar (kendi sesi <ad>__yanlis-<harf>.mp3 + hizalaması, kendi sahnesi). Doğru cevapta, "Bilmiyorum"da
+     ve cevapsız açılışta hiç şık bölümü çalmaz. Bölümün sesi/hizalaması inmezse bölüm sessizce atlanır, ders yine oynar. */
+  function secilenYanlis(k, s) { var b = k && k.querySelector('.sik.yanlis'), h = b ? b.dataset.h : ''; return h && s && h !== s.dogru && /^[A-E]$/.test(h) ? h : ''; }
+  function yanlisHazirla(ad, ders, h) {
+    var y = h && ders && ders.yanlis && ders.yanlis[h];
+    if (!y || !Array.isArray(y.cizim) || !y.cizim.length) return Promise.resolve(null);
+    var b = 'yanlis-' + h;
+    return Promise.all([getJson(KOK + ad + '__' + b + '-hizalama.json'), var_mi(KOK + ad + '__' + b + '.mp3')])
+      .then(function (x) { hizalamaKur(x[0]); return { b: b, h: h, hiz: x[0], sn: hizalamaKur(x[0]).son }; })
+      .catch(function (e) { if (window.console) console.warn('canlı tahta: ' + b + ' bölümü inmedi, atlandı', e && e.message); return null; });
+  }
+  function yanlisEkle(ders, hiz, yan) {   // seçilen yanlış şık bölümünü coz ile kapx arasına koyar (ders ve hiz kopyalanır, asılları değişmez)
+    var sira = BOLUMLER.slice(); if (!yan) return { ders: ders, hiz: hiz, sira: sira };
+    sira.splice(sira.indexOf('kapx'), 0, yan.b);
+    var h2 = {}; Object.keys(hiz).forEach(function (k) { h2[k] = hiz[k]; }); h2[yan.b] = yan.hiz;
+    var ek = ders.yanlis[yan.h].cizim.map(function (c) { var o = {}; for (var k in c) o[k] = c[k]; o.bolum = yan.b; return o; });
+    if (ek[0].tur !== 'temizle') ek.unshift({ tur: 'temizle', bolum: yan.b, ifade: ek[0].ifade, sahne: 'Senin seçimin: ' + yan.h });
+    var cz = ders.cizim.slice(), i = -1; cz.forEach(function (c, j) { if (i < 0 && c.bolum === 'kapx') i = j; });
+    Array.prototype.splice.apply(cz, [i < 0 ? cz.length : i, 0].concat(ek));
+    var d2 = {}; for (var k2 in ders) d2[k2] = ders[k2]; d2.cizim = cz;
+    return { ders: d2, hiz: h2, sira: sira };
+  }
+  function oynaticiAc(ad, ders, hiz, konu, kapaninca, soruN, yan) {
     stilKoy();
-    var H = {}, BOL = BOLUMLER.filter(function (b) { return hiz[b]; });
+    var ek = yanlisEkle(ders, hiz, yan); ders = ek.ders; hiz = ek.hiz;
+    var H = {}, BOL = ek.sira.filter(function (b) { return hiz[b]; });
     BOL.forEach(function (b) { H[b] = hizalamaKur(hiz[b]); });
     ders.__ad = ad; api.eksik = [];
     var yap = kur(ders, H), S = yap.sahneler.filter(function (s, i) { return i === 0 || s.olaylar.length; });
@@ -758,14 +783,17 @@
       var ad = L && s && L[s.id]; if (!ad || !/^[\w.-]+$/.test(ad)) return;
       sade(k, s);
       return dersHazirla(ad).then(function (p) {
+        var h = secilenYanlis(k, s); return yanlisHazirla(ad, p.ders, h).then(function (yan) { return { p: p, yan: yan }; });
+      }).then(function (r) {
+        var p = r.p, yan = r.yan;
         var panel = k.querySelector('.panel'); if (!panel || panel.querySelector('.ctCagri')) return;
         stilKoy();
-        var cg = el('div', 'ctCagri', '<button type="button" class="ctAc"><span class="ctAcIk">▶</span><span>Canlı tahta: Nöbetçi anlatsın, tahtaya çizsin<small>sesli ders · ' + Math.max(1, Math.round(p.sn / 60)) + ' dk</small></span></button>');
+        var cg = el('div', 'ctCagri', '<button type="button" class="ctAc"><span class="ctAcIk">▶</span><span>Canlı tahta: Nöbetçi anlatsın, tahtaya çizsin<small>sesli ders · ' + Math.max(1, Math.round((p.sn + (yan ? yan.sn : 0)) / 60)) + ' dk' + (yan ? ' · senin seçtiğin ' + esc(yan.h) + ' şıkkı da' : '') + '</small></span></button>');
         // doğru/yanlış sonucunun hemen altına (sonuç önce okunur), yoksa panelin başına
         var yer = panel.querySelector(':scope>.geri') || panel.querySelector(':scope>.tutamac');   // panel flex + order: aynı order ile hemen arkasına
         if (yer) { panel.insertBefore(cg, yer.nextSibling); cg.style.order = getComputedStyle(yer).order; } else panel.insertBefore(cg, panel.firstChild);
         cg.querySelector('.ctAc').addEventListener('click', function () {
-          try { oynaticiAc(ad, p.ders, p.hiz, s.konu, function () { cg.remove(); }, s); }
+          try { oynaticiAc(ad, p.ders, p.hiz, s.konu, function () { cg.remove(); }, s, yan); }
           catch (e) { if (window.console) console.warn('canlı tahta açılamadı', e); cg.remove(); }
         });
       });
@@ -784,6 +812,7 @@
     new MutationObserver(function () { tara(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
     tara();
   }
-  api.ac = function (i) { var s = soru(i); var k = document.querySelector('.kart[data-i="' + i + '"]'); return liste().then(function (L) { var ad = L[s && s.id]; if (!ad) throw new Error('listede yok'); return dersHazirla(ad).then(function (p) { return oynaticiAc(ad, p.ders, p.hiz, s.konu, null, s); }); }); };
+  api.ac = function (i, harf) {   // harf: denemede seçilmiş şık (ölçüm için)
+    var s = soru(i); var k = document.querySelector('.kart[data-i="' + i + '"]'); return liste().then(function (L) { var ad = L[s && s.id]; if (!ad) throw new Error('listede yok'); return dersHazirla(ad).then(function (p) { return yanlisHazirla(ad, p.ders, harf && harf !== s.dogru ? harf : '').then(function (yan) { return oynaticiAc(ad, p.ders, p.hiz, s.konu, null, s, yan); }); }); }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();
