@@ -508,8 +508,9 @@
         ks.forEach(function (q) { x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x + q.w); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y + q.h); });
         if (ks.length) g = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
       }
-      var W = s.e.clientWidth || 9999, cx = g.x + g.w / 2, cy = g.y + g.h / 2, rx = Math.min(g.w / 2 + 12, cx - 4, W - 4 - cx), ry = g.h / 2 + 9;
-      if (g.w > W * 0.55) {
+      // 11.12: elips yazının KÖŞELERİNİ de içine alır ((w/2/rx)² + (h/2/ry)² < 1); tahtaya sığmıyorsa kutu çizilir
+      var W = s.e.clientWidth || 9999, cx = g.x + g.w / 2, cy = g.y + g.h / 2, rx = g.w / 2 * 1.25 + 6, ry = g.h / 2 * 1.7 + 4;
+      if (g.w > W * 0.55 || rx > cx - 4 || rx > W - 4 - cx) {
         // geniş hedef: elips köşede rakamı keser -> el çizimi yuvarlak köşeli kutu (tahtanın içinde kalır)
         var satir = o.hedef.classList && o.hedef.classList.contains('ctR'), px = satir ? 3 : 8, py = satir ? 0 : 6;   // tablo satırı: komşu satıra değmesin
         var L = Math.max(3, g.x - px), R = Math.min(W - 3, g.x + g.w + px), U = g.y - py, A = g.y + g.h + py, r = Math.min(12, (A - U) / 2);
