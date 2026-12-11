@@ -1,0 +1,443 @@
+{
+ "kid": "ornek-smmm-gm2-1-fmuh-zor__kp-05",
+ "soru_id": "smmm-gm2-1-fmuh-zor/kp-05",
+ "kart": "fm-bilanco-gelir-tablosu-kart.md",
+ "ad": "Gelir tablosu: faaliyet kârı (soru dersi)",
+ "oku": "Bu soruda faaliyet kârının altındaki iki kalem de verilmiş; onları da hesaba katarsan şıklardan biri seni hazır bekliyor. Sence hangisi? Soru, işletmenin faaliyet kârını istiyor. Elimizde net satışlar, satışların maliyeti, iki faaliyet gideri, bir finansman gideri ve diğer faaliyetlerden olağan gelir ve kârlar var.",
+ "coz": "Önce kavramı oturtalım. Bir dükkân düşün. Dükkânın asıl işinden kazancı, sonra bankadan aldığı faiz ve ödediği kredi faizi, en son bir kereye mahsus kaza zararı ayrı ayrı sayılır. Gelir tablosu belli bir dönemde elde edilen gelirleri, aynı dönemde katlanılan maliyet ve giderleri ve bunların sonucu olan dönem net kârını ya da zararını kapsar. Esas faaliyetlerden sağlanan gelir, süreklilik gösteren diğer olağan faaliyet gelirleri ve süreklilik göstermeyen olağandışı gelirler ayrı ayrı gösterilir; giderler de aynı üç ayrımla gösterilir.\n\nÖnce kural. Gelir tablosu yukarıdan aşağıya ara sonuçlarla kurulur. Brüt satışlardan satış indirimleri düşülünce net satışlar çıkar. Net satışlardan satışların maliyeti düşülünce brüt satış kârı çıkar. Brüt satış kârından faaliyet giderleri düşülünce faaliyet kârı çıkar. Faaliyet giderleri üç kalemdir: araştırma ve geliştirme, pazarlama satış ve dağıtım, genel yönetim. Finansman giderleri faaliyet giderlerine girmez. Diğer faaliyetlerden olağan gelir ve kârlar da, finansman giderleri de faaliyet kârından sonra gelir; onlar olağan kâra giden basamaktadır.\n\nŞimdi verilenler. Soru brüt satışları vermemiş; doğrudan net satışlarla başlıyoruz: bir milyon beş yüz bin. Satışların maliyeti dokuz yüz bin. Bir milyon beş yüz binden dokuz yüz bini çıkar... altı yüz bin. Brüt satış kârı altı yüz bin.\n\nŞimdi faaliyet giderleri. Pazarlama satış ve dağıtım giderleri yüz yirmi bin. Genel yönetim giderleri seksen dört bin beş yüz. İkisini topla... iki yüz dört bin beş yüz. Altı yüz binden iki yüz dört bin beş yüzü çıkar... üç yüz doksan beş bin beş yüz. Faaliyet kârı üç yüz doksan beş bin beş yüz; doğru şık C.\n\nÖbür şıklar nereden geliyor? Finansman giderini de faaliyet gideri sayıp düşersen: üç yüz doksan beş bin beş yüzden elli iki bin çıkar, üç yüz kırk üç bin beş yüz; bu A şıkkı. Finansman gideri faaliyet giderine girmez. Diğer faaliyetlerden olağan geliri faaliyet kârına eklersen: üç yüz doksan beş bin beş yüze otuz bir bin beş yüz eklenir, dört yüz yirmi yedi bin; bu D şıkkı. İkisini birden yaparsan bir basamak aşağı inersin. Durdur, sen hesapla... Faaliyet kârı üç yüz doksan beş bin beş yüz, artı diğer faaliyetlerden olağan gelir otuz bir bin beş yüz, eksi finansman gideri elli iki bin... üç yüz yetmiş beş bin. Bu olağan kâr; B şıkkı. Soru olağan kârı değil, faaliyet kârını sordu. Faaliyet giderlerini hiç düşmezsen brüt satış kârında kalırsın: altı yüz bin; bu E şıkkı.\n\nİki bin on dokuzun ikinci sınavında da komisyonun gelir tablosunda faaliyet zararı üç yüz yazıldı; dört bin üç yüz finansman gideri o satırı etkilemedi, olağan kâra giden basamakta yer aldı.",
+ "kapx": "Toparlayalım. Faaliyet kârı, brüt satış kârından yalnız faaliyet giderleri düşülerek bulunur; finansman gideri ve diğer faaliyetlerden olağan gelir bir alt basamakta, olağan kârdadır. Şimdi sıra sende: bu konudan bir soru çöz.",
+ "cizim": [
+  {
+   "bolum": "oku",
+   "ifade": "Bu soruda faaliyet kârının altındaki iki kalem de verilmiş",
+   "tur": "baslik",
+   "metin": "Faaliyet kârı kaç ₺'dir?"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "faaliyet kârının altındaki iki kalem de verilmiş",
+   "tur": "yaz",
+   "metin": "net satışlar 1.500.000 · satışların maliyeti 900.000 · pazarlama satış ve dağıtım giderleri 120.000 · genel yönetim giderleri 84.500 · finansman giderleri 52.000 · diğer faaliyetlerden olağan gelir ve kârlar 31.500"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "şıklardan biri seni hazır bekliyor",
+   "tur": "yaz",
+   "id": "kanca-sA",
+   "buyuk": true,
+   "metin": "A) 343.500"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "şıklardan biri seni hazır bekliyor",
+   "tur": "yaz",
+   "id": "kanca-sB",
+   "buyuk": true,
+   "metin": "B) 375.000"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "şıklardan biri seni hazır bekliyor",
+   "tur": "yaz",
+   "id": "kanca-sC",
+   "buyuk": true,
+   "metin": "C) 395.500"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "şıklardan biri seni hazır bekliyor",
+   "tur": "yaz",
+   "id": "kanca-sD",
+   "buyuk": true,
+   "metin": "D) 427.000"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "şıklardan biri seni hazır bekliyor",
+   "tur": "yaz",
+   "id": "kanca-sE",
+   "buyuk": true,
+   "metin": "E) 600.000"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "Sence hangisi",
+   "tur": "yakinlas",
+   "hedef": "kanca-sB"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "Sence hangisi?",
+   "tur": "dur_dene",
+   "kanca": true,
+   "metin": "Sence hangisi?"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "Soru, işletmenin faaliyet kârını istiyor",
+   "tur": "temizle",
+   "sahne": "Giriş"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "Soru, işletmenin faaliyet kârını istiyor",
+   "tur": "baslik",
+   "metin": "Faaliyet kârı"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "Elimizde net satışlar",
+   "tur": "tablo",
+   "id": "ver",
+   "satirlar": [
+    "net satışlar 1.500.000",
+    "satışların maliyeti 900.000",
+    "pazarlama satış ve dağıtım giderleri 120.000",
+    "genel yönetim giderleri 84.500",
+    "finansman giderleri 52.000",
+    "diğer faaliyetlerden olağan gelir ve kârlar 31.500"
+   ]
+  },
+  {
+   "bolum": "oku",
+   "ifade": "bir finansman gideri ve diğer faaliyetlerden olağan gelir ve kârlar",
+   "tur": "vurgu",
+   "metin": "finansman gideri · diğer faaliyetlerden olağan gelir ve kârlar"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Önce kavramı oturtalım",
+   "tur": "temizle",
+   "sahne": "Kavram"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Önce kavramı oturtalım",
+   "tur": "baslik",
+   "metin": "Gelir tablosu"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Dükkânın asıl işinden kazancı",
+   "tur": "yaz",
+   "metin": "asıl işinden kazancı"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "bankadan aldığı faiz ve ödediği kredi faizi",
+   "tur": "yaz",
+   "metin": "bankadan aldığı faiz · ödediği kredi faizi"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "bir kereye mahsus kaza zararı",
+   "tur": "yaz",
+   "metin": "bir kereye mahsus kaza zararı"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Gelir tablosu belli bir dönemde",
+   "tur": "yaz",
+   "metin": "gelir tablosu: bir dönemin gelirleri · maliyet ve giderleri · dönem net kârı ya da zararı"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "süreklilik göstermeyen olağandışı gelirler ayrı ayrı gösterilir",
+   "tur": "yaz",
+   "metin": "ayrı ayrı: esas faaliyet · süreklilik gösteren diğer olağan faaliyet · süreklilik göstermeyen olağandışı"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Önce kural",
+   "tur": "temizle",
+   "sahne": "Kural"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Önce kural",
+   "tur": "baslik",
+   "metin": "Gelir tablosu: yukarıdan aşağıya"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Brüt satışlardan satış indirimleri düşülünce net satışlar çıkar",
+   "tur": "yaz",
+   "kural": true,
+   "metin": "brüt satışlar − satış indirimleri = net satışlar"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Net satışlardan satışların maliyeti düşülünce brüt satış kârı çıkar",
+   "tur": "yaz",
+   "kural": true,
+   "metin": "net satışlar − satışların maliyeti = brüt satış kârı"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Brüt satış kârından faaliyet giderleri düşülünce faaliyet kârı çıkar",
+   "tur": "yaz",
+   "kural": true,
+   "metin": "brüt satış kârı − faaliyet giderleri = faaliyet kârı"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Faaliyet giderleri üç kalemdir",
+   "tur": "yaz",
+   "kural": true,
+   "metin": "faaliyet giderleri: araştırma ve geliştirme · pazarlama satış ve dağıtım · genel yönetim"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Finansman giderleri faaliyet giderlerine girmez",
+   "tur": "yaz",
+   "kural": true,
+   "metin": "finansman giderleri faaliyet giderlerine girmez"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "onlar olağan kâra giden basamaktadır",
+   "tur": "yaz",
+   "kural": true,
+   "metin": "faaliyet kârı + diğer faaliyetlerden olağan gelir ve kârlar − finansman giderleri → olağan kâr"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Şimdi verilenler",
+   "tur": "temizle",
+   "sahne": "Hesap"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Şimdi verilenler",
+   "tur": "gelir_tablosu",
+   "id": "g1",
+   "baslik": "Gelir tablosu (kısmi)",
+   "satirlar": [
+    {
+     "id": "g1-ns",
+     "ifade": "doğrudan net satışlarla başlıyoruz",
+     "kalem": "Net Satışlar",
+     "tutar": 1500000
+    },
+    {
+     "id": "g1-sm",
+     "ifade": "Satışların maliyeti dokuz yüz bin",
+     "kalem": "Satışların Maliyeti (−)",
+     "tutar": -900000
+    },
+    {
+     "id": "g1-bk",
+     "ifade": "Brüt satış kârı altı yüz bin",
+     "kalem": "Brüt Satış Kârı",
+     "tutar": 600000,
+     "ara_toplam": true,
+     "toplar": [
+      "g1-ns",
+      "g1-sm"
+     ]
+    },
+    {
+     "id": "g1-psd",
+     "ifade": "Pazarlama satış ve dağıtım giderleri yüz yirmi bin",
+     "kalem": "Pazarlama Satış ve Dağıtım Giderleri (−)",
+     "tutar": -120000
+    },
+    {
+     "id": "g1-gyg",
+     "ifade": "Genel yönetim giderleri seksen dört bin beş yüz",
+     "kalem": "Genel Yönetim Giderleri (−)",
+     "tutar": -84500
+    },
+    {
+     "id": "g1-fg",
+     "ifade": "İkisini topla",
+     "kalem": "Faaliyet Giderleri (−)",
+     "tutar": -204500,
+     "ara_toplam": true,
+     "toplar": [
+      "g1-psd",
+      "g1-gyg"
+     ]
+    },
+    {
+     "id": "g1-fk",
+     "ifade": "Faaliyet kârı üç yüz doksan beş bin beş yüz",
+     "kalem": "Faaliyet Kârı",
+     "tutar": 395500,
+     "ara_toplam": true,
+     "toplar": [
+      "g1-bk",
+      "g1-fg"
+     ]
+    }
+   ]
+  },
+  {
+   "bolum": "coz",
+   "ifade": "doğru şık C",
+   "tur": "halka",
+   "hedef": "g1-fk"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Öbür şıklar nereden geliyor",
+   "tur": "temizle",
+   "sahne": "Şıklar"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Öbür şıklar nereden geliyor",
+   "tur": "baslik",
+   "metin": "Şıklar nereden geliyor?"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Finansman giderini de faaliyet gideri sayıp düşersen",
+   "tur": "yaz",
+   "metin": "A) 395.500 − 52.000 = 343.500 (finansman gideri faaliyet gideri sayıldı)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Finansman gideri faaliyet giderine girmez",
+   "tur": "ustunu_ciz",
+   "hedef": "A) 395.500 − 52.000 = 343.500 (finansman gideri faaliyet gideri sayıldı)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Diğer faaliyetlerden olağan geliri faaliyet kârına eklersen",
+   "tur": "yaz",
+   "metin": "D) 395.500 + 31.500 = 427.000 (diğer faaliyet geliri faaliyet kârına eklendi)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "bu D şıkkı",
+   "tur": "ustunu_ciz",
+   "hedef": "D) 395.500 + 31.500 = 427.000 (diğer faaliyet geliri faaliyet kârına eklendi)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Durdur, sen hesapla",
+   "tur": "dur_dene",
+   "metin": "395.500 + 31.500 − 52.000 = ?"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Faaliyet kârı üç yüz doksan beş bin beş yüz, artı",
+   "tur": "gelir_tablosu",
+   "id": "g2",
+   "baslik": "Bir basamak aşağı: olağan kâr",
+   "satirlar": [
+    {
+     "id": "g2-fk",
+     "ifade": "Faaliyet kârı üç yüz doksan beş bin beş yüz, artı",
+     "kalem": "Faaliyet Kârı",
+     "tutar": 395500
+    },
+    {
+     "id": "g2-dfg",
+     "ifade": "artı diğer faaliyetlerden olağan gelir otuz bir bin beş yüz",
+     "kalem": "Diğer Faaliyetlerden Olağan Gelir ve Kârlar",
+     "tutar": 31500
+    },
+    {
+     "id": "g2-fin",
+     "ifade": "eksi finansman gideri elli iki bin",
+     "kalem": "Finansman Giderleri (−)",
+     "tutar": -52000
+    },
+    {
+     "id": "g2-ok",
+     "ifade": "üç yüz yetmiş beş bin. Bu olağan kâr",
+     "kalem": "Olağan Kâr",
+     "tutar": 375000,
+     "ara_toplam": true,
+     "toplar": [
+      "g2-fk",
+      "g2-dfg",
+      "g2-fin"
+     ]
+    }
+   ]
+  },
+  {
+   "bolum": "coz",
+   "ifade": "B şıkkı",
+   "tur": "yaz",
+   "metin": "B) 375.000 = olağan kâr (soru faaliyet kârını sordu)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Soru olağan kârı değil, faaliyet kârını sordu",
+   "tur": "ustunu_ciz",
+   "hedef": "B) 375.000 = olağan kâr (soru faaliyet kârını sordu)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Faaliyet giderlerini hiç düşmezsen",
+   "tur": "yaz",
+   "metin": "E) 1.500.000 − 900.000 = 600.000 (brüt satış kârında kalındı)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "bu E şıkkı",
+   "tur": "ustunu_ciz",
+   "hedef": "E) 1.500.000 − 900.000 = 600.000 (brüt satış kârında kalındı)"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "İki bin on dokuzun ikinci sınavında",
+   "tur": "kart_tuzak",
+   "metin": "2019/2: faaliyet zararı (300) · finansman gideri (4.300) olağan kâr basamağında"
+  },
+  {
+   "bolum": "kapx",
+   "ifade": "Toparlayalım",
+   "tur": "temizle",
+   "sahne": "Özet"
+  },
+  {
+   "bolum": "kapx",
+   "ifade": "Şimdi sıra sende",
+   "tur": "ozet_karti",
+   "metin": "faaliyet kârı = brüt satış kârı − faaliyet giderleri; finansman gideri ve diğer faaliyetlerden olağan gelir olağan kâr basamağında"
+  }
+ ],
+ "dayanak": [
+  {
+   "cumle": "Gelir tablosu ara sonuçlarla kurulur: net satışlar → brüt satış kârı → faaliyet kârı → olağan kâr",
+   "kural": "K18",
+   "alinti": "(2) Net Satışlar − Satışların Maliyeti = Brüt Satış Kârı veya Zararı. (3) Brüt Satış Kârı − Faaliyet Giderleri = Faaliyet Kârı veya Zararı. (4) Faaliyet Kârı + Diğer Faaliyetlerden Olağan Gelir ve Kârlar − Diğer Faaliyetlerden Olağan Gider ve Zararlar − Finansman Giderleri = Olağan Kâr veya Zarar."
+  },
+  {
+   "cumle": "Brüt satışlardan satış indirimleri düşülünce net satışlar çıkar",
+   "kural": "K18 (1)",
+   "alinti": "(1) Brüt Satışlar − Satış İndirimleri = Net Satışlar."
+  },
+  {
+   "cumle": "Faaliyet giderleri üç kalemdir",
+   "kural": "K20",
+   "alinti": "Faaliyet Giderleri bölümünde Araştırma ve Geliştirme Giderleri (630), Pazarlama, Satış ve Dağıtım Giderleri (631) ve Genel Yönetim Giderleri (632) yer alır."
+  },
+  {
+   "cumle": "Finansman giderleri faaliyet giderlerine girmez; olağan kârdan önce ayrı bölüm (A şıkkı yolu)",
+   "kural": "K21",
+   "alinti": "Finansman giderleri faaliyet giderlerine girmez; Olağan Kâr'dan önce ayrı bölümde gösterilir"
+  },
+  {
+   "cumle": "Diğer faaliyetlerden olağan gelir faaliyet kârından sonra gelir (D şıkkı yolu)",
+   "kural": "K18 (4), K22",
+   "alinti": "Esas faaliyet dışındaki sürekli gelir ve giderler \"Diğer Faaliyetlerden Olağan\" bölümlerinde gösterilir"
+  },
+  {
+   "cumle": "2019/2 böyle sordular: faaliyet zararı 300, finansman gideri 4.300 olağan kâr basamağında",
+   "kural": "5. bölüm",
+   "alinti": "Finansman gideri faaliyet kârını etkilemez, olağan kârı etkiler (2019/2: faaliyet zararı (300), finansman gideri (4.300), olağan kâr 3.500) → K18, K21."
+  },
+  {
+   "cumle": "Sorunun rakamları ve doğru şık C (395.500)",
+   "kural": "sitedeki soru (_kaynak)",
+   "alinti": "1.500.000 - 900.000 - 120.000 - 84.500 = 395.500; şık yolları celdiriciYol ile aynı (A finansman düşüldü, B iki sonraki kademe, D diğer olağan gelir eklendi, E brüt satış kârı)."
+  }
+ ],
+ "not": "Soru dersi örneği (10.12). Hesap node ile doğrulandı: 1.500.000 − 900.000 = 600.000; 600.000 − (120.000 + 84.500) = 395.500 → sitedeki doğru şık C; şık yolları sitedeki celdiriciYol ile aynı. Kaynak: site-kart-kiyas/site-canli-0612.json (06.12 canlı kopyası). Not dosyası: ornek/_is/smmm-gm2-1-fmuh-zor__kp-05.notu.md."
+}
