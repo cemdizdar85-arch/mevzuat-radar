@@ -4,13 +4,13 @@
 Bekleyen not = ambardaki resmî metinde YENİ görülen değişiklik notu; okunup `--onayla <kimlik> --not "…"` ile kapanana kadar `--kati` KIRMIZI.
 Okuma sırası: madde metnini oku → eski kural / yeni kural → bankada etkilenen soru var mı (`veri/sinav/KANUN-DEGISIKLIGI-TARAMA-20261010.md` yöntemi) → gerekirse `arac/eski-kurallar.json` + onarım kuyruğu.
 
-Son tarama: 2026-12-10T14:40:38.668Z
+Son tarama: 2026-12-11T15:39:36.628Z
 
-DEĞİŞİKLİK NÖBETİ: 923 dosya · 44473 belge · 7884 not · yeni 0 · bekleyen 11 · eski tarihli yeniden görünen (otomatik bilinen) 0 · kütükte olup metinde artık görülmeyen 225
+DEĞİŞİKLİK NÖBETİ: 923 dosya · 44475 belge · 7865 not · yeni 3 · bekleyen 14 · eski tarihli yeniden görünen (otomatik bilinen) 1 · kütükte olup metinde artık görülmeyen 247
 
 Bankada atıf: **KÖR** (veri/fabrika bu makinede/koşucuda yok — yerelde `--tara` koşunca dolar).
 
-## Bekleyen (11)
+## Bekleyen (14)
 
 | Kimlik | Dosya | Madde | Biçim | Tür | Tarih – sayı | Banka atıf | Not (ilk 160) |
 |---|---|---|---|---|---|---|---|
@@ -24,4 +24,7 @@ Bankada atıf: **KÖR** (veri/fabrika bu makinede/koşucuda yok — yerelde `--t
 | `90ca476386f28ab4` | leasing | Fin. Kiralama-Faktoring K. (6361 s.K.) m.54 (yargı kararı; madde kayabilir) | karar | Anayasa Mahkemesi kararı | 28/7/2026 – E.2026/64 K.2026/180 | KÖR | Anayasa Mahkemesinin 28/7/2026 tarihli ve E.: 2026/64; K.: 2026/180 sayılı Kararı Geçici Madde 9 2/12/2026 |
 | `b62e21005b406e65` | meslekiegitim | Mesleki Eğitim K. (3308 s.K.) m.45 (dipnot; madde kayabilir) | dipnot | değiştirilmiştir | 3/12/2026 – 7599 | KÖR | 3/12/2026 tarihli ve 7599 sayılı Kanunun 2 nci maddesi ile bu fıkrada yer alan “Bakanlık ve Türkiye İş Kurumu” ibaresi “Cumhurbaşkanı” şeklinde değiştirilmiştir |
 | `19f04a9c453503ec` | sgk5510 | 5510 s. SGK Kanunu ek m.21 (dipnot; madde kayabilir) | dipnot | değiştirilmiştir | 24/7/2026 – 7590 | KÖR | 24/7/2026 tarihli ve 7590 sayılı Kanunun 16 ncı maddesiyle bu fıkranın birinci cümlesinde yer alan “20.000” ibaresi “23.552” şeklinde değiştirilmiştir |
+| `36433e4e3492b23f` | sgk5510 | 5510 s. SGK Kanunu gec. m.113 | satir | Ek | 3/12/2026 – 7599 | KÖR | (Ek:3/12/2026-7599/9 md.) 2026 yılında götürü bedel üzerinden hizmet alım sözleşmesi yapılmış kamu üniversite sağlık hizmeti sunucularının Kuruma 31/12/2026 tar |
+| `62f6deb787c7f649` | sgk5510 | 5510 s. SGK Kanunu gec. m.114 | satir | Ek | 3/12/2026 – 7599 | KÖR | (Ek:3/12/2026-7599/10 md.) Bu Kanunun 60 ıncı maddesinin birinci fıkrasının (g) bendi kapsamında 1/1/2017 tarihinden önceye ait olup ödenmemiş genel sağlık sigo |
+| `b5de8dd1ac70cd0e` | kvk | KVK (5520 s.K.) m.32/A (dipnot; madde kayabilir) | dipnot | değiştirilmiştir | 20/7/2025 – 7555 | KÖR | 20/7/2025 tarihli ve 7555 sayılı Kanunun 18 inci maddesiyle bu fıkrada yer alan “bu maddenin ikinci fıkrasında belirtilen ve Ekonomi Bakanlığı tarafından teşvik |
 | `4ff51c881e636f1a` | sgk5510 | 5510 s. SGK Kanunu ek m.6 (dipnot; madde kayabilir) | dipnot | değiştirilmiştir | 4/12/2025 – 7566 | KÖR | 4/12/2025 tarihli ve 7566 sayılı Kanunun 22 nci maddesiyle bu fıkrada yer alan “%32,5’i” ibaresi “%33,5’i”, “%20’si” ibaresi “%21’i” şeklinde değiştirilmiştir |
