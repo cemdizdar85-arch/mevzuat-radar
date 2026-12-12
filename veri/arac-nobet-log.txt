@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261212183351
+Start time: 20261212223157
 Username: runnervm5g69j\runner
 RunAs User: runnervm5g69j\runner
 Configuration Name: 
 Machine: runnervm5g69j (Unix 7.0.0.1020)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/d081d680-6af5-49a0-9c8a-982da8990e4a.ps1'
-Process ID: 2499
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/29a2f318-0c95-45f8-b818-297cecf74df4.ps1'
+Process ID: 2687
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -17,32 +17,12 @@ PSRemotingProtocolVersion: 2.4
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-RG gunu      : 11-12-2026
-Kart sayisi  : 7
+RG gunu      : 13-12-2026
+Kart sayisi  : 1
 Izlenen dosya: 12
 
-======================================================================
-  RG'DE ILGILI YAYIN VAR - 3 ARAC VERISI ESKIMIS OLABILIR
-======================================================================
-  veri/gtip-vergi.json   (arac: gtip.html)
-      dayanak: Ithalat Rejimi Karari - Gumruk Vergisi listeleri
-      hasat  : motor/vergi-hasat.ps1 (yerel rejim2026 klasoru)
-      <- PET Cips ithalatında korunma önleminin üç yıl uzatılması ve mali yükümlülüğün belirlenmesi
-  veri/gtip-durum.json   (arac: gtip.html)
-      dayanak: Gozetim / korunma / kayda bagli ithalat tebligleri
-      hasat  : motor/tablo-hasat.ps1
-      <- PET Cips ithalatında korunma önleminin üç yıl uzatılması ve mali yükümlülüğün belirlenmesi
-  veri/gtip-emy-tarim.json   (arac: gtip.html)
-      dayanak: Tarim urunleri - Es Deger Munferit Vergi / EMY
-      hasat  : motor/emy-hasat.ps1
-      <- Tarım ürünleri lisanslı depoculuk cezaları 2027'de %27,83 artırıldı
-
-  YAPILACAK: ilgili kaynagin GUNCEL halini indirip hasat betigini
-  yeniden kosmak. Bu dosyalar otomatik beslenmiyor - elle tazelenir.
-  -> veri/arac-uyari.json
-
-  KOSU BILEREK KIRMIZI: sessiz rapor okunmaz.
+TEMIZ: bugunku RG kartlarinda hicbir arac verisini ilgilendiren anahtar gecmiyor.
 **********************
 PowerShell transcript end
-End time: 20261212183352
+End time: 20261212223157
 **********************
