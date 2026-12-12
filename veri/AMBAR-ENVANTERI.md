@@ -1,9 +1,9 @@
 # AMBAR ENVANTERİ — TEK DOĞRU SAYFA
 
-> Üretim: **11.12.2026 01:25** (makine; elle düzenlenmez — motor/ambar-envanteri.ps1, günlük görevle tazelenir)
+> Üretim: **12.12.2026 01:23** (makine; elle düzenlenmez — motor/ambar-envanteri.ps1, günlük görevle tazelenir)
 > **KURAL:** "Eksik var mı?" sorusunun cevabı YALNIZ bu sayfadan verilir. "Var" üç sorudur: VAR MI (canlı sayım) · TAM MI (bütünlük kapısı) · GÜNCEL Mİ (sürüm kapısı). ÖLÇÜLMEDİ hücresi "yok" sayılmaz — dürüstçe ölçülmemiştir.
 
-**ÖZET:** 51977 parça · 2830 tekil kaynak | Bütünlük ölçülen: 2830 (delikli: 412; son ölçüm: 11.12.2026) | Sürüm ölçülen: 50 (sorunlu: 1; son ölçüm: 11.12.2026 01:23)
+**ÖZET:** 51979 parça · 2830 tekil kaynak | Bütünlük ölçülen: 2830 (delikli: 412; son ölçüm: 12.12.2026) | Sürüm ölçülen: 50 (sorunlu: 1; son ölçüm: 12.12.2026 01:21)
 
 ## ÇIKMIŞ SINAV ARŞİVİ DÖKÜMÜ (üç sınav kuralı)
 
@@ -43,7 +43,7 @@
 | 4447 s. İşsizlik Sig. K. | kanun-madde | 132 | DELİK-İNCELE(par:33/kesik:0/oksuz:2) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
 | 4691 s. Teknokent Kanunu | kanun-madde | 41 | DELİK-İNCELE(par:210/kesik:0/oksuz:0) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
 | 506 s. SSK (geçici | kanun-madde | 137 | DELİK-İNCELE(par:109/kesik:0/oksuz:0) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
-| 5510 s. SGK Kanunu | kanun-madde | 556 | DELİK-İNCELE(par:5/kesik:0/oksuz:8) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
+| 5510 s. SGK Kanunu | kanun-madde | 558 | DELİK-İNCELE(par:5/kesik:0/oksuz:8) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
 | 5746 s. Ar-Ge Kanunu | kanun-madde | 31 | TAM | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
 | 6563 s. E-Ticaret K. | kanun-madde | 43 | DELİK-İNCELE(par:1/kesik:0/oksuz:0) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
 | 6736 s.K. (2016 Yapilandirma) | kanun-madde | 76 | TAM | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
