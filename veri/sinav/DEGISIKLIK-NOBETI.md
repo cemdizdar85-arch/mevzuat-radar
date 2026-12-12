@@ -4,9 +4,9 @@
 Bekleyen not = ambardaki resmî metinde YENİ görülen değişiklik notu; okunup `--onayla <kimlik> --not "…"` ile kapanana kadar `--kati` KIRMIZI.
 Okuma sırası: madde metnini oku → eski kural / yeni kural → bankada etkilenen soru var mı (`veri/sinav/KANUN-DEGISIKLIGI-TARAMA-20261010.md` yöntemi) → gerekirse `arac/eski-kurallar.json` + onarım kuyruğu.
 
-Son tarama: 2026-12-11T15:39:36.628Z
+Son tarama: 2026-12-12T07:09:56.969Z
 
-DEĞİŞİKLİK NÖBETİ: 923 dosya · 44475 belge · 7865 not · yeni 3 · bekleyen 14 · eski tarihli yeniden görünen (otomatik bilinen) 1 · kütükte olup metinde artık görülmeyen 247
+DEĞİŞİKLİK NÖBETİ: 923 dosya · 44475 belge · 7865 not · yeni 0 · bekleyen 14 · eski tarihli yeniden görünen (otomatik bilinen) 0 · kütükte olup metinde artık görülmeyen 247
 
 Bankada atıf: **KÖR** (veri/fabrika bu makinede/koşucuda yok — yerelde `--tara` koşunca dolar).
 
