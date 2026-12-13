@@ -1,5 +1,5 @@
 {
-  "tarih": "12.12.2026 23:56",
+  "tarih": "13.12.2026 23:40",
   "toplam": 44,
   "tutarli": 41,
   "incele": 1,
@@ -106,15 +106,6 @@
       "oran": 1.0
     },
     {
-      "standart": "TFRS 8",
-      "durum": "TUTARLI",
-      "ambar_parca": 41,
-      "ambar_krk": 27072,
-      "yeni_parca": 41,
-      "yeni_krk": 27072,
-      "oran": 1.0
-    },
-    {
       "standart": "TFRS 15",
       "durum": "TUTARLI",
       "ambar_parca": 242,
@@ -124,12 +115,30 @@
       "oran": 1.0
     },
     {
+      "standart": "TFRS 2",
+      "durum": "TUTARLI",
+      "ambar_parca": 155,
+      "ambar_krk": 106018,
+      "yeni_parca": 155,
+      "yeni_krk": 106018,
+      "oran": 1.0
+    },
+    {
       "standart": "TFRS 7",
       "durum": "TUTARLI",
       "ambar_parca": 216,
       "ambar_krk": 146542,
       "yeni_parca": 221,
       "yeni_krk": 146520,
+      "oran": 1.0
+    },
+    {
+      "standart": "TFRS 8",
+      "durum": "TUTARLI",
+      "ambar_parca": 41,
+      "ambar_krk": 27072,
+      "yeni_parca": 41,
+      "yeni_krk": 27072,
       "oran": 1.0
     },
     {
@@ -160,24 +169,6 @@
       "oran": 1.0
     },
     {
-      "standart": "TFRS 2",
-      "durum": "TUTARLI",
-      "ambar_parca": 155,
-      "ambar_krk": 106018,
-      "yeni_parca": 155,
-      "yeni_krk": 106018,
-      "oran": 1.0
-    },
-    {
-      "standart": "TMS 26",
-      "durum": "TUTARLI",
-      "ambar_parca": 38,
-      "ambar_krk": 22637,
-      "yeni_parca": 38,
-      "yeni_krk": 22637,
-      "oran": 1.0
-    },
-    {
       "standart": "TMS 27",
       "durum": "TUTARLI",
       "ambar_parca": 34,
@@ -205,21 +196,21 @@
       "oran": 1.0
     },
     {
-      "standart": "TMS 33",
+      "standart": "TMS 32",
       "durum": "TUTARLI",
-      "ambar_parca": 101,
-      "ambar_krk": 59802,
-      "yeni_parca": 101,
-      "yeni_krk": 59802,
+      "ambar_parca": 135,
+      "ambar_krk": 106677,
+      "yeni_parca": 137,
+      "yeni_krk": 106671,
       "oran": 1.0
     },
     {
-      "standart": "TMS 24",
+      "standart": "TMS 8",
       "durum": "TUTARLI",
-      "ambar_parca": 36,
-      "ambar_krk": 21511,
-      "yeni_parca": 36,
-      "yeni_krk": 21511,
+      "ambar_parca": 92,
+      "ambar_krk": 52143,
+      "yeni_parca": 96,
+      "yeni_krk": 52124,
       "oran": 1.0
     },
     {
@@ -229,6 +220,15 @@
       "ambar_krk": 35578,
       "yeni_parca": 61,
       "yeni_krk": 35578,
+      "oran": 1.0
+    },
+    {
+      "standart": "TMS 26",
+      "durum": "TUTARLI",
+      "ambar_parca": 38,
+      "ambar_krk": 22637,
+      "yeni_parca": 38,
+      "yeni_krk": 22637,
       "oran": 1.0
     },
     {
@@ -259,39 +259,21 @@
       "oran": 1.0
     },
     {
-      "standart": "TMS 32",
+      "standart": "TMS 33",
       "durum": "TUTARLI",
-      "ambar_parca": 135,
-      "ambar_krk": 106677,
-      "yeni_parca": 137,
-      "yeni_krk": 106671,
+      "ambar_parca": 101,
+      "ambar_krk": 59802,
+      "yeni_parca": 101,
+      "yeni_krk": 59802,
       "oran": 1.0
     },
     {
-      "standart": "TMS 23",
+      "standart": "TMS 24",
       "durum": "TUTARLI",
       "ambar_parca": 36,
-      "ambar_krk": 14052,
+      "ambar_krk": 21511,
       "yeni_parca": 36,
-      "yeni_krk": 14052,
-      "oran": 1.0
-    },
-    {
-      "standart": "TMS 20",
-      "durum": "TUTARLI",
-      "ambar_parca": 46,
-      "ambar_krk": 18949,
-      "yeni_parca": 46,
-      "yeni_krk": 18949,
-      "oran": 1.0
-    },
-    {
-      "standart": "TMS 8",
-      "durum": "TUTARLI",
-      "ambar_parca": 92,
-      "ambar_krk": 52143,
-      "yeni_parca": 96,
-      "yeni_krk": 52124,
+      "yeni_krk": 21511,
       "oran": 1.0
     },
     {
@@ -304,6 +286,24 @@
       "oran": 1.0
     },
     {
+      "standart": "TMS 21",
+      "durum": "TUTARLI",
+      "ambar_parca": 104,
+      "ambar_krk": 53626,
+      "yeni_parca": 104,
+      "yeni_krk": 53622,
+      "oran": 1.0
+    },
+    {
+      "standart": "TMS 20",
+      "durum": "TUTARLI",
+      "ambar_parca": 46,
+      "ambar_krk": 18949,
+      "yeni_parca": 46,
+      "yeni_krk": 18949,
+      "oran": 1.0
+    },
+    {
       "standart": "TMS 1",
       "durum": "INCELE",
       "ambar_parca": 158,
@@ -311,6 +311,15 @@
       "yeni_parca": 176,
       "yeni_krk": 94637,
       "oran": 0.995
+    },
+    {
+      "standart": "TMS 2",
+      "durum": "TUTARLI",
+      "ambar_parca": 45,
+      "ambar_krk": 20624,
+      "yeni_parca": 45,
+      "yeni_krk": 20624,
+      "oran": 1.0
     },
     {
       "standart": "TMS 16",
@@ -328,15 +337,6 @@
       "ambar_krk": 53168,
       "yeni_parca": 91,
       "yeni_krk": 53163,
-      "oran": 1.0
-    },
-    {
-      "standart": "TMS 2",
-      "durum": "TUTARLI",
-      "ambar_parca": 45,
-      "ambar_krk": 20624,
-      "yeni_parca": 45,
-      "yeni_krk": 20624,
       "oran": 1.0
     },
     {
@@ -367,12 +367,12 @@
       "oran": 1.0
     },
     {
-      "standart": "TMS 21",
+      "standart": "TMS 23",
       "durum": "TUTARLI",
-      "ambar_parca": 104,
-      "ambar_krk": 53626,
-      "yeni_parca": 104,
-      "yeni_krk": 53622,
+      "ambar_parca": 36,
+      "ambar_krk": 14052,
+      "yeni_parca": 36,
+      "yeni_krk": 14052,
       "oran": 1.0
     },
     {
