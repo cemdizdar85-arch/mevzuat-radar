@@ -1,0 +1,51 @@
+# .github/workflows/ses-okut-v3.yml — SESLİ DERS OKUTMA BULUTTA · MERT v3 (13.12.2026)
+#
+# NE YAPAR: gizli `ses-is` kovasındaki iş listesini (mert-v3/<is>/is.json) ve betiği indirir; her dersin soru, çözüm ve
+#   yanlış şık seslerini ElevenLabs Mert · eleven_v3 ile okutur; sonucu yine gizli kovaya (mert-v3/<is>/) koyar.
+#   Üye kovasına ve soru_dersi tablosuna YAZMAZ: yayın ayrı adımdır, Cem dinledikten sonra yapılır.
+# ⛔ DEPO HERKESE AÇIK: kayda yalnız ders kimliği ve sayılar düşer; ders içeriği yazılmaz, artifact YOK.
+# ⛔ ELLE TETİKLENİR, cron YOK. `kredi` tavanı zorunludur; koşu tavana varmadan durur.
+#   Ölçülen bedel: MERT v3 ≈0,44 ElevenLabs kredisi/karakter.
+# ÇÖZMEZ: telaffuz denetimini (yazıya dökme) yapmaz; o ayrı adımdır. ses-okut.yml eski Turbo yoludur.
+name: Ses Okutma (Mert v3)
+run-name: "Ses Okutma (Mert v3) | ${{ inputs.is }} | tavan ${{ inputs.kredi }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      is:
+        description: "İş adı (ses-is/mert-v3/<ad>/is.json)"
+        required: true
+      kredi:
+        description: "Onaylanan en çok kredi (MERT v3)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ses-okut-v3
+  cancel-in-progress: false
+
+jobs:
+  okut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Betiği indir (gizli kova)
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          curl -sf -o mert-v3-bulut.js "https://bjrleanjpyujtajmazxn.supabase.co/storage/v1/object/ses-is/mert-v3/mert-v3-bulut.js" \
+            -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY"
+          node --check mert-v3-bulut.js
+      - name: Okut
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          IS: ${{ inputs.is }}
+          ONAY_KREDI: ${{ inputs.kredi }}
+        run: node mert-v3-bulut.js
