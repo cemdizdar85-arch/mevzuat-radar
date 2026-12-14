@@ -58,7 +58,14 @@ permissions:
 
 jobs:
   bulten:
-    runs-on: ubuntu-latest
+    # 14.12.2026 OLCUM - SURUM SABIT, "latest" YAZMA. 27.10'dan beri 48 gece
+    # kirmizi: ubuntu-latest 24.04'ten 26.04'e gecti, poppler 24.02 -> 26.01
+    # oldu ve -raw ciktisinda kayitlarin ~%14'u alan kaybetti (503: %85,6 ·
+    # 504: %86,3 · 505: %85,9). Bulten bicimi DEGISMEDI: ayni 505 PDF'i
+    # poppler 25.07 ve xpdf 4.06 ile 7.433 kaydin 7.430'unu tam verdi; 502'yi
+    # 24.04 + poppler 24.02 %100 okumustu. Yukseltmeden once ayni bulteni iki
+    # surumle olc (--kuru --bulten N).
+    runs-on: ubuntu-24.04
     timeout-minutes: 225      # robot 230'da kendisi durur, bu son emniyet        # bulten basi ~8 dk; 6 bulten rahat siger
     steps:
       - uses: actions/checkout@v4
@@ -66,7 +73,7 @@ jobs:
       # pdftotext (poppler) ubuntu kosucusunda HAZIR GELMEZ - kurulmali.
       # Bu satir olmadan robot "pdftotext calistirilamadi" diye duser.
       - name: pdftotext kur
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils && pdftotext -v 2>&1 | head -1
 
       - name: Bulten hasadi
         env:

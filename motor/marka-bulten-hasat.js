@@ -466,6 +466,13 @@ function ikiAySonra(iso) {
       // KAPI: ölçülen bültende oran %100'dü. Ciddi düşüş ayrıştırıcının
       // bozulduğunu gösterir - bozuk veri yazmaktansa DURULUR.
       if (!kayit.length) throw new Error('Hic kayit cikmadi - ayristirici ya da kaynak bicimi degismis.');
+      // 14.12: kapi 48 gece dustu ama kayit NEDENINI soylemiyordu. Artik hangi
+      // alanin kayboldugu ve uc ornek basilir (arac surumu de is akisinda).
+      if (tam.length / kayit.length < 0.95) {
+        const eksik = kayit.filter(r => !(r.ad && r.sahip && r.sinif.length));
+        log(`   EKSIK ALAN: ad ${eksik.filter(r => !r.ad).length} · sahip ${eksik.filter(r => !r.sahip).length} · sinif ${eksik.filter(r => !r.sinif.length).length}`);
+        eksik.slice(0, 3).forEach(r => log('   ornek: ' + JSON.stringify(r).slice(0, 400)));
+      }
       if (tam.length / kayit.length < 0.95) throw new Error(`Tam kayit orani %${(100 * tam.length / kayit.length).toFixed(1)} - kapi %95. Bicim degismis olabilir, yazilmadi.`);
 
       if (!KURU) {
