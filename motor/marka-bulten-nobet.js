@@ -67,7 +67,13 @@ function norm(s) {
     .replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
 }
 const DURAK = new Set(['sanayi','san','ticaret','tic','anonim','as','limited','ltd','sirketi','sti','ve','ithalat','ihracat','pazarlama','dis','ic','insaat','turizm','gida','tekstil','holding','sirket','kollektif','komandit','kooperatif','vakfi','dernegi','hizmetleri','hizmet','urunleri','mamulleri','sanayii','ticareti','muhendislik','danismanlik','yatirim','yatirimlari','enerji','lojistik','nakliyat','otomotiv','bilisim','teknoloji','teknolojileri','yazilim','ilac','kimya','makina','makine','metal','plastik','ambalaj','mobilya','elektrik','elektronik','medikal','saglik','egitim','organizasyon','reklam','matbaacilik','yayincilik','yapi','emlak','gayrimenkul','tarim','hayvancilik','madencilik','petrol','mensucat','konfeksiyon','deri','ayakkabi','kozmetik','temizlik','sigorta','finans','faktoring','leasing','bankasi']);
+/* TIRNAKLI UNVAN (14.12.2026): "MOGUL TEKSTIL" gibi tirnak icinde yazilan unvan
+   kirpilmaz ve TAM SOZCUK aranir. Olculdu (120 gun, 57.235 kayit): tirnaksiz
+   MOGUL -> Mogulkoc, Mogultay; ORV -> Orven, Orvedis yakaliyordu. */
+const tirnakli = u => /^\s*".+"\s*$/.test(String(u || ''));
+const yalin = u => String(u || '').replace(/"/g, '').trim();
 function cekirdek(unvan) {
+  if (tirnakli(unvan)) return '"' + yalin(unvan) + '"';
   const kel = String(unvan || '').split(/\s+/).map(k => k.replace(/[()"'.,;:]/g, '')).filter(Boolean);
   const al = [];
   for (const k of kel) { const n = norm(k); if (!n) continue; if (DURAK.has(n)) break; al.push(k); }
@@ -86,7 +92,7 @@ function normSozcuk(s) {
 }
 function adEslesir(sahipAdi, cekirdekMetni) {
   const s = normSozcuk(cekirdekMetni); if (!s) return false;
-  return (' ' + normSozcuk(sahipAdi) + ' ').includes(' ' + s);
+  return (' ' + normSozcuk(sahipAdi) + ' ').includes(' ' + s + (tirnakli(cekirdekMetni) ? ' ' : ''));
 }
 const rakam = s => String(s || '').replace(/\D/g, '');
 const trT = s => { const p = String(s || '').slice(0, 10).split('-'); return p.length === 3 ? (p[2] + '.' + p[1] + '.' + p[0]) : String(s || ''); };
@@ -108,6 +114,10 @@ function ozSinav() {
   if (adEslesir('EGE VİTRİFİYE SAĞLIK GEREÇLERİ', 'EGE SERAMİK')) throw new Error('oz-sinav: ege vitrifiye EGE SERAMIK sayildi');
   if (!adEslesir('EGE SERAMİK SAN. VE TİC. A.Ş.', 'EGE SERAMİK')) throw new Error('oz-sinav: ege seramik eslesmedi');
   if (adEslesir('DEĞER GIDA', 'EGE')) throw new Error('oz-sinav: deger EGE sayildi');
+  const mt = cekirdek('"MOGUL TEKSTİL"');
+  if (!adEslesir('MOGUL TEKSTİL SANAYİ VE TİCARET ANONİM ŞİRKETİ', mt)) throw new Error('oz-sinav: tirnakli unvan eslesmedi');
+  if (adEslesir('RASİM MOĞULKOÇ', mt) || adEslesir('ADEN AKINALP', cekirdek('"AKİNAL"'))) throw new Error('oz-sinav: tirnakli unvan sozcuk parcasini yakaladi');
+  if (!adEslesir('O.R.V. MANUFACTURING S.P.A.', cekirdek('"O.R.V. MANUFACTURING"'))) throw new Error('oz-sinav: noktali unvan');
 }
 
 async function get(p) {
@@ -219,7 +229,7 @@ function satirHtml(k, kalan) {
     log(`  ${rk(r)}: pencerede ${rows.length} · yeni ${yeni.length}${temel ? ' · TEMEL (uyari yok)' : ''}`);
     if (temel) { rapor.rakip_temel++; }
     else if (yeni.length) {
-      const yazilan = await uyariYaz(yeni.map(x => ({ user_id: r.user_id, marka: r.unvan, basvuru_no: x.basvuru_no, benzer_ad: x.ad, basvuru_tarih: x.yayin_tarihi, durum: 'Bültende yayımlandı · itiraz son ' + trT(x.itiraz_son), tip: 'rakip-yeni', ofis: 'TR' })));
+      const yazilan = await uyariYaz(yeni.map(x => ({ user_id: r.user_id, marka: yalin(r.unvan), basvuru_no: x.basvuru_no, benzer_ad: x.ad, basvuru_tarih: x.yayin_tarihi, durum: 'Bültende yayımlandı · itiraz son ' + trT(x.itiraz_son), tip: 'rakip-yeni', ofis: 'TR' })));
       const yeniSet = new Set(yazilan.map(x => x.basvuru_no));
       const gercekYeni = yeni.filter(x => yeniSet.has(x.basvuru_no));
       rapor.rakip_yeni += gercekYeni.length;
@@ -227,10 +237,10 @@ function satirHtml(k, kalan) {
       const kime = postaUygun(r.user_id);
       if (gercekYeni.length && kime && !KURU) {
         try {
-          await mail(kime, `Rakip nöbeti: “${r.unvan}” adına ${gercekYeni.length} yeni başvuru bültende`,
+          await mail(kime, `Rakip nöbeti: “${yalin(r.unvan)}” adına ${gercekYeni.length} yeni başvuru bültende`,
             `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:640px;margin:0 auto;color:#101418">
              <p style="font-size:16px;margin:0 0 10px">Merhaba,</p>
-             <p style="font-size:15px;line-height:1.6;margin:0 0 14px">İzlediğiniz <b>${esc(r.unvan)}</b> adına Resmî Marka Bülteni'nde <b>${gercekYeni.length} yeni başvuru</b> yayımlandı. İtiraz süresi yayımdan itibaren işliyor; sizi ilgilendiren varsa vekilinizle şimdi konuşun.</p>
+             <p style="font-size:15px;line-height:1.6;margin:0 0 14px">İzlediğiniz <b>${esc(yalin(r.unvan))}</b> adına Resmî Marka Bülteni'nde <b>${gercekYeni.length} yeni başvuru</b> yayımlandı. İtiraz süresi yayımdan itibaren işliyor; sizi ilgilendiren varsa vekilinizle şimdi konuşun.</p>
              <table style="width:100%;border-collapse:collapse;border:1px solid #e6e8eb;border-radius:10px">${gercekYeni.slice(0, 25).map(x => satirHtml(x, gunFark(new Date(x.itiraz_son), bugun))).join('')}</table>
              <p style="font-size:14px;margin:14px 0 0">Benzerlik karşılaştırması: <a href="${SITE}/marka-itiraz.html">${SITE}/marka-itiraz.html</a></p>${altBilgi()}</div>`);
           rapor.mail++;
