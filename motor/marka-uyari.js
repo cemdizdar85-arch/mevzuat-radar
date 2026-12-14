@@ -219,8 +219,8 @@ async function mailGonder(kime, konu, html) {
       : yuksek
         ? `“${g.ad}” markanıza YAKIN ${yuksek} başvuru yayımlandı — itiraza ${enYakin} gün`
         : `“${g.ad}” markanıza benzeme ihtimali olan ${g.k.length} başvuru — itiraza ${enYakin} gün`;
-    log(`  ${g.eposta} · "${g.ad}" · ${g.k.length} başvuru · en yakın ${enYakin} gün · ${hatirlatmaMi ? 'HATIRLATMA' : 'ilk uyarı'}`);
-    g.k.slice(0, 4).forEach(x => log(`      [${x.kademe}] ${x.ad} · %${Math.round(x.benzerlik * 100)}${x.ayni_sinif ? ' · AYNI SINIF' : ''} · ${x.kalan_gun} gün · ${x.sebep}`));
+    log(`  nobet · ${g.k.length} başvuru · en yakın ${enYakin} gün · ${hatirlatmaMi ? 'HATIRLATMA' : 'ilk uyarı'}`);
+    g.k.slice(0, 4).forEach(x => log(`      [${x.kademe}] %${Math.round(x.benzerlik * 100)}${x.ayni_sinif ? ' · AYNI SINIF' : ''} · ${x.kalan_gun} gün`));
     if (KURU) continue;
 
     try {
@@ -234,7 +234,7 @@ async function mailGonder(kime, konu, html) {
       isaretlenen += Number(n) || 0;
     } catch (e) {
       hatali++;
-      console.error(`   !! ${g.eposta}: ${e.message}`);
+      console.error(`   !! mail gitmedi: ${e.message}`);
       // İŞARETLEMİYORUZ: sonraki koşu tekrar dener. Kaçan süre geri gelmez.
     }
   }

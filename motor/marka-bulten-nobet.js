@@ -53,6 +53,9 @@ const RAPOR = path.join(__dirname, '..', 'veri', 'marka-bulten-nobet-raporu.json
 const RAKIP_TEMEL_GUN = 60;     // ilk koşuda geriye bakılan pencere (temel)
 const YAYIM_GUN = 75;           // yayım yakalama penceresi (itiraz 2 ay + pay)
 const log = (...s) => console.log(...s);
+/* 14.12.2026: depo ve Actions kayitlari HERKESE ACIK. Uyenin kimi izledigi, firma
+   adi ve e-postasi kayda ya da rapora YAZILMAZ; satir yalniz kayit no ile anilir. */
+const rk = r => `rakip #${r.id}`;
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const H = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
 
@@ -204,23 +207,23 @@ function satirHtml(k, kalan) {
   for (const r of rakipler) {
     rapor.rakip_unvan++;
     const cek = cekirdek(r.unvan), n = norm(cek);
-    if (n.length < 3) { log(`  ${r.unvan}: cekirdek cok kisa (${cek}), atlandi`); continue; }
+    if (n.length < 3) { log(`  ${rk(r)}: cekirdek cok kisa, atlandi`); continue; }
     const temel = !r.guncelleme;
     const bas = isoGun(new Date(temel ? bugun.getTime() - RAKIP_TEMEL_GUN * 86400000 : new Date(r.guncelleme).getTime() - 3 * 86400000));
     const tarihIci = pencere.filter(x => x.yayin_tarihi >= bas);
     const rows = tarihIci.filter(x => adEslesir(sahipAd(x.sahip), cek));
-    log(`  ${r.unvan}: pencere ${bas}'den itibaren ${tarihIci.length} kayit`);
+    log(`  ${rk(r)}: pencere ${bas}'den itibaren ${tarihIci.length} kayit`);
     const eski = new Set((r.son_nolar || []).map(rakam));
     const yeni = rows.filter(x => !eski.has(rakam(x.basvuru_no)));
     const birlesik = Array.from(new Set([...(r.son_nolar || []), ...rows.map(x => x.basvuru_no)]));
-    log(`  ${r.unvan} [${cek}]: pencerede ${rows.length} · yeni ${yeni.length}${temel ? ' · TEMEL (uyari yok)' : ''}`);
+    log(`  ${rk(r)}: pencerede ${rows.length} · yeni ${yeni.length}${temel ? ' · TEMEL (uyari yok)' : ''}`);
     if (temel) { rapor.rakip_temel++; }
     else if (yeni.length) {
       const yazilan = await uyariYaz(yeni.map(x => ({ user_id: r.user_id, marka: r.unvan, basvuru_no: x.basvuru_no, benzer_ad: x.ad, basvuru_tarih: x.yayin_tarihi, durum: 'Bültende yayımlandı · itiraz son ' + trT(x.itiraz_son), tip: 'rakip-yeni', ofis: 'TR' })));
       const yeniSet = new Set(yazilan.map(x => x.basvuru_no));
       const gercekYeni = yeni.filter(x => yeniSet.has(x.basvuru_no));
       rapor.rakip_yeni += gercekYeni.length;
-      gercekYeni.slice(0, 3).forEach(x => rapor.ornek.push({ tip: 'rakip-yeni', unvan: r.unvan, ad: x.ad, no: x.basvuru_no }));
+      rapor.ornek.push({ tip: 'rakip-yeni', kayit: r.id, adet: gercekYeni.length });
       const kime = postaUygun(r.user_id);
       if (gercekYeni.length && kime && !KURU) {
         try {
@@ -231,12 +234,12 @@ function satirHtml(k, kalan) {
              <table style="width:100%;border-collapse:collapse;border:1px solid #e6e8eb;border-radius:10px">${gercekYeni.slice(0, 25).map(x => satirHtml(x, gunFark(new Date(x.itiraz_son), bugun))).join('')}</table>
              <p style="font-size:14px;margin:14px 0 0">Benzerlik karşılaştırması: <a href="${SITE}/marka-itiraz.html">${SITE}/marka-itiraz.html</a></p>${altBilgi()}</div>`);
           rapor.mail++;
-        } catch (e) { rapor.hata++; console.error(`   !! mail ${kime}: ${e.message}`); }
+        } catch (e) { rapor.hata++; console.error(`   !! mail gitmedi: ${e.message}`); }
       }
     }
     if (!KURU) {
       try { await patch(`marka_rakip?id=eq.${r.id}`, { son_nolar: birlesik, son_sayi: birlesik.length, guncelleme: new Date().toISOString() }); }
-      catch (e) { rapor.hata++; log(`  ${r.unvan}: kayit guncellenemedi ${e.message}`); }
+      catch (e) { rapor.hata++; log(`  ${rk(r)}: kayit guncellenemedi ${e.message}`); }
     }
   }
 
@@ -261,8 +264,8 @@ function satirHtml(k, kalan) {
     const yeni = uyarilar.filter(u => yeniSet.has(u.satir.marka + '|' + u.satir.basvuru_no));
     if (!yeni.length) continue;
     yeni.forEach(u => { if (u.kendi) rapor.yayim_uyari++; else rapor.ayni_ad_uyari++; });
-    yeni.slice(0, 3).forEach(u => rapor.ornek.push({ tip: u.satir.tip, marka: u.satir.marka, ad: u.k.ad, no: u.k.basvuru_no }));
-    log(`  ${f.firma_adi || f.user_id}: ${yeni.length} yeni (${yeni.filter(u => u.kendi).length} kendi yayimi, ${yeni.filter(u => !u.kendi).length} ayni ad)`);
+    rapor.ornek.push({ tip: 'yayim', adet: yeni.length });
+    log(`  firma: ${yeni.length} yeni (${yeni.filter(u => u.kendi).length} kendi yayimi, ${yeni.filter(u => !u.kendi).length} ayni ad)`);
     const kime = postaUygun(f.user_id);
     if (kime && !KURU) {
       const kendi = yeni.filter(u => u.kendi), baska = yeni.filter(u => !u.kendi);
@@ -276,7 +279,7 @@ function satirHtml(k, kalan) {
            <table style="width:100%;border-collapse:collapse;border:1px solid #e6e8eb;border-radius:10px">${baska.map(u => satirHtml(u.k, gunFark(new Date(u.k.itiraz_son), bugun))).join('')}</table>` : ''}
            <p style="font-size:14px;margin:14px 0 0">Panel: <a href="${SITE}/radar-app.html">${SITE}/radar-app.html</a></p>${altBilgi()}</div>`);
         rapor.mail++;
-      } catch (e) { rapor.hata++; console.error(`   !! mail ${kime}: ${e.message}`); }
+      } catch (e) { rapor.hata++; console.error(`   !! mail gitmedi: ${e.message}`); }
     }
   }
 
@@ -300,15 +303,15 @@ function satirHtml(k, kalan) {
     if (x.itiraz_son >= isoGun(bugun)) continue;             // süre henüz açık
     if (!KURU) {
       try { await patch(`marka_uyari?id=eq.${u.id}`, { tip: 'itiraz-bitti', durum: 'İtiraz süresi doldu ' + trT(x.itiraz_son) + ' · itiraz gelmediyse tescil aşaması (SMK m.22/1)', goruldu: false }); }
-      catch (e) { rapor.hata++; log(`  ${u.marka}: itiraz-bitti yazilamadi ${e.message}`); continue; }
+      catch (e) { rapor.hata++; log(`  itiraz-bitti yazilamadi ${e.message}`); continue; }
     }
     rapor.itiraz_bitti++;
     if (!bittiGrup.has(u.user_id)) bittiGrup.set(u.user_id, []);
     bittiGrup.get(u.user_id).push({ marka: u.marka, k: x });
-    rapor.ornek.push({ tip: 'itiraz-bitti', marka: u.marka, no: x.basvuru_no });
+    rapor.ornek.push({ tip: 'itiraz-bitti' });
   }
   for (const [uid, liste] of bittiGrup) {
-    log(`  itiraz suresi doldu: ${liste.map(l => l.marka).join(', ')}`);
+    log(`  itiraz suresi doldu: ${liste.length} marka`);
     const kime = postaUygun(uid);
     if (!kime || KURU) continue;
     try {
@@ -320,7 +323,7 @@ function satirHtml(k, kalan) {
          <p style="font-size:14px;line-height:1.6;margin:14px 0 0"><b>Bülten, itiraz gelip gelmediğini göstermez.</b> Dosyanın durumunu TÜRKPATENT'te (portal / vekiliniz) teyit edin. İtiraz yoksa Kurum tescil ücreti bildirimi yapar: ödemeye ilişkin bilgi <b>Kurumun verdiği iki aylık süre</b> içinde sunulur, eksik ödemede <b>bir aylık ek süre</b> verilir; süresinde sunulmazsa başvuru <b>işlemden kaldırılır</b> (SMK Uygulama Yönetmeliği m.12/1). Bu süreyi kaçırmayın.</p>
          <p style="font-size:14px;margin:14px 0 0">Panel: <a href="${SITE}/radar-app.html">${SITE}/radar-app.html</a></p>${altBilgi()}</div>`);
       rapor.mail++;
-    } catch (e) { rapor.hata++; console.error(`   !! mail ${kime}: ${e.message}`); }
+    } catch (e) { rapor.hata++; console.error(`   !! mail gitmedi: ${e.message}`); }
   }
 
   log(`\nBITTI: rakip ${rapor.rakip_unvan} unvan (${rapor.rakip_temel} temel, ${rapor.rakip_yeni} yeni) · yayim ${rapor.yayim_marka} marka (${rapor.yayim_uyari} kendi, ${rapor.ayni_ad_uyari} ayni ad) · itiraz bitti ${rapor.itiraz_bitti} · ${rapor.mail} mail · ${rapor.hata} hata${KURU ? ' · KURU' : ''}`);
