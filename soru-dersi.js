@@ -48,11 +48,16 @@
     var sb = window.__pkSb; if (!sb) return;
     var kl = q.id.replace(/\//g, '__'), y = k.querySelector('.sik.yanlis'), sec = y ? y.dataset.h : '';
     dugme.disabled = true; not.textContent = '';
-    Promise.all([sb.rpc('soru_dersi_getir', { p_id: q.id }), sb.storage.from(KOVA).createSignedUrls([kl + '/ders-oku.mp3', kl + '/ders-coz.mp3'], 1800)]).then(function (r) {
+    /* 15.12 Cem: "Senin hatan" bölümü artık Mert'in sesiyle (kapanis-ses.js). Seçilen yanlış şıkkın kaydı varsa (kap[h].ses = kap-H.mp3)
+       kovadaki ders-kap-H.mp3 de imzalanır; imza alınamazsa bölüm eskisi gibi sessiz altyazıyla akar, ders yine açılır. */
+    var dosya = [kl + '/ders-oku.mp3', kl + '/ders-coz.mp3']; if (/^[A-E]$/.test(sec)) dosya.push(kl + '/ders-kap-' + sec + '.mp3');
+    Promise.all([sb.rpc('soru_dersi_getir', { p_id: q.id }), sb.storage.from(KOVA).createSignedUrls(dosya, 1800)]).then(function (r) {
       dugme.disabled = false;
       var drs = r[0] && !r[0].error && r[0].data, u = (r[1] && !r[1].error && r[1].data) || [];
       if (!drs || !u[0] || !u[0].signedUrl || !u[1] || !u[1].signedUrl) { not.textContent = 'Ders şu an açılamadı. Biraz sonra yeniden dene.'; say('acilamadi'); return; }
       drs.yol = ''; drs.oku.ses = u[0].signedUrl; drs.coz.ses = u[1].signedUrl;
+      var kp = drs.kap && drs.kap[sec];
+      if (kp && /^kap-[A-E]\.mp3$/.test(kp.ses || '')) kp.ses = (u[2] && u[2].signedUrl) || '../../ses/cizim/ortak/sessiz.mp3';
       ac({ id: q.id, ders: q.ders, konu: q.konu, soru: q.soru, siklar: q.siklar, dogru: q.dogru }, drs, sec); say('ac');
     }, function () { dugme.disabled = false; not.textContent = 'Ders şu an açılamadı. Bağlantını kontrol et.'; });
   }

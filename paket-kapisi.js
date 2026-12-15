@@ -358,7 +358,7 @@
 (function () {
   if (!/\/kaydir\/smmm\/[a-z-]+(\.html)?$/.test(location.pathname) || /\/index(\.html)?$/.test(location.pathname) || window.__soruDersiYuk) return; window.__soruDersiYuk = true;
   var bu = document.querySelector('script[src*="paket-kapisi.js"]'), kok = bu ? bu.src.replace(/paket-kapisi\.js.*$/, '') : '/';
-  var s = document.createElement('script'); s.src = kok + 'soru-dersi.js?v=1'; s.defer = true; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = kok + 'soru-dersi.js?v=2'; s.defer = true; document.head.appendChild(s);
 })();
 
 /* 04.10 "💬 Nöbetçiye sor": soru sayfalarında nobetci-sor.js yüklenir (kart şablonuna dokunmadan; basım gerekmez).
