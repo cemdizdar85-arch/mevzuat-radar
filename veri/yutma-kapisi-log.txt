@@ -1,9 +1,12 @@
-YUTMA KAPISI - 15.12.2026 12:30
-  simdi : 123 cagri, bilgi tasiyan %92.7
+YUTMA KAPISI - 15.12.2026 19:36
+  simdi : 122 cagri, bilgi tasiyan %81.1
   onceki: 123 cagri, bilgi tasiyan %92.7
   - AB: %92 -> %92 (0) [100 kayit] gecti
   - HAMLE (Teknoloji Odaklı Sanayi Hamlesi): %100 -> %100 (0) [1 kayit] gecti
-  - Kalkınma Ajansları: %93.3 -> %93.3 (0) [15 kayit] gecti
-  - TÜBİTAK: %100 -> %100 (0) [7 kayit] gecti
+  - Kalkınma Ajansları: %93.3 -> %0 (-93.3) [15 kayit] KIRMIZI (korlesme)
+  - TÜBİTAK: %100 -> %100 (0) [6 kayit] gecti
 
-YESIL - hicbir kaynakta cokus/korlesme yok.
+KIRMIZI - 1 kaynakta yutma coktu:
+   * Kalkınma Ajansları: onceki %93.3 -> simdi %0. Desen tamamen kirilmis olabilir; kurum sayfasi degismis mi bak.
+Ne yapmali: motor/cagri-hasat.ps1 -YerelYut ile onbellekten yeniden yut
+(kuruma gidilmez, saniyeler surer), desen tutmuyorsa kaynak sayfasini ac.
