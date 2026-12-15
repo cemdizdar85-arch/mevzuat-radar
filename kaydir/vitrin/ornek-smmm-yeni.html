@@ -229,6 +229,16 @@ h1{font-size:27px;line-height:1.16;letter-spacing:-.02em;margin:0 0 12px;font-we
 .drb{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vurgu)}
 .drb .x{margin-right:-6px}
 .drk{position:relative;margin:2px 0 0}
+.tko{display:flex;align-items:center;gap:8px;width:100%;margin:2px 0 8px;padding:10px 14px;border:1px solid var(--cizgi);border-radius:12px;background:var(--vurguZ);color:var(--vurgu);font:700 15px/1.2 system-ui,sans-serif;cursor:pointer;text-align:left}
+.tko span{margin-left:auto;font-weight:500;font-size:13px;color:var(--soluk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.tkp{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:var(--kagit);border:1px solid var(--cizgi);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.12);overflow:hidden}
+.tkp[hidden]{display:none}
+.tkpb .x{width:44px;height:44px;border:0;border-radius:50%;background:var(--dolgu);color:var(--murekkep);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tkpb .x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.tkpb{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px;border-bottom:1px solid var(--cizgi);font-size:15px}
+.tkpm{flex:1;overflow-y:auto;padding:6px 16px 10px;font-size:16px;line-height:1.55;color:var(--murekkep)}
+.tkpm p{margin:0 0 10px}
+.tkd{margin:0 12px 12px;padding:12px;border:1px dashed var(--cizgi);border-radius:12px;background:var(--dolgu);color:var(--ince);font:600 14px system-ui,sans-serif}
 svg.tah{display:block;width:100%;height:auto;border-radius:14px;margin:4px 0 0;font-family:"Ink Free","Segoe Print","Bradley Hand","Comic Sans MS",cursive}
 .drs.tah .drk,.drs.tah.czm .drk{position:relative;max-height:none;overflow:visible;border-bottom:0;box-shadow:none;background:none}
 .drq{margin:0;padding:14px 0 6px;font-size:16.5px;line-height:2.75}
@@ -951,6 +961,8 @@ function drsPlan(q){
    Her öğe kendi ses parçasının saniyesini taşır (data-b oku|coz|kap); kap öğeleri yalnız öğrencinin seçtiği şıkta (data-k) görünür.
    data-sb/data-st: öğenin silindiği an. Tahta içeriği ders verisinden (paket kapılı) gelir; bu dosyada yalnız çizim motoru durur. */
 let TAH=null;
+function ogrH(O){if(!O||!O.metin)return '';const c=O.metin.split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ])/).map(t=>{const m=t.match(/^(Kural|İstisna|Gerçek hayattan örnek|Örnek|Nedeni şudur|Dikkat):\s*/);return '<p>'+(m?'<b>'+kac(m[1])+':</b> '+kac(t.slice(m[0].length)):kac(t))+'</p>';}).join('');
+ return `<button class="tko" data-d="konu">📖 Konuyu oku<span>${kac(O.baslik||'')}</span></button><div class="tkp" id="tkp" hidden role="dialog" aria-label="Konu, yazılı"><div class="tkpb"><b>Konu · yazılı</b><button class="x" data-d="konuK" aria-label="Kapat">${IK.x}</button></div><div class="tkpm">${c}</div><button class="tkd" disabled>🔊 Konunun sesli anlatımı · yakında</button></div>`;}
 function tahH(q,T){return `<p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${kac(q.soru)}</p><svg class="tah" id="tah" viewBox="0 0 ${T.w} ${T.h}" aria-hidden="true"><defs><pattern id="tahK" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M45 0H0V45" fill="none" stroke="#e8dfcc" stroke-width="1.4"/></pattern></defs><rect width="${T.w}" height="${T.h}" fill="#fbf7ee"/><rect width="${T.w}" height="${T.h}" fill="url(#tahK)"/><g id="tahG">${T.svg}</g><path id="tahKl" d="M0 0 L-12 -34 L-3 -39 L9 -5 Z M-12 -34 L-17 -49 L-8 -53 L-3 -39" fill="#1d2f5c" stroke="#fbf7ee" stroke-width="2" opacity="0"/></svg>`;}
 function tahKur(P){const sv=document.getElementById('tah');if(!sv){TAH=null;return;}const q=Q(),hk=S.sec===q.dogru?'X':S.sec,off={oku:0,coz:P.o1,kap:P.o2};
  const sah=P.D.tahta.sahne.filter(s=>!s.k||s.k===hk).map(s=>Object.assign({},s,{a:off[s.b]+s.t})).sort((x,y)=>x.a-y.a);
@@ -974,7 +986,7 @@ function dersH(q){
  const GS={};D.kag.forEach((l,i)=>(l.g||[]).forEach(g=>{(GS[g]=GS[g]||[]).push(i);}));
  const bol=D.bol.map((b,i)=>{let m=kac(b[0]);D.iz.forEach((z,j)=>{const p=kac(z[0]);if(m.indexOf(p)>=0)m=m.replace(p,`<span class="diz" data-i="${j}">${p}</span>`);});Object.keys(GS).sort((x,y)=>y.length-x.length).forEach(g=>{const p=kac(g);if(m.indexOf(p)>=0)m=m.replace(p,`<span class="dgs" data-g="${GS[g].join(' ')}">${p}</span>`);});return `<span class="dbl" data-b="${i}">${m}</span>`;}).join(' ');
  return `<div class="drs${S.kq?' kdr':''}${D.tahta?' tah':''}" id="drs"><div class="drb">${mk()}<span class="cnh"><button data-d="ayr" id="drka" class="${S.drsOz?'':'ac'}">Ayrıntılı</button><button data-d="ozet" id="drko" class="${S.drsOz?'ac':''}">Özet</button></span><span class="drbs"><button class="oyk" data-d="imle" id="drim" aria-label="Bu anı işaretle">${IK.imle}</button><button class="oyk ${ALT_AC?'':'kpl'}" data-d="alt" id="dral" aria-label="Altyazıyı aç ya da kapat">${IK.cc}</button><button class="x ack" data-a="dersKapat" aria-label="Kapat">${IK.x}</button></span></div>
- <div class="drfl" id="drfl" hidden></div><div class="drk" id="drk">${D.tahta?tahH(q,D.tahta):`<p class="drq">${bol}</p>`}<svg class="drv" id="drv" aria-hidden="true"></svg><div id="drn"></div></div>
+ <div class="drfl" id="drfl" hidden></div><div class="drk" id="drk">${D.tahta?ogrH(D.ogret)+tahH(q,D.tahta):`<p class="drq">${bol}</p>`}<svg class="drv" id="drv" aria-hidden="true"></svg><div id="drn"></div></div>
  ${D.tahta?'':`<div class="drkg" id="drkg" hidden><p class="drkb">${S.kq?'Konu':'Çözüm'}</p>${P.kag.map((l,i)=>`<div class="drl ${l.c}" data-l="${i}">${l.p.map((c,k)=>`<span class="drh" data-h="${i}_${k}">${kac(c[0])}</span>`).join('')}</div>`).join('')}</div>`}
  <p class="drz" id="drz" aria-hidden="true"></p>
  <div class="drc oyn"><p class="oyt" id="drdv" hidden></p><div class="oyb" id="drbl"></div><div class="oyc" id="drib" role="slider" aria-label="Dersin neresinde" tabindex="0"><span class="oyr" id="drtr"></span><em id="drth"></em></div><div class="oyz"><b id="drt">0:00</b><b id="drtk">−0:00</b></div><div class="oyd"><button class="oyh" data-d="hiz" id="drh" aria-label="Oynatma hızı">1×</button><button class="oyi" data-d="geri" aria-label="10 saniye geri">${IK.g10}</button><button class="buy" data-d="oyna" id="dro" aria-label="Oynat ya da durdur">${IK.dur}</button><button class="oyi" data-d="ileri" aria-label="10 saniye ileri">${IK.i10}</button><button class="oyi" data-d="ses" id="drm" aria-label="${SVD?'Ses seviyesi':'Sesi aç ya da kapat'}">${SES_AC?IK.sesA:IK.sesK}</button><div class="oyv" id="drvs" hidden><input type="range" min="0" max="100" step="5" id="drvr" value="${SES_AC?Math.round(SES_SV*100):0}" aria-label="Ses seviyesi"><b id="drvy">%${SES_AC?Math.round(SES_SV*100):0}</b></div></div><button class="dsn" data-a="sonraki" id="drsk">${sonAd()} ›</button></div><div id="drg" hidden>${q.oyun?'<button class="cta" data-a="ikiz">Bir tane daha dene</button>':''}<div class="drgi"><button class="duz" data-a="sonraki" id="drsn">${sonMu()?'Bitir':'Sonraki soru'}</button><button class="duz" data-a="dersKapat">Dersi kapat</button></div></div></div>`;
@@ -1087,6 +1099,7 @@ function drsOynat(){
 function drsDur(){if(drsOyn&&drsP&&S&&SORULAR[S.i])dp.yaz('tk_yer_'+SORULAR[S.i].id,drsT0<drsP.sure-3?+drsT0.toFixed(1):0);drsOyn=false;cancelAnimationFrame(drsRaf);if(drsA){try{drsA.pause();}catch(e){}}drsDugme();}
 function drsTik(d,el){
  drsTikZ=performance.now();
+ if(d==='konu'||d==='konuK'){const p=document.getElementById('tkp');if(!p)return;if(d==='konu'){if(drsOyn)drsDur();p.hidden=false;}else p.hidden=true;return;}
  if(d==='bol'){const b=drsBolum()[+el.dataset.b];if(b){drsGit(b.bas+.02);if(!drsOyn)drsOynat();}return;}
  if(d==='alt'){ALT_AC=!ALT_AC;dp.yaz('tk_alt',ALT_AC);const k=document.getElementById('dral');if(k)k.classList.toggle('kpl',!ALT_AC);drsCiz(drsT0);return;}
  if(d==='imle'){const yak=drsImle.findIndex(x=>Math.abs(x-drsT0)<2.5);if(yak>=0){drsImle.splice(yak,1);drsBilgi('İşaret kaldırıldı');}else{drsImle.push(+drsT0.toFixed(1));drsImle.sort((a,b)=>a-b);drsBilgi('Bu an işaretlendi · çubukta sarı nokta');}dp.yaz('tk_imle_'+Q().id,drsImle);drsCubuk();drsCiz(drsT0);return;}
