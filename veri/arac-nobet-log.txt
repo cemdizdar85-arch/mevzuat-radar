@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261214194010
+Start time: 20261215022120
 Username: runnervm5g69j\runner
 RunAs User: runnervm5g69j\runner
 Configuration Name: 
 Machine: runnervm5g69j (Unix 7.0.0.1020)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/7dc6c1a4-b065-47b1-9654-477e8557ff56.ps1'
-Process ID: 2809
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/ce0b0181-46c2-4baa-be8c-f81aa3ecf791.ps1'
+Process ID: 2650
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -17,12 +17,24 @@ PSRemotingProtocolVersion: 2.4
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-RG gunu      : 13-12-2026
-Kart sayisi  : 1
+RG gunu      : 15-12-2026
+Kart sayisi  : 9
 Izlenen dosya: 12
 
-TEMIZ: bugunku RG kartlarinda hicbir arac verisini ilgilendiren anahtar gecmiyor.
+======================================================================
+  RG'DE ILGILI YAYIN VAR - 1 ARAC VERISI ESKIMIS OLABILIR
+======================================================================
+  veri/gtip-durum.json   (arac: gtip.html)
+      dayanak: Gozetim / korunma / kayda bagli ithalat tebligleri
+      hasat  : motor/tablo-hasat.ps1
+      <- Gümrük İşlemleri Tebliğine iki yeni gözetim müdürlüğü eklendi
+
+  YAPILACAK: ilgili kaynagin GUNCEL halini indirip hasat betigini
+  yeniden kosmak. Bu dosyalar otomatik beslenmiyor - elle tazelenir.
+  -> veri/arac-uyari.json
+
+  KOSU BILEREK KIRMIZI: sessiz rapor okunmaz.
 **********************
 PowerShell transcript end
-End time: 20261214194011
+End time: 20261215022120
 **********************

@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><script src="tema-bas.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="stil.css">
-<title>Günün Hap Kartları - 14.12.2026 | Tetikte</title>
+<title>Günün Hap Kartları - 15.12.2026 | Tetikte</title>
 <meta name="description" content="Bugünün Resmî Gazete değişiklikleri hap bilgi kartları hâlinde: ne oldu, kimi ilgilendiriyor, ne yapmalı.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><style>
 :root{--bg:#06090f;--panel:#0d141e;--line:rgba(255,255,255,.09);--ink:#eef2f7;--muted:#93a1b3;--accent2:#ffc24b;--grad:linear-gradient(135deg,#f5a524 0%,#ffc24b 100%);--red:#ff6b5e;--amber:#ffc24b;--green:#3ddc97}
@@ -33,29 +33,196 @@ h1{font-size:clamp(24px,4.5vw,32px);letter-spacing:-.9px;margin:4px 0 4px;font-w
 </style></head><body><a class="atla" href="#icerik">İçeriğe atla</a><div class="wrap" id="icerik" role="main">
 <div class="top"><span class="logo">T</span><a href="index.html">Tetikte</a> · <a href="gtip.html">GTİP Kontrolü</a> · <a href="destekler.html">Destek Radarı</a> · <a href="radar.html">Bugün RG'de</a> · Günün Kartları · <a href="arsiv/index.html">Arşiv</a></div>
 <h1>Günün Hap Kartları</h1>
-<div class='alt'>Bugün (14.12.2026) kart gerektiren yeni düzenleme çıkmadı. Aşağıda son <b>12</b> kart — en yenisi 11.12.2026 tarihli, 30 saniyede okunur.</div>
+<div class='alt'>Bugün (15.12.2026) 8 yeni düzenleme. Aşağıda son <b>12</b> kart — en yenisi 15.12.2026 tarihli, 30 saniyede okunur.</div>
 <div id="nobet" style="display:none;font-size:12.5px;color:var(--green,#3ddc97);background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.3);border-radius:10px;padding:9px 13px;margin:10px 0 0"></div>
 <script>fetch("veri/kart-durum.json?"+Date.now()).then(r=>r.json()).then(function(d){var e=document.getElementById("nobet");e.style.display="block";e.innerHTML="🟢 Nöbet sürüyor — Resmî Gazete son tarama: <b>"+d.sonTarama+"</b>. Kart gerektiren yeni düzenleme çıkmadığı günlerde liste değişmez.";return fetch("veri/rg-gun-durum.json?"+Date.now()).then(function(r){return r.json()}).then(function(g){if(g&&g.sebep){e.innerHTML+="<br><span style=\"color:var(--dim)\">"+g.gun+" — "+g.sebep+"</span>";}}).catch(function(){});}).catch(function(){});</script>
 <div class="uyari">Kartlar, ekibimizin geliştirdiği çift kontrollü okuma sistemiyle doğrudan Resmî Gazete metninden üretilir; her değer <b>iki bağımsız okuma + anlaşmazlıkta üçüncü kontrol</b> ile doğrulanır. Güvenle doğrulanamayan değer karta yazılmaz. Bilgilendirme amaçlıdır — işlem öncesi kaynak tebliği açın.</div>
 <div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 11.12.2026</span></div>
-<h3>Motorlu araç sigortalarında hasar ve tazminat işlemlerinin standartlaştırılması</h3>
-<p><b>Ne oldu:</b> Yeni yönetmelik, sigorta şirketlerinin motor sigortası hasar ve tazminat işlemlerinde uymakla yükümlü olduğu asgari standartları, kayıt tutma yükümlülüklerini ve ödeme sürecini düzenlemektedir. Düzenlemeyle hak sahiplerinin korunması ile işlemlerin şeffaf, hızlı ve izlenebilir şekilde yürütülmesi hedeflenmektedir.</p>
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 15.12.2026</span></div>
+<h3>Zorunlu trafik sigortasında tazminat kapsamı ve istisna kuralları güncellendi</h3>
+<p><b>Ne oldu:</b> Sigortacılık Kurumu, motorlu araçlar zorunlu mali sorumluluk sigortasının genel şartlarında değişikliğe gitti. Buna göre istisnai durumlardan biri kapsamdan çıkarıldı, bir başka durum ise tazminat dışı nedenler listesine dahil edildi.</p>
+<p><b>Hangi tebliğ:</b> Karayolları Motorlu Araçlar Zorunlu Mali Sorumluluk Sigortası Genel Şartları sayılı Tebliği değiştiriyor</p>
+<p><b>Neler değişti:</b></p>
+<div class='kiymet'>• bir madde yürürlükten kaldırıldı</div>
 <p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• Hasar ihbarından sonra dosya en geç ihbar günü takip eden ilk iş günü içinde açılmalı (Madde 9/1).</div>
-<div class='kiymet'>• Gerekli belgeler ihbar sırasında veya ihbar sonrası bir iş günü içinde yazılı veya elektronik yolla başvuru sahibine bildirilmeli (Madde 10/1).</div>
-<div class='kiymet'>• Şirket, belge talebini tek seferde ve topluca yapmalı; ek talepte gerekçe sistem kaydına alınmalı (Madde 10/2).</div>
-<div class='kiymet'>• Bilgi ve belgeleri zamanla yaymak suretiyle tazminat ödemesi geciktirilemez (Madde 10/2).</div>
-<div class='kiymet'>• Dosya tamamlanma tarihi eksper veya aktüeryal raporun şirkete varış tarihi olarak sayılır (Madde 14/1).</div>
-<div class='kiymet'>• Tazminat ilgili branş mevzuatında öngörülen süreler içinde ödenmelidir (Madde 16/1).</div>
-<div class='kiymet'>• Mevzuat süreleri aşıldıktan sonra ödeme yapılması iyiniyet kurallarına aykırılık sayılabilir (Madde 16/3).</div>
-<div class='kiymet'>• Reasürör incelemesi, şirketin mevzuat ve sözleşme yükümlülüklerini ortadan kaldırmaz; hukuki süreler tehlikeye atılamaz (Madde 16/4).</div>
-<div class='kiymet'>• Red kararında ret nedenleri, hukuki dayanak ve kullanılabilecek yasal haklar açıkça belirtilmeli (Madde 17/1).</div>
-<p><b>Ürün:</b> Motorlu araçlar zorunlu mali sorumluluk sigortası, motorlu kara taşıtları ihtiyari mali sorumluluk sigortası ve kara araçları kasko sigortası</p>
-<p><b>Kimi ilgilendirir:</b> Motor sigortası teminatı sunan sigorta şirketleri, hasar yönetim şirketleri, eksperler, aktüerler, sigortalılar ve hak sahipleri</p>
-<p><b>Ne yapmalısın:</b> Poliçe şartları ile yönetmelik gereği tazminat ödeme süreleri gözden geçirilmelidir. Hasar ihbarı prosedürü ve bilgi talep süreleri kontrol edilmelidir. Dosya yönetim sisteminizin madde 7 kapsamındaki kayıt tutma gerekliliklerini karşılayıp karşılamadığı doğrulanmalıdır. Tam veya ağır hasarlı araç satış işlemlerinde bağımsızlığın gözetilmesi gerekmektedir.</p>
+<div class='kiymet'>• Yeni düzenleme 1 Ocak 2027'de yürürlüğe giriyor (Madde 3).</div>
+<div class='kiymet'>• Mevzuatta yasak olan karayollarda araç kullanılması tazminat sebebi olmaktan çıkarıldı (Madde 2).</div>
+<p><b>Ürün:</b> Motorlu araçlar (karayolu taşıtları)</p>
+<p><b>Kimi ilgilendirir:</b> Zorunlu trafik sigortası sunan sigorta şirketleri ve poliçe sahipleri</p>
+<p><b>Ne yapmalısın:</b> Sigortacılık alanında faaliyet gösteren firmaların yönetimi mevcut poliçe şartlarını gözden geçirmeli ve 1 Ocak 2027 tarihinden itibaren düzenlenecek tüm poliçelerde yeni kuralları uygulamaya başlamalıdır.</p>
+<p><b>Yürürlük:</b> 01.01.2027</p>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-9.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
+<div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 15.12.2026</span></div>
+<h3>Gümrük İşlemleri Tebliğine iki yeni gözetim müdürlüğü eklendi</h3>
+<p><b>Ne oldu:</b> Ticaret Bakanlığı, 2013 yılında yürürlüğe giren Gümrük Genel Tebliği'nin (Seri No: 102) 3. maddesindeki tabloya iki yeni satır eklemiştir. Tablo görseline göre eklenen satırlar Tekirdağ Gümrük Müdürlüğü ve Marmaraereğlisi Gümrük Müdürlüğü'dür.</p>
+<p><b>Hangi tebliğ:</b> Gümrük Genel Tebliği (Gümrük İşlemleri) (Seri No: 102) sayılı Tebliği değiştiriyor</p>
+<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
+<div class='kiymet'>• Teblig yayım tarihinde yürürlüğe girer (Madde 2).</div>
+<p><b>Ürün:</b> Gümrük müdürlükleri ve gözetim hizmetleri</p>
+<p><b>Kimi ilgilendirir:</b> Tekirdağ ve Marmaraereğlisi bölgelerinde gümrük işlemi yapan ithalatçılar, ihracatçılar ve gümrük müşavirleri</p>
+<p><b>Ne yapmalısın:</b> Tekirdağ ve Marmaraereğlisi'nde gümrük işlemleri bulunan firmaların, yeni müdürlüklerin konum ve iletişim bilgilerini edinmesi gerekir; mevcut gümrük müdürlüğünüzde bir değişiklik yoksa işlemlerinizde herhangi bir değişiklik olmayacaktır.</p>
 <p><b>Yürürlük:</b> yayımı tarihinde</p>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-10.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+<div style='border:1px solid var(--dim);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--dim)'>Ne anlama geliyor (yorum · nötr):</b> Gümrük hizmet alanının Tekirdağ ve Marmaraereğlisi'ne genişletilmesi, bu bölgelerdeki yükleyicilerin hizmete erişimini kolaylaştırmaktadır. İşletme maliyetlerinde veya tarife yükümlülüklerinde herhangi bir değişiklik söz konusu değildir; yalnızca idari yapılanmanın coğrafi açıdan yeniden düzenlenmesidir.</div>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-8.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
+<div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 15.12.2026</span></div>
+<h3>Sebze ve meyve ticaretinde hal hakem başvuru sınırı 2027'de yükseltildi</h3>
+<p><b>Ne oldu:</b> Ticaret Bakanlığı, sebze ve meyve ticaretindeki uyuşmazlıklarda hal hakem heyetine başvuru zorunluluğuna ilişkin parasal sınırı, 2026 yılı yeniden değerleme oranı (%27,83) uygulanmak suretiyle artırdı. 2027 yılından itibaren 1.422.886,56 TL'nin altındaki uyuşmazlıklar zorunlu olarak hal hakem heyetine taşınacak.</p>
+<p><b>Hangi tebliğ:</b> 5957 sayılı Sebze ve Meyveler ile Yeterli Arz ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun (10. madde) sayılı Tebliği değiştiriyor</p>
+<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
+<div class='kiymet'>• 2027 yılından itibaren 1.422.886,56 TL altındaki uyuşmazlıklarda hal hakem heyetine başvuru zorunludur (Madde 3/a).</div>
+<div class='kiymet'>• Hal hakem heyetinin bu uyuşmazlıklardaki kararları ilam hükmündedir ve 2004 sayılı İcra ve İflas Kanununa göre yerine getirilir (Madde 3/a).</div>
+<div class='kiymet'>• 1.422.886,56 TL ve üstündeki uyuşmazlıklarda hal hakeminin kararları asliye ticaret mahkemesinde delil olarak sunulabilir (Madde 3/b).</div>
+<div class='kiymet'>• Tebliğ 1 Ocak 2027'de yürürlüğe girer (Madde 4).</div>
+<p><b>Ürün:</b> Sebze, meyve ve yeterli arz-talep derinliğine sahip diğer mallar</p>
+<p><b>Kimi ilgilendirir:</b> Sebze ve meyve ticaretinde faaliyet gösteren satıcılar, alıcılar ve aracı firmalar ile hal müdürlükleri ve hal hakem heyetleri</p>
+<p><b>Ne yapmalısın:</b> Hal ticaretine ilişkin, uyuşmazlık riski taşıyan sözleşmelerinizin parasal tutarlarını yeni eşikle karşılaştırın. 1.422.886,56 TL'nin altında kalan ihtilafların hal hakem heyetine intikal edeceğini öngörerek uyuşmazlık çözüm süreçlerinizi buna göre kurgulayın.</p>
+<p><b>Yürürlük:</b> 01.01.2027</p>
+<div style='border:1px solid var(--dim);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--dim)'>Ne anlama geliyor (yorum · etkisi karışık):</b> Küçük tutarlı uyuşmazlıklar artık zorunlu hal hakemliği kapsamına giriyor ve böylece hızlı çözüm imkânı sağlanıyor; buna karşılık mal sahipleri ve alıcılar, belirlenen sınır nedeniyle görece düşük tutarlı ihtilaflarını doğrudan yargıya taşıma imkânını kaybediyor. Sınırın yüksek tutulması, orta ölçekli ticaret hacmine sahip taraflar açısından nispi bir avantaj yaratıyor.</div>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-7.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
+<div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 15.12.2026</span></div>
+<h3>Milli Emlak satış kurallarında kurumsal sorumluluk ve süre sınırları güncellendi</h3>
+<p><b>Ne oldu:</b> Milli Emlak Genel Tebliği'nde Hazine Müsteşarlığı'nın yerini Sanayi ve Teknoloji Bakanlığı almış, başvuru yapılacak daireler değiştirilmiş ve ön izin süresinin uzatılabilmesine ilişkin şartlar yeniden düzenlenmiştir. 2012 tarihli devlet yardımları kararı da 2025 tarihli yeni kararla değiştirilmiştir.</p>
+<p><b>Hangi tebliğ:</b> Milli Emlak Genel Tebliği (Sıra No: 334) sayılı Tebliği değiştiriyor</p>
+<p><b>Neler değişti:</b></p>
+<div class='kiymet'>• Ek-4’ünün 7 nci ve 11 inci maddeleri baştan yazıldı</div>
+<div class='kiymet'>• Ek-5’inin 3 üncü maddesi baştan yazıldı</div>
+<p><b>Eskiden → Şimdi</b> <span style='font-size:11px;color:var(--dim)'>(tebliğ metninden, çift okumayla doğrulanmış)</span></p>
+<div class='karsi'><span class='kon'>Değişen ibare</span><span class='hap eski'>Müsteşarlık</span><span class='ok'>→</span><span class='hap yeni'>Bakanlık</span></div>
+<div class='karsi'><span class='kon'>Değişen ibare</span><span class='hap eski'>Hazine Müsteşarlığınca</span><span class='ok'>→</span><span class='hap yeni'>Sanayi ve Teknoloji Bakanlığınca</span></div>
+<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
+<div class='kiymet'>• Ön izin süresi başlangıcında bir yıl; yatırımcının kusuru dışında kamu veya idare tarafından kabul edilebilir sebepler varsa talep üzerine en çok üç yıl daha uzatılabilir, ancak toplam dört yılı aşamaz (Madde 4, 5. Madde 9).</div>
+<div class='kiymet'>• Milli Emlak satış taşınmazıyla ilgili başvurular artık Çevre, Şehircilik ve İklim Değişikliği Bakanlığı il müdürlüğüne veya merkez müdürlüğüne yapılır; Maliye Bakanlığı yetkisi kaldırılmıştır (Madde 3).</div>
+<div class='kiymet'>• Sanayi ve Teknoloji Bakanlığı tarafından verilen yatırım teşvik belgesi veya yatırım yeri tahsis yazısında belirtilen süre içinde yatırıma başlanması ve faaliyete geçilmesi zorunludur (Ek-4, Madde 7/1).</div>
+<div class='kiymet'>• Belirlenen süreler içinde tamamlanamayan yatırımlara mücbir sebep veya kamu kaynakları dışında ek süre verilmez (Ek-4, Madde 7/3).</div>
+<div class='kiymet'>• Taşınmaz satış tarihinden itibaren on yıl içinde satış amacı dışında kullanılırsa veya taahhüt şartları yerine getirilmezse taşınmaz yüzde on mahsup edilmek suretiyle Hazineye geri verilir (Ek-4, Madde 11/1).</div>
+<p><b>Ürün:</b> Milli emlak taşınmazları (devlete ait gayrimenkul satışı)</p>
+<p><b>Kimi ilgilendirir:</b> Devlet taşınmazlarında yatırım yapan ve satın alan yatırımcılar, teşvik belgesi sahibi firmalar, gayrimenkul danışmanları</p>
+<p><b>Ne yapmalısın:</b> Hâlihazırda ön izni devam eden yatırımlarınızın durumunu kontrol edin; süre uzatımı gerekiyorsa yeni yetkili kurum olan Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü'ne başvurun. Daha önce Maliye Bakanlığı ile ilişkilendirilmiş dosyalarınızı yeni kurumlara devredin ve başvuru merciinizi güncelleyin.</p>
+<p><b>Yürürlük:</b> yayımı tarihinde</p>
+<div style='border:1px solid var(--dim);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--dim)'>Ne anlama geliyor (yorum · nötr):</b> Tebliğ, kurumsal bir düzenleme yaparak Hazine Müsteşarlığı'nın yetkilerini Sanayi ve Teknoloji Bakanlığı'na devretmiş ve başvuru merciini değiştirmiştir. Ön izin süresinin uzatılma koşulları netleştirilmiş, ancak toplam dört yıllık tavan korunmuştur. İş süreçlerinde değişiklik olsa da yatırımcı hak ve yükümlülükleri esasen değişmemiştir.</div>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-6.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
+<div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 15.12.2026</span></div>
+<h3>Sigorta şirketlerinin teknik karşılıklarında yatırım fonu yoğunlaşma sınırları güncellendi</h3>
+<p><b>Ne oldu:</b> Sigorta ve emeklilik şirketlerinin teknik karşılıklarını karşılayan varlıklar içinde yatırım fonu katılma paylarının hangi oranlara kadar tutulabileceğini düzenleyen Yönetmelik değiştirildi. Fon türüne göre %2 ile %40 arasında değişen üst sınırlar belirlendi; mevcut vergi istisnaları kapsamındaki fonlar ise geçici bir süre için bu sınırlardan muaf tutuldu.</p>
+<p><b>Hangi tebliğ:</b> Sigorta ve Reasürans ile Emeklilik Şirketlerinin Teknik Karşılıklarına ve Bu Karşılıkların Yatırılacağı Varlıklara İlişkin Yönetmelik sayılı Tebliği değiştiriyor</p>
+<p><b>Neler değişti:</b></p>
+<div class='kiymet'>• GEÇİCİ MADDE 5 eklendi</div>
+<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
+<div class='kiymet'>• Yönetmelik 1/1/2027 tarihinde yürürlüğe girer (m.4).</div>
+<div class='kiymet'>• Teknik karşılıkların karşılanmasında kamu borçlanma fonu ve altın fonu katılma payları brüt karşılıkların sırasıyla %40 ve %30'unu aşamaz (m.13/1-(i)).</div>
+<div class='kiymet'>• BIST 30 endeksi fonu ve garantili fon payları brüt karşılıkların %20'sini, para piyasası ve koruma fonları %15'ini aşamaz (m.13/1-(i)).</div>
+<div class='kiymet'>• Diğer borçlanma, kıymetli metal, hisse senedi ve katılım fonları ile değişken, karma ve özel fonlar brüt karşılıkların %5'ini aşamaz (m.13/1-(i)).</div>
+<div class='kiymet'>• Serbest fon katılma payları brüt karşılıkların %2'sini aşamaz; Kurulun beş kata kadar artırma ve sıfıra kadar indirme yetkisi saklı (m.13/1-(i)).</div>
+<div class='kiymet'>• Yürürlük tarihinde mevcut olan vergi istisnası kapsamındaki yatırım fonu payları, istisna süresi boyunca yoğunlaşma sınırlamasından muaf tutulur (Geçici m.5).</div>
+<p><b>Ürün:</b> Sigorta ve emeklilik şirketlerinin teknik karşılıklarının yatırıldığı yatırım fonu katılma payları</p>
+<p><b>Kimi ilgilendirir:</b> Sigorta ve reasürans şirketleri, emeklilik şirketi yöneticileri, aktüerler, yatırım portföy yöneticileri</p>
+<p><b>Ne yapmalısın:</b> Mevcut teknik karşılık portföyünün fon türü dağılımı, 1/1/2027 tarihinden önce yeni sınırlarla karşılaştırılmalıdır. Üst sınırı aşan fonların satışı veya portföyün yeniden dengelenmesi 2026 sonuna kadar tamamlanacak şekilde planlanmalıdır. Vergi istisnası kapsamındaki fonların muafiyet koşulları ilgili yasal bölüm üzerinden teyit edilmelidir.</p>
+<p><b>Yürürlük:</b> 01.01.2027</p>
+<div style='border:1px solid var(--amber);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--amber)'>Ne anlama geliyor (yorum · ithalatçı aleyhine):</b> Bu değişiklik sigorta ve emeklilik şirketlerini ilgilendirmekte olup ithalatçıları doğrudan etkilememektedir. Şirketler yatırım portföylerini yeniden yapılandırmak durumunda kalacak; özellikle altın ve hisse senedi fonlarının tavanının indirilmesi halinde fiyat oynaklığı yaşanması muhtemeldir. Düzenleme, uzun vadede teknik karşılıkların güvenliğini ve risk dengesini sağlamayı amaçlamaktadır.</div>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-5.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
+<div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 15.12.2026</span></div>
+<h3>Zorunlu trafik sigortasında tarife esaslarına ilişkin değişiklikler yürürlüğe girdi</h3>
+<p><b>Ne oldu:</b> Sigortacılık Kurumu, araç sigorta tarifesine yeni düzenlemeler eklemiştir. Sürücü takip sistemi bulunan araçlarda %20'ye kadar indirim uygulanabilecek, motorlu bisikletler motosiklet primlerinden %40 indirimli sigorta yaptırabilecek ve acente komisyonu hesaplama yöntemi yeniden düzenlenmiştir.</p>
+<p><b>Hangi tebliğ:</b> Karayolları Motorlu Araçlar Zorunlu Mali Sorumluluk Sigortasında Tarife Uygulama Esasları Hakkında Yönetmelik sayılı Tebliği değiştiriyor</p>
+<p><b>Eskiden → Şimdi</b> <span style='font-size:11px;color:var(--dim)'>(tebliğ metninden, çift okumayla doğrulanmış)</span></p>
+<div class='karsi'><span class='kon'>geçici 11 inci madde</span><span class='hap eski'>ulaştırma</span><span class='ok'>→</span><span class='hap yeni'>ulaşım</span></div>
+<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
+<div class='kiymet'>• Sürücü takip ve analiz sistemi bulunan araçlar için tüm düzenlenen oranların üzerine %20'ye kadar ek indirim verilebilir (m.4/11).</div>
+<div class='kiymet'>• Motorlu bisiklet grubu sigorta primi, motosikletler için belirlenen azami primin %40 eksiğine uygulanır (Geçici m.11/18).</div>
+<div class='kiymet'>• En az 3 dönem üst basamakta sigortası bulunan işletenin ilk tazminat ödemesinde prim artırımı yapılmaz (Geçici m.11/14).</div>
+<div class='kiymet'>• Acente komisyonu hesaplaması Geçici m.11/5 ve Ek-4 m.2/2(a) hükümlerini aşamaz (Geçici m.9/2).</div>
+<div class='kiymet'>• Tablo 13, 14 ve yeni Tablo 20 sonrası tablolar değiştirilmiş ve dipnot kaynakları güncellenmiştir (m.4).</div>
+<div class='kiymet'>• Ek-3/B bölümü yeniden düzenlenmiştir (m.5).</div>
+<div class='kiymet'>• Tablo değişiklikleri ile madde 3, 4, 5 1 Ocak 2027'de, diğer maddeler yayım tarihinde yürürlüğe girer (m.6).</div>
+<p><b>Ürün:</b> Karayolu motorlu araçları zorunlu mali sorumluluk sigortası</p>
+<p><b>Kimi ilgilendirir:</b> Sigorta şirketleri, araç işletmecileri, sürücüler ve sigortacılık aracıları</p>
+<p><b>Ne yapmalısın:</b> Mevcut poliçelerinizi gözden geçirin; sürücü takip sistemi mevcutsa Ocak ayından itibaren indirim talebinde bulunun. Motorlu bisiklet sahipleri yeni prime uygun fiyat sorgusu yapmalıdır. Acente olarak faaliyet gösterenler, komisyon hesaplamasına ilişkin olarak Yönetmeliğin Ek-4 bölümünü kontrol etmelidir.</p>
+<p><b>Yürürlük:</b> 3 üncü, 4 üncü ve 5 inci maddeleri: 01.01.2027 · Diğer maddeleri: yayımı tarihinde</p>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-2.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
+<div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 15.12.2026</span></div>
+<h3>Sigorta ve emeklilik şirketlerinin yatırım ve teminat kuralları güncellendi</h3>
+<p><b>Ne oldu:</b> Sigorta Kurulu, önceki denetim yetkilerini devralmış olup teminat tutarları enflasyona bağlı olarak artırılacaktır. Şirketlerin altın hesapları, yeşil borçlanma araçları ve devlet ortaklığı hisseleri yatırım portföyüne dahil edilebilecek; ancak aynı grup içi borçlanma araçları ve hisse senetlerinde katı limitler getirilmiştir.</p>
+<p><b>Hangi tebliğ:</b> 7/8/2007 tarihli ve 26606 sayılı Yönetmelik (Sigorta ve Reasürans ile Emeklilik Şirketlerinin Mali Bünyelerine İlişkin) sayılı Tebliği değiştiriyor</p>
+<p><b>Neler değişti:</b></p>
+<div class='kiymet'>• MADDE 14/C eklendi</div>
+<div class='kiymet'>• MADDE 14/Ç eklendi</div>
+<div class='kiymet'>• GEÇİCİ MADDE 2 eklendi</div>
+<p><b>Eskiden → Şimdi</b> <span style='font-size:11px;color:var(--dim)'>(tebliğ metninden, çift okumayla doğrulanmış)</span></p>
+<div class='karsi'><span class='kon'>Değişen ibare</span><span class='hap eski'>Sermayesinin en az %51’i Türkiye Cumhuriyeti Devletine ait şirketlerin İstanbul Menkul Kıymetler Borsasında</span><span class='ok'>→</span><span class='hap yeni'>5 inci maddenin birinci fıkrasının (d) bendinde yer alan şirketlerin Borsa İstanbul A.Ş.’de</span></div>
+<div class='karsi'><span class='kon'>5 inci madde</span><span class='hap eski'>tahvilleri</span><span class='ok'>→</span><span class='hap yeni'>borçlanma araçları ve kira sertifikaları</span></div>
+<div class='karsi'><span class='kon'>5 inci madde</span><span class='hap eski'>Müsteşarlık</span><span class='ok'>→</span><span class='hap yeni'>Kurul</span> <span style='color:var(--dim);font-size:11px'>(metinde 3 yerde)</span></div>
+<div class='karsi'><span class='kon'>Değişen ibare</span><span class='hap eski'>Müsteşarlığa</span><span class='ok'>→</span><span class='hap yeni'>Kuruma</span> <span style='color:var(--dim);font-size:11px'>(metinde 10 yerde)</span></div>
+<div class='karsi'><span class='kon'>13 üncü madde</span><span class='hap eski'>Bakan</span><span class='ok'>→</span><span class='hap yeni'>Kurul</span></div>
+<div class='kiymet' style='color:var(--dim)'>+2 değişiklik daha (kelime/atıf düzeltmesi) — tamamı için kaynak tebliğe bakın</div>
+<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
+<div class='kiymet'>• Şirketler teminat tutarlarında enflasyon düzeltmesini 1 Ocak 2027'den itibaren uygulamak zorunda; artış Yurt İçi Üretici Fiyat Endeksi yıllık oranında yapılır (Madde 2, m.4 sekizinci fıkra).</div>
+<div class='kiymet'>• BIST 100'de işlem görmeyen aynı topluluk içi hisse senetleri tamamen satın alınması yasaktır; 100'de işlem görenler toplam stok değeri bakımından şirket özsermayesinin %20'sini aşamaz (Madde 12, m.14 birinci fıkra).</div>
+<div class='kiymet'>• Aynı topluluk içi borçlanma araçları ve kira sertifikaları satın alınması yasaktır; istisna kapsamında (mevduat bankaları, BIST 50, %51 devlet ortaklığı) toplam stok özsermayenin %20'sini geçemez (Madde 12, m.14 sekizinci fıkra).</div>
+<div class='kiymet'>• Türev ürün politikaları oluşturulduktan ya da güncellenendikten sonra 15 gün içinde Kuruma bildirilmesi zorunludur; türev ürün yalnızca riskten korunma veya etkin portföy yönetiminde kullanılabilir (Madde 14, m.14/B ikinci ve dokuzuncu fıkra).</div>
+<div class='kiymet'>• Şirketler ortaklık kurmadan veya katılmadan önce Kurul onayı almak zorundadır; sigorta dışı ortaklıkta payı özsermayenin %15'ini, tüm ortaklık payları toplamı %60'ını aşamaz (Madde 15, m.14/C birinci ve ikinci fıkra).</div>
+<div class='kiymet'>• Tek gayrimenkul net defter değeri özsermayenin %15'ini, tüm gayrimenkuller toplamı %30'unu aşamaz; enflasyon düzeltmeli değer artışları %50 oranında dikkate alınır (Madde 15, m.14/C dördüncü fıkra).</div>
+<div class='kiymet'>• Kredi branşı dışında bir sigorta sözleşmesi başına verilen net teminat tutarı şirket özsermayesinin %10'unu aşamaz (Madde 16, m.15 dördüncü fıkra).</div>
+<div class='kiymet'>• Mevcut (1 Ocak 2027'ye kadar) yatırım kısıtlamalarına uymayan borçlanma araçları, kira sertifikaları ve hisse senetleri elden çıkarılmak zorunda değildir; ancak bu yatırımlar artırılamaz (Geçici Madde 2, birinci ve üçüncü fıkra).</div>
+<div class='kiymet'>• Şirketlerin denetim hedef raporunda yatırım hedefleri, politikaları ve varlık-yükümlülük yönetimi bilgileri yer almalıdır (Madde 17, m.17 dördüncü fıkra (g)).</div>
+<p><b>Ürün:</b> Sigorta ve reasürans şirketleri ile özel emeklilik şirketlerinin portföy yatırımları (hisse senedi, borçlanma araçları, kira sertifikaları, gayrimenkul, altın hesapları, yatırım fonu katılım payları, türev araçlar)</p>
+<p><b>Kimi ilgilendirir:</b> Sigorta, reasürans ve özel emeklilik şirketi yönetimleri; yatırım komiteleri; risk yönetimi ve uyum birimleri; muhasebe ve denetim sorumluluğu bulunan kişiler</p>
+<p><b>Ne yapmalısın:</b> Mevcut portföyünüzü BIST 50, devlet ortaklığı, TVF ve OECD ülke kredisi ölçütlerine göre kontrol ediniz. Aynı topluluk içi hisse ve borçlanma araçlarında toplam stok değerinin özsermayeye oranını (%20 sınırı) hesaplayınız. Türev ürün politikasını ve bildirim prosedürünü gözden geçiriniz; kullanım amacını spekülasyon yasağı açısından denetleyiniz. Ortaklık ve gayrimenkul yatırımlarında %15 (tekil) ve %60/%30 (toplam) limitlerini belirleyiniz. Teminat tutarlarındaki Haziran 2027 sonrası enflasyon artışını takvime not ediniz. Yıllık rapor son teslim tarihinin Haziran ayı olduğunu unutmayınız.</p>
+<p><b>Yürürlük:</b> yayımı tarihinde</p>
+<div style='border:1px solid var(--dim);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--dim)'>Ne anlama geliyor (yorum · etkisi karışık):</b> Şirketleri portföy çeşitlendirmesine teşvik eden (yeşil araçlar, devlet ortaklığı, OECD devletleri kredileri, altın) düzenlemeler, ithalatçı lehine işlemeyecektir; kural değişiklikleri Sigorta Kurulunun denetim yerleşimi ve yetkilendirmesi nedeniyle şirketler bazında farklı şiddette etki gösterecektir. Aynı grup içi yatırım yasağı ve %20 stok limitleri, borçlanma maliyetini ve fon yönetimi esnekliğini kısıtlamaktadır; 2027'de başlayacak enflasyon endekslemesi ise teminat yükünü ağırlaştırabilir.</div>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-3.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
+<div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 15.12.2026</span></div>
+<h3>Sigorta ve emeklilik şirketlerinin sermaye yeterliliği hesaplaması güncellendi</h3>
+<p><b>Ne oldu:</b> Yönetmelik, sermaye yeterliliğinin ölçülme yöntemini revize etmiştir. Şirketler, kefalet senetlerinden kaynaklanan risklere karşı ilave özsermaye bulundurmakla yükümlü hale gelmiş; hesaplama formülü ve risk katsayıları değişikliğe uğramıştır.</p>
+<p><b>Hangi tebliğ:</b> Sigorta ve Reasürans ile Emeklilik Şirketlerinin Sermaye Yeterliliklerinin Ölçülmesine ve Değerlendirilmesine İlişkin Yönetmelik sayılı Tebliği değiştiriyor</p>
+<p><b>Neler değişti:</b></p>
+<div class='kiymet'>• MADDE 8/A eklendi</div>
+<div class='kiymet'>• GEÇİCİ MADDE 1 eklendi</div>
+<p><b>Eskiden → Şimdi</b> <span style='font-size:11px;color:var(--dim)'>(tebliğ metninden, çift okumayla doğrulanmış)</span></p>
+<div class='karsi'><span class='kon'>Değişen ibare</span><span class='hap eski'>olanıdır.</span><span class='ok'>→</span><span class='hap yeni'>olanı ile 8/A maddesi uyarınca elde edilen sonucun toplamıdır.</span></div>
+<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
+<div class='kiymet'>• Şirketler yürürlükteki kefalet senetleri için net teminatın %5'i kadar ilave özsermaye tutmak zorundadır; brüt teminatın %0,5'inin altına düşemez (m.8/A/1).</div>
+<div class='kiymet'>• Net teminat tutarı, brüt tutardan nitelikli reasürörlere devredilen risklerin çıkarılmasıyla hesaplanır (m.8/A/2).</div>
+<div class='kiymet'>• Aynı kişiye 600 bin liradan az toplam brüt teminat içeren sözleşmeler bu hesaplamaya dâhil edilmez (m.8/A/3).</div>
+<div class='kiymet'>• Altı yüz bin liralık eşik her yıl Ocak ve Temmuz'da Yurtiçi Üretici Fiyat Endeksine göre güncellenir (m.8/A/4).</div>
+<div class='kiymet'>• Gerekli özsermaye, dönem başı baz sermaye ve ruhsatlara ilişkin asgari kuruluş sermayelerinin toplamının %50'sinin altına olamaz (m.6/2).</div>
+<div class='kiymet'>• 2027'de %25, 2028'de %33, 2029'dan itibaren %50 oranı uygulanarak geçiş yapılır (Geçici m.1/1).</div>
+<div class='kiymet'>• Yönetmelik 1 Ocak 2027'de yürürlüğe girer (m.6).</div>
+<div class='kiymet'>• BIST 100 için 0,300, BIST Yıldız için 0,600, diğer hisse senetleri için 0,750 risk katsayısı geçerlidir (Geçici m.1/3).</div>
+<div class='kiymet'>• Grup içi borçlanma araçları ve kira sertifikaları için 0,200 risk katsayısı uygulanır (Geçici m.1/2).</div>
+<p><b>Ürün:</b> Sigorta, reasürans ve emeklilik hizmetleri</p>
+<p><b>Kimi ilgilendirir:</b> Sigorta şirketleri, reasürans şirketleri, emeklilik fonu yönetim şirketleri ve kefalet işlemleri yürüten finansal kuruluşlar</p>
+<p><b>Ne yapmalısın:</b> Şirketler mevcut kefalet portföylerini gözden geçirmeli; net teminat tutarlarını hesaplayıp yeni yükümlülüğü (%5) belirlemelidir. Sermaye yeterlilik tablosu, 2027 başından önce 1/1/2027 sonrasına ilişkin kurallarla uyumlu hale getirilmelidir. 600 bin liralık sözleşme eşiği (endeks artışıyla güncellenecektir) kayıt altına alınmalıdır.</p>
+<p><b>Yürürlük:</b> 01.01.2027</p>
+<div style='border:1px solid var(--amber);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--amber)'>Ne anlama geliyor (yorum · ithalatçı aleyhine):</b> Kefalet senetlerinde öngörülen ilave özsermaye yükümlülüğü, özellikle yüksek hacimli teminat sağlayan finans kuruluşlarının bilançolarını ağırlaştıracaktır. Geçiş sürecinde (%25→%33→%50) yükümlülük kademeli olarak artmakla birlikte, 2029 itibarıyla tam uyum sağlanması zorlaşabilir. Risk katsayılarındaki revizyon -özellikle hisse senetlerinde öngörülen daha yüksek sabitler- varlık portföyü esnekliğini azaltmaktadır.</div>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-4.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
+<div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 11.12.2026</span></div>
+<h3>Tarım ürünleri lisanslı depoculuk cezaları 2027'de %27,83 artırıldı</h3>
+<p><b>Ne oldu:</b> 5300 sayılı Kanun'un 34. maddesi uyarınca uygulanacak idari para cezaları, 2026 yılı yeniden değerleme oranı olan %27,83 oranında artırılarak 2027 yılı için yeniden belirlenmiştir. Söz konusu cezalar 1 Ocak - 31 Aralık 2027 döneminde geçerli olacaktır.</p>
+<p><b>Hangi tebliğ:</b> 5300 sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu'nun 34. maddesi sayılı Tebliği değiştiriyor</p>
+<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
+<div class='kiymet'>• 2027'de uygulanacak idari para cezaları 1 Ocak ile 31 Aralık tarihlerinde geçerli (Madde 4/1)</div>
+<div class='kiymet'>• Lisanslı depo işletmecileri tarafından ihlaller bu yeni ceza tutarlarıyla yaptırıma tabi olacak (Madde 3/1)</div>
+<p><b>Ürün:</b> Tarım ürünleri lisanslı depoculuk</p>
+<p><b>Kimi ilgilendirir:</b> Tarım ürünleri lisanslı depo işletmecileri</p>
+<p><b>Ne yapmalısın:</b> Mevcut ceza tarifelerinizi güncelleyin; 2027 dönemine ilişkin beyan ve denetim süreçlerinde yeni tutarları dikkate alın.</p>
+<p><b>Yürürlük:</b> 01.01.2027</p>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-13.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
 </div>
 <div class="kart">
 <div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 11.12.2026</span></div>
@@ -82,6 +249,26 @@ h1{font-size:clamp(24px,4.5vw,32px);letter-spacing:-.9px;margin:4px 0 4px;font-w
 </div>
 <div class="kart">
 <div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 11.12.2026</span></div>
+<h3>Motorlu araç sigortalarında hasar ve tazminat işlemlerinin standartlaştırılması</h3>
+<p><b>Ne oldu:</b> Yeni yönetmelik, sigorta şirketlerinin motor sigortası hasar ve tazminat işlemlerinde uymakla yükümlü olduğu asgari standartları, kayıt tutma yükümlülüklerini ve ödeme sürecini düzenlemektedir. Düzenlemeyle hak sahiplerinin korunması ile işlemlerin şeffaf, hızlı ve izlenebilir şekilde yürütülmesi hedeflenmektedir.</p>
+<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
+<div class='kiymet'>• Hasar ihbarından sonra dosya en geç ihbar günü takip eden ilk iş günü içinde açılmalı (Madde 9/1).</div>
+<div class='kiymet'>• Gerekli belgeler ihbar sırasında veya ihbar sonrası bir iş günü içinde yazılı veya elektronik yolla başvuru sahibine bildirilmeli (Madde 10/1).</div>
+<div class='kiymet'>• Şirket, belge talebini tek seferde ve topluca yapmalı; ek talepte gerekçe sistem kaydına alınmalı (Madde 10/2).</div>
+<div class='kiymet'>• Bilgi ve belgeleri zamanla yaymak suretiyle tazminat ödemesi geciktirilemez (Madde 10/2).</div>
+<div class='kiymet'>• Dosya tamamlanma tarihi eksper veya aktüeryal raporun şirkete varış tarihi olarak sayılır (Madde 14/1).</div>
+<div class='kiymet'>• Tazminat ilgili branş mevzuatında öngörülen süreler içinde ödenmelidir (Madde 16/1).</div>
+<div class='kiymet'>• Mevzuat süreleri aşıldıktan sonra ödeme yapılması iyiniyet kurallarına aykırılık sayılabilir (Madde 16/3).</div>
+<div class='kiymet'>• Reasürör incelemesi, şirketin mevzuat ve sözleşme yükümlülüklerini ortadan kaldırmaz; hukuki süreler tehlikeye atılamaz (Madde 16/4).</div>
+<div class='kiymet'>• Red kararında ret nedenleri, hukuki dayanak ve kullanılabilecek yasal haklar açıkça belirtilmeli (Madde 17/1).</div>
+<p><b>Ürün:</b> Motorlu araçlar zorunlu mali sorumluluk sigortası, motorlu kara taşıtları ihtiyari mali sorumluluk sigortası ve kara araçları kasko sigortası</p>
+<p><b>Kimi ilgilendirir:</b> Motor sigortası teminatı sunan sigorta şirketleri, hasar yönetim şirketleri, eksperler, aktüerler, sigortalılar ve hak sahipleri</p>
+<p><b>Ne yapmalısın:</b> Poliçe şartları ile yönetmelik gereği tazminat ödeme süreleri gözden geçirilmelidir. Hasar ihbarı prosedürü ve bilgi talep süreleri kontrol edilmelidir. Dosya yönetim sisteminizin madde 7 kapsamındaki kayıt tutma gerekliliklerini karşılayıp karşılamadığı doğrulanmalıdır. Tam veya ağır hasarlı araç satış işlemlerinde bağımsızlığın gözetilmesi gerekmektedir.</p>
+<p><b>Yürürlük:</b> yayımı tarihinde</p>
+<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-10.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
+</div>
+<div class="kart">
+<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 11.12.2026</span></div>
 <h3>Gemi atık alım hizmetlerinin ücret tarifeleri ve uygulama esasları</h3>
 <p><b>Ne oldu:</b> Çevre Bakanlığı, gemilerden atık alınması hizmetlerine ilişkin yeni ücret tarifesini ve uygulama esaslarını belirledi. 2009 tarihli önceki tebliğ yürürlükten kaldırıldı.</p>
 <p><b>Hangi tebliğ:</b> Gemilerden Atık Alınması ve Atıkların Kontrolü Yönetmeliği Çerçevesinde Uygulanacak Ücretler ve Esaslar Hakkında Tebliğ (Tebliğ No: 2009/3) sayılı Tebliği değiştiriyor</p>
@@ -97,174 +284,6 @@ h1{font-size:clamp(24px,4.5vw,32px);letter-spacing:-.9px;margin:4px 0 4px;font-w
 <p><b>Ne yapmalısın:</b> EK-1(a) ve EK-1(b) tablolarındaki güncellenmiş ücretleri inceleyin; 11 Aralık 2026 tarihinden itibaren uygulanacak tarifeleri önceki ücretlerle karşılaştırın. EK-2'deki uygulama esaslarını temin edin.</p>
 <p><b>Yürürlük:</b> yayımı tarihinde</p>
 <div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-12.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 11.12.2026</span></div>
-<h3>Tarım ürünleri lisanslı depoculuk cezaları 2027'de %27,83 artırıldı</h3>
-<p><b>Ne oldu:</b> 5300 sayılı Kanun'un 34. maddesi uyarınca uygulanacak idari para cezaları, 2026 yılı yeniden değerleme oranı olan %27,83 oranında artırılarak 2027 yılı için yeniden belirlenmiştir. Söz konusu cezalar 1 Ocak - 31 Aralık 2027 döneminde geçerli olacaktır.</p>
-<p><b>Hangi tebliğ:</b> 5300 sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu'nun 34. maddesi sayılı Tebliği değiştiriyor</p>
-<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• 2027'de uygulanacak idari para cezaları 1 Ocak ile 31 Aralık tarihlerinde geçerli (Madde 4/1)</div>
-<div class='kiymet'>• Lisanslı depo işletmecileri tarafından ihlaller bu yeni ceza tutarlarıyla yaptırıma tabi olacak (Madde 3/1)</div>
-<p><b>Ürün:</b> Tarım ürünleri lisanslı depoculuk</p>
-<p><b>Kimi ilgilendirir:</b> Tarım ürünleri lisanslı depo işletmecileri</p>
-<p><b>Ne yapmalısın:</b> Mevcut ceza tarifelerinizi güncelleyin; 2027 dönemine ilişkin beyan ve denetim süreçlerinde yeni tutarları dikkate alın.</p>
-<p><b>Yürürlük:</b> 01.01.2027</p>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-13.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 11.12.2026</span></div>
-<h3>PET Cips ithalatında korunma önleminin üç yıl uzatılması ve mali yükümlülüğün belirlenmesi</h3>
-<p><b>Ne oldu:</b> Yürütülen soruşturma tamamlanmış ve sonucunda PET Cips ithalatında uygulanan korunma önlemi üç yıl daha uzatılmıştır. Uzatılan döneme ilişkin her yıl için ayrı ek mali yükümlülük (gümrük vergisi) belirlenmiş olup, dönemler ilerledikçe bu yükümlülük kademeli olarak hafif biçimde azalmaktadır.</p>
-<p><b>Hangi tebliğ:</b> İthalatta Korunma Önlemlerine İlişkin Tebliğ (Tebliğ No: 2026/5) sayılı Tebliği değiştiriyor</p>
-<p><b>Eskiden → Şimdi</b> <span style='font-size:11px;color:var(--dim)'>(11.07.2026 tarihli RG'deki eski metinle karşılaştırıldı)</span></p>
-<div class='karsi'><span class='kon'>Tebliğ No</span><span class='hap eski'>2026/5</span><span class='ok'>→</span><span class='hap yeni'>2026/7</span></div>
-<div class='karsi'><span class='kon'>GTIP 3907.69.00.00.00 ek mali yükümlülük - 1. Dönem (13.12.2026-12.12.2027)</span><span class='hap eski'>Belirtilmemiş</span><span class='ok'>→</span><span class='hap yeni'>0,048 ABD Doları/Kg</span></div>
-<div class='karsi'><span class='kon'>GTIP 3907.69.00.00.00 ek mali yükümlülük - 2. Dönem (13.12.2027-12.12.2028)</span><span class='hap eski'>Belirtilmemiş</span><span class='ok'>→</span><span class='hap yeni'>0,046 ABD Doları/Kg</span></div>
-<div class='karsi'><span class='kon'>GTIP 3907.69.00.00.00 ek mali yükümlülük - 3. Dönem (13.12.2028-12.12.2029)</span><span class='hap eski'>Belirtilmemiş</span><span class='ok'>→</span><span class='hap yeni'>0,044 ABD Doları/Kg</span></div>
-<div class='karsi'><span class='kon'>Tebliğ konusu</span><span class='hap eski'>Korunma önlemi soruşturması açılması ve usul esasları belirlenmesi</span><span class='ok'>→</span><span class='hap yeni'>İkinci uzatma soruşturması sonucunda alınan karar</span></div>
-<div class='kiymet' style='color:var(--dim)'>+1 değişiklik daha (kelime/atıf düzeltmesi) — tamamı için kaynak tebliğe bakın</div>
-<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• PET cips ithalatında korunma önleminin uygulanması 13 Aralık 2026'da başlar (m.3/2).</div>
-<div class='kiymet'>• Ek mali yükümlülük üç dönem halinde değişerek azalır: ilk dönem 0,048, ikinci dönem 0,046, üçüncü dönem 0,044 ABD doları/kilogram (m.3/1 Tablo).</div>
-<div class='kiymet'>• Gelişmekte olan ülkelerden gelen ithalatçılara muafiyet tanınacaktır (m.3/1).</div>
-<p><b>Ürün:</b> PET cips (diğerleri)</p>
-<p><b>GTİP:</b><br><span class='gtip'>3907.69.00.00.00</span></p>
-<p><b>Kimi ilgilendirir:</b> PET cips ithalatçıları ve bu malzemeyi kullanan gıda işleme sektörü</p>
-<p><b>Ne yapmalısın:</b> Mevcut ve planlanan cips ithalatlarının birim maliyetini, 13 Aralık 2026 tarihinden sonra geçerli olacak yeni ek mali yükümlülüğü (kilogram başına 0,048-0,044 ABD doları) dikkate alarak yeniden hesaplayınız. Uzatma dönemlerinin sona ermesinden önce üçer aylık aralıklarla pazar izlemesi yapınız.</p>
-<p><b>Yürürlük:</b> yayımı tarihinde</p>
-<div style='border:1px solid var(--amber);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--amber)'>Ne anlama geliyor (yorum · ithalatçı aleyhine):</b> PET Cips ithalatında korunma önleminin üç yıl süreyle uzatılması ve ek mali yükümlülük (0,048-0,044 ABD Doları/Kg) getirilmesi, ithalatçılar açısından maliyet artışı anlamına gelmektedir. Söz konusu önlemler ithalatı caydırıcı nitelikte olup yerli üreticileri koruyucu bir etki sağlamaktadır.</div>
-<div class='sozluk' style='margin:10px 0;padding:10px 13px;border:1px dashed var(--line);border-radius:10px;font-size:12px;color:var(--dim);line-height:1.6'><b style='color:var(--muted)'>📖 Bu karttaki terimler ne demek?</b> <b>Ek mali yükümlülük:</b> gümrük vergisine ek olarak ithalatta alınan ilave ödeme. <b>Korunma önlemi:</b> bir üründe ithalat artışı yerli üreticilere ciddi zarar veriyorsa veya verme tehdidi varsa soruşturma sonucunda getirilen geçici koruma; genellikle ek vergi veya miktar sınırı olarak uygulanır.</div>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-14.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 11.12.2026</span></div>
-<h3>Rekabet Kanunu idari para cezası alt sınırı 2027'de yükseltildi</h3>
-<p><b>Ne oldu:</b> Rekabet Kurumu, 2026 yılı yeniden değerleme oranını (%27,83) esas alarak idari para cezası alt sınırını, 1 Ocak 2027 - 31 Aralık 2027 döneminde geçerli olmak üzere 386.666,40 TL olarak belirledi.</p>
-<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• İdari para cezası alt sınırı 386.666,40 TL, 1 Ocak 2027'den 31 Aralık 2027'ye kadar geçerli (Madde 1).</div>
-<div class='kiymet'>• Tebliğ 1 Ocak 2027'de yürürlüğe girer (Madde 2).</div>
-<p><b>Ürün:</b> Geçerli değil - rekabet cezası düzenlemesi</p>
-<p><b>Kimi ilgilendirir:</b> Rekabet Kurumu tarafından cezalandırılma riski taşıyan işletmeler ve tüm ekonomik faaliyet sahipleri</p>
-<p><b>Ne yapmalısın:</b> Mevcut veya olası bir rekabet ihlali durumunda uygulanacak ceza tavanını güncelleyin; hukuki risk analizlerinizde yeni sınırı dikkate alın.</p>
-<p><b>Yürürlük:</b> 01.01.2027</p>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-15.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 11.12.2026</span></div>
-<h3>Araç tescil plakalarının güvenlik özellikleri ve ölçüleri yeniden düzenlendi</h3>
-<p><b>Ne oldu:</b> Adalet ve İçişleri Bakanlıkları, araçların tescil plakalarının tasarımını, güvenlik işaretlerini, ölçülerini ve üretim standartlarını güncelledi. Plakalar bundan böyle karekod, 12 haneli seri numarası ve geliştirilmiş sahtecilik önleme özellikleriyle üretilecek.</p>
-<p><b>Hangi tebliğ:</b> 31/1/2018 tarihli ve 30318 sayılı Resmi Gazete'de yayımlanan Araçların Satış, Devir ve Tescil Hizmetlerinin Yürütülmesi Hakkında Yönetmelik sayılı Tebliği değiştiriyor</p>
-<p><b>Neler değişti:</b></p>
-<div class='kiymet'>• GEÇİCİ MADDE 12 eklendi</div>
-<div class='kiymet'>• bir madde yürürlükten kaldırıldı</div>
-<p><b>Eskiden → Şimdi</b> <span style='font-size:11px;color:var(--dim)'>(tebliğ metninden, çift okumayla doğrulanmış)</span></p>
-<div class='karsi'><span class='kon'>Değişen ibare</span><span class='hap eski'>(Ek:5/L)</span><span class='ok'>→</span><span class='hap yeni'>(EK-5/F)</span></div>
-<div class='karsi'><span class='kon'>48 inci madde</span><span class='hap eski'>ayrıntılar</span><span class='ok'>→</span><span class='hap yeni'>diğer güvenlik özellikleri</span></div>
-<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• Yönetmelik 1 Ocak 2027'de yürürlüğe girer (Madde 7).</div>
-<div class='kiymet'>• Eski standartlara göre basılmış plakalar, yeni tescil işlemi yapılana kadar geçerli kalır (Geçici Madde 12).</div>
-<div class='kiymet'>• Tescil plakaları artık 15x15 milimetre ebadında karekod ve 12 haneli seri numarası içerir (Madde 3).</div>
-<div class='kiymet'>• Plaka üzerindeki (TR) rumuzunun bulunduğu mavi dikdörtgen reflektif tabakanın imalat aşamasında işlenmiş olacak; fiziksel veya kimyasal yolla çıkarılamayacak özelliklerde (Madde 3).</div>
-<div class='kiymet'>• Tescil plakaları ay, yıldız ve TR güvenlik işaretleri içeren yansıtıcılı folylla kaplanacak; bu işaretler 1,8 metre mesafede 30 derece açı ile görülebilir, 1 metreden yakın ve 4 metreden uzakta görülemeyecek nitelikte (Madde 3).</div>
-<div class='kiymet'>• Plaka kalıpları Türkiye Şoförler ve Otomobilciler Federasyonu tarafından üretilip bağlı kuruluşlara dağıtılacak (Madde 4).</div>
-<div class='kiymet'>• Otomobil, kamyonet, minibüs, kamyon ve otobüslerde ön plaka 11x52, arka plaka 11x52 veya 21x32 santimetre olacak (Madde 2).</div>
-<p><b>Ürün:</b> Araçların tescil plakaları (motorlu bisiklet, motosiklet, traktör, otomobil, kamyon, otobüs, römork ve yarı römork plakaları)</p>
-<p><b>Kimi ilgilendirir:</b> Araç tescil servisleri, plaka üreticileri, Türkiye Şoförler ve Otomobilciler Federasyonu ile bağlı kuruluşları, araç sahipleri</p>
-<p><b>Ne yapmalısın:</b> Mevcut plaka tasarımlarını 1 Ocak 2027'ye kadar yeni standartlara uygun hale getirin; yeni karekod ve seri numarası basım tekniklerini hazırlayın; Federasyondan sertifikalı kalıpların güncellenmesini talep edin; eski standart plakalar ile yeni standart plakaların geçiş döneminde birlikte kullanılacağını göz önünde bulundurun.</p>
-<p><b>Yürürlük:</b> 01.01.2027</p>
-<div style='border:1px solid var(--dim);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--dim)'>Ne anlama geliyor (yorum · nötr):</b> Bu düzenleme teknik ve operasyonel nitelikte bir değişikliktir; sahtecilikle mücadele kapsamında plaka güvenliği güçlendirilmiştir. Araç sahipleri ve tescil kuruluşları, yeni sistem altyapısını 1 Ocak 2027'ye kadar tamamlamalıdır; eski plakalar geçerliliğini koruyacağından ani bir denetim yükü doğmayacak olsa da, yeni tescil işlemlerinde yeni standartlar uygulanacaktır.</div>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-9.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 10.12.2026</span></div>
-<h3>Basın İlan Kurumu Yönetmeliğinde reklam sözleşmesi süresi değiştirildi</h3>
-<p><b>Ne oldu:</b> Basın İlan Kurumu Yönetmeliğinin 108. maddesinde reklam sözleşmelerinin süresine ilişkin düzenleme yeniden ele alındı. Önceki 'süresiz ve kesin' ibaresi yerini 'kesin ve en az 48 ay vadeli' ifadesine bıraktı.</p>
-<p><b>Hangi tebliğ:</b> Basın İlan Kurumu Yönetmeliği sayılı Tebliği değiştiriyor</p>
-<p><b>Eskiden → Şimdi</b> <span style='font-size:11px;color:var(--dim)'>(tebliğ metninden, çift okumayla doğrulanmış)</span></p>
-<div class='karsi'><span class='kon'>108 inci madde</span><span class='hap eski'>süresiz ve kesin</span><span class='ok'>→</span><span class='hap yeni'>kesin ve en az kırk sekiz ay (48 ay) vadeli</span></div>
-<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• Basın İlan Kurumu ile yapılan reklam sözleşmeleri artık en az 48 aylık sabit dönemle sınırlı (Madde 1).</div>
-<div class='kiymet'>• Yönetmelik değişikliği yayım tarihinden itibaren geçerli (Madde 2).</div>
-<p><b>Ürün:</b> Basın ve reklam hizmetleri</p>
-<p><b>Kimi ilgilendirir:</b> Basın İlan Kurumu ile reklam sözleşmesi bulunan kurum ve özel işletmeler</p>
-<p><b>Ne yapmalısın:</b> Mevcut sözleşmeler varsa bunların yeni süre düzenlemesiyle uyumlu hale getirilmesi için Basın İlan Kurumu ile iletişime geçilmeli; yeni sözleşme tarihleri takvime işlenmelidir.</p>
-<p><b>Yürürlük:</b> yayımı tarihinde</p>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-9.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 10.12.2026</span></div>
-<h3>Genel yönetim mali istatistikleri veri toplama ve raporlama usullerinde değişiklik</h3>
-<p><b>Ne oldu:</b> Hazine ve Maliye Bakanlığı, kamu idarelerinin muhasebe verilerini merkezi sisteme (KBS) gönderme zamanlamalarını, sorumluluk tanımlarını ve idari ceza uygulamalarını düzenledi. Mahalli idareler ile diğer kamu birimlerinin veri gönderme tarihleri, kontrol görevlilerinin rol ve yetkileri yeniden tanımlandı.</p>
-<p><b>Hangi tebliğ:</b> Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 71) - Genel Yönetim Mali İstatistikleri sayılı Tebliği değiştiriyor</p>
-<p><b>Neler değişti:</b></p>
-<div class='kiymet'>• 15 inci maddesi yürürlükten kaldırıldı</div>
-<div class='kiymet'>• 7 nci maddesi baştan yazıldı</div>
-<div class='kiymet'>• 14 üncü maddesi başlığı ile birlikte baştan yazıldı</div>
-<p><b>Eskiden → Şimdi</b> <span style='font-size:11px;color:var(--dim)'>(tebliğ metninden, çift okumayla doğrulanmış)</span></p>
-<div class='karsi'><span class='kon'>Değişen ibare</span><span class='hap eski'>Kasım ayı sonuna kadar</span><span class='ok'>→</span><span class='hap yeni'>Ocak-Aralık dönemi verileri ile birlikte</span></div>
-<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• Mahalli idarelerin ara dönem verileri (Ocak-Mart, Ocak-Haziran, Ocak-Eylül) ilgili dönemi takip eden ayın sonuna kadar, yıllık veriler takip eden yılın Nisan ayının 15. günü sonuna kadar Bakanlığa gönderilir (m.7/3).</div>
-<div class='kiymet'>• Bütçe içi fonlar ve özel hesaplar aylık olarak takip eden ayın 7. günü sonuna kadar, yıllık olarak takip eden yılın Ocak ayının 15. günü sonuna kadar raporlanır (m.7/2).</div>
-<div class='kiymet'>• Diğer kamu birimlerinin ara dönem verileri takip eden ayın 7. günü sonuna kadar, yıllık veriler takip eden yılın Ocak ayının 15. günü sonuna kadar girilir (m.7/4).</div>
-<div class='kiymet'>• Veri göndermeyen birim tespit edildiğinde Bakanlık bir ay ek süre verir; ek süreden sonra da gönderilmezse sorumlu yönetici ve muhasebe yetkilisine aylık net ödemeler tutarında idari para cezası uygulanır (m.14/1-b).</div>
-<div class='kiymet'>• Kesin hesap düzeltmeleri Nisan ayının 7. günü sonuna kadar tamamlanır ve KBS'deki veriler güncellenir (m.7/4).</div>
-<div class='kiymet'>• Veri giriş görevlileri Bakanlık tarafından yayımlanan uygulama kılavuzu çerçevesinde veri girer; şifre talepleri defterdarlık muhasebe müdürlüğüne resmî yazıyla bildirilir (m.7/6-7).</div>
-<div class='kiymet'>• Veri giriş süresi son günü saat 23:59'a kadar gönderilen veriler süresinde sayılır; son gün resmî tatil ise takip eden ilk iş günü son tarih olur (m.7/5).</div>
-<div class='kiymet'>• Genel yönetim sektörü kapsamına ilk defa alınan birimler, geçmiş yıllara ait verileri Bakanlık tarafından bildirilen süreler içinde gönderir (m.18/1).</div>
-<div class='kiymet'>• İdari para cezası uygulanması veri gönderme yükümlülüğünü ortadan kaldırmaz; cezalar ilgili defterdarlığa gönderilerek tahsil edilir (m.14/1-c).</div>
-<p><b>Ürün:</b> İçeriği yok - bu tebliğ mal/hizmet ithalatı veya vergilendirilmesi değil, kamu idarelerinin muhasebe verilerinin merkezi toplanması usulünü düzenlemektedir</p>
-<p><b>Kimi ilgilendirir:</b> Genel yönetim sektörü kapsamındaki kamu idareleri (bakanlıklar, kamu kuruluşları, özel hesaplar), mahalli idareler (belediyeleri, valilikleri), muhasebe müdürlükleri, Defterdar ofisleri, mali hizmetler birimleri</p>
-<p><b>Ne yapmalısın:</b> Kuruluşunuz kamu idaresiyse: (1) veri gönderme tarihleri takvimde işaretlenecek - özellikle mahalli idareler için Nisan 15. tarihi ve Ocak 15. tarihi kritik; (2) KBS'ye giriş yetkisi kullananları kontrol et, görevden ayrılanları resmî yazıyla muhasebe müdürlüğüne bildir; (3) veri gönderme kurulu oluştur, Nisan 7. günü kesin hesap düzeltmelerini kapat; (4) veri giriş sorunlarını muhasebe birimi kontrol görevlisine veya il kontrol görevlisine bildir; (5) ek açıklama talepleri gelirse hazırlıklı ol.</p>
-<p><b>Yürürlük:</b> yayımı tarihinde</p>
-<div style='border:1px solid var(--dim);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--dim)'>Ne anlama geliyor (yorum · nötr):</b> Bu tebliğ kamu muhasebeciliği usul ve zamanlamalarını teyit ediyor; mal/hizmet ticareti, vergi oranı veya gümrük işlemleri konusu değil. İthalatçı/ihracatçı firmalar doğrudan etkilenmez.</div>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-10.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 10.12.2026</span></div>
-<h3>Türk Ticaret Kanunu cezaları 2027'de yüzde 27,83 oranında artırılıyor</h3>
-<p><b>Ne oldu:</b> Ticaret Bakanlığı, 6102 sayılı Türk Ticaret Kanunu'nda yer alan idari para cezalarını, 2027 yılı yeniden değerleme oranı olan %27,83 oranında artırmıştır. Yeni ceza tutarları 1 Ocak 2027 tarihinden itibaren uygulanacaktır.</p>
-<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• Yeni ceza miktarları 1 Ocak 2027'den 31 Aralık 2027'ye kadar uygulanır (Madde 4/1).</div>
-<div class='kiymet'>• Artırım oranı %27,83'tür; bu oran Vergi Usul Kanunu Genel Tebliği (Sıra No: 599) ile belirlendi (Madde 1/1).</div>
-<p><b>Ürün:</b> Ticari faaliyet ve ticari yükümlülükler</p>
-<p><b>Kimi ilgilendirir:</b> Türk Ticaret Kanunu kapsamında faaliyet gösteren tüm işletmeler, özellikle ticari defter tutma ve muhasebe yükümlülüğü bulunanlar</p>
-<p><b>Ne yapmalısın:</b> Mevcut iş prosedürlerinizi gözden geçiriniz. 2027 yılında uygulanacak yeni ceza tutarlarını yasal risk değerlendirmenizde dikkate alınız. İç kontrol ve uyum mekanizmalarınızın 1 Ocak 2027'ye kadar güncellenmesini sağlayınız.</p>
-<p><b>Yürürlük:</b> 01.01.2027</p>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-11.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 10.12.2026</span></div>
-<h3>2026 yeniden değerleme oranı uyarınca gümrük ceza ve ücretleri güncellendi</h3>
-<p><b>Ne oldu:</b> Vergi Usul Kanunu Genel Tebliği çerçevesinde %27,83 yeniden değerleme oranı uygulanarak gümrük usulsüzlük cezaları, gümrük memurlarının fazla çalışma ücretleri ve Gümrük Yönetmeliği'nde yer alan parasal tutarlar yeniden belirlenmiştir.</p>
-<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• Yeniden değerleme oranı %27,83 temel alınarak gümrük ceza ve ücret tutarları 1 Ocak 2027'de yürürlüğe girer (m.5).</div>
-<p><b>Ürün:</b> Gümrük işlemlerine ilişkin genel uygulama</p>
-<p><b>Kimi ilgilendirir:</b> Gümrük müdürlükleri, dış ticaret yapan firmalar, gümrük müşavirleri ve brokerleri</p>
-<p><b>Ne yapmalısın:</b> Yeni ceza tutarlarını ve memur ücretlerini sisteminize işleyin. Gümrük ödemelerinizi ve ilgili belgelerdeki parasal esasları gözden geçirin.</p>
-<p><b>Yürürlük:</b> 01.01.2027</p>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
-</div>
-<div class="kart">
-<div class='etiket'>■ MEVZUAT DEĞİŞİKLİĞİ <span style='color:var(--dim);font-weight:400'>· 05.12.2026</span></div>
-<h3>Tek kullanımlık plastik ürünlerin piyasaya arzı ve tüketiminin düzenlenmesi</h3>
-<p><b>Ne oldu:</b> Çevre, Şehircilik ve İklim Değişikliği Bakanlığı tek kullanımlık plastik ürünlere yönelik kapsamlı bir yönetmelik yayımladı. Yönetmelik okso-bozunur plastikleri tamamen yasaklıyor; içecek karıştırıcıları, pamuklu çubuklar, yemek çubukları, çatallar, bıçaklar, kaşıklar, pipetler, tabaklar ve genleştirilmiş polistirenden yapılmış gıda/içecek kapları gibi belirli tek kullanımlık plastik ürünlerin piyasaya arzını yasaklıyor. Diğer kapsamdaki ürünler için tüketim azaltma tedbirleri, işaretleme zorunlulukları ve tüketici farkındalığı artırımı getirildi.</p>
-<p><b>Kilit hükümler</b> <span style='font-size:11px;color:var(--dim)'>(kaynak metinden, madde atıflı)</span></p>
-<div class='kiymet'>• Okso-bozunur plastik ürünler piyasaya arz edilemez (Madde 5/1).</div>
-<div class='kiymet'>• İçecek karıştırıcıları, pamuklu çubuklar, yemek çubukları, çatallar, bıçaklar, kaşıklar, pipetler, tabaklar ve genleştirilmiş polistirenden yapılmış içecek kapları/bardakları 1 Temmuz 2029'dan itibaren piyasaya arz edilemez (Madde 5/2).</div>
-<div class='kiymet'>• Diğer yasaklı ürünler (içecek karıştırıcıları, pamuklu çubuklar, yemek çubukları, balonlar, filtreli tütün mamulleri) 1 Temmuz 2029 tarihine kadar piyasaya arz edilemez (Madde 5/2).</div>
-<div class='kiymet'>• Üç litreye kadar kapasiteli plastik kapaklı içecek şişeleri kapakların ürün kullanım aşamasında takılı kalması koşuluyla piyasaya arz edilebilir (Madde 7/1).</div>
-<div class='kiymet'>• İçecek bardakları, tütün mamulleri filtresi, ıslak mendiller ve hijyenik pedler için satış noktasında atık yönetimi seçeneklerini, plastik içerdiğini ve çevreye atılmasının zararlarını belirten görünür işaretleme zorunludur (Madde 8).</div>
-<div class='kiymet'>• Otel, kafe ve restoranlarda müşterilere çok kullanımlık bardak/gıda kabı seçeneğinin öncelikli sunulması ve çok kullanımlık kap getiren müşterilerin taleplerinin karşılanması esastır (Madde 6/2/a).</div>
-<div class='kiymet'>• Kargo şirketleri güvenlik düzeyini aşan kapasite ve ağırlıkta poşet kullanmayacak, ambalajlamada yeniden kullanıma uygun malzeme kullanacaktır (Madde 6/2/b).</div>
-<div class='kiymet'>• İşaretleme zorunlulukları 1 Ocak 2028'de yürürlüğe girer (Madde 15/c).</div>
-<div class='kiymet'>• Ürün gereklilikleri (plastik kapaklı şişeler) 1 Temmuz 2028'de yürürlüğe girer (Madde 15/b).</div>
-<p><b>Ürün:</b> Tek kullanımlık plastik ürünler: içecek bardakları ve şişeleri, gıda kapları, tabaklar, çatallar, bıçaklar, kaşıklar, yemek çubukları, pipetler, pamuklu çubuklar, hijyenik pedler, tamponlar, ıslak mendiller, balonlar, tütün mamulleri filtresi, kargo poşetleri ve hafif plastik taşıma poşetleri</p>
-<p><b>Kimi ilgilendirir:</b> Tek kullanımlık plastik ürün üreticileri, ithalatçıları ve satıcıları; otel, kafe ve restoran işletmecileri; kargo/lojistik şirketleri; gıda ve içecek paketleyicileri; perakende ve e-ticaret platformları</p>
-<p><b>Ne yapmalısın:</b> Mevcut stok ve tedarik planını gözden geçir; pazarında bulunan plastik bardak, şişe, tabak, çatal, bıçak, kaşık, yemek çubukları, pipetler, pamuklu çubuklar ve genleştirilmiş polistirenden yapılmış kaplar için 1 Temmuz 2029 sonrasının satış planını güncelle. İçecek şişelerinin plastik kapak koşullarını kontrol et. Tütün mamulleri filtresi, ıslak mendil, hijyenik ped satıyorsan 1 Ocak 2028'ye kadar ambalajlara atık yönetimi işaretlemesi ekle. Yüksek tüketim ürünleri (içecek bardakları, gıda kapları) için tüketim azaltma planı ve müşteri farkındalık stratejisi hazırla.</p>
-<p><b>Yürürlük:</b> ve (ç) bentleri tarihinde, aynı fıkranın (: 01.07.2028 · , (g) ve (ğ) bentleri: 01.07.2029 · 7 nci maddesi: 01.07.2028 · 8 inci maddesi tarihinde, ç) Diğer hükümleri: yayımı tarihinde</p>
-<div style='border:1px solid var(--amber);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.5px;color:var(--muted)'><b style='color:var(--amber)'>Ne anlama geliyor (yorum · ithalatçı aleyhine):</b> Yönetmelik kapsamdaki ürünlerin üretim ve ithalatını aşamalı olarak yasaklıyor. İthalatçılar 2028-2029 arası geçiş döneminde envanter ve tedarik zincirini yeniden yapılandırmak zorunda kalacak; pazar daralacak ancak yeniden kullanılabilir ürün ve alternatif malzemelere talep artacak. İçecek bardağı, gıda kapları ve kargo poşeti tüketiminin azaltılması yönetmeliği işletmeciler ve lojistik şirketlerine maliyet baskısı getirebilir.</div>
-<div class='meta'><a href='https://www.resmigazete.gov.tr/eskiler/2026/12/20261205-8.htm' target='_blank' rel='noopener'>Kaynak tebliğ →</a></div>
 </div>
 
 <div class="cta"><h3>Bu kartlardan hangisi SENİN kodlarına dokunuyor?</h3>

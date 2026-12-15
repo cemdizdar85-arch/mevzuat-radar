@@ -1,8 +1,22 @@
 {
-  "tarih": "14.12.2026 19:40",
-  "rg_gun": "13-12-2026",
-  "kart": 1,
-  "etkilenen_dosya": 0,
+  "tarih": "15.12.2026 02:21",
+  "rg_gun": "15-12-2026",
+  "kart": 9,
+  "etkilenen_dosya": 1,
   "not": "TRIPWIRE - anahtar kelime eslesmesi. Yanlis alarm verebilir, farkli yazilmis basligi kacirabilir. GM her satiri tek tek okur.",
-  "uyarilar": []
+  "uyarilar": [
+    {
+      "dosya": "veri/gtip-durum.json",
+      "arac": "gtip.html",
+      "kaynak_ad": "Gozetim / korunma / kayda bagli ithalat tebligleri",
+      "hasat": "motor/tablo-hasat.ps1",
+      "eslesme_sayisi": 1,
+      "eslesmeler": [
+        {
+          "anahtar": "gozetim",
+          "kart_basligi": "Gümrük İşlemleri Tebliğine iki yeni gözetim müdürlüğü eklendi"
+        }
+      ]
+    }
+  ]
 }
