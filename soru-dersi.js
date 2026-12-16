@@ -44,6 +44,16 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') kapat(); });
 
   function soruAl(k) { try { return SORULAR[+k.dataset.i] || null; } catch (e) { return null; } }
+  /* 17.12: canlı tahta oynatıcısı yalnız örnek sayfalarda hazır yüklü; üye sayfasında ilk derste buradan yüklenir (bir kez). */
+  var tahtaP = null;
+  function tahtaYukle() {
+    if (window.__canliTahta && window.__canliTahta.uyeAc) return Promise.resolve();
+    if (tahtaP) return tahtaP;
+    var bu = document.querySelector('script[src*="soru-dersi.js"]'), yer = bu ? bu.src.replace(/soru-dersi\.js.*$/, '') : '/';
+    window.__ctUye = true;
+    tahtaP = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = yer + 'canli-tahta.js?v=20'; s.onload = ok; s.onerror = function () { tahtaP = null; no(); }; document.head.appendChild(s); });
+    return tahtaP;
+  }
   function dersAc(k, q, dugme, not, sessiz) {
     var sb = window.__pkSb; if (!sb) return;
     var kl = q.id.replace(/\//g, '__'), y = k.querySelector('.sik.yanlis'), sec = y ? y.dataset.h : '';
@@ -51,17 +61,17 @@
     /* 15.12 Cem: "Senin hatan" bölümü artık Mert'in sesiyle (kapanis-ses.js). Seçilen yanlış şıkkın kaydı varsa (kap[h].ses = kap-H.mp3)
        kovadaki ders-kap-H.mp3 de imzalanır; imza alınamazsa bölüm eskisi gibi sessiz altyazıyla akar, ders yine açılır. */
     /* 17.12 Cem "bu olacak" (canlı tahta): ders verisinde tahta varsa yeni oynatıcı; ses kl/tahta-<bölüm>.mp3, seçilen yanlış şıkkın bölümü dahil. */
-    if (window.__canliTahta && window.__canliTahta.uyeAc && !dugme.__eski) {
+    if (!dugme.__eski) {
       sb.rpc('soru_dersi_getir', { p_id: q.id }).then(function (r0) {
         var drs = r0 && !r0.error && r0.data, t = drs && drs.tahta;
         if (!t) { dugme.__eski = true; dersAc(k, q, dugme, not, sessiz); return; }   /* eski biçim ders: eski oynatıcı */
         var bl = Object.keys(t.hiz || {}).filter(function (b) { return b !== 'kapx' && (!/^yanlis-/.test(b) || b === 'yanlis-' + sec); });
-        return sb.storage.from(KOVA).createSignedUrls(bl.map(function (b) { return kl + '/tahta-' + b + '.mp3'; }), 1800).then(function (r1) {
+        return Promise.all([tahtaYukle(), sb.storage.from(KOVA).createSignedUrls(bl.map(function (b) { return kl + '/tahta-' + b + '.mp3'; }), 1800)]).then(function (rr) { var r1 = rr[1];
           dugme.disabled = false; var u = (r1 && !r1.error && r1.data) || [], ses = {};
           bl.forEach(function (b, i) { if (u[i] && u[i].signedUrl) ses[b] = u[i].signedUrl; });
-          if (!ses.oku && !ses.coz) { not.textContent = 'Ders şu an açılamadı. Biraz sonra yeniden dene.'; say('acilamadi'); return; }
+          if ((!ses.oku && !ses.coz) || !window.__canliTahta || !window.__canliTahta.uyeAc) { not.textContent = 'Ders şu an açılamadı. Biraz sonra yeniden dene.'; say('acilamadi'); return; }
           window.__canliTahta.uyeAc(t, ses, sec, { sus: !!sessiz }, q); say(sessiz ? 'tahta-sessiz' : 'tahta');
-        });
+        }, function () { dugme.disabled = false; not.textContent = 'Ders şu an açılamadı. Bağlantını kontrol et.'; say('acilamadi'); });
       }, function () { dugme.disabled = false; not.textContent = 'Ders şu an açılamadı. Bağlantını kontrol et.'; });
       return;
     }

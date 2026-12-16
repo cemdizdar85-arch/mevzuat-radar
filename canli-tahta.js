@@ -975,6 +975,7 @@
     });
   }
   function basla() {
+    if (window.__ctUye) return;   /* 17.12: üye sayfasında soru-dersi.js yükledi; örnek listesi aranmaz, yalnız api.uyeAc kullanılır */
     liste();
     new MutationObserver(function () { tara(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
     tara();
