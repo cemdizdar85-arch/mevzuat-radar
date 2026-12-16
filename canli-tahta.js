@@ -41,7 +41,22 @@
     '.ctAlt .ctHz{min-width:48px;font-size:14px;font-weight:800}',
     '@media (max-width:420px){.ctPerde .ctAlt{flex-wrap:wrap;justify-content:center;row-gap:4px}.ctPerde .ctAlt input{order:-2;flex:0 0 calc(100% - 96px)}.ctPerde .ctAlt .ctSure{order:-1;flex:0 0 88px;text-align:right;font-size:12px}}',   /* telefonda çubuk + süre üst satırda, düğmeler altta */
     /* 10.12 (ses oturumu, Cem): yeni ders varken eski açıklama (adimlar, Nöbetçi kâğıdı, özet, hesap, kartlar) GÖRÜNMEZ; ses inmese de yalnız soru + doğru şık kalır */
-    '.panel.ctDersli>:not(.tutamac):not(.geri):not(.ctCagri):not(.panelBas):not(.sadeSonraki){display:none!important}',
+    '.panel.ctDersli>:not(.tutamac):not(.geri):not(.ctCagri):not(.ctYazi):not(.panelBas):not(.sadeSonraki){display:none!important}',
+    /* 16.12 Cem "evet kur": YAZILI ÇÖZÜM — UWorld'deki gibi cevabın altında okunur açıklama. Kaynak = aynı onaylı tahta dersinin
+       ekrana yazılan satırları (yanlis.<harf>.cizim: baslik/yaz/kural/x/üstünü çiz/halka/vurgu/tablo); eski kontrolsüz açıklama gizli kalır. */
+    '.ctYazi{margin:0 0 12px;padding:12px 14px;border:1px solid var(--cizgi);border-radius:14px;background:var(--kart);font-size:15px;line-height:1.5}',
+    '.ctYazi h4{margin:0 0 8px;font-size:15px;font-weight:800}',
+    '.ctYazi .ctYzB{font-weight:800;margin:10px 0 4px}',
+    '.ctYazi ul{margin:0 0 6px;padding:0 0 0 18px}.ctYazi li{margin:2px 0}',
+    '.ctYazi .ctYzX{text-decoration:line-through;text-decoration-color:var(--kirmizi,#c0392b);color:var(--dim)}',
+    '.ctYazi .ctYzX::after{content:" ✕";color:var(--kirmizi,#c0392b);font-weight:800}',
+    '.ctYazi .ctYzK{list-style:none;margin-left:-18px;color:var(--mavi,#1f4e8c);font-weight:600}',
+    '.ctYazi .ctYzD{font-weight:800;color:var(--yesil,#1e7a46)}.ctYazi .ctYzD::after{content:" ✓"}',
+    '.ctYazi .ctYzA{margin:8px 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--altin) 14%,transparent)}',
+    '.ctYazi table{border-collapse:collapse;margin:6px 0;font-size:14px;width:100%}.ctYazi td{padding:3px 6px;border-bottom:1px solid var(--cizgi)}.ctYazi td:last-child{text-align:right;white-space:nowrap}.ctYazi tr.ctYzT td{font-weight:800}',
+    '.ctYazi details{margin-top:8px}.ctYazi summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}',
+    '.ctYazi .ctYzS{margin:6px 0 0;padding-top:8px;border-top:1px dashed var(--cizgi)}',
+    '.ctYazi .ctYzKonu{margin-top:10px;font-size:13px;color:var(--dim)}',
     '.ctAc{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border-radius:14px;cursor:pointer;font:inherit;font-weight:800;text-align:left;',
     ' color:var(--metin);background:color-mix(in srgb,var(--altin) 16%,var(--kart));border:2px solid var(--altin)}',
     '.ctAc .ctAcIk{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--altin);color:var(--kart);font-size:15px}',
@@ -581,6 +596,40 @@
      ders.yanlis = { "<harf>": { ses, cizim } } doğru şık dışındaki her şık için. Öğrencinin seçtiği şık YANLIŞSA coz'dan sonra, kapx'ten
      önce yalnız o harfin bölümü çalar (kendi sesi <ad>__yanlis-<harf>.mp3 + hizalaması, kendi sahnesi). Doğru cevapta, "Bilmiyorum"da
      ve cevapsız açılışta hiç şık bölümü çalmaz. Bölümün sesi/hizalaması inmezse bölüm sessizce atlanır, ders yine oynar. */
+  function yaziSik(y) {   // bir yanlış şık bölümünün ekrana yazılan satırlarından okunur metin
+    var c = (y && y.cizim) || [], sat = [], idx = {}, h = '';
+    function bul(hd) { if (hd == null) return null; if (idx[hd]) return idx[hd]; for (var i = 0; i < sat.length; i++) if (sat[i].m === hd) return sat[i]; return null; }
+    c.forEach(function (x) {
+      if (x.tur === 'baslik') { h = x.metin || ''; return; }
+      if (x.tur === 'yaz') { var o = { m: x.metin || '', k: !!x.kural, t: 'yaz' }; sat.push(o); if (x.id) idx[x.id] = o; return; }
+      if (x.tur === 'x' || x.tur === 'ustunu_ciz') { var a = bul(x.hedef); if (a) a.x = true; else if (x.hedef) sat.push({ m: x.hedef, x: true, t: 'yaz' }); return; }
+      if (x.tur === 'halka') { if (!x.dogru) return; var d = bul(x.hedef); if (d) d.d = true; else if (x.hedef) sat.push({ m: x.hedef, d: true, t: 'yaz' }); return; }
+      if (x.tur === 'vurgu') { sat.push({ t: 'akil', m: x.metin || '' }); return; }
+      if (x.tur === 'kart_tuzak') { sat.push({ t: 'tuzak', m: x.metin || '' }); return; }
+      if (Array.isArray(x.satirlar)) { sat.push({ t: 'tablo', b: x.baslik || '', r: x.satirlar }); return; }
+    });
+    var out = h ? '<div class="ctYzB">' + esc(h) + '</div>' : '', ul = [];
+    function ulBit() { if (ul.length) { out += '<ul>' + ul.join('') + '</ul>'; ul = []; } }
+    sat.forEach(function (o) {
+      if (o.t === 'yaz') { ul.push('<li class="' + (o.k ? 'ctYzK' : '') + (o.x ? ' ctYzX' : '') + (o.d ? ' ctYzD' : '') + '">' + (o.k ? 'Kural: ' : '') + esc(o.m) + '</li>'); return; }
+      ulBit();
+      if (o.t === 'akil') out += '<div class="ctYzA">💡 <b>Akılda tut:</b> ' + esc(o.m) + '</div>';
+      else if (o.t === 'tuzak') out += '<div class="ctYzA">📈 <b>Sınavda:</b> ' + esc(o.m) + '</div>';
+      else if (o.t === 'tablo') out += (o.b ? '<div><b>' + esc(o.b) + '</b></div>' : '') + '<table>' + o.r.map(function (r) { return '<tr' + (r.ara_toplam || r.toplam ? ' class="ctYzT"' : '') + '><td>' + esc(r.kalem) + '</td><td>' + sayi(r.tutar, true) + '</td></tr>'; }).join('') + '</table>';
+    });
+    ulBit(); return out;
+  }
+  function yaziKur(ders, s, h) {
+    var Y = (ders && ders.yanlis) || {}, harfler = Object.keys(Y).filter(function (x) { return /^[A-E]$/.test(x) && x !== (s && s.dogru); }).sort();
+    if (!harfler.length) return null;
+    var dg = (s && s.dogru) || '', out = '<h4>📄 Yazılı çözüm · doğru cevap ' + esc(dg) + '</h4>';
+    if (h && Y[h]) out += yaziSik(Y[h]);
+    else { var t = String(ders.kapx || '').replace(/^s*Toparlayalım.s*/, '').replace(/s*Şimdi sıra sende[sS]*$/, '').trim(); if (t) out += '<div class="ctYzA">💡 <b>Akılda tut:</b> ' + esc(t) + '</div>'; }
+    var diger = harfler.filter(function (x) { return x !== h; });
+    if (diger.length) out += '<details' + (h ? '' : ' open') + '><summary>' + (h ? 'Öbür şıklar neden yanlış' : 'Yanlış şıklar neden yanlış') + ' (' + diger.join(', ') + ') ▾</summary>' + diger.map(function (x) { return '<div class="ctYzS">' + yaziSik(Y[x]) + '</div>'; }).join('') + '</details>';
+    if (s && s.konu) out += '<div class="ctYzKonu">📌 Konu: ' + esc(s.konu) + '</div>';
+    var d = el('div', 'ctYazi', out); return d;
+  }
   function secilenYanlis(k, s) { var b = k && k.querySelector('.sik.yanlis'), h = b ? b.dataset.h : ''; return h && s && h !== s.dogru && /^[A-E]$/.test(h) ? h : ''; }
   function yanlisHazirla(ad, ders, h) {
     var y = h && ders && ders.yanlis && ders.yanlis[h];
@@ -815,6 +864,7 @@
         // doğru/yanlış sonucunun hemen altına (sonuç önce okunur), yoksa panelin başına
         var yer = panel.querySelector(':scope>.geri') || panel.querySelector(':scope>.tutamac');   // panel flex + order: aynı order ile hemen arkasına
         if (yer) { panel.insertBefore(cg, yer.nextSibling); cg.style.order = getComputedStyle(yer).order; } else panel.insertBefore(cg, panel.firstChild);
+        try { var yz = yaziKur(p.ders, s, yan ? yan.h : ''); if (yz) { panel.insertBefore(yz, cg.nextSibling); yz.style.order = cg.style.order; } } catch (e) { if (window.console) console.warn('yazılı çözüm kurulamadı', e); }
         [['.ctAc', null], ['.ctSz', { sus: true }]].forEach(function (x) {
           cg.querySelector(x[0]).addEventListener('click', function () {
             try { oynaticiAc(ad, p.ders, p.hiz, s.konu, function () { cg.remove(); }, s, yan, x[1]); }
