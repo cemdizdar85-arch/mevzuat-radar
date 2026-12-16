@@ -1,27 +1,25 @@
 {
-  "tarih": "16.12.2026 01:05",
+  "tarih": "16.12.2026 07:15",
   "durum": "ALARM",
-  "kirmizi": 3,
-  "kurtarma": 5,
+  "kirmizi": 5,
+  "kurtarma": 3,
   "izlenen_robot": 20,
   "izlenen_veri": 5,
   "maddeler": [
-    "ESKALASYON: Haftalik Yedek -> kurtarma ise yaramadi (son basarili kosu 254.3 saat once (esik 192s)). Actions loguna bak.",
-    "ESKALASYON: Kasa Sayimi -> kurtarma ise yaramadi (Vitrin kanit sayilari damgasi 30.09.2026 (1,849 saat eski; esik 48s)). Actions loguna bak.",
-    "KURTARILAMADI: Yanveri Onarici -> Ithalat Gn.Md. duyuru sinyali damgasi 11.12.2026 21:05 (100 saat eski; esik 96s) -> DISPATCH-HATA: Response status code does not indicate success: 404 (Not Found)."
+    "ESKALASYON: Kaynak Nobetcisi (ihale+kaynaklar) -> kurtarma ise yaramadi (son basarili kosu 2,001.0 saat once (esik 30s)). Actions loguna bak.",
+    "ESKALASYON: Gunluk Kanun Aynasi -> kurtarma ise yaramadi (son basarili kosu 917.3 saat once (esik 30s)). Actions loguna bak.",
+    "ESKALASYON: Smoke Nobetcisi -> kurtarma ise yaramadi (son basarili kosu 1,990.8 saat once (esik 30s)). Actions loguna bak.",
+    "ESKALASYON: Kaynak Nobetcisi -> kurtarma ise yaramadi (Yurt ici ihale beslemesi damgasi 23.09.2026 19:17 (2,004 saat eski; esik 36s)). Actions loguna bak.",
+    "KURTARILAMADI: Yanveri Onarici -> Ithalat Gn.Md. duyuru sinyali damgasi 11.12.2026 21:05 (106 saat eski; esik 96s) -> DISPATCH-HATA: Response status code does not indicate success: 404 (Not Found)."
   ],
   "kurtarilan": [
-    "Kaynak Nobetcisi (ihale+kaynaklar) -> son basarili kosu 1,994.8 saat once (esik 30s) -> kurtarma: tetiklendi",
-    "Gunluk Kanun Aynasi -> son basarili kosu 911.2 saat once (esik 30s) -> kurtarma: tetiklendi",
-    "Olu Link Nobetcisi -> son basarili kosu 31.4 saat once (esik 30s) -> kurtarma: zaten-kosuyor",
-    "Smoke Nobetcisi -> son basarili kosu 1,984.6 saat once (esik 30s) -> kurtarma: tetiklendi",
-    "Kaynak Nobetcisi -> Yurt ici ihale beslemesi damgasi 23.09.2026 19:17 (1,998 saat eski; esik 36s) -> kurtarma: zaten-kosuyor"
+    "Haftalik Yedek -> son basarili kosu 260.4 saat once (esik 192s) -> kurtarma: tetiklendi",
+    "Kurum Duyuru Nobetcisi (gunluk) -> son basarili kosu 33.1 saat once (esik 30s) -> kurtarma: tetiklendi",
+    "Kasa Sayimi -> Vitrin kanit sayilari damgasi 30.09.2026 (1,855 saat eski; esik 48s) -> kurtarma: tetiklendi"
   ],
   "kurtarilan_anahtar": [
-    "KOSU:kaynak.yml",
-    "KOSU:mevzuat.yml",
-    "KOSU:link.yml",
-    "KOSU:smoke.yml",
-    "VERI:ihale-yurtici.json"
+    "KOSU:yedek.yml",
+    "KOSU:duyuru-nobetcisi.yml",
+    "VERI:vitrin-sayilar.json"
   ]
 }
