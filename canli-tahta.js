@@ -26,7 +26,7 @@
    ============================================================================ */
 (function () {
   'use strict';
-  if (!/\/vitrin\/ornek-/.test(location.pathname)) return;
+  if (!/\/vitrin\/ornek-/.test(location.pathname) && !window.__ctUye) return;   /* 17.12: üye sayfasında soru-dersi.js __ctUye ile yükler */
   var KOK = 'tahta/';
   var BOLUMLER = ['oku', 'coz', 'kapx'];
   var BOL_AD = { oku: 'Soru', coz: 'Çözüm', kapx: 'Kapanış' };

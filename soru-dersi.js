@@ -51,7 +51,7 @@
     if (tahtaP) return tahtaP;
     var bu = document.querySelector('script[src*="soru-dersi.js"]'), yer = bu ? bu.src.replace(/soru-dersi\.js.*$/, '') : '/';
     window.__ctUye = true;
-    tahtaP = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = yer + 'canli-tahta.js?v=20'; s.onload = ok; s.onerror = function () { tahtaP = null; no(); }; document.head.appendChild(s); });
+    tahtaP = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = yer + 'canli-tahta.js?v=21'; s.onload = ok; s.onerror = function () { tahtaP = null; no(); }; document.head.appendChild(s); });
     return tahtaP;
   }
   function dersAc(k, q, dugme, not, sessiz) {
