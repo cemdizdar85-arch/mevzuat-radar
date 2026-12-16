@@ -980,5 +980,8 @@
   }
   api.ac = function (i, harf, ayar) {   // harf: denemede seçilmiş şık (ölçüm için)
     var s = soru(i); var k = document.querySelector('.kart[data-i="' + i + '"]'); return liste().then(function (L) { var ad = L[s && s.id]; if (!ad) throw new Error('listede yok'); return dersHazirla(ad).then(function (p) { return yanlisHazirla(ad, p.ders, harf && harf !== s.dogru ? harf : '').then(function (yan) { return oynaticiAc(ad, p.ders, p.hiz, s.konu, null, s, yan, ayar); }); }); }); };
+  // 16.12 Cem ("konu olmayan sorulara kartlardan konu dersi yaz"): soruya bağlı OLMAYAN konu dersi (tahta/konu-*.json).
+  // Soru okunmaz, şık yok; doğru halkaları dersin kendi dogru:true alanından boyanır. ornek-sesli.js video kartı çağırır.
+  api.konuAc = function (ad, konu, ayar) { return dersHazirla(ad).then(function (p) { return oynaticiAc(ad, p.ders, p.hiz, konu, null, null, null, ayar); }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();

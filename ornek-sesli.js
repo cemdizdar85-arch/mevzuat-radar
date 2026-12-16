@@ -13,7 +13,11 @@
     'smmm-4k-a-yfta-kolay-r6/kp-01':   { konu: 'konu/fta-faaliyet',          dk: '5:33' },
     'smmm-4k-a-yvergi-cokzor-r2/kp-02': { konu: 'konu/vergi-gmsi',            dk: '5:26' },
     'smmm-4k-a-fmuh-zor-r3/kp-02':     { konu: 'konu/fm-gelecek-donem',      dk: '5:44' },
-    'smmm-w3-maliyet-cokzor/kp-10':    { konu: 'konu/maliyet-gug-yukleme',   dk: '4:45' }
+    'smmm-w3-maliyet-cokzor/kp-10':    { konu: 'konu/maliyet-gug-yukleme',   dk: '4:45' },
+    // 16.12 Cem "kartlardan yaz ve seslendir": konu dersi olmayan 3 örnek soru → canlı tahta konu dersi (kart → iki temiz okuma → Mert v3)
+    'smmm-gm2-1-fmuh-zor/kp-05':       { tahta: 'konu-fm-bilanco-gelir-tablosu', dk: '4:53' },
+    'smmm-gm12-1-yvergi-zor/kp-01':    { tahta: 'konu-vergi-yillik-beyan',       dk: '5:02' },
+    'smmm-4k-a-maliyet-zor-r2/kp-07':  { tahta: 'konu-maliyet-safha',            dk: '5:21' }
   };
   var YOL = 'ornek-smmm-yeni.html?gom=1&';
   var css = document.createElement('style');
@@ -72,7 +76,15 @@
     b.innerHTML = '<span class="osOn" aria-hidden="true"><i>' + esc(konuAd || 'Konu dersi') + '</i><span class="osOyna">▶</span><span class="osSure">' + d.dk + '</span></span>'
       + '<span class="osYazi"><span class="osEt">KONU DERSİ · SESLİ TAHTA</span><span class="osAd">' + esc(konuAd || 'Konunun tamamı') + '</span>'
       + '<span class="osAlt">Konuyu bilmiyorsan önce bunu izle, sonra soruyu çöz</span></span>';
-    b.addEventListener('click', function () { ac(YOL + 'konu=' + encodeURIComponent(d.konu), 'konu/' + d.konu.replace('konu/', '')); });
+    b.addEventListener('click', function () {
+      var ct = window.__canliTahta;
+      if (d.tahta && ct && ct.konuAc) {
+        ct.konuAc(d.tahta, konuAd).catch(function (e) { if (window.console) console.warn('konu dersi açılamadı', e); });
+        try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: 'ornek-sesli/' + d.tahta, title: d.tahta, event: true }); } catch (e) {}
+        return;
+      }
+      if (d.konu) ac(YOL + 'konu=' + encodeURIComponent(d.konu), 'konu/' + d.konu.replace('konu/', ''));
+    });
     return b;
   }
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -85,7 +97,7 @@
       if (c) [].forEach.call(c.querySelectorAll('button'), function (b) {   /* eski iki anlatım (sessiz tahta, çizerek çöz) yerine onaylı sesli ders; ikisi yan yana kafa karıştırır */
         if (b.classList.contains('bDers') || /sesli çözsün/.test(b.textContent)) b.style.display = 'none';
       });
-      if (geri && !k.querySelector('.osBlok')) {
+      if (geri && d.konu && !k.querySelector('.osBlok')) {
         var blok = document.createElement('div'); blok.className = 'osBlok';
         var s = document.createElement('button'); s.type = 'button'; s.className = 'osSes'; s.innerHTML = '<span aria-hidden="true">🔊</span><span>Nöbetçi sesli anlatsın <small>· soruyu okur, kâğıtta çözer</small></span>';
         s.addEventListener('click', function () {
