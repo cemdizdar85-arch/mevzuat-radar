@@ -50,6 +50,14 @@
     '.ctDurgun .ctSahne+.ctSahne{border-top:1px dashed var(--cizgi)}',
     '@media (min-width:760px){.ctDurgun .ctSahne{font-size:18px;padding:16px 22px 20px}}',
     '.ctDurgun .ctDurB{display:none}',
+    '.ctSek{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}',
+    '.ctSekB{min-width:52px;min-height:40px;padding:4px 12px;border-radius:20px;border:1px solid var(--cizgi);background:var(--kart);color:var(--metin);font:inherit;font-weight:800;cursor:pointer}',
+    '.ctSekB small{font-weight:600;color:var(--dim)}',
+    '.ctSekB.acik{background:var(--metin);color:var(--kart);border-color:var(--metin)}.ctSekB.acik small{color:inherit;opacity:.8}',
+    '.ctSekA{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}',
+    '.ctSekY{min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kart);color:var(--metin);font:inherit;font-weight:700;cursor:pointer}',
+    '.ctSekY:disabled{opacity:.35;cursor:default}',
+    '.ctSekN{color:var(--dim);font-size:13px}',
     '.ctYazi h4{margin:0 0 8px;font-size:15px;font-weight:800}',
     '.ctYazi .ctYzB{font-weight:800;margin:10px 0 4px}',
     '.ctYazi ul{margin:0 0 6px;padding:0 0 0 18px}.ctYazi li{margin:2px 0}',
@@ -638,21 +646,32 @@
     if (!harfler.length) return null;
     var dg = (s && s.dogru) || '', d = el('div', 'ctYazi');
     d.appendChild(el('h4', null, '✍️ Çözüm tahtası · doğru cevap ' + esc(dg)));
-    if (h && Y[h]) { var k0 = durgunKur(Y[h], s); if (k0) d.appendChild(k0); }
-    else { var t = String(ders.kapx || '').replace(/^\s*Toparlayalım\.\s*/, '').replace(/\s*Şimdi sıra sende[\s\S]*$/, '').trim(); if (t) d.appendChild(el('div', 'ctYzA', '💡 <b>Akılda tut:</b> ' + esc(t))); }
-    var diger = harfler.filter(function (x) { return x !== h; });
-    if (diger.length) {
-      var det = el('details'); if (!h) det.open = true;
-      det.appendChild(el('summary', null, (h ? 'Öbür şıklar neden yanlış' : 'Yanlış şıklar neden yanlış') + ' (' + diger.join(', ') + ') ▾'));
-      var kurulu = false;
-      function ac() {
-        if (!det.open) return;
-        if (!kurulu) { kurulu = true; diger.forEach(function (x) { var kx = durgunKur(Y[x], s); if (kx) det.appendChild(kx); }); }
-        Array.prototype.forEach.call(det.querySelectorAll('.ctDurgun'), function (kx) { if (kx.__ciz) kx.__ciz(); });
-      }
-      det.addEventListener('toggle', ac); if (det.open) setTimeout(ac, 0);
-      d.appendChild(det);
+    if (!(h && Y[h])) { var t = String(ders.kapx || '').replace(/^\s*Toparlayalım\.\s*/, '').replace(/\s*Şimdi sıra sende[\s\S]*$/, '').trim(); if (t) d.appendChild(el('div', 'ctYzA', '💡 <b>Akılda tut:</b> ' + esc(t))); }
+    /* 16.12 Cem ("alt alta değil, geç ikinci soruya gibi"): şık tahtaları alt alta dizilmez; tek tahta görünür,
+       üstte şık sekmeleri, altta Önceki/Sonraki şık, telefonda sağa-sola kaydırma. Seçilen şık önce, "senin" etiketiyle. */
+    var sira = h && Y[h] ? [h].concat(harfler.filter(function (x) { return x !== h; })) : harfler;
+    var sek = el('div', 'ctSek'), gor = el('div', 'ctSekG'), alt = el('div', 'ctSekA'), kur0 = {}, ak = -1;
+    sira.forEach(function (x, i) {
+      var b = el('button', 'ctSekB', esc(x) + (x === h ? ' <small>senin</small>' : '')); b.type = 'button';
+      b.setAttribute('aria-label', x + ' şıkkının çözüm tahtası'); b.addEventListener('click', function () { goster(i); }); sek.appendChild(b);
+    });
+    var bO = el('button', 'ctSekY', '‹ Önceki şık'), bS = el('button', 'ctSekY', 'Sonraki şık ›'); bO.type = bS.type = 'button';
+    bO.addEventListener('click', function () { goster(ak - 1); }); bS.addEventListener('click', function () { goster(ak + 1); });
+    alt.appendChild(bO); alt.appendChild(el('span', 'ctSekN')); alt.appendChild(bS);
+    function goster(i) {
+      if (i < 0 || i >= sira.length || i === ak) return; ak = i; var x = sira[i];
+      if (!kur0[x]) kur0[x] = durgunKur(Y[x], s) || el('div', 'ctDurgun');
+      gor.innerHTML = ''; gor.appendChild(kur0[x]); if (kur0[x].__ciz) kur0[x].__ciz();
+      Array.prototype.forEach.call(sek.children, function (b, j) { b.classList.toggle('acik', j === i); b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      bO.disabled = i === 0; bS.disabled = i === sira.length - 1; alt.querySelector('.ctSekN').textContent = (i + 1) + ' / ' + sira.length;
     }
+    var tx = null, ty = null;
+    gor.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
+    gor.addEventListener('touchend', function (e) { if (tx == null) return; var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goster(ak + (dx < 0 ? 1 : -1)); }, { passive: true });
+    if (sira.length > 1) d.appendChild(sek);
+    d.appendChild(gor);
+    if (sira.length > 1) d.appendChild(alt);
+    goster(0);
     if (s && s.konu) d.appendChild(el('div', 'ctYzKonu', '📌 Konu: ' + esc(s.konu)));
     return d;
   }
