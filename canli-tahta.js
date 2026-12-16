@@ -34,7 +34,12 @@
 
   /* ---------------------------------------------------------------- stil */
   var CSS = [
-    '.ctCagri{margin:0 0 12px;display:flex}',
+    '.ctCagri{margin:0 0 12px;display:flex;flex-direction:column;gap:8px}',
+    /* 16.12 Cem: sessiz izleme = aynı ders, ses kapalı, 0,5× başlar; sesli 1×; ikisinde de hız/ses alt çubuktan değişir */
+    '.ctSz{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kart);color:var(--metin);font:inherit;font-weight:700;cursor:pointer}',
+    '.ctSz small{font-weight:500;color:var(--dim)}',
+    '.ctAlt .ctHz{min-width:48px;font-size:14px;font-weight:800}',
+    '@media (max-width:420px){.ctPerde .ctAlt{flex-wrap:wrap;justify-content:center;row-gap:4px}.ctPerde .ctAlt input{order:-2;flex:0 0 calc(100% - 96px)}.ctPerde .ctAlt .ctSure{order:-1;flex:0 0 88px;text-align:right;font-size:12px}}',   /* telefonda çubuk + süre üst satırda, düğmeler altta */
     /* 10.12 (ses oturumu, Cem): yeni ders varken eski açıklama (adimlar, Nöbetçi kâğıdı, özet, hesap, kartlar) GÖRÜNMEZ; ses inmese de yalnız soru + doğru şık kalır */
     '.panel.ctDersli>:not(.tutamac):not(.geri):not(.ctCagri):not(.panelBas):not(.sadeSonraki){display:none!important}',
     '.ctAc{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border-radius:14px;cursor:pointer;font:inherit;font-weight:800;text-align:left;',
@@ -595,8 +600,11 @@
     var d2 = {}; for (var k2 in ders) d2[k2] = ders[k2]; d2.cizim = cz;
     return { ders: d2, hiz: h2, sira: sira };
   }
-  function oynaticiAc(ad, ders, hiz, konu, kapaninca, soruN, yan) {
+  var HIZLAR = [0.5, 0.75, 1, 1.25, 1.5, 2];
+  function hizYaz(h) { return String(h).replace('.', ',') + '×'; }
+  function oynaticiAc(ad, ders, hiz, konu, kapaninca, soruN, yan, ayar) {
     stilKoy(); var ders0 = ders, hiz0 = hiz;
+    var SUS = !!(ayar && ayar.sus), HIZ = (ayar && ayar.hiz) || (SUS ? 0.5 : 1);   // sessiz: ses kapalı + 0,5× · sesli: 1×
     var ek = yanlisEkle(ders, hiz, yan); ders = ek.ders; hiz = ek.hiz;
     var H = {}, BOL = ek.sira.filter(function (b) { return hiz[b]; });
     BOL.forEach(function (b) { H[b] = hizalamaKur(hiz[b]); });
@@ -616,15 +624,19 @@
     var tahta = el('div', 'ctTahta'), kaydir = el('div', 'ctKaydir'); tahta.appendChild(kaydir);
     S.forEach(function (s) { kaydir.appendChild(s.e); });
     var alt = el('div', 'ctAlt', '<button type="button" class="ctOnc" aria-label="Önceki sahne" title="Önceki sahne">⏮</button><button type="button" class="ctGeri" aria-label="10 saniye geri" title="10 sn geri">↺10</button>' +
-      '<button type="button" class="ctOyn" aria-label="Oynat">▶</button><input type="range" min="0" step="0.1" value="0" aria-label="Ders ilerlemesi"><span class="ctSure">0:00</span>');
+      '<button type="button" class="ctOyn" aria-label="Oynat">▶</button><input type="range" min="0" step="0.1" value="0" aria-label="Ders ilerlemesi"><span class="ctSure">0:00</span>' +
+      '<button type="button" class="ctSs"></button><button type="button" class="ctHz" aria-label="Oynatma hızı" title="Hız"></button>');
     kutu.appendChild(ust); kutu.appendChild(tahta); kutu.appendChild(alt);
     var basla = el('button', 'ctBasla', '▶ Dersi başlat'); basla.type = 'button'; tahta.appendChild(basla);
     var konuB = null;
     if (yan) {
       var ksn = 0; BOLUMLER.forEach(function (b) { if (hiz0[b]) ksn += hizalamaKur(hiz0[b]).son; });
       konuB = el('button', 'ctKonu', '▶ Konunun tamamı<small>sesli konu anlatımı · ' + Math.max(1, Math.round(ksn / 60)) + ' dk</small>'); konuB.type = 'button'; konuB.style.display = 'none'; tahta.appendChild(konuB);
-      konuB.addEventListener('click', function () { kapat(); oynaticiAc(ad, ders0, hiz0, konu, kapaninca, soruN, null); });
+      konuB.addEventListener('click', function () { kapat(); oynaticiAc(ad, ders0, hiz0, konu, kapaninca, soruN, null, { sus: SUS, hiz: HIZ }); });
     }
+    var bSs = alt.querySelector('.ctSs'), bHz = alt.querySelector('.ctHz');
+    function ayarYaz() { bSs.textContent = SUS ? '🔇' : '🔊'; bSs.setAttribute('aria-label', SUS ? 'Sesi aç' : 'Sesi kapat'); bSs.title = SUS ? 'Sesi aç' : 'Sesi kapat'; bHz.textContent = hizYaz(HIZ); }
+    ayarYaz();
     var no = ust.querySelector('.ctNo'), bOyn = alt.querySelector('.ctOyn'), rng = alt.querySelector('input'), sure = alt.querySelector('.ctSure');
     rng.max = TOPLAM.toFixed(1);
     document.body.appendChild(perde);
@@ -632,14 +644,15 @@
 
     var SES = {}, cur = BOL[0], caliyor = false, bitti = false, kapandi = false, hataVar = false;
     BOL.forEach(function (b) {
-      var a = new Audio(); a.preload = 'auto'; a.src = KOK + ad + '__' + b + '.mp3';
+      var a = new Audio(); a.preload = 'auto'; a.muted = SUS; a.defaultPlaybackRate = HIZ; a.playbackRate = HIZ; a.src = KOK + ad + '__' + b + '.mp3';
       a.addEventListener('loadedmetadata', function () { if (isFinite(a.duration) && a.duration > 0) { DUR[b] = Math.max(H[b].son + 0.15, a.duration); TOPLAM = ofsHesapla(); rng.max = TOPLAM.toFixed(1); } });
       a.addEventListener('ended', function () { if (b !== cur) return; var i = BOL.indexOf(b); if (i < BOL.length - 1) { cur = BOL[i + 1]; SES[cur].currentTime = 0; if (caliyor) cal(); } else { caliyor = false; bitti = true; durumYaz(); } });
       a.addEventListener('error', function () { if (kapandi) return; hataVar = true; kapat(); if (kapaninca) kapaninca('ses'); });
       SES[b] = a;
     });
     function an() { return (OFS[cur] || 0) + (SES[cur].currentTime || 0); }
-    function cal() { var p = SES[cur].play(); caliyor = true; basla.style.display = 'none'; if (p && p.catch) p.catch(function () { caliyor = false; basla.style.display = ''; durumYaz(); }); durumYaz(); }
+    function ayarUygula() { BOL.forEach(function (b) { var a = SES[b]; a.muted = SUS; a.defaultPlaybackRate = HIZ; a.playbackRate = HIZ; }); }
+    function cal() { ayarUygula(); var p = SES[cur].play(); caliyor = true; basla.style.display = 'none'; if (p && p.catch) p.catch(function () { caliyor = false; basla.style.display = ''; durumYaz(); }); durumYaz(); }
     function dur() { caliyor = false; BOL.forEach(function (b) { SES[b].pause(); }); durumYaz(); }
     function git(t) {
       t = Math.max(0, Math.min(TOPLAM - 0.05, t)); bitti = false;
@@ -737,13 +750,15 @@
     basla.addEventListener('click', function () { if (bitti) git(0); cal(); });
     bOyn.addEventListener('click', function () { if (caliyor) dur(); else { if (bitti) git(0); cal(); } });
     alt.querySelector('.ctGeri').addEventListener('click', function () { git(an() - 10); });
+    bSs.addEventListener('click', function () { SUS = !SUS; ayarUygula(); ayarYaz(); });
+    bHz.addEventListener('click', function () { HIZ = HIZLAR[(HIZLAR.indexOf(HIZ) + 1) % HIZLAR.length]; ayarUygula(); ayarYaz(); });
     alt.querySelector('.ctOnc').addEventListener('click', function () { var t = an(), s = sahneBul(t), i = S.indexOf(s); var bas = i > 0 ? T(s) : 0; git(t - bas > 2 || i === 0 ? bas : (i > 1 ? T(S[i - 1]) : 0)); });
     rng.addEventListener('input', function () { rng.__surukle = true; git(parseFloat(rng.value) || 0); });
     rng.addEventListener('change', function () { rng.__surukle = false; });
     kaydir.addEventListener('click', function (e) { if (e.target.classList && e.target.classList.contains('ctDurB')) { dur(); } });
 
     ciz(0, true); dongu(); cal();
-    api.acik = { git: git, an: an, dur: dur, cal: cal, kapat: kapat, sahneler: S, toplam: function () { return TOPLAM; }, sahneBasi: function (i) { return i === 0 ? 0 : T(S[i]); }, olayAni: T, ciz: function (t) { ciz(t, true); } };
+    api.acik = { git: git, an: an, dur: dur, cal: cal, kapat: kapat, ayar: function () { return { sus: SUS, hiz: HIZ, muted: SES[cur].muted, rate: SES[cur].playbackRate }; }, sahneler: S, toplam: function () { return TOPLAM; }, sahneBasi: function (i) { return i === 0 ? 0 : T(S[i]); }, olayAni: T, ciz: function (t) { ciz(t, true); } };
     return api.acik;
   }
 
@@ -795,13 +810,16 @@
         var p = r.p, yan = r.yan;
         var panel = k.querySelector('.panel'); if (!panel || panel.querySelector('.ctCagri')) return;
         stilKoy();
-        var cg = el('div', 'ctCagri', '<button type="button" class="ctAc"><span class="ctAcIk">▶</span><span>' + (yan ? 'Nöbetçi anlatsın: ' + esc(yan.h) + ' şıkkını neden seçtin?<small>sesli · ' + Math.max(1, Math.round(yan.sn)) + ' sn · konunun tamamı da sitede' : 'Canlı tahta: Nöbetçi anlatsın, tahtaya çizsin<small>sesli ders · ' + Math.max(1, Math.round(p.sn / 60)) + ' dk') + '</small></span></button>');
+        var cg = el('div', 'ctCagri', '<button type="button" class="ctAc"><span class="ctAcIk">▶</span><span>' + (yan ? 'Nöbetçi anlatsın: ' + esc(yan.h) + ' şıkkını neden seçtin?<small>sesli · ' + Math.max(1, Math.round(yan.sn)) + ' sn · konunun tamamı da sitede' : 'Canlı tahta: Nöbetçi anlatsın, tahtaya çizsin<small>sesli ders · ' + Math.max(1, Math.round(p.sn / 60)) + ' dk') + '</small></span></button>' +
+          '<button type="button" class="ctSz"><span aria-hidden="true">🔇</span><span>Sessiz izle <small>· aynı ders, yavaş başlar (0,5×)</small></span></button>');
         // doğru/yanlış sonucunun hemen altına (sonuç önce okunur), yoksa panelin başına
         var yer = panel.querySelector(':scope>.geri') || panel.querySelector(':scope>.tutamac');   // panel flex + order: aynı order ile hemen arkasına
         if (yer) { panel.insertBefore(cg, yer.nextSibling); cg.style.order = getComputedStyle(yer).order; } else panel.insertBefore(cg, panel.firstChild);
-        cg.querySelector('.ctAc').addEventListener('click', function () {
-          try { oynaticiAc(ad, p.ders, p.hiz, s.konu, function () { cg.remove(); }, s, yan); }
-          catch (e) { if (window.console) console.warn('canlı tahta açılamadı', e); cg.remove(); }
+        [['.ctAc', null], ['.ctSz', { sus: true }]].forEach(function (x) {
+          cg.querySelector(x[0]).addEventListener('click', function () {
+            try { oynaticiAc(ad, p.ders, p.hiz, s.konu, function () { cg.remove(); }, s, yan, x[1]); }
+            catch (e) { if (window.console) console.warn('canlı tahta açılamadı', e); cg.remove(); }
+          });
         });
       });
     }).catch(function (e) { if (window.console) console.warn('canlı tahta: ders yok/inmedi, eski çözüm kalır', e && e.message); });
@@ -819,7 +837,7 @@
     new MutationObserver(function () { tara(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
     tara();
   }
-  api.ac = function (i, harf) {   // harf: denemede seçilmiş şık (ölçüm için)
-    var s = soru(i); var k = document.querySelector('.kart[data-i="' + i + '"]'); return liste().then(function (L) { var ad = L[s && s.id]; if (!ad) throw new Error('listede yok'); return dersHazirla(ad).then(function (p) { return yanlisHazirla(ad, p.ders, harf && harf !== s.dogru ? harf : '').then(function (yan) { return oynaticiAc(ad, p.ders, p.hiz, s.konu, null, s, yan); }); }); }); };
+  api.ac = function (i, harf, ayar) {   // harf: denemede seçilmiş şık (ölçüm için)
+    var s = soru(i); var k = document.querySelector('.kart[data-i="' + i + '"]'); return liste().then(function (L) { var ad = L[s && s.id]; if (!ad) throw new Error('listede yok'); return dersHazirla(ad).then(function (p) { return yanlisHazirla(ad, p.ders, harf && harf !== s.dogru ? harf : '').then(function (yan) { return oynaticiAc(ad, p.ders, p.hiz, s.konu, null, s, yan, ayar); }); }); }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();
