@@ -146,6 +146,8 @@
     '.ctSure{flex:0 0 auto;font:600 12px system-ui,sans-serif;color:var(--dim);min-width:3.2em;text-align:right}',
     '.ctNo{flex:0 0 auto;font:800 12.5px system-ui,sans-serif;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--mavi) 14%,transparent);color:var(--mavi);white-space:nowrap;max-width:52%;overflow:hidden;text-overflow:ellipsis}',
     '@media(max-width:480px){.ctNoAd{display:none}}',
+    '.ctKonu{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;padding:10px 22px;border:0;border-radius:14px;background:#ffd54a;color:#1d2f5c;font:700 17px/1.2 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}' +
+    '.ctKonu small{font-weight:500;font-size:13px;opacity:.85}' +
     '.ctBasla{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:4;min-height:56px;padding:14px 26px;border-radius:999px;border:0;background:var(--altin);color:var(--kart);font:800 18px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 24px color-mix(in srgb,var(--metin) 30%,transparent)}',
     '.ctSall{animation:ctSall .35s linear}',
     '@keyframes ctSall{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}',
@@ -585,17 +587,16 @@
   }
   function yanlisEkle(ders, hiz, yan) {   // seçilen yanlış şık bölümünü coz ile kapx arasına koyar (ders ve hiz kopyalanır, asılları değişmez)
     var sira = BOLUMLER.slice(); if (!yan) return { ders: ders, hiz: hiz, sira: sira };
-    sira.splice(sira.indexOf('kapx'), 0, yan.b);
+    sira = [yan.b];   // 15.12 Cem: "bu kadar uzun anlatmayalım, o niye yanlış yapmış diye anlatalım; konunun anlatımı tümü sitede diyelim"
     var h2 = {}; Object.keys(hiz).forEach(function (k) { h2[k] = hiz[k]; }); h2[yan.b] = yan.hiz;
     var ek = ders.yanlis[yan.h].cizim.map(function (c) { var o = {}; for (var k in c) o[k] = c[k]; o.bolum = yan.b; return o; });
     if (ek[0].tur !== 'temizle') ek.unshift({ tur: 'temizle', bolum: yan.b, ifade: ek[0].ifade, sahne: 'Senin seçimin: ' + yan.h });
-    var cz = ders.cizim.slice(), i = -1; cz.forEach(function (c, j) { if (i < 0 && c.bolum === 'kapx') i = j; });
-    Array.prototype.splice.apply(cz, [i < 0 ? cz.length : i, 0].concat(ek));
+    var cz = ek;   // konu (oku/coz/kapx) çizimi bu kısa derste yok; sonda "Konunun tamamı" düğmesi açar
     var d2 = {}; for (var k2 in ders) d2[k2] = ders[k2]; d2.cizim = cz;
     return { ders: d2, hiz: h2, sira: sira };
   }
   function oynaticiAc(ad, ders, hiz, konu, kapaninca, soruN, yan) {
-    stilKoy();
+    stilKoy(); var ders0 = ders, hiz0 = hiz;
     var ek = yanlisEkle(ders, hiz, yan); ders = ek.ders; hiz = ek.hiz;
     var H = {}, BOL = ek.sira.filter(function (b) { return hiz[b]; });
     BOL.forEach(function (b) { H[b] = hizalamaKur(hiz[b]); });
@@ -618,6 +619,12 @@
       '<button type="button" class="ctOyn" aria-label="Oynat">▶</button><input type="range" min="0" step="0.1" value="0" aria-label="Ders ilerlemesi"><span class="ctSure">0:00</span>');
     kutu.appendChild(ust); kutu.appendChild(tahta); kutu.appendChild(alt);
     var basla = el('button', 'ctBasla', '▶ Dersi başlat'); basla.type = 'button'; tahta.appendChild(basla);
+    var konuB = null;
+    if (yan) {
+      var ksn = 0; BOLUMLER.forEach(function (b) { if (hiz0[b]) ksn += hizalamaKur(hiz0[b]).son; });
+      konuB = el('button', 'ctKonu', '▶ Konunun tamamı<small>sesli konu anlatımı · ' + Math.max(1, Math.round(ksn / 60)) + ' dk</small>'); konuB.type = 'button'; konuB.style.display = 'none'; tahta.appendChild(konuB);
+      konuB.addEventListener('click', function () { kapat(); oynaticiAc(ad, ders0, hiz0, konu, kapaninca, soruN, null); });
+    }
     var no = ust.querySelector('.ctNo'), bOyn = alt.querySelector('.ctOyn'), rng = alt.querySelector('input'), sure = alt.querySelector('.ctSure');
     rng.max = TOPLAM.toFixed(1);
     document.body.appendChild(perde);
@@ -651,7 +658,7 @@
       if (caliyor) { var p = a.play(); if (p && p.catch) p.catch(function () {}); }
       ciz(t, true);
     }
-    function durumYaz() { bOyn.textContent = caliyor ? '⏸' : (bitti ? '↻' : '▶'); bOyn.setAttribute('aria-label', caliyor ? 'Durdur' : 'Oynat'); }
+    function durumYaz() { if (konuB) konuB.style.display = bitti && !caliyor ? '' : 'none'; bOyn.textContent = caliyor ? '⏸' : (bitti ? '↻' : '▶'); bOyn.setAttribute('aria-label', caliyor ? 'Durdur' : 'Oynat'); }
 
     /* --- t anının tahtası (tamamen t'ye bağlı: geri sarma tutarlı) --- */
     var aktif = null, hedefKay = 0;
@@ -788,7 +795,7 @@
         var p = r.p, yan = r.yan;
         var panel = k.querySelector('.panel'); if (!panel || panel.querySelector('.ctCagri')) return;
         stilKoy();
-        var cg = el('div', 'ctCagri', '<button type="button" class="ctAc"><span class="ctAcIk">▶</span><span>Canlı tahta: Nöbetçi anlatsın, tahtaya çizsin<small>sesli ders · ' + Math.max(1, Math.round((p.sn + (yan ? yan.sn : 0)) / 60)) + ' dk' + (yan ? ' · senin seçtiğin ' + esc(yan.h) + ' şıkkı da' : '') + '</small></span></button>');
+        var cg = el('div', 'ctCagri', '<button type="button" class="ctAc"><span class="ctAcIk">▶</span><span>' + (yan ? 'Nöbetçi anlatsın: ' + esc(yan.h) + ' şıkkını neden seçtin?<small>sesli · ' + Math.max(1, Math.round(yan.sn)) + ' sn · konunun tamamı da sitede' : 'Canlı tahta: Nöbetçi anlatsın, tahtaya çizsin<small>sesli ders · ' + Math.max(1, Math.round(p.sn / 60)) + ' dk') + '</small></span></button>');
         // doğru/yanlış sonucunun hemen altına (sonuç önce okunur), yoksa panelin başına
         var yer = panel.querySelector(':scope>.geri') || panel.querySelector(':scope>.tutamac');   // panel flex + order: aynı order ile hemen arkasına
         if (yer) { panel.insertBefore(cg, yer.nextSibling); cg.style.order = getComputedStyle(yer).order; } else panel.insertBefore(cg, panel.firstChild);
