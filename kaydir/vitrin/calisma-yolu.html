@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Tetikte · Çalışma yolun (deneme)</title>
+<style>
+:root{--kagit:#ffffff;--murekkep:#0f1b2d;--soluk:#3d4b63;--ince:#5d6877;--cizgi:#e6e2da;--dolgu:#f4f2ee;--vurgu:#1f3b73;--vurguZ:#e9eef8;--hata:#b91c1c;--hataZ:#fbe9e7;--ok:#146f35;--okZ:#e3f2e8;--altin:#8a6224;--altinZ:#f7efe0;--cag:#ffd21f;--cagY:#0f1b2d}
+@media (prefers-color-scheme:dark){:root{--kagit:#12161d;--murekkep:#eef1f5;--soluk:#b6bfcc;--ince:#8b96a5;--cizgi:#2b323d;--dolgu:#1b212b;--vurgu:#8fb0f5;--vurguZ:#1e2a44;--hata:#ff8f85;--hataZ:#3b1d1b;--ok:#73d391;--okZ:#16301f;--altin:#dcb75f;--altinZ:#33290f;--cag:#f5c518;--cagY:#0f1b2d}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--dolgu);color:var(--murekkep);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.sahne{min-height:100vh;display:flex;justify-content:center;align-items:flex-start}
+.ph{width:100%;max-width:430px;min-height:100vh;background:var(--kagit);position:relative}
+@media (min-width:520px){.sahne{padding:28px 0}.ph{min-height:800px;border-radius:28px;box-shadow:0 0 0 1px var(--cizgi);overflow:clip}}
+.hd{padding:20px 22px 4px}
+.ust{font-size:13px;color:var(--ince);letter-spacing:.02em}
+h1{font-size:24px;line-height:1.25;margin:4px 0 12px}
+.sec{display:flex;gap:6px;background:var(--dolgu);padding:4px;border-radius:12px}
+.sec button{flex:1;min-height:40px;border-radius:9px;font-weight:600;color:var(--soluk)}
+.sec button[aria-pressed=true]{background:var(--kagit);color:var(--murekkep);box-shadow:0 0 0 1px var(--cizgi)}
+.bd{padding:10px 22px 28px}
+.kart{border:1px solid var(--cizgi);border-radius:16px;padding:16px;margin:0 0 14px}
+.once{background:var(--vurguZ);border-color:transparent}
+.once .et{font-size:13px;font-weight:700;color:var(--vurgu);text-transform:uppercase;letter-spacing:.04em}
+.once h2{font-size:21px;margin:4px 0 8px;line-height:1.25}
+.once p{margin:0 0 12px;color:var(--soluk)}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:14px;background:var(--cag);color:var(--cagY);font-weight:700;font-size:17px;text-decoration:none;padding:10px 18px;text-align:center;line-height:1.3}
+h3{font-size:17px;margin:22px 0 4px}
+.ac{font-size:14px;color:var(--ince);margin:0 0 10px}
+.ds{padding:12px 0;border-top:1px solid var(--cizgi)}
+.ds:first-of-type{border-top:0}
+.dsb{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dsb b{font-size:16px}
+.cip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.c-geri{background:var(--hataZ);color:var(--hata)}
+.c-yakin{background:var(--altinZ);color:var(--altin)}
+.c-onde{background:var(--okZ);color:var(--ok)}
+.c-yok{background:var(--dolgu);color:var(--ince)}
+.cub{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;align-items:center;margin-top:8px;font-size:13px;color:var(--soluk)}
+.cb{height:10px;border-radius:5px;background:var(--dolgu);position:relative;overflow:hidden}
+.cb i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--vurgu)}
+.cb.u i{background:var(--ok)}
+.sy{grid-column:2;font-size:12.5px;color:var(--ince);margin-top:-2px}
+.not{font-size:13px;color:var(--ince);margin-top:6px}
+.kn{padding:11px 0;border-top:1px solid var(--cizgi)}
+.kn:first-of-type{border-top:0}
+.kn b{display:block;font-size:15px}
+.kn .dd{font-size:12.5px;color:var(--ince)}
+.kn .sn{font-size:14px;color:var(--soluk);margin-top:2px}
+.kn .kk{font-size:13px;color:var(--soluk);margin-top:2px}
+.sik{font-size:11.5px;font-weight:700;color:var(--altin);margin-left:6px}
+details{border-top:1px solid var(--cizgi);margin-top:22px;padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--vurgu);min-height:44px;display:flex;align-items:center}
+details p{font-size:14px;color:var(--soluk);margin:6px 0}
+.deneme{font-size:12px;color:var(--ince);text-align:center;padding:0 22px 22px}
+</style>
+</head>
+<body>
+<div class="sahne"><div class="ph">
+  <div class="hd">
+    <div class="ust" id="ust"></div>
+    <h1>Çalışma yolun</h1>
+    <div class="sec" role="group" aria-label="Sınav">
+      <button data-s="sgs" aria-pressed="true">SGS</button>
+      <button data-s="smmm" aria-pressed="false">SMMM Yeterlilik</button>
+    </div>
+  </div>
+  <div class="bd" id="bd"></div>
+  <div class="deneme">Deneme ekranı · örnek üyenin gerçek cevaplarıyla · <span id="olc"></span> ölçümü</div>
+</div></div>
+<script id="veri" type="application/json">{"olcum":"2026-12-16","ilk":"2026-10-11","smmm":{"uye":60,"yuz_uye":22,"ust_kisi":6,"ust_esik":0.669,"ornek":{"n":112,"d":59},"dersler":[{"ders":"Vergi Mevzuatı ve Uygulaması","ust_uye":3,"ust_cevap":274,"ust_d":183,"hep_cevap":1791,"hep_d":994,"ust_oran":0.668,"hep_uye":26,"hep_oran":0.555,"sen":null},{"ders":"Hukuk","ust_uye":1,"ust_cevap":113,"ust_d":72,"hep_cevap":746,"hep_d":410,"ust_oran":0.637,"hep_uye":21,"hep_oran":0.55,"sen":null},{"ders":"Muhasebe Denetimi","ust_uye":3,"ust_cevap":384,"ust_d":263,"hep_cevap":677,"hep_d":419,"ust_oran":0.685,"hep_uye":19,"hep_oran":0.619,"sen":null},{"ders":"Finansal Muhasebe","ust_uye":3,"ust_cevap":577,"ust_d":472,"hep_cevap":1038,"hep_d":734,"ust_oran":0.818,"hep_uye":22,"hep_oran":0.707,"sen":null},{"ders":"Meslek Hukuku","ust_uye":1,"ust_cevap":100,"ust_d":61,"hep_cevap":737,"hep_d":408,"ust_oran":0.61,"hep_uye":16,"hep_oran":0.554,"sen":null},{"ders":"Sermaye Piyasası Mevzuatı","ust_uye":4,"ust_cevap":314,"ust_d":212,"hep_cevap":1625,"hep_d":961,"ust_oran":0.675,"hep_uye":18,"hep_oran":0.591,"sen":{"n":112,"d":59}},{"ders":"Finansal Tablolar ve Analizi","ust_uye":2,"ust_cevap":282,"ust_d":230,"hep_cevap":354,"hep_d":275,"ust_oran":0.816,"hep_uye":11,"hep_oran":0.777,"sen":null},{"ders":"Maliyet Muhasebesi","ust_uye":1,"ust_cevap":28,"ust_d":20,"hep_cevap":45,"hep_d":30,"ust_oran":0.714,"hep_uye":3,"hep_oran":0.667,"sen":null}],"konular":[{"ders":"Sermaye Piyasası Mevzuatı","konu":"Yatırım ortaklıkları","n":7,"d":4,"donem":4,"kiyas":{"uye":10,"n":110,"d":71,"oran":0.645,"ust_n":29,"ust_d":22,"ust_uye":4,"ust_oran":0.759}},{"ders":"Sermaye Piyasası Mevzuatı","konu":"SPK denetimi ve idari tedbirler","n":3,"d":1,"donem":1,"kiyas":null},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Yatırım kuruluşları ve yatırım hizmetleri","n":9,"d":6,"donem":6,"kiyas":null},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Sermaye piyasasının temel kavramları ve unsurları","n":8,"d":4,"donem":1,"kiyas":{"uye":10,"n":97,"d":58,"oran":0.598,"ust_n":22,"ust_d":15,"ust_uye":3,"ust_oran":0.682}},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Halka arz ve satış yöntemleri","n":9,"d":4,"donem":2,"kiyas":null},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Halka açık ortaklık statüsü","n":5,"d":1,"donem":3,"kiyas":null},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Piyasa bozucu eylemler, bilgi suistimali ve piyasa dolandırıcılığı","n":3,"d":2,"donem":1,"kiyas":null},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Borçlanma araçları, teminatlı menkul kıymetler ve BASK","n":5,"d":2,"donem":2,"kiyas":null},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Kaydileştirme, merkezi takas ve saklama kuruluşları","n":6,"d":5,"donem":1,"kiyas":null},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Kayıtlı sermaye sistemi","n":4,"d":2,"donem":3,"kiyas":null},{"ders":"Sermaye Piyasası Mevzuatı","konu":"İzahname ve ihraç belgesi","n":4,"d":2,"donem":2,"kiyas":null},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Paylar: türleri, imtiyazlar ve pay sahipliği hakları","n":4,"d":2,"donem":2,"kiyas":null},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Sermaye piyasası suçları (genel) ve yargılama usulü","n":14,"d":5,"donem":1,"kiyas":{"uye":13,"n":224,"d":135,"oran":0.603,"ust_n":36,"ust_d":25,"ust_uye":4,"ust_oran":0.694}},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Yatırımcı Tazmin Merkezi","n":4,"d":1,"donem":1,"kiyas":null},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Sermaye piyasası kurumları (genel)","n":3,"d":3,"donem":6,"kiyas":{"uye":11,"n":52,"d":44,"oran":0.846,"ust_n":13,"ust_d":9,"ust_uye":4,"ust_oran":0.692}},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Kripto varlıklar ve kripto varlık hizmet sağlayıcıları","n":3,"d":3,"donem":1,"kiyas":null},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Kira sertifikası ve varlık kiralama şirketleri","n":3,"d":1,"donem":2,"kiyas":null},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Halka açık ortaklık yönetimi ve genel kurul","n":3,"d":1,"donem":1,"kiyas":null}],"cozulmemis":[{"ders":"Sermaye Piyasası Mevzuatı","konu":"Gayrimenkul sertifikası","donem":2},{"ders":"Sermaye Piyasası Mevzuatı","konu":"borçlanma aracı sahipleri kurulu","donem":1},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Önemli nitelikteki işlemler ve ayrılma hakkı","donem":1},{"ders":"Sermaye Piyasası Mevzuatı","konu":"Kitle fonlaması","donem":1},{"ders":"Sermaye Piyasası Mevzuatı","konu":"izahname değişiklik bildirimi","donem":1}],"konu_acik_sayi":14,"konu_toplam":276,"sik_eslesen":"28/28"},"sgs":{"uye":57,"yuz_uye":19,"ust_kisi":5,"ust_esik":0.531,"ornek":{"n":175,"d":71},"dersler":[{"ders":"Denetim","ust_uye":4,"ust_cevap":393,"ust_d":226,"hep_cevap":1222,"hep_d":549,"ust_oran":0.575,"hep_uye":30,"hep_oran":0.449,"sen":{"n":59,"d":21}},{"ders":"Ticaret Hukuku","ust_uye":4,"ust_cevap":294,"ust_d":140,"hep_cevap":670,"hep_d":270,"ust_oran":0.476,"hep_uye":22,"hep_oran":0.403,"sen":null},{"ders":"Meslek Hukuku","ust_uye":5,"ust_cevap":544,"ust_d":360,"hep_cevap":1104,"hep_d":651,"ust_oran":0.662,"hep_uye":21,"hep_oran":0.59,"sen":{"n":17,"d":4}},{"ders":"Finansal Muhasebe","ust_uye":2,"ust_cevap":133,"ust_d":85,"hep_cevap":1629,"hep_d":711,"ust_oran":0.639,"hep_uye":31,"hep_oran":0.436,"sen":{"n":13,"d":1}},{"ders":"Maliyet Muhasebesi","ust_uye":0,"ust_cevap":0,"ust_d":0,"hep_cevap":59,"hep_d":36,"ust_oran":null,"hep_uye":10,"hep_oran":0.61,"sen":null},{"ders":"Türkçe","ust_uye":2,"ust_cevap":14,"ust_d":8,"hep_cevap":370,"hep_d":162,"ust_oran":0.571,"hep_uye":19,"hep_oran":0.438,"sen":{"n":33,"d":13}},{"ders":"Borçlar Hukuku","ust_uye":2,"ust_cevap":125,"ust_d":52,"hep_cevap":337,"hep_d":130,"ust_oran":0.416,"hep_uye":13,"hep_oran":0.386,"sen":null},{"ders":"Vergi Hukuku","ust_uye":5,"ust_cevap":413,"ust_d":230,"hep_cevap":906,"hep_d":449,"ust_oran":0.557,"hep_uye":18,"hep_oran":0.496,"sen":null},{"ders":"Mali Tablolar Analizi","ust_uye":4,"ust_cevap":87,"ust_d":63,"hep_cevap":162,"hep_d":83,"ust_oran":0.724,"hep_uye":16,"hep_oran":0.512,"sen":null},{"ders":"İş ve Sosyal Güvenlik Hukuku","ust_uye":5,"ust_cevap":387,"ust_d":224,"hep_cevap":581,"hep_d":299,"ust_oran":0.579,"hep_uye":15,"hep_oran":0.515,"sen":{"n":4,"d":1}},{"ders":"Yabancı Dil","ust_uye":1,"ust_cevap":1,"ust_d":0,"hep_cevap":54,"hep_d":21,"ust_oran":0,"hep_uye":4,"hep_oran":0.389,"sen":{"n":20,"d":10}},{"ders":"Atatürk İlkeleri ve İnkılap Tarihi","ust_uye":1,"ust_cevap":3,"ust_d":0,"hep_cevap":84,"hep_d":30,"ust_oran":0,"hep_uye":6,"hep_oran":0.357,"sen":{"n":29,"d":21}},{"ders":"Ekonomi","ust_uye":1,"ust_cevap":2,"ust_d":0,"hep_cevap":33,"hep_d":9,"ust_oran":0,"hep_uye":4,"hep_oran":0.273,"sen":null},{"ders":"Maliye","ust_uye":2,"ust_cevap":14,"ust_d":3,"hep_cevap":44,"hep_d":9,"ust_oran":0.214,"hep_uye":7,"hep_oran":0.205,"sen":null},{"ders":"Matematik","ust_uye":1,"ust_cevap":1,"ust_d":1,"hep_cevap":24,"hep_d":7,"ust_oran":1,"hep_uye":3,"hep_oran":0.292,"sen":null}],"konular":[{"ders":"Denetim","konu":"denetim kanıtı yeterliliği","n":17,"d":4,"donem":9,"kiyas":{"uye":12,"n":93,"d":32,"oran":0.344,"ust_n":20,"ust_d":10,"ust_uye":3,"ust_oran":0.5}},{"ders":"Denetim","konu":"denetim kanıtı güvenilirliği","n":6,"d":4,"donem":7,"kiyas":null},{"ders":"Denetim","konu":"analitik prosedürler","n":6,"d":3,"donem":5,"kiyas":null},{"ders":"Türkçe","konu":"yazım kuralları","n":3,"d":1,"donem":16,"kiyas":null}],"cozulmemis":[{"ders":"Finansal Muhasebe","konu":"muhasebe bilgi sistemi","donem":10},{"ders":"Finansal Muhasebe","konu":"tms 40 yatırım amaçlı gayrimenkul","donem":8},{"ders":"Finansal Muhasebe","konu":"tms 36 değer düşüklüğü","donem":7},{"ders":"Finansal Muhasebe","konu":"nakit akış tablosu","donem":7},{"ders":"Finansal Muhasebe","konu":"tms 37 karşılıklar","donem":7},{"ders":"Finansal Muhasebe","konu":"sermaye artırımı","donem":7},{"ders":"Finansal Muhasebe","konu":"hisse senedi satışı","donem":7},{"ders":"Finansal Muhasebe","konu":"sermaye taahhüdü hisse iptali","donem":7}],"konu_acik_sayi":4,"konu_toplam":1017,"sik_eslesen":"131/131"}}</script>
+<script>
+(function(){
+var V=JSON.parse(document.getElementById('veri').textContent);
+var KIYAS_UYE=3,KIYAS_CEVAP=30,SEN_EN_AZ=10,PAY=0.10;
+function tr(t){return t.split('-').reverse().join('.');}
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function sayi(n){return n.toLocaleString('tr-TR');}
+function kac(d,n){return sayi(n)+' sorudan '+sayi(d)+"'"+ek(d)+' doğru';}
+function ek(n){if(n===0)return 'ı';if(n%1000===0)return 'i';if(n%100===0)return 'ü';var o={1:'i',2:'si',3:'ü',4:'ü',5:'i',6:'sı',7:'si',8:'i',9:'u'},t={1:'u',2:'si',3:'u',4:'ı',5:'si',6:'ı',7:'i',8:'i',9:'ı'};return n%10?o[n%10]:t[(n/10)%10];}
+function bas(s){s=s.replace(/\b(tms|tfrs|bobi frs|kdv|vuk|gvk|kvk|ttk|sgk|spk)\b/gi,function(m){return m.toLocaleUpperCase('tr');});return s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);}
+function yz(x){return Math.round(x*100);}
+document.getElementById('olc').textContent=tr(V.olcum);
+function ciz(sv){
+  var x=V[sv],h='';
+  document.getElementById('ust').textContent=(sv==='sgs'?'SGS':'SMMM Yeterlilik')+' · örnek üye · '+sayi(x.ornek.n)+' soru çözdü';
+  var ders=x.dersler.filter(function(d){return d.sen;}).map(function(d){
+    var kiyas=d.ust_uye>=KIYAS_UYE&&d.ust_cevap>=KIYAS_CEVAP, yeter=d.sen.n>=SEN_EN_AZ;
+    var so=d.sen.d/d.sen.n, uo=d.ust_cevap?d.ust_d/d.ust_cevap:0, durum;
+    if(!kiyas)durum='yok';else if(!yeter)durum='az';else if(so<uo-PAY)durum='geri';else if(so>uo+PAY)durum='onde';else durum='yakin';
+    return {d:d,kiyas:kiyas,yeter:yeter,so:so,uo:uo,durum:durum,fark:uo-so};
+  });
+  var geri=ders.filter(function(r){return r.durum==='geri';}).sort(function(a,b){return b.fark-a.fark;});
+  if(geri.length){var g=geri[0];
+    h+='<div class="kart once"><div class="et">Önce bunu çalış</div><h2>'+e(g.d.ders)+'</h2>'+
+      '<p>Sen bu derste '+kac(g.d.sen.d,g.d.sen.n)+' yaptın. En iyi sonuç alan '+g.d.ust_uye+' üye aynı derste '+kac(g.d.ust_d,g.d.ust_cevap)+' yaptı.</p>'+
+      '<a class="cta" href="#" onclick="return false">'+e(g.d.ders)+' sorularına başla</a></div>';
+  }
+  var sira={geri:0,yakin:1,az:2,onde:3,yok:4};
+  ders.sort(function(a,b){return sira[a.durum]-sira[b.durum]||b.fark-a.fark;});
+  h+='<h3>Ders ders sen ve en iyi sonuç alanlar</h3><p class="ac">Senin doğru oranın, en iyi sonuç alan çeyreğinkiyle yan yana.</p><div class="kart">';
+  ders.forEach(function(r){
+    var c={geri:['c-geri','Geride'],yakin:['c-yakin','Yakın'],onde:['c-onde','Önde'],az:['c-yok','Az soru çözdün'],yok:['c-yok','Kıyas açılmadı']}[r.durum];
+    h+='<div class="ds"><div class="dsb"><b>'+e(r.d.ders)+'</b><span class="cip '+c[0]+'">'+c[1]+'</span></div><div class="cub">'+
+      '<span>Sen</span><div class="cb"><i style="width:'+yz(r.so)+'%"></i></div><span class="sy">'+kac(r.d.sen.d,r.d.sen.n)+'</span>';
+    if(r.kiyas)h+='<span>En iyi çeyrek</span><div class="cb u"><i style="width:'+yz(r.uo)+'%"></i></div><span class="sy">'+r.d.ust_uye+' üye · '+kac(r.d.ust_d,r.d.ust_cevap)+'</span>';
+    h+='</div>';
+    if(r.durum==='yok')h+='<div class="not">En iyi sonuç alan çeyrekten bu dersi '+(r.d.ust_uye?'yalnız '+r.d.ust_uye+' üye':'hiç kimse')+' çözdü; en az '+KIYAS_UYE+' üye ve '+KIYAS_CEVAP+' cevap birikince kıyas açılır.</div>';
+    else if(r.durum==='az')h+='<div class="not">Karar için bu derste en az '+SEN_EN_AZ+' soru çöz.</div>';
+    h+='</div>';
+  });
+  h+='</div>';
+  var kz=x.konular.filter(function(k){return k.n>=3&&k.d/k.n<0.5;}).sort(function(a,b){return b.donem-a.donem||(a.d/a.n)-(b.d/b.n);}).slice(0,6);
+  if(kz.length){
+    h+='<h3>Takıldığın konular</h3><p class="ac">En az 3 soru çözüp yarısından azını doğru yaptığın konular. Çıkmış sorularda en sık görülen başta.</p><div class="kart">';
+    kz.forEach(function(k,i){
+      h+='<div class="kn"><span class="dd">'+e(k.ders)+'</span><b>'+e(bas(k.konu))+(i<3&&k.donem>=3?'<span class="sik">SIK SORULUYOR</span>':'')+'</b><div class="sn">Sen: '+kac(k.d,k.n)+'</div>';
+      if(k.kiyas){var q=k.kiyas;
+        h+=q.ust_uye>=KIYAS_UYE?'<div class="kk">En iyi sonuç alan '+q.ust_uye+' üye: '+kac(q.ust_d,q.ust_n)+'</div>':'<div class="kk">Bu konuyu çözen '+q.uye+' üye: '+kac(q.d,q.n)+'</div>';
+      }
+      h+='</div>';
+    });
+    h+='</div>';
+  }
+  if(x.cozulmemis.length){
+    h+='<h3>Henüz hiç çözmediğin konular</h3><p class="ac">Çalıştığın derslerde çıkmış sorularda görülen ama senin hiç açmadığın konular. En sık görülen başta.</p><div class="kart">';
+    x.cozulmemis.slice(0,5).forEach(function(k){h+='<div class="kn"><span class="dd">'+e(k.ders)+'</span><b>'+e(bas(k.konu))+'</b></div>';});
+    h+='</div>';
+  }
+  h+='<details><summary>Bu karşılaştırmayı nasıl yapıyoruz?</summary>'+
+    '<p>'+tr(V.ilk)+' ile '+tr(V.olcum)+' arasında '+(sv==='sgs'?'SGS':'SMMM Yeterlilik')+' sorusu çözen '+x.uye+' üye var. Bunların '+x.yuz_uye+"'"+ek(x.yuz_uye)+' en az 100 soru çözdü. Bu '+x.yuz_uye+' üyeden doğru oranı en yüksek çeyrek ('+x.ust_kisi+' üye, doğru oranları %'+yz(x.ust_esik)+' ve üstü) "en iyi sonuç alanlar" grubudur.</p>'+
+    '<p>Sınavı kimin geçtiğini henüz bilmiyoruz; bu yüzden "geçenler" değil "en iyi sonuç alanlar" diyoruz.</p>'+
+    '<p>Kıyas şimdilik ders düzeyinde. Bir konuda en az 10 üye en az 3\'er soru çözünce o konunun kıyası açılır: bugün '+sayi(x.konu_toplam)+' konunun '+x.konu_acik_sayi+"'"+ek(x.konu_acik_sayi)+'nde açık.</p></details>';
+  document.getElementById('bd').innerHTML=h;
+}
+var bt=document.querySelectorAll('.sec button');
+bt.forEach(function(b){b.addEventListener('click',function(){bt.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});ciz(b.dataset.s);});});
+ciz('sgs');
+})();
+</script>
+</body>
+</html>
