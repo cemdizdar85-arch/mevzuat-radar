@@ -50,7 +50,7 @@
     '.ctDurgun .ctSahne+.ctSahne{border-top:1px dashed var(--cizgi)}',
     '@media (min-width:760px){.ctDurgun .ctSahne{font-size:18px;padding:16px 22px 20px}}',
     '.ctDurgun .ctDurB{display:none}',
-    '.ctSek{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}',
+    '.ctSek{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 8px}',
     '.ctSekB{min-width:52px;min-height:40px;padding:4px 12px;border-radius:20px;border:1px solid var(--cizgi);background:var(--kart);color:var(--metin);font:inherit;font-weight:800;cursor:pointer}',
     '.ctSekB small{font-weight:600;color:var(--dim)}',
     '.ctSekB.acik{background:var(--metin);color:var(--kart);border-color:var(--metin)}.ctSekB.acik small{color:inherit;opacity:.8}',
@@ -58,6 +58,16 @@
     '.ctSekY{min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kart);color:var(--metin);font:inherit;font-weight:700;cursor:pointer}',
     '.ctSekY:disabled{opacity:.35;cursor:default}',
     '.ctSekN{color:var(--dim);font-size:13px}',
+    '.ctSeritK{position:relative}',
+    '.ctSerit{overflow:hidden;transition:height .3s ease}',
+    '.ctRay{display:flex;align-items:flex-start;transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}',
+    '.ctSerit::-webkit-scrollbar{display:none}',
+    '.ctSlayt{flex:0 0 100%;min-width:0}',
+    '.ctSlayt>.ctDurgun{margin:0}',
+    '.ctOkK{margin-left:auto;display:flex;gap:6px}',
+    '.ctOkB{width:40px;height:40px;border-radius:50%;border:1px solid var(--cizgi);background:color-mix(in srgb,var(--kart) 92%,transparent);color:var(--metin);font-size:26px;line-height:36px;padding:0;cursor:pointer;box-shadow:0 2px 10px color-mix(in srgb,var(--metin) 22%,transparent)}',
+    '.ctOkB:disabled{opacity:.3;cursor:default}',
+    '@media (max-width:520px){.ctOkK{display:none}}',   // telefonda Netflix gibi: ok yok, parmakla kaydırılır
     '.ctYazi h4{margin:0 0 8px;font-size:15px;font-weight:800}',
     '.ctYazi .ctYzB{font-weight:800;margin:10px 0 4px}',
     '.ctYazi ul{margin:0 0 6px;padding:0 0 0 18px}.ctYazi li{margin:2px 0}',
@@ -647,31 +657,48 @@
     var dg = (s && s.dogru) || '', d = el('div', 'ctYazi');
     d.appendChild(el('h4', null, '✍️ Çözüm tahtası · doğru cevap ' + esc(dg)));
     if (!(h && Y[h])) { var t = String(ders.kapx || '').replace(/^\s*Toparlayalım\.\s*/, '').replace(/\s*Şimdi sıra sende[\s\S]*$/, '').trim(); if (t) d.appendChild(el('div', 'ctYzA', '💡 <b>Akılda tut:</b> ' + esc(t))); }
-    /* 16.12 Cem ("alt alta değil, geç ikinci soruya gibi"): şık tahtaları alt alta dizilmez; tek tahta görünür,
-       üstte şık sekmeleri, altta Önceki/Sonraki şık, telefonda sağa-sola kaydırma. Seçilen şık önce, "senin" etiketiyle. */
+    /* 16.12 Cem ("alt alta gelmesin, basınca direkt geçsin; YouTube/Netflix/Amazon nasıl yapıyorsa"): şık tahtaları yatay
+       kaydırmalı şerit. Harf düğmesine basınca o tahtaya kayar; parmakla sağa-sola çekilir; kenarlarda ‹ › okları.
+       Alt alta dizi ve ayrı Önceki/Sonraki satırı yok. Şeridin yüksekliği o anki tahtanın boyuna uyar. */
     var sira = h && Y[h] ? [h].concat(harfler.filter(function (x) { return x !== h; })) : harfler;
-    var sek = el('div', 'ctSek'), gor = el('div', 'ctSekG'), alt = el('div', 'ctSekA'), kur0 = {}, ak = -1;
+    var sek = el('div', 'ctSek'), kap = el('div', 'ctSeritK'), serit = el('div', 'ctSerit'), ray = el('div', 'ctRay'), slayt = [], ak = -1;
     sira.forEach(function (x, i) {
       var b = el('button', 'ctSekB', esc(x) + (x === h ? ' <small>senin</small>' : '')); b.type = 'button';
-      b.setAttribute('aria-label', x + ' şıkkının çözüm tahtası'); b.addEventListener('click', function () { goster(i); }); sek.appendChild(b);
+      b.setAttribute('aria-label', x + ' şıkkının çözüm tahtası'); b.addEventListener('click', function () { git(i); }); sek.appendChild(b);
+      var sl = el('div', 'ctSlayt'); sl.appendChild(durgunKur(Y[x], s) || el('div', 'ctDurgun')); ray.appendChild(sl); slayt.push(sl);
     });
-    var bO = el('button', 'ctSekY', '‹ Önceki şık'), bS = el('button', 'ctSekY', 'Sonraki şık ›'); bO.type = bS.type = 'button';
-    bO.addEventListener('click', function () { goster(ak - 1); }); bS.addEventListener('click', function () { goster(ak + 1); });
-    alt.appendChild(bO); alt.appendChild(el('span', 'ctSekN')); alt.appendChild(bS);
-    function goster(i) {
-      if (i < 0 || i >= sira.length || i === ak) return; ak = i; var x = sira[i];
-      if (!kur0[x]) kur0[x] = durgunKur(Y[x], s) || el('div', 'ctDurgun');
-      gor.innerHTML = ''; gor.appendChild(kur0[x]); if (kur0[x].__ciz) kur0[x].__ciz();
+    var okS = el('button', 'ctOkB ctOkSol', '‹'), okG = el('button', 'ctOkB ctOkSag', '›'); okS.type = okG.type = 'button';
+    okS.setAttribute('aria-label', 'Önceki şık'); okG.setAttribute('aria-label', 'Sonraki şık');
+    okS.addEventListener('click', function () { git(ak - 1); }); okG.addEventListener('click', function () { git(ak + 1); });
+    serit.appendChild(ray); kap.appendChild(serit); var okK = el('span', 'ctOkK'); okK.appendChild(okS); okK.appendChild(okG); sek.appendChild(okK);   // oklar harf düğmelerinin sağ ucunda, tahtanın yazısını örtmez
+    function boyla() { var sl = slayt[ak]; if (sl && sl.offsetHeight) serit.style.height = sl.offsetHeight + 'px'; }
+    function isaretle(i) {
+      if (i === ak) { boyla(); return; } ak = i;
       Array.prototype.forEach.call(sek.children, function (b, j) { b.classList.toggle('acik', j === i); b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
-      bO.disabled = i === 0; bS.disabled = i === sira.length - 1; alt.querySelector('.ctSekN').textContent = (i + 1) + ' / ' + sira.length;
+      okS.disabled = i === 0; okG.disabled = i === sira.length - 1; boyla();
     }
-    var tx = null, ty = null;
-    gor.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
-    gor.addEventListener('touchend', function (e) { if (tx == null) return; var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goster(ak + (dx < 0 ? 1 : -1)); }, { passive: true });
+    function git(i) { if (i < 0 || i >= sira.length) i = ak; ray.style.transition = ''; ray.style.transform = 'translateX(' + (-100 * i) + '%)'; isaretle(i);
+      // güvence: tarayıcı kareyi geciktirirse (arka plan, düşük pil) geçiş yarıda kalmasın
+      clearTimeout(git.z); git.z = setTimeout(function () { [ray, serit].forEach(function (e) { if (e.getAnimations) e.getAnimations().forEach(function (a) { try { a.finish(); } catch (_) {} }); }); boyla(); }, 520); }
+    // parmakla çekme: ray parmağı izler, bırakınca en yakın tahtaya oturur (dikey kaydırmaya karışmaz)
+    var tx = null, ty = null, yatay = null, gen = 1;
+    serit.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx = t.clientX; ty = t.clientY; yatay = null; gen = serit.clientWidth || 1; }, { passive: true });
+    serit.addEventListener('touchmove', function (e) {
+      if (tx == null) return; var t = e.touches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+      if (yatay == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) yatay = Math.abs(dx) > Math.abs(dy);
+      if (!yatay) return; e.preventDefault();
+      if ((ak === 0 && dx > 0) || (ak === sira.length - 1 && dx < 0)) dx = dx / 3;
+      ray.style.transition = 'none'; ray.style.transform = 'translateX(calc(' + (-100 * ak) + '% + ' + dx + 'px))';
+    }, { passive: false });
+    serit.addEventListener('touchend', function (e) {
+      if (tx == null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (!yatay) return; git(Math.abs(dx) > gen * 0.18 ? ak + (dx < 0 ? 1 : -1) : ak);
+    });
+    window.addEventListener('resize', function () { if (serit.isConnected) boyla(); });
+    [60, 400, 1200, 2500].forEach(function (t) { setTimeout(boyla, t); });
     if (sira.length > 1) d.appendChild(sek);
-    if (sira.length > 1) d.appendChild(alt);   // 16.12 Cem: geçiş satırı tahtanın ÜSTÜNDE (altta 'Sonraki soru' düğmesi örtüyordu)
-    d.appendChild(gor);
-    goster(0);
+    d.appendChild(kap);
+    git(0);
     if (s && s.konu) d.appendChild(el('div', 'ctYzKonu', '📌 Konu: ' + esc(s.konu)));
     return d;
   }
