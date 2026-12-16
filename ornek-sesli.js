@@ -10,10 +10,10 @@
  */
 (function () {
   var DERS = {
-    'smmm-4k-a-yfta-kolay-r6/kp-01':   { konu: 'konu/fta-faaliyet',          dk: '≈6 dk' },
-    'smmm-4k-a-yvergi-cokzor-r2/kp-02': { konu: 'konu/vergi-gmsi',            dk: '≈5 dk' },
-    'smmm-4k-a-fmuh-zor-r3/kp-02':     { konu: 'konu/fm-gelecek-donem',      dk: '≈6 dk' },
-    'smmm-w3-maliyet-cokzor/kp-10':    { konu: 'konu/maliyet-gug-yukleme',   dk: '≈5 dk' }
+    'smmm-4k-a-yfta-kolay-r6/kp-01':   { konu: 'konu/fta-faaliyet',          dk: '2:46' },
+    'smmm-4k-a-yvergi-cokzor-r2/kp-02': { konu: 'konu/vergi-gmsi',            dk: '2:43' },
+    'smmm-4k-a-fmuh-zor-r3/kp-02':     { konu: 'konu/fm-gelecek-donem',      dk: '2:52' },
+    'smmm-w3-maliyet-cokzor/kp-10':    { konu: 'konu/maliyet-gug-yukleme',   dk: '2:22' }
   };
   var YOL = 'ornek-smmm-yeni.html?gom=1&';
   var css = document.createElement('style');
@@ -23,6 +23,18 @@
     '.osX{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:10000;width:44px;height:44px;border-radius:50%;border:0;background:var(--kart);color:var(--yazi);font:22px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px color-mix(in srgb,var(--yazi) 30%,transparent)}' +
     '.osKonu{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--cizgi);border-radius:10px;background:var(--kart);color:var(--yazi);font:inherit;font-size:.92em;text-align:left;cursor:pointer}' +
     '.osKonu b{font-weight:800}' +
+    /* 16.12 Cem ("konuyu bilmiyor musun kısmı daha anlaşılır, YouTube/Netflix nasıl yapardı"): video kartı — solda kareli tahta küçük resmi,
+       ortada büyük ▶, sağ altta süre rozeti; sağda KONU DERSİ etiketi + konu adı + ne olduğu. Süre mp3 ölçümünden (eski ≈6 dk yanlıştı). */
+    '.osKart{display:flex;align-items:stretch;gap:12px;width:100%;margin:0 0 12px;padding:8px;border:1px solid var(--cizgi);border-radius:14px;background:var(--kart);color:var(--yazi);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}' +
+    '.osKart:hover{border-color:var(--mavi);box-shadow:0 4px 16px rgba(0,0,0,.10)}' +
+    '.osOn{position:relative;flex:0 0 132px;height:76px;border-radius:10px;overflow:hidden;background-color:#fbfaf6;background-image:linear-gradient(rgba(31,59,115,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(31,59,115,.10) 1px,transparent 1px);background-size:13px 13px}' +
+    '.osOn i{position:absolute;left:10px;top:9px;font:italic 700 12px/1.2 "Segoe Print","Ink Free","Comic Sans MS",cursive;color:#1f3b73;font-style:normal;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.osOyna{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:rgba(200,30,30,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;padding-left:3px;box-shadow:0 2px 8px rgba(0,0,0,.3)}' +
+    '.osSure{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.78);color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 5px;border-radius:4px}' +
+    '.osYazi{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}' +
+    '.osEt{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--mavi)}' +
+    '.osAd{font-weight:800;font-size:1em;line-height:1.25}' +
+    '.osAlt{font-size:.82em;color:var(--dim);line-height:1.3}' +
     '.osBlok{display:flex;flex-direction:column;gap:8px;margin:10px 0;order:1}' +
     '.osBlok button{min-height:48px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px}' +
     '.osBlok .osSes{border:2px solid var(--mavi);background:color-mix(in srgb,var(--mavi) 10%,transparent);color:var(--mavi)}' +
@@ -54,17 +66,21 @@
   function soruId(k) {
     try { var s = SORULAR[+k.dataset.i]; return s && s.id; } catch (e) { return null; }
   }
-  function konuDug(id, d) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'osKonu';
-    b.innerHTML = '<span aria-hidden="true">🔊</span><span><b>Konuyu bilmiyor musun?</b> Konu anlatımını dinle · ' + d.dk + '</span>';
+  function konuDug(id, d, konuAd) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'osKonu osKart';
+    b.setAttribute('aria-label', 'Konu dersini izle: ' + (konuAd || '') + ', ' + d.dk);
+    b.innerHTML = '<span class="osOn" aria-hidden="true"><i>' + esc(konuAd || 'Konu dersi') + '</i><span class="osOyna">▶</span><span class="osSure">' + d.dk + '</span></span>'
+      + '<span class="osYazi"><span class="osEt">KONU DERSİ · SESLİ TAHTA</span><span class="osAd">' + esc(konuAd || 'Konunun tamamı') + '</span>'
+      + '<span class="osAlt">Konuyu bilmiyorsan önce bunu izle, sonra soruyu çöz</span></span>';
     b.addEventListener('click', function () { ac(YOL + 'konu=' + encodeURIComponent(d.konu), 'konu/' + d.konu.replace('konu/', '')); });
     return b;
   }
+  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function kur() {
     [].forEach.call(document.querySelectorAll('section.kart'), function (k) {
       var id = soruId(k), d = id && DERS[id]; if (!d) return;
       var g = k.querySelector('.govde'), soru = g && g.querySelector('p.soru');
-      if (soru && !g.querySelector('.osKonu')) g.insertBefore(konuDug(id, d), soru);
+      if (soru && !g.querySelector('.osKonu')) g.insertBefore(konuDug(id, d, (function () { try { return SORULAR[+k.dataset.i].konu; } catch (e) { return ''; } })()), soru);
       var c = k.querySelector('.cipler'), geri = k.querySelector('.panel .geri');
       if (c) [].forEach.call(c.querySelectorAll('button'), function (b) {   /* eski iki anlatım (sessiz tahta, çizerek çöz) yerine onaylı sesli ders; ikisi yan yana kafa karıştırır */
         if (b.classList.contains('bDers') || /sesli çözsün/.test(b.textContent)) b.style.display = 'none';
@@ -76,7 +92,7 @@
           var y = k.querySelector('.sik.yanlis'); var sec = y ? y.dataset.h : '';
           ac(YOL + 'ders=' + encodeURIComponent(id) + (sec ? '&sec=' + sec : ''), 'ders/' + id);
         });
-        var t = document.createElement('button'); t.type = 'button'; t.className = 'osKonuC'; t.innerHTML = '<span aria-hidden="true">📖</span><span>Konunun tamamını dinle <small>· ' + d.dk + '</small></span>';
+        var t = document.createElement('button'); t.type = 'button'; t.className = 'osKonuC'; t.innerHTML = '<span aria-hidden="true">📖</span><span>Konunun tamamını dinle <small>· ' + d.dk + ' dk</small></span>';
         t.addEventListener('click', function () { ac(YOL + 'konu=' + encodeURIComponent(d.konu), 'konu/' + d.konu.replace('konu/', '')); });
         blok.appendChild(s); blok.appendChild(t); geri.parentNode.insertBefore(blok, geri.nextSibling);
       }
