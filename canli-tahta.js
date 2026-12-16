@@ -51,7 +51,8 @@
     '.ctYazi .ctYzX{text-decoration:line-through;text-decoration-color:var(--kirmizi,#c0392b);color:var(--dim)}',
     '.ctYazi .ctYzX::after{content:" ✕";color:var(--kirmizi,#c0392b);font-weight:800}',
     '.ctYazi .ctYzK{list-style:none;margin-left:-18px;color:var(--mavi,#1f4e8c);font-weight:600}',
-    '.ctYazi .ctYzD{font-weight:800;color:var(--yesil,#1e7a46)}.ctYazi .ctYzD::after{content:" ✓"}',
+    '.ctYazi .ctYzD{font-weight:800;color:var(--yesil,#1e7a46)}.ctYazi li.ctYzD::after{content:" ✓"}',
+    '.ctYazi tr.ctYzX::after,.ctYazi tr.ctYzX td:first-child::after{content:none}.ctYazi tr.ctYzX td:first-child::before{content:"✕ ";color:var(--kirmizi,#c0392b);font-weight:800}.ctYazi tr.ctYzD td:first-child::before{content:"✓ "}',
     '.ctYazi .ctYzA{margin:8px 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--altin) 14%,transparent)}',
     '.ctYazi table{border-collapse:collapse;margin:6px 0;font-size:14px;width:100%}.ctYazi td{padding:3px 6px;border-bottom:1px solid var(--cizgi)}.ctYazi td:last-child{text-align:right;white-space:nowrap}.ctYazi tr.ctYzT td{font-weight:800}',
     '.ctYazi details{margin-top:8px}.ctYazi summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}',
@@ -598,15 +599,16 @@
      ve cevapsız açılışta hiç şık bölümü çalmaz. Bölümün sesi/hizalaması inmezse bölüm sessizce atlanır, ders yine oynar. */
   function yaziSik(y) {   // bir yanlış şık bölümünün ekrana yazılan satırlarından okunur metin
     var c = (y && y.cizim) || [], sat = [], idx = {}, h = '';
+    function metinMi(t) { return typeof t === 'string' && /\s/.test(t.trim()); }   // "yb1-dfg" gibi iç kimlik yazı değildir
     function bul(hd) { if (hd == null) return null; if (idx[hd]) return idx[hd]; for (var i = 0; i < sat.length; i++) if (sat[i].m === hd) return sat[i]; return null; }
     c.forEach(function (x) {
       if (x.tur === 'baslik') { h = x.metin || ''; return; }
       if (x.tur === 'yaz') { var o = { m: x.metin || '', k: !!x.kural, t: 'yaz' }; sat.push(o); if (x.id) idx[x.id] = o; return; }
-      if (x.tur === 'x' || x.tur === 'ustunu_ciz') { var a = bul(x.hedef); if (a) a.x = true; else if (x.hedef) sat.push({ m: x.hedef, x: true, t: 'yaz' }); return; }
-      if (x.tur === 'halka') { if (!x.dogru) return; var d = bul(x.hedef); if (d) d.d = true; else if (x.hedef) sat.push({ m: x.hedef, d: true, t: 'yaz' }); return; }
+      if (x.tur === 'x' || x.tur === 'ustunu_ciz') { var a = bul(x.hedef); if (a) a.x = true; else if (metinMi(x.hedef)) sat.push({ m: x.hedef, x: true, t: 'yaz' }); return; }
+      if (x.tur === 'halka') { if (!x.dogru) return; var d = bul(x.hedef); if (d) d.d = true; else if (metinMi(x.hedef)) sat.push({ m: x.hedef, d: true, t: 'yaz' }); return; }
       if (x.tur === 'vurgu') { sat.push({ t: 'akil', m: x.metin || '' }); return; }
       if (x.tur === 'kart_tuzak') { sat.push({ t: 'tuzak', m: x.metin || '' }); return; }
-      if (Array.isArray(x.satirlar)) { sat.push({ t: 'tablo', b: x.baslik || '', r: x.satirlar }); return; }
+      if (Array.isArray(x.satirlar)) { var tb = { t: 'tablo', b: x.baslik || '', r: x.satirlar.map(function (r) { return { kalem: r.kalem, tutar: r.tutar, top: !!(r.ara_toplam || r.toplam) }; }) }; sat.push(tb); if (x.id) idx[x.id] = tb; x.satirlar.forEach(function (r, i) { if (r.id) idx[r.id] = tb.r[i]; }); return; }
     });
     var out = h ? '<div class="ctYzB">' + esc(h) + '</div>' : '', ul = [];
     function ulBit() { if (ul.length) { out += '<ul>' + ul.join('') + '</ul>'; ul = []; } }
@@ -615,7 +617,7 @@
       ulBit();
       if (o.t === 'akil') out += '<div class="ctYzA">💡 <b>Akılda tut:</b> ' + esc(o.m) + '</div>';
       else if (o.t === 'tuzak') out += '<div class="ctYzA">📈 <b>Sınavda:</b> ' + esc(o.m) + '</div>';
-      else if (o.t === 'tablo') out += (o.b ? '<div><b>' + esc(o.b) + '</b></div>' : '') + '<table>' + o.r.map(function (r) { return '<tr' + (r.ara_toplam || r.toplam ? ' class="ctYzT"' : '') + '><td>' + esc(r.kalem) + '</td><td>' + sayi(r.tutar, true) + '</td></tr>'; }).join('') + '</table>';
+      else if (o.t === 'tablo') out += (o.b ? '<div><b>' + esc(o.b) + '</b></div>' : '') + '<table>' + o.r.map(function (r) { var k = (r.top ? 'ctYzT' : '') + (r.x ? ' ctYzX' : '') + (r.d ? ' ctYzD' : ''); return '<tr' + (k ? ' class="' + k.trim() + '"' : '') + '><td>' + esc(r.kalem) + '</td><td>' + sayi(r.tutar, true) + '</td></tr>'; }).join('') + '</table>';
     });
     ulBit(); return out;
   }
