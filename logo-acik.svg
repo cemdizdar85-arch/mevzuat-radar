@@ -2,13 +2,21 @@
   <!-- ============================================================
        TETIKTE LOGO — açık zemin sürümü (30.08.2026)
 
+       YAZI ÇİZİME ÇEVRİLDİ (16.12.2026, Cem "evet, düzelt"): kelime eskiden
+       yazı öğesiydi ve Inter istiyordu; Inter kurulu olmayan cihazda Segoe UI,
+       SF ya da Roboto ile basılıp logo cihaza göre değişiyordu. Artık harfler
+       Inter 4.1 ExtraBold (800, OFL lisanslı) çizgisi, her yerde aynı.
+       Ölçüler aynı (x 112, taban 78, genişlik 181); ı noktası harfin
+       ortasına oturdu. Yeniden üretim: rsms/inter v4.1, boy 58, harf arası
+       -1,4, koşu yatayda 181 birime ölçeklenir.
+
        Site 29-30.08'de acik temaya gecti (64 sayfanin 64'u). Koyu
        zeminli logo.svg beyaz sayfaya konursa KOYU BIR KUTU birakir -
        bu yuzden ayri sürüm var. Isaret ve renkler AYNI; degisen tek
-       sey: zemin yok, kelime koyu murekkep (--ink #16191d).
+       sey: zemin yok, kelime koyu murekkep (ink jetonu #16191d).
 
        Amber lamba her iki surumde de #f5a524/#ffc24b kalir - marka
-       rengi temaya gore DEGISMEZ. (Sitedeki --accent acik temada
+       rengi temaya gore DEGISMEZ. (Sitedeki accent jetonu acik temada
        #a04a08'e donuyor ama o METIN amberi; LAMBA marka isaretidir.)
        ============================================================ -->
   <defs>
@@ -25,8 +33,7 @@
   <circle cx="62" cy="60" r="34" fill="url(#haloA)"/>
   <circle cx="62" cy="60" r="19" fill="url(#amberA)"/>
 
-  <text x="112" y="78" font-family="Inter,Segoe UI,system-ui,-apple-system,Arial,sans-serif"
-        font-size="58" font-weight="800" letter-spacing="-1.4" textLength="181" lengthAdjust="spacingAndGlyphs" fill="#16191d">tetıkte</text>
+  <path fill="#16191d" d="M132.95 46.34L127.08 46.34L127.08 38.80L116.90 38.80L116.90 46.34L112.58 46.34L112.58 53.67L116.90 53.67L116.90 69.19C116.90 75.22 120.55 78.45 127.46 78.45C129.39 78.45 131.55 78.25 133.82 77.63L132.51 70.44C131.95 70.58 130.38 70.78 129.68 70.78C127.84 70.78 127.08 69.99 127.08 68.31L127.08 53.67L132.95 53.67ZM151.92 78.59C159.83 78.59 165.17 75.11 166.80 69.62L157.73 68.17C156.91 70.30 154.84 71.43 152.10 71.43C148.25 71.43 145.65 69.16 145.48 64.58L167.27 64.58L167.27 62.08C167.27 51.63 160.71 45.94 151.54 45.94C141.74 45.94 135.47 52.51 135.47 62.28C135.47 72.42 141.68 78.59 151.92 78.59ZM145.54 58.83C145.91 55.34 148.04 53.11 151.63 53.11C155.19 53.11 157.20 55.23 157.61 58.83ZM188.76 46.34L182.89 46.34L182.89 38.80L172.71 38.80L172.71 46.34L168.39 46.34L168.39 53.67L172.71 53.67L172.71 69.19C172.71 75.22 176.36 78.45 183.27 78.45C185.20 78.45 187.36 78.25 189.63 77.63L188.32 70.44C187.76 70.58 186.19 70.78 185.49 70.78C183.65 70.78 182.89 69.99 182.89 68.31L182.89 53.67L188.76 53.67ZM192.54 78L202.72 78L202.72 46.34L192.54 46.34ZM208.01 78L218.19 78L218.19 68.40L220.35 65.91L228.29 78L240.04 78L227.94 60.16L239.58 46.34L228.00 46.34L218.66 57.78L218.19 57.78L218.19 35.80L208.01 35.80ZM259.58 46.34L253.71 46.34L253.71 38.80L243.53 38.80L243.53 46.34L239.22 46.34L239.22 53.67L243.53 53.67L243.53 69.19C243.53 75.22 247.18 78.45 254.09 78.45C256.02 78.45 258.18 78.25 260.45 77.63L259.14 70.44C258.59 70.58 257.01 70.78 256.31 70.78C254.47 70.78 253.71 69.99 253.71 68.31L253.71 53.67L259.58 53.67ZM278.56 78.59C286.46 78.59 291.80 75.11 293.43 69.62L284.36 68.17C283.54 70.30 281.47 71.43 278.73 71.43C274.88 71.43 272.28 69.16 272.11 64.58L293.90 64.58L293.90 62.08C293.90 51.63 287.34 45.94 278.18 45.94C268.37 45.94 262.10 52.51 262.10 62.28C262.10 72.42 268.32 78.59 278.56 78.59ZM272.17 58.83C272.55 55.34 274.68 53.11 278.26 53.11C281.82 53.11 283.84 55.23 284.24 58.83Z"/>
 
-  <circle cx="197" cy="30" r="7" fill="url(#amberA)"/>
+  <circle cx="197.63" cy="27.34" r="7" fill="url(#amberA)"/>
 </svg>
