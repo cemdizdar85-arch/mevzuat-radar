@@ -3,7 +3,7 @@
 
    KAYNAK (ölçüldü 03.10, yeni veri toplanmaz):
      kc_kayit  — ders sayfalarının son 500 cevabı {id,konu,ders,dogru,t}   (kaydir-coz şablonu cevapKaydet)
-     kc_kutu   — yanlış kutusu {id,konu,ders,tur,due,yanlis}                (2 gün sonra vade, o gün doğruysa 7 gün)
+     kc_kutu   — yanlış kutusu {id,konu,ders,tur,due,yanlis}                (16.12: yanlış → 1 gün; vadesinde doğru → 3 → 7 → 21 gün, sonra çıkar)
      kc_ileri  — şablonun ileri sarma kaydırması (ms)
      sv_sonuclar / sv_sonuclar_yet — seviye testi geçmişi {gecme,gruplar:[{ad,dogru,soru}],tarih}
    Hepsi BU TARAYICIDA durur; üyeyse ilerleme-web.js hesaba taşır. Sayılar "son 500 cevap" diye yazılır.
@@ -302,7 +302,7 @@
         sonuc = { baslik:'Son günler', metin:'Yanlış kutunda bugün sırası gelen soru yok. Yeni konu açma: en sık çıkan konular listesinden ilk konulara göz at, her birinden birkaç soru çöz (toplam ' + ev.sik + ' soru).',
                   dugme:'Sık çıkan konular', adres:sikSayfa };
       } else if(kgk){
-        sonuc = kgkDers() || { baslik:'Şimdi bunu yap', metin:'Bağımsız Denetçilik soru bankasını modül modül çöz; yanlışların kutuna düşer, 2 gün sonra yeniden karşına çıkar.',
+        sonuc = kgkDers() || { baslik:'Şimdi bunu yap', metin:'Bağımsız Denetçilik soru bankasını modül modül çöz; yanlışların kutuna düşer, ertesi gün yeniden karşına çıkar.',
                                dugme:'Soru bankasına git', adres:'sorular.html#kgk' };
       } else {
         var sv = o.sonSeviye || o.sonSeviyeYet;

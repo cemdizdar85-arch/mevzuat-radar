@@ -452,7 +452,7 @@
       +(panel?'<div class="sc-iki"><aside class="sc-sag">'+panel+'</aside><div class="sc-sol">':'')
       +'<div class="sc-gbas" id="sc-dersler"><h2>'+(panel?'Ders ders çalış':esc(s.ad)+' · dersler')+'</h2><span>'+esc(s.uzun)+'</span></div>'
       +'<p class="sc-aciklama">'+(acik
-        ?'Dersi seç, sorular sınavdaki gibi gelsin. Yanlış yaparsan Nöbetçi adım adım anlatır; yanlışın kutuna düşer, 2 gün sonra karşına yeniden çıkar.'
+        ?'Dersi seç, sorular sınavdaki gibi gelsin. Yanlış yaparsan Nöbetçi adım adım anlatır; yanlışın kutuna düşer, ertesi gün karşına yeniden çıkar.'
         :'Bu sınavın soruları hakem ve çözüm kapılarından geçiyor. Açıldığında dersler burada, Staja Giriş\'teki gibi ders ders görünecek.')+'</p>';
     sira.forEach(function(b){
       var liste=gruplar[b].slice().sort(function(x,y){ return (y.sinav_soru-x.sinav_soru)||(y.soru-x.soru); });

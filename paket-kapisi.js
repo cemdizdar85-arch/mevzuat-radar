@@ -73,7 +73,7 @@
       var uyelik = uyeVar()
         ? '<a class="btn ana" target="_top" href="/yanlislarim.html" style="text-decoration:none;text-align:center">Yanlışlarım' + (kutuN ? ' (' + kutuN + ')' : '') + ' →</a>'
         : '<p style="margin:0;font-size:15px;line-height:1.5;text-align:center">' + (kutuN
-            ? '<b>' + kutuN + ' yanlışın</b> şu an yalnız bu tarayıcıda. Ücretsiz üye ol; 2 gün sonra yeniden karşına gelsin, telefonda da bilgisayarda da.'
+            ? '<b>' + kutuN + ' yanlışın</b> şu an yalnız bu tarayıcıda. Ücretsiz üye ol; yarın yeniden karşına gelsin, telefonda da bilgisayarda da.'
             : 'Ücretsiz üye ol; çözdüğün sorular ve yanlışların hesabında dursun, telefonda da bilgisayarda da.') + '</p>' +
           '<a class="btn ana" target="_top" href="/ogrenci.html?sonra=yanlislarim.html#uye-ol" style="text-decoration:none;text-align:center">' +
             (kutuN ? 'Ücretsiz üye ol, yanlışlarımı kaydet →' : 'Ücretsiz üye ol →') + '</a>';

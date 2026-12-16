@@ -767,7 +767,7 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
     <div class="ozellikler">
       <div class="ozellik"><h3>Nöbetçi çözer, adım adım anlatır</h3><p>Yalnız doğru cevabı söylemez: yanlış şıkkın seni neden çektiğini, hesabı adım adım, yevmiye kaydını ve dayandığı maddeyi anlatır.</p><a href="#ekran">Günün sorusunda izle →</a></div>
       <div class="ozellik"><h3>Nöbetçi'ye sor</h3><p>Takıldığın soruda kendi sorunu yaz, Nöbetçi o soru üzerinden cevaplasın. Yapay zekâ olduğunu açıkça söyler; yetmezse ekibimize sorarsın.</p><a href="sorular.html">Her soruda, pakette →</a></div>
-      <div class="ozellik"><h3>Unuttuğun yeri hatırlatır</h3><p>Yanlış yaptığın soru kendiliğinden yanlış kutuna düşer; 2 gün sonra yeniden karşına çıkar, bilirsen 7 gün sonra son tur.</p><a href="yanlislarim.html">Yanlışlarım →</a></div>
+      <div class="ozellik"><h3>Unuttuğun yeri hatırlatır</h3><p>Yanlış yaptığın soru kendiliğinden yanlış kutuna düşer; ertesi gün yeniden karşına çıkar, bildikçe 3, 7 ve 21 gün sonra yine gelir.</p><a href="yanlislarim.html">Yanlışlarım →</a></div>
       <div class="ozellik"><h3>Sık çıkan konuya ağırlık</h3><p>Soru bankası son 10 yılın çıkmış sınavlarındaki konu sıklığına göre kurulur: sınavda sık sorulan konuda daha çok soru çözersin.</p><a href="sorular.html">Dersleri gör →</a></div>
       <div class="ozellik oz-bekle" id="ozDeneme"><h3>Sınav gibi deneme</h3><p id="ozDenemeP">130 soru, 165 dakika, resmî ders dağılımı. Çözerken cevap görünmez; bitince ders ders karne.</p><a href="sinav-gibi.html" id="ozDenemeA">Denemeleri gör →</a></div>
     </div>
@@ -1181,7 +1181,7 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
     var f=$('bzCerceve').querySelector('iframe');
     if(e.origin!==location.origin||!f||e.source!==f.contentWindow) return;
     var m=e.data; if(!m||m.tetikte!=='vitrin-cevap') return;
-    if(!m.dogru) kanca('Bu yanlışın kutuna düştü.','2 gün sonra bu soru yeniden karşına çıkar. O gün bilirsen 7 gün sonra son bir kez gelir; onu da bilirsen kutundan çıkar.','Kutun bu tarayıcıda tutulur.');
+    if(!m.dogru) kanca('Bu yanlışın kutuna düştü.','Yarın bu soru yeniden karşına çıkar. Bildikçe 3, 7 ve 21 gün sonra yine gelir; dördünü de bilirsen kutundan çıkar.','Kutun bu tarayıcıda tutulur.');
     else kanca('Doğru.','Yarın yeni soru gelir — sınava kadar her gün bir tane.','');
   });
 

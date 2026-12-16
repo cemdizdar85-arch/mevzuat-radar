@@ -194,7 +194,7 @@
         (acik ? '' : ' · pakette') + '</small></span>' + (acik ? OK : ik('kilit', 'ok')) + '</button>';
     }
     if (sayfaVar(konuSayfa)) h += '<a class="srt" href="' + konuSayfa + '">' + ik('kitap') + '<span class="ad">En çok çıkan konular<small>Son 10 yılın listesi · ücretsiz</small></span>' + OK + '</a>';
-    if (sayfaVar('yanlislarim.html')) h += '<a class="srt" href="yanlislarim.html">' + ik('tekrar') + '<span class="ad">Yanlışlarım<small>2 gün sonra yeniden, bilirsen 7 gün sonra son tur</small></span>' + OK + '</a>';
+    if (sayfaVar('yanlislarim.html')) h += '<a class="srt" href="yanlislarim.html">' + ik('tekrar') + '<span class="ad">Yanlışlarım<small>1 gün sonra yeniden, bildikçe 3, 7, 21 gün sonra son tur</small></span>' + OK + '</a>';
     h += '</div>';
     if (!acik) h += kilitBandi();
     $('sinavUst').innerHTML = h;

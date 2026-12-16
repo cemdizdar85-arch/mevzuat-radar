@@ -293,7 +293,7 @@
 
     <div id="svYanlisBolum">
     <h2 style="font-size:19px;margin:18px 0 4px">Bilemediğin sorular</h2>
-    <p class="sv-not" style="margin-top:0">Yanlışların yanlış kutuna düştü; 2 gün sonra ders sayfasında yeniden karşına çıkar.</p>
+    <p class="sv-not" style="margin-top:0">Yanlışların yanlış kutuna düştü; yarın ders sayfasında yeniden karşına çıkar.</p>
     <div id="svYanlislar"></div>
     </div>
 
@@ -553,7 +553,7 @@ try{ if(window.TetikteUye&&TetikteUye.SINAVLAR.kgk&&TetikteUye.SINAVLAR.kgk.icer
     try{
       var kutu=JSON.parse(localStorage.getItem('kc_kutu')||'[]'), ileri=parseInt(localStorage.getItem('kc_ileri')||'0')||0, an=Date.now()+ileri;
       CEVAPLAR.forEach(function(c){ if(c.dogru||c.denetlenemedi) return; var k=kutu.filter(function(x){return x.id===c.id;})[0];
-        if(k){ k.tur=1; k.due=an+2*86400000; k.yanlis=(k.yanlis||0)+1; } else kutu.push({id:c.id,konu:'',ders:c.ders,donem:0,tur:1,due:an+2*86400000,yanlis:1}); });
+        if(k){ k.tur=1; k.due=an+86400000; k.yanlis=(k.yanlis||0)+1; } else kutu.push({id:c.id,konu:'',ders:c.ders,donem:0,tur:1,due:an+86400000,yanlis:1}); });
       localStorage.setItem('kc_kutu',JSON.stringify(kutu));
     }catch(e){}
     try{ if(window.ttKutuEsitle) window.ttKutuEsitle.esitle(); }catch(e){}   /* 07.10: üyede yanlış kutusu hesaba (kutu-esitle.js) */
@@ -601,7 +601,7 @@ try{ if(window.TetikteUye&&TetikteUye.SINAVLAR.kgk&&TetikteUye.SINAVLAR.kgk.icer
     try{
       var kutu=JSON.parse(localStorage.getItem('kc_kutu')||'[]'), ileri=parseInt(localStorage.getItem('kc_ileri')||'0')||0, an=Date.now()+ileri;
       CEVAPLAR.forEach(function(c){ if(c.dogru||c.denetlenemedi) return; var k=kutu.filter(function(x){return x.id===c.id;})[0];
-        if(k){ k.tur=1; k.due=an+2*86400000; k.yanlis=(k.yanlis||0)+1; } else kutu.push({id:c.id,konu:'',ders:c.ders,donem:0,tur:1,due:an+2*86400000,yanlis:1}); });
+        if(k){ k.tur=1; k.due=an+86400000; k.yanlis=(k.yanlis||0)+1; } else kutu.push({id:c.id,konu:'',ders:c.ders,donem:0,tur:1,due:an+86400000,yanlis:1}); });
       localStorage.setItem('kc_kutu',JSON.stringify(kutu));
     }catch(e){}
     try{ if(window.ttKutuEsitle) window.ttKutuEsitle.esitle(); }catch(e){}   /* 07.10: üyede yanlış kutusu hesaba (kutu-esitle.js) */
