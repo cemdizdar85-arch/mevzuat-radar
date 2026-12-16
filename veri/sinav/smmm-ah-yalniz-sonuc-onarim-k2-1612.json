@@ -1,0 +1,151 @@
+{
+ "ad": "onarim-k2-1612",
+ "tarih": "2026-12-16T20:26:13.837Z",
+ "yol": "smmm-ah-yalniz",
+ "kosu": "gh49895981370",
+ "hakem": {
+  "model": "model-c",
+  "effort": "medium",
+  "maxTok": 3200,
+  "onbelleksiz": true,
+  "ek": "RESMÎ MADDE METNİ bölümü (ambardan)"
+ },
+ "butce_usd": 1,
+ "yazim": "yazildi",
+ "sayim": {
+  "istenen": 10,
+  "gonderilen": 10,
+  "temiz": 7,
+  "kusurlu": 3,
+  "olculemedi": 0,
+  "onceki": 0,
+  "atlanan": 0,
+  "yazilan": 10,
+  "kaynaksiz": 9,
+  "kaynaksiz_kusurlu": 3,
+  "usd": 0.362
+ },
+ "kararlar": {
+  "smmm-4k-a-maliyet-kolay-r1/kp-20": {
+   "karar": "TEMIZ",
+   "kusur_alanlari": [],
+   "madde_kaynak": "kaynaksiz",
+   "madde_adlari": [],
+   "alinti_dogrulandi": null,
+   "kayda_yazildi": true
+  },
+  "smmm-4k-a-maliyet-zor-r3/kp-19": {
+   "karar": "TEMIZ",
+   "kusur_alanlari": [],
+   "madde_kaynak": "kaynaksiz",
+   "madde_adlari": [],
+   "alinti_dogrulandi": null,
+   "kayda_yazildi": true
+  },
+  "smmm-4k-a-maliyet-zor-r7/kp-16": {
+   "karar": "KUSURLU",
+   "kusur_alanlari": [
+    "sinav_taktigi"
+   ],
+   "madde_kaynak": "kaynaksiz",
+   "madde_adlari": [],
+   "alinti_dogrulandi": null,
+   "kayda_yazildi": true,
+   "kaynak_okundu": false
+  },
+  "smmm-4k-a-yhukuk-zor-r2/kp-12": {
+   "karar": "TEMIZ",
+   "kusur_alanlari": [],
+   "madde_kaynak": "kart",
+   "madde_adlari": [
+    "TTK (6102 s.K.) m.3"
+   ],
+   "alinti_dogrulandi": null,
+   "kayda_yazildi": true
+  },
+  "smmm-gm3-2-maliyet-zor/kp-02": {
+   "karar": "TEMIZ",
+   "kusur_alanlari": [],
+   "madde_kaynak": "kaynaksiz",
+   "madde_adlari": [],
+   "alinti_dogrulandi": null,
+   "kayda_yazildi": true
+  },
+  "smmm-w14-9-yfta-zor/kp-01": {
+   "karar": "TEMIZ",
+   "kusur_alanlari": [],
+   "madde_kaynak": "kaynaksiz",
+   "madde_adlari": [],
+   "alinti_dogrulandi": null,
+   "kayda_yazildi": true
+  },
+  "smmm-w3-ydenetim-zor/kp-09": {
+   "karar": "KUSURLU",
+   "kusur_alanlari": [
+    "teshis.B",
+    "aciklama.B"
+   ],
+   "madde_kaynak": "kaynaksiz",
+   "madde_adlari": [],
+   "alinti_dogrulandi": null,
+   "kayda_yazildi": true,
+   "kaynak_okundu": false
+  },
+  "smmm-w3-yfta-cokzor/kp-02": {
+   "karar": "TEMIZ",
+   "kusur_alanlari": [],
+   "madde_kaynak": "kaynaksiz",
+   "madde_adlari": [],
+   "alinti_dogrulandi": null,
+   "kayda_yazildi": true
+  },
+  "smmm-w3-yspk-cokzor/kp-17": {
+   "karar": "KUSURLU",
+   "kusur_alanlari": [
+    "teshis.A"
+   ],
+   "madde_kaynak": "kaynaksiz",
+   "madde_adlari": [],
+   "alinti_dogrulandi": null,
+   "kayda_yazildi": true,
+   "kaynak_okundu": false
+  },
+  "smmm-w5-yvergi-zor/kp-09": {
+   "karar": "TEMIZ",
+   "kusur_alanlari": [],
+   "madde_kaynak": "kaynaksiz",
+   "madde_adlari": [],
+   "alinti_dogrulandi": null,
+   "kayda_yazildi": true
+  }
+ },
+ "incelenecek": [
+  "smmm-4k-a-maliyet-zor-r7/kp-16",
+  "smmm-w3-ydenetim-zor/kp-09",
+  "smmm-w3-yspk-cokzor/kp-17"
+ ],
+ "kaynaksiz": [
+  "smmm-4k-a-maliyet-kolay-r1/kp-20",
+  "smmm-4k-a-maliyet-zor-r3/kp-19",
+  "smmm-4k-a-maliyet-zor-r7/kp-16",
+  "smmm-gm3-2-maliyet-zor/kp-02",
+  "smmm-w14-9-yfta-zor/kp-01",
+  "smmm-w3-ydenetim-zor/kp-09",
+  "smmm-w3-yfta-cokzor/kp-02",
+  "smmm-w3-yspk-cokzor/kp-17",
+  "smmm-w5-yvergi-zor/kp-09"
+ ],
+ "kaynaksiz_kusurlu": [
+  "smmm-4k-a-maliyet-zor-r7/kp-16",
+  "smmm-w3-ydenetim-zor/kp-09",
+  "smmm-w3-yspk-cokzor/kp-17"
+ ],
+ "atlanan": {},
+ "yaris": [],
+ "uyusmaz": [],
+ "gerekce": "kusur gerekçeleri yalnız ambardaki kayıtta: kalip_parti icerik-><kp>->aciklama_hakem.kusurlar (depo PUBLIC, buraya yazılmaz)",
+ "not": "KUSURLU = incelenecek: resmî metinle okunmadan kesin \"geçmedi\" sayılmaz (kayıtta kaynak_okundu:false). Bu yol yayını değiştirmez.",
+ "olculemedi": [],
+ "kayit_degisti": [],
+ "hata": []
+}
