@@ -1,0 +1,76 @@
+{
+ "ad": "onarim-k3-1612",
+ "tarih": "2026-12-16T22:45:56.081Z",
+ "yol": "smmm-ah-yalniz",
+ "kosu": "gh49923617209",
+ "hakem": {
+  "model": "model-c",
+  "effort": "medium",
+  "maxTok": 3200,
+  "onbelleksiz": true,
+  "ek": "RESMÎ MADDE METNİ bölümü (ambardan)"
+ },
+ "butce_usd": 0.5,
+ "yazim": "yazildi",
+ "sayim": {
+  "istenen": 3,
+  "gonderilen": 3,
+  "temiz": 2,
+  "kusurlu": 1,
+  "olculemedi": 0,
+  "onceki": 0,
+  "atlanan": 0,
+  "yazilan": 3,
+  "kaynaksiz": 3,
+  "kaynaksiz_kusurlu": 1,
+  "usd": 0.109
+ },
+ "kararlar": {
+  "smmm-4k-a-maliyet-zor-r7/kp-16": {
+   "karar": "TEMIZ",
+   "kusur_alanlari": [],
+   "madde_kaynak": "kaynaksiz",
+   "madde_adlari": [],
+   "alinti_dogrulandi": null,
+   "kayda_yazildi": true
+  },
+  "smmm-w3-ydenetim-zor/kp-09": {
+   "karar": "TEMIZ",
+   "kusur_alanlari": [],
+   "madde_kaynak": "kaynaksiz",
+   "madde_adlari": [],
+   "alinti_dogrulandi": null,
+   "kayda_yazildi": true
+  },
+  "smmm-w3-yspk-cokzor/kp-17": {
+   "karar": "KUSURLU",
+   "kusur_alanlari": [
+    "sade.kavramlar.Kamuyu aydınlatma belgesi"
+   ],
+   "madde_kaynak": "kaynaksiz",
+   "madde_adlari": [],
+   "alinti_dogrulandi": null,
+   "kayda_yazildi": true,
+   "kaynak_okundu": false
+  }
+ },
+ "incelenecek": [
+  "smmm-w3-yspk-cokzor/kp-17"
+ ],
+ "kaynaksiz": [
+  "smmm-4k-a-maliyet-zor-r7/kp-16",
+  "smmm-w3-ydenetim-zor/kp-09",
+  "smmm-w3-yspk-cokzor/kp-17"
+ ],
+ "kaynaksiz_kusurlu": [
+  "smmm-w3-yspk-cokzor/kp-17"
+ ],
+ "atlanan": {},
+ "yaris": [],
+ "uyusmaz": [],
+ "gerekce": "kusur gerekçeleri yalnız ambardaki kayıtta: kalip_parti icerik-><kp>->aciklama_hakem.kusurlar (depo PUBLIC, buraya yazılmaz)",
+ "not": "KUSURLU = incelenecek: resmî metinle okunmadan kesin \"geçmedi\" sayılmaz (kayıtta kaynak_okundu:false). Bu yol yayını değiştirmez.",
+ "olculemedi": [],
+ "kayit_degisti": [],
+ "hata": []
+}
