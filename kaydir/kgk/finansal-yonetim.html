@@ -68,9 +68,12 @@
   :root:not([data-tek]) #akis{overflow-y:hidden}
   .ipucu{display:none!important}
   .akisOk{display:flex;position:fixed;right:14px;top:50%;transform:translateY(-50%);flex-direction:column;gap:10px;z-index:44}
-  .akisOk button{width:46px;height:46px;border-radius:50%;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);font-size:17px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+  .akisOk button{width:76px;padding:8px 4px 7px;border-radius:16px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);font:inherit;font-size:17px;line-height:1.1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;gap:3px}
+  .akisOk button small{font-size:11.5px;font-weight:700;letter-spacing:.1px}
+  .akisOk button.akisSon{background:var(--mavi);border-color:var(--mavi);color:#fff;padding:12px 4px 10px}
+  .akisOk button.akisSon small{font-size:12.5px}   /* 16.12 Cem: "diğer soruya geç diyecek bir işaret" -> okların altında yazı */
   .akisOk button:disabled{opacity:.3;cursor:default}
-  :root:not([data-tek]) .kart{padding-right:84px}
+  :root:not([data-tek]) .kart{padding-right:112px}
   :root[data-tek] .akisOk{display:none}
 }
 .kart{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;padding:14px 14px 0;max-width:560px;margin:0 auto}
@@ -1395,7 +1398,7 @@ akis.addEventListener('scroll',()=>{ const i=Math.round(akis.scrollTop/akis.clie
   if(i>=SORULAR.length){ const okL=Object.values(durum.ok), c=okL.length, dg=okL.filter(Boolean).length; document.getElementById('sonSkor').innerHTML='<div class="buyuk">'+dg+' / '+c+'</div><div style="color:var(--dim);font-size:.85em">çözdüğün sorularda doğru</div><div class="seri">🔥 Denk serisi: '+durum.seri+'</div><p style="color:var(--dim);font-size:.9em">'+(c-dg)+' yanlış kutuya girdi, 2 gün sonra yeniden gelir.</p><div class="skorBuyuk" style="font-size:2.2em">🎯 Hazırlık %'+skorHesapla().toplam+'</div><button class="btn mavi" onclick="kutuEkraniAc()">📥 Yanlış kutusu ('+KUTU.kutu.length+')</button><div class="paylas">Tetikte · Kaydır-Çöz<br><b>'+dg+'/'+c+' doğru · seri '+durum.seri+'</b><br><span style="color:var(--dim)">Yanlışını böyle öğrenirsin.</span></div><button class="btn ana" onclick="akis.scrollTo({top:0,behavior:\'smooth\'})">Baştan ▲</button>'; } });
 document.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='PageDown'){ akis.scrollBy({top:akis.clientHeight,behavior:'smooth'}); } if(e.key==='ArrowUp'||e.key==='PageUp'){ akis.scrollBy({top:-akis.clientHeight,behavior:'smooth'}); } });
 /* 16.12: bilgisayarda sağ kenar ▲▼ (yalnız fareli geniş ekranda görünür; CSS .akisOk) */
-(function(){ const o=document.createElement('div'); o.className='akisOk'; o.innerHTML='<button type="button" aria-label="Önceki soru" title="Önceki soru (↑)">▲</button><button type="button" aria-label="Sonraki soru" title="Sonraki soru (↓)">▼</button>'; document.body.appendChild(o);
+(function(){ const o=document.createElement('div'); o.className='akisOk'; o.innerHTML='<button type="button" aria-label="Önceki soru" title="Önceki soru (klavye ↑)">▲<small>Önceki</small></button><button type="button" class="akisSon" aria-label="Sonraki soru" title="Sonraki soru (klavye ↓)">▼<small>Sonraki<br>soru</small></button>'; document.body.appendChild(o);
   const y=o.children[0], a=o.children[1], git=d=>akis.scrollBy({top:d*akis.clientHeight,behavior:'smooth'}); y.addEventListener('click',()=>git(-1)); a.addEventListener('click',()=>git(1));
   const d=()=>{ const i=Math.round(akis.scrollTop/(akis.clientHeight||1)); y.disabled=i<=0; a.disabled=i>=akis.children.length-1; }; akis.addEventListener('scroll',d,{passive:true}); setTimeout(d,300); d(); })();
 /* 09.09 derin bağlantı (ana sayfa kartı → günün sorusu): #s=<sıra> kartını açar; yoksa baştan. */
