@@ -739,6 +739,7 @@
   function oynaticiAc(ad, ders, hiz, konu, kapaninca, soruN, yan, ayar) {
     stilKoy(); var ders0 = ders, hiz0 = hiz;
     var SUS = !!(ayar && ayar.sus), HIZ = (ayar && ayar.hiz) || (SUS ? 0.5 : 1);   // sessiz: ses kapalı + 0,5× · sesli: 1×
+    var SESYOL = (ayar && ayar.ses) || null;   // üye dersi: bölüm → imzalı ses adresi (uyeAc)
     var ek = yanlisEkle(ders, hiz, yan); ders = ek.ders; hiz = ek.hiz;
     var H = {}, BOL = ek.sira.filter(function (b) { return hiz[b]; });
     BOL.forEach(function (b) { H[b] = hizalamaKur(hiz[b]); });
@@ -766,7 +767,7 @@
     if (yan) {
       var ksn = 0; BOLUMLER.forEach(function (b) { if (hiz0[b]) ksn += hizalamaKur(hiz0[b]).son; });
       konuB = el('button', 'ctKonu', '▶ Konunun tamamı<small>sesli konu anlatımı · ' + Math.max(1, Math.round(ksn / 60)) + ' dk</small>'); konuB.type = 'button'; konuB.style.display = 'none'; tahta.appendChild(konuB);
-      konuB.addEventListener('click', function () { kapat(); oynaticiAc(ad, ders0, hiz0, konu, kapaninca, soruN, null, { sus: SUS, hiz: HIZ }); });
+      konuB.addEventListener('click', function () { kapat(); oynaticiAc(ad, ders0, hiz0, konu, kapaninca, soruN, null, { sus: SUS, hiz: HIZ, ses: SESYOL }); });
     }
     var bSs = alt.querySelector('.ctSs'), bHz = alt.querySelector('.ctHz');
     function ayarYaz() { bSs.textContent = SUS ? '🔇' : '🔊'; bSs.setAttribute('aria-label', SUS ? 'Sesi aç' : 'Sesi kapat'); bSs.title = SUS ? 'Sesi aç' : 'Sesi kapat'; bHz.textContent = hizYaz(HIZ); }
@@ -778,7 +779,7 @@
 
     var SES = {}, cur = BOL[0], caliyor = false, bitti = false, kapandi = false, hataVar = false;
     BOL.forEach(function (b) {
-      var a = new Audio(); a.preload = 'auto'; a.muted = SUS; a.defaultPlaybackRate = HIZ; a.playbackRate = HIZ; a.src = KOK + ad + '__' + b + '.mp3';
+      var a = new Audio(); a.preload = 'auto'; a.muted = SUS; a.defaultPlaybackRate = HIZ; a.playbackRate = HIZ; a.src = (SESYOL && SESYOL[b]) || (KOK + ad + '__' + b + '.mp3');
       a.addEventListener('loadedmetadata', function () { if (isFinite(a.duration) && a.duration > 0) { DUR[b] = Math.max(H[b].son + 0.15, a.duration); TOPLAM = ofsHesapla(); rng.max = TOPLAM.toFixed(1); } });
       a.addEventListener('ended', function () { if (b !== cur) return; var i = BOL.indexOf(b); if (i < BOL.length - 1) { cur = BOL[i + 1]; SES[cur].currentTime = 0; if (caliyor) cal(); } else { caliyor = false; bitti = true; durumYaz(); } });
       a.addEventListener('error', function () { if (kapandi) return; hataVar = true; kapat(); if (kapaninca) kapaninca('ses'); });
@@ -983,5 +984,22 @@
   // 16.12 Cem ("konu olmayan sorulara kartlardan konu dersi yaz"): soruya bağlı OLMAYAN konu dersi (tahta/konu-*.json).
   // Soru okunmaz, şık yok; doğru halkaları dersin kendi dogru:true alanından boyanır. ornek-sesli.js video kartı çağırır.
   api.konuAc = function (ad, konu, ayar) { return dersHazirla(ad).then(function (p) { return oynaticiAc(ad, p.ders, p.hiz, konu, null, null, null, ayar); }); };
+  // 17.12 Cem ("hepsini aynı anda, sabaha kadar"): ÜYE SORU DERSİ. Ders verisi paralı içeriktir: soru_dersi_getir (paket kapılı RPC)
+  // veri.tahta = { ders, hiz: { bolum: { t: metin, s: [başlangıç ms], e: son ms } } }; ses cizim-ses-paket kovasından imzalı adresle
+  // (soru-dersi.js imzalar, buraya bölüm → adres verir). Kapanış ("Şimdi sıra sende") her derste aynı: herkese açık ortak dosya.
+  function hizAc(h) {
+    var c = Array.from(h.t), st = h.s.map(function (x) { return x / 1000; }), en = st.slice(1).concat([h.e / 1000]);
+    return { alignment: { characters: c, character_start_times_seconds: st, character_end_times_seconds: en } };
+  }
+  var TABAN = (function () { try { return new URL('kaydir/vitrin/tahta/', document.currentScript ? document.currentScript.src : location.href).href; } catch (e) { return KOK; } })();
+  api.uyeAc = function (t, ses, harf, ayar, soruN) {
+    var ders = t.ders, hiz = {}; Object.keys(t.hiz || {}).forEach(function (b) { hiz[b] = hizAc(t.hiz[b]); });
+    var yol = {}; for (var k in ses) yol[k] = ses[k]; if (hiz.kapx && !yol.kapx) yol.kapx = TABAN + '_ortak__kapx.mp3';
+    var temel = {}; BOLUMLER.forEach(function (b) { if (hiz[b] && yol[b]) temel[b] = hiz[b]; });
+    var yan = null, yb = 'yanlis-' + harf;
+    if (harf && harf !== soruN.dogru && ders.yanlis && ders.yanlis[harf] && hiz[yb] && yol[yb]) yan = { b: yb, h: harf, hiz: hiz[yb], sn: hizalamaKur(hiz[yb]).son };
+    var a2 = {}; for (var j in (ayar || {})) a2[j] = ayar[j]; a2.ses = yol;
+    return oynaticiAc(soruN.id.replace('/', '__'), ders, temel, soruN.konu, null, soruN, yan, a2);
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();

@@ -50,6 +50,21 @@
     dugme.disabled = true; not.textContent = '';
     /* 15.12 Cem: "Senin hatan" bölümü artık Mert'in sesiyle (kapanis-ses.js). Seçilen yanlış şıkkın kaydı varsa (kap[h].ses = kap-H.mp3)
        kovadaki ders-kap-H.mp3 de imzalanır; imza alınamazsa bölüm eskisi gibi sessiz altyazıyla akar, ders yine açılır. */
+    /* 17.12 Cem "bu olacak" (canlı tahta): ders verisinde tahta varsa yeni oynatıcı; ses kl/tahta-<bölüm>.mp3, seçilen yanlış şıkkın bölümü dahil. */
+    if (window.__canliTahta && window.__canliTahta.uyeAc && !dugme.__eski) {
+      sb.rpc('soru_dersi_getir', { p_id: q.id }).then(function (r0) {
+        var drs = r0 && !r0.error && r0.data, t = drs && drs.tahta;
+        if (!t) { dugme.__eski = true; dersAc(k, q, dugme, not, sessiz); return; }   /* eski biçim ders: eski oynatıcı */
+        var bl = Object.keys(t.hiz || {}).filter(function (b) { return b !== 'kapx' && (!/^yanlis-/.test(b) || b === 'yanlis-' + sec); });
+        return sb.storage.from(KOVA).createSignedUrls(bl.map(function (b) { return kl + '/tahta-' + b + '.mp3'; }), 1800).then(function (r1) {
+          dugme.disabled = false; var u = (r1 && !r1.error && r1.data) || [], ses = {};
+          bl.forEach(function (b, i) { if (u[i] && u[i].signedUrl) ses[b] = u[i].signedUrl; });
+          if (!ses.oku && !ses.coz) { not.textContent = 'Ders şu an açılamadı. Biraz sonra yeniden dene.'; say('acilamadi'); return; }
+          window.__canliTahta.uyeAc(t, ses, sec, { sus: !!sessiz }, q); say(sessiz ? 'tahta-sessiz' : 'tahta');
+        });
+      }, function () { dugme.disabled = false; not.textContent = 'Ders şu an açılamadı. Bağlantını kontrol et.'; });
+      return;
+    }
     var dosya = [kl + '/ders-oku.mp3', kl + '/ders-coz.mp3']; if (/^[A-E]$/.test(sec)) dosya.push(kl + '/ders-kap-' + sec + '.mp3');
     Promise.all([sb.rpc('soru_dersi_getir', { p_id: q.id }), sb.storage.from(KOVA).createSignedUrls(dosya, 1800)]).then(function (r) {
       dugme.disabled = false;
@@ -69,7 +84,7 @@
       var geri = k.querySelector('.panel .geri'); if (!geri) return;
       var blok = document.createElement('div'); blok.className = 'sdBlok';
       var b = document.createElement('button'); b.type = 'button';
-      b.innerHTML = '<span aria-hidden="true">🔊</span><span>Nöbetçi sesli anlatsın <small>· soruyu okur, kâğıtta çözer</small></span>';
+      b.innerHTML = '<span aria-hidden="true">🔊</span><span>Nöbetçi sesli anlatsın <small>· tahtada çizerek anlatır</small></span>';
       var not = document.createElement('p'); not.className = 'sdNot'; not.setAttribute('role', 'status');
       b.addEventListener('click', function () { dersAc(k, q, b, not); });
       /* 16.12 Cem: aynı ders sessiz de izlenebilsin; ses kapalı, 0,5× başlar (hız düğmesiyle değişir). */
