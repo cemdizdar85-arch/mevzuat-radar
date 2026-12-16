@@ -54,7 +54,7 @@
     '.ctSekB{min-width:52px;min-height:40px;padding:4px 12px;border-radius:20px;border:1px solid var(--cizgi);background:var(--kart);color:var(--metin);font:inherit;font-weight:800;cursor:pointer}',
     '.ctSekB small{font-weight:600;color:var(--dim)}',
     '.ctSekB.acik{background:var(--metin);color:var(--kart);border-color:var(--metin)}.ctSekB.acik small{color:inherit;opacity:.8}',
-    '.ctSekA{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}',
+    '.ctSekA{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}',
     '.ctSekY{min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kart);color:var(--metin);font:inherit;font-weight:700;cursor:pointer}',
     '.ctSekY:disabled{opacity:.35;cursor:default}',
     '.ctSekN{color:var(--dim);font-size:13px}',
@@ -669,8 +669,8 @@
     gor.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
     gor.addEventListener('touchend', function (e) { if (tx == null) return; var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goster(ak + (dx < 0 ? 1 : -1)); }, { passive: true });
     if (sira.length > 1) d.appendChild(sek);
+    if (sira.length > 1) d.appendChild(alt);   // 16.12 Cem: geçiş satırı tahtanın ÜSTÜNDE (altta 'Sonraki soru' düğmesi örtüyordu)
     d.appendChild(gor);
-    if (sira.length > 1) d.appendChild(alt);
     goster(0);
     if (s && s.konu) d.appendChild(el('div', 'ctYzKonu', '📌 Konu: ' + esc(s.konu)));
     return d;
