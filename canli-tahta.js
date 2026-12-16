@@ -38,6 +38,19 @@
     /* 16.12 Cem: sessiz izleme = aynı ders, ses kapalı, 0,5× başlar; sesli 1×; ikisinde de hız/ses alt çubuktan değişir */
     '.ctSz{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kart);color:var(--metin);font:inherit;font-weight:700;cursor:pointer}',
     '.ctSz small{font-weight:500;color:var(--dim)}',
+    /* 16.12 Cem ("Nöbetçi anlatsın kısmı YouTube/Netflix gibi"): video kartı — solda tahta küçük resmi (şıkkın başlığı el yazısıyla),
+       kırmızı ▶, süre rozeti; sağda etiket + başlık + ne göstereceği. Sessiz izle kartın altında küçük ikinci düğme. */
+    '.ctCagri .ctAc.ctVid{display:flex;align-items:stretch;gap:12px;width:100%;padding:8px;border:2px solid var(--altin);border-radius:14px;background:var(--kart);color:var(--metin);font:inherit;text-align:left;cursor:pointer;min-height:0;box-shadow:none}',
+    '.ctCagri .ctAc.ctVid:hover{box-shadow:0 4px 16px rgba(0,0,0,.12)}',
+    '.ctVOn{position:relative;flex:0 0 132px;height:76px;border-radius:10px;overflow:hidden;background-color:#fbfaf6;background-image:linear-gradient(rgba(31,59,115,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(31,59,115,.10) 1px,transparent 1px);background-size:13px 13px}',
+    '.ctVOn i{position:absolute;left:9px;top:8px;right:6px;font:700 12px/1.2 "Segoe Print","Ink Free","Comic Sans MS",cursive;color:#1f3b73;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.ctVOy{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:rgba(200,30,30,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;padding-left:3px;box-shadow:0 2px 8px rgba(0,0,0,.3)}',
+    '.ctVSu{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.78);color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 5px;border-radius:4px}',
+    '.ctVYa{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}',
+    '.ctVEt{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--mavi)}',
+    '.ctVAd{font-weight:800;font-size:1.02em;line-height:1.25}',
+    '.ctVAl{font-size:.82em;color:var(--dim);line-height:1.3}',
+    '.ctCagri .ctSz.ctSzK{align-self:flex-start;min-height:36px;padding:5px 12px;border-radius:999px;font-size:.88em}',
     '.ctAlt .ctHz{min-width:48px;font-size:14px;font-weight:800}',
     '@media (max-width:420px){.ctPerde .ctAlt{flex-wrap:wrap;justify-content:center;row-gap:4px}.ctPerde .ctAlt input{order:-2;flex:0 0 calc(100% - 96px)}.ctPerde .ctAlt .ctSure{order:-1;flex:0 0 88px;text-align:right;font-size:12px}}',   /* telefonda çubuk + süre üst satırda, düğmeler altta */
     /* 10.12 (ses oturumu, Cem): yeni ders varken eski açıklama (adimlar, Nöbetçi kâğıdı, özet, hesap, kartlar) GÖRÜNMEZ; ses inmese de yalnız soru + doğru şık kalır */
@@ -931,8 +944,14 @@
         var p = r.p, yan = r.yan;
         var panel = k.querySelector('.panel'); if (!panel || panel.querySelector('.ctCagri')) return;
         stilKoy();
-        var cg = el('div', 'ctCagri', '<button type="button" class="ctAc"><span class="ctAcIk">▶</span><span>' + (yan ? 'Nöbetçi anlatsın: ' + esc(yan.h) + ' şıkkını neden seçtin?<small>sesli · ' + Math.max(1, Math.round(yan.sn)) + ' sn · konunun tamamı da sitede' : 'Canlı tahta: Nöbetçi anlatsın, tahtaya çizsin<small>sesli ders · ' + Math.max(1, Math.round(p.sn / 60)) + ' dk') + '</small></span></button>' +
-          '<button type="button" class="ctSz"><span aria-hidden="true">🔇</span><span>Sessiz izle <small>· aynı ders, yavaş başlar (0,5×)</small></span></button>');
+        var vsn = yan ? yan.sn : p.sn, vsu = Math.floor(vsn / 60) + ':' + ('0' + Math.round(vsn % 60)).slice(-2);
+        var vbas = yan ? (s.siklar && s.siklar[yan.h] != null ? esc(yan.h) + ') ' + esc(s.siklar[yan.h]) + ' nereden geldi?' : esc(yan.h) + ' şıkkı') : esc(s.konu || 'Çözüm');
+        var cg = el('div', 'ctCagri', '<button type="button" class="ctAc ctVid" aria-label="' + (yan ? 'Nöbetçi anlatsın: ' + esc(yan.h) + ' şıkkını neden seçtin, ' : 'Nöbetçi soruyu çözsün, ') + vsu + '">' +
+          '<span class="ctVOn" aria-hidden="true"><i>' + vbas + '</i><span class="ctVOy">▶</span><span class="ctVSu">' + vsu + '</span></span>' +
+          '<span class="ctVYa"><span class="ctVEt">NÖBETÇİ ANLATIYOR · SESLİ TAHTA</span>' +
+          '<span class="ctVAd">' + (yan ? esc(yan.h) + ' şıkkını neden seçtin?' : 'Bu soruyu tahtada çözelim') + '</span>' +
+          '<span class="ctVAl">' + (yan ? 'Hatanı tahtaya çizerek gösterir · sonunda konunun tamamı' : 'Kalemle çizerek, adım adım') + '</span></span></button>' +
+          '<button type="button" class="ctSz ctSzK"><span aria-hidden="true">🔇</span><span>Sessiz izle <small>· yavaş başlar (0,5×)</small></span></button>');
         // doğru/yanlış sonucunun hemen altına (sonuç önce okunur), yoksa panelin başına
         var yer = panel.querySelector(':scope>.geri') || panel.querySelector(':scope>.tutamac');   // panel flex + order: aynı order ile hemen arkasına
         if (yer) { panel.insertBefore(cg, yer.nextSibling); cg.style.order = getComputedStyle(yer).order; } else panel.insertBefore(cg, panel.firstChild);
