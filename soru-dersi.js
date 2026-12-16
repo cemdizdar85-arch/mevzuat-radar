@@ -25,10 +25,10 @@
 
   function say(olay) { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: 'soru-dersi/' + olay, title: olay, event: true }); } catch (e) {} }
   function kapat() { if (!kat) return; kat.remove(); kat = null; bekleyen = null; document.documentElement.style.overflow = ''; }
-  function ac(soru, drs, sec) {
+  function ac(soru, drs, sec, sessiz) {
     kapat(); bekleyen = { tetikte: 'gom-ders', soru: soru, drs: drs };
     kat = document.createElement('div'); kat.className = 'sdKat'; kat.setAttribute('role', 'dialog'); kat.setAttribute('aria-modal', 'true');
-    var f = document.createElement('iframe'); f.allow = 'autoplay'; f.title = 'Nöbetçi sesli anlatım'; f.src = MOTOR + (sec ? '&sec=' + sec : '');
+    var f = document.createElement('iframe'); f.allow = 'autoplay'; f.title = 'Nöbetçi sesli anlatım'; f.src = MOTOR + (sec ? '&sec=' + sec : '') + (sessiz ? '&sessiz=1' : '');
     var x = document.createElement('button'); x.className = 'sdX'; x.type = 'button'; x.setAttribute('aria-label', 'Kapat'); x.textContent = '✕';
     x.addEventListener('click', kapat);
     kat.appendChild(f); kat.appendChild(x); document.body.appendChild(kat);
@@ -44,7 +44,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') kapat(); });
 
   function soruAl(k) { try { return SORULAR[+k.dataset.i] || null; } catch (e) { return null; } }
-  function dersAc(k, q, dugme, not) {
+  function dersAc(k, q, dugme, not, sessiz) {
     var sb = window.__pkSb; if (!sb) return;
     var kl = q.id.replace(/\//g, '__'), y = k.querySelector('.sik.yanlis'), sec = y ? y.dataset.h : '';
     dugme.disabled = true; not.textContent = '';
@@ -58,7 +58,7 @@
       drs.yol = ''; drs.oku.ses = u[0].signedUrl; drs.coz.ses = u[1].signedUrl;
       var kp = drs.kap && drs.kap[sec];
       if (kp && /^kap-[A-E]\.mp3$/.test(kp.ses || '')) kp.ses = (u[2] && u[2].signedUrl) || '../../ses/cizim/ortak/sessiz.mp3';
-      ac({ id: q.id, ders: q.ders, konu: q.konu, soru: q.soru, siklar: q.siklar, dogru: q.dogru }, drs, sec); say('ac');
+      ac({ id: q.id, ders: q.ders, konu: q.konu, soru: q.soru, siklar: q.siklar, dogru: q.dogru }, drs, sec, sessiz); say(sessiz ? 'sessiz' : 'ac');
     }, function () { dugme.disabled = false; not.textContent = 'Ders şu an açılamadı. Bağlantını kontrol et.'; });
   }
   function kur() {
@@ -72,7 +72,11 @@
       b.innerHTML = '<span aria-hidden="true">🔊</span><span>Nöbetçi sesli anlatsın <small>· soruyu okur, kâğıtta çözer</small></span>';
       var not = document.createElement('p'); not.className = 'sdNot'; not.setAttribute('role', 'status');
       b.addEventListener('click', function () { dersAc(k, q, b, not); });
-      blok.appendChild(b); blok.appendChild(not); geri.parentNode.insertBefore(blok, geri.nextSibling);
+      /* 16.12 Cem: aynı ders sessiz de izlenebilsin; ses kapalı, 0,5× başlar (hız düğmesiyle değişir). */
+      var s2 = document.createElement('button'); s2.type = 'button';
+      s2.innerHTML = '<span aria-hidden="true">🔇</span><span>Sessiz izle <small>· aynı ders, yavaş başlar</small></span>';
+      s2.addEventListener('click', function () { dersAc(k, q, s2, not, true); });
+      blok.appendChild(b); blok.appendChild(s2); blok.appendChild(not); geri.parentNode.insertBefore(blok, geri.nextSibling);
     });
   }
   function listeAl(deneme) {
