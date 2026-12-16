@@ -10,10 +10,10 @@
  */
 (function () {
   var DERS = {
-    'smmm-4k-a-yfta-kolay-r6/kp-01':   { konu: 'konu/fta-faaliyet',          dk: '2:46' },
-    'smmm-4k-a-yvergi-cokzor-r2/kp-02': { konu: 'konu/vergi-gmsi',            dk: '2:43' },
-    'smmm-4k-a-fmuh-zor-r3/kp-02':     { konu: 'konu/fm-gelecek-donem',      dk: '2:52' },
-    'smmm-w3-maliyet-cokzor/kp-10':    { konu: 'konu/maliyet-gug-yukleme',   dk: '2:22' }
+    'smmm-4k-a-yfta-kolay-r6/kp-01':   { konu: 'konu/fta-faaliyet',          dk: '5:33' },
+    'smmm-4k-a-yvergi-cokzor-r2/kp-02': { konu: 'konu/vergi-gmsi',            dk: '5:26' },
+    'smmm-4k-a-fmuh-zor-r3/kp-02':     { konu: 'konu/fm-gelecek-donem',      dk: '5:44' },
+    'smmm-w3-maliyet-cokzor/kp-10':    { konu: 'konu/maliyet-gug-yukleme',   dk: '4:45' }
   };
   var YOL = 'ornek-smmm-yeni.html?gom=1&';
   var css = document.createElement('style');
@@ -24,7 +24,7 @@
     '.osKonu{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--cizgi);border-radius:10px;background:var(--kart);color:var(--yazi);font:inherit;font-size:.92em;text-align:left;cursor:pointer}' +
     '.osKonu b{font-weight:800}' +
     /* 16.12 Cem ("konuyu bilmiyor musun kısmı daha anlaşılır, YouTube/Netflix nasıl yapardı"): video kartı — solda kareli tahta küçük resmi,
-       ortada büyük ▶, sağ altta süre rozeti; sağda KONU DERSİ etiketi + konu adı + ne olduğu. Süre mp3 ölçümünden (eski ≈6 dk yanlıştı). */
+       ortada büyük ▶, sağ altta süre rozeti; sağda KONU DERSİ etiketi + konu adı + ne olduğu. Süre ders kaydından (oku+coz+kapanış sure toplamı). */
     '.osKart{display:flex;align-items:stretch;gap:12px;width:100%;margin:0 0 12px;padding:8px;border:1px solid var(--cizgi);border-radius:14px;background:var(--kart);color:var(--yazi);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}' +
     '.osKart:hover{border-color:var(--mavi);box-shadow:0 4px 16px rgba(0,0,0,.10)}' +
     '.osOn{position:relative;flex:0 0 132px;height:76px;border-radius:10px;overflow:hidden;background-color:#fbfaf6;background-image:linear-gradient(rgba(31,59,115,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(31,59,115,.10) 1px,transparent 1px);background-size:13px 13px}' +
