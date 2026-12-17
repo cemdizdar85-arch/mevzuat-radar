@@ -7,122 +7,1671 @@
  "coz": "Önce kavramı oturtalım. Devir hızı, bir kalemin yıl içinde kaç kez dönüp yenilendiğini söyler. Üretim yapan bir işletme düşün. Ürettiği mamul depoda durur; satıldıkça depo boşalır, yenisi gelir. Bu işletmenin yıl boyunca satılan mamul maliyeti iki milyon sekiz yüz otuz beş bin. Mamul stokunun dönem başı ve dönem sonu tutarları dört yüz bin ile beş yüz bin.\n\nÖnce ortalama stok. Dört yüz bin artı beş yüz bin... dokuz yüz bin. Dokuz yüz bin bölü iki... dört yüz elli bin. Şimdi devir hızı. Mamul devir hızı, satılan mamul maliyetinin ortalama mamul stokuna bölümüdür. Satılan mamul maliyeti iki milyon sekiz yüz otuz beş bini, ortalama mamul stoku dört yüz elli bine böl... altı virgül üç. Depo yılda altı virgül üç kez boşalıp dolmuş; bu, mamul devir hızıdır.\n\nDevir hızından süre de çıkar. Süre, gün sayısı bölü devir hızıdır. Veri üç aylıksa gün sayısı doksandır. Başka bir işletme düşün: üç aylık bir veride stok devir hızı iki çıkmış olsun. Doksan gün bölü iki... kırk beş gün. Deposu doksan günde iki tur dönmüş; tur başına kırk beş gün. Mal depoda ortalama kırk beş gün beklemiş; bu da stok devir süresidir. Hız büyüdükçe süre kısalır. Şimdi soruya dönelim: bu soru süreyi değil, devir hızını istiyor.\n\nÖnce kural. Stok devir hızı, satışların maliyetinin stoklara bölümüdür; bu soruda o tutarın adı satılan malın maliyeti. Kök ortalama dediği için payda ortalama stoktur: dönem başı artı dönem sonu, bölü iki.\n\nŞimdi verilenler. Net satışlar dört yüz doksan beş bin. Satılan malın maliyeti dört yüz beş bin. Pay bu satırdan gelir. Dönem başı stok otuz bin, dönem sonu stok altmış bin.\n\nDurdur, ortalama stoku sen bul... Otuz bin artı altmış bin... doksan bin. Doksan bin bölü iki... kırk beş bin. Ortalama stok kırk beş bin.\n\nŞimdi bölme. Dört yüz beş bini kırk beş bine böl... dokuz. Stok devir hızı dokuz; doğru şık C. Baştaki soruya dönelim: net satışları paya koyan, dört yüz doksan beş bini kırk beş bine bölüp on bire varır; tuzak oydu.\n\nİki bin yirmi altının birinci sınavında, dördüncü soruda da stok devir hızı soruldu; şıklarda net satışla bulunan otuz iki de, dönem sonu stokla bulunan elli de vardı.",
  "kapx": "Toparlayalım. Stok devir hızında pay satışların maliyetidir, payda dönem başı ve dönem sonu stokun ortalamasıdır. Şimdi sıra sende: bu konudan bir soru çöz.",
  "cizim": [
-  {"bolum":"oku","ifade":"Bu soruda net satışlar da verilmiş","tur":"baslik","metin":"Stok devir hızı kaçtır?"},
-  {"bolum":"oku","ifade":"net satışlar da verilmiş","tur":"yaz","metin":"satılan malın maliyeti 405.000 · net satışlar 495.000 · dönem başı stok 30.000 · dönem sonu stok 60.000 · ortalama değeri kullanınız"},
-  {"bolum":"oku","ifade":"şıklardan biri seni hazır bekliyor","tur":"yaz","id":"kanca-sA","buyuk":true,"metin":"A) 4,5"},
-  {"bolum":"oku","ifade":"şıklardan biri seni hazır bekliyor","tur":"yaz","id":"kanca-sB","buyuk":true,"metin":"B) 6,75"},
-  {"bolum":"oku","ifade":"şıklardan biri seni hazır bekliyor","tur":"yaz","id":"kanca-sC","buyuk":true,"metin":"C) 9"},
-  {"bolum":"oku","ifade":"şıklardan biri seni hazır bekliyor","tur":"yaz","id":"kanca-sD","buyuk":true,"metin":"D) 11"},
-  {"bolum":"oku","ifade":"şıklardan biri seni hazır bekliyor","tur":"yaz","id":"kanca-sE","buyuk":true,"metin":"E) 13,5"},
-  {"bolum":"oku","ifade":"Sence hangisi?","tur":"dur_dene","kanca":true,"metin":"Sence hangisi?"},
-  {"bolum":"oku","ifade":"Soru, işletmenin stok devir hızını istiyor","tur":"temizle","sahne":"Giriş"},
-  {"bolum":"oku","ifade":"Soru, işletmenin stok devir hızını istiyor","tur":"baslik","metin":"Stok devir hızı"},
-  {"bolum":"oku","ifade":"Elimizde satılan malın maliyeti","tur":"tablo","id":"ver","satirlar":["satılan malın maliyeti 405.000","net satışlar 495.000","dönem başı stok 30.000","dönem sonu stok 60.000"]},
-  {"bolum":"oku","ifade":"ortalama değeri kullan","tur":"vurgu","metin":"kök: ortalama değeri kullan"},
-  {"bolum":"coz","ifade":"Önce kavramı oturtalım","tur":"temizle","sahne":"Kavram"},
-  {"bolum":"coz","ifade":"Önce kavramı oturtalım","tur":"baslik","metin":"Devir hızı nedir?"},
-  {"bolum":"coz","ifade":"kaç kez dönüp yenilendiğini söyler","tur":"yaz","metin":"devir hızı = kalem yıl içinde kaç kez dönüp yenilendi"},
-  {"bolum":"coz","ifade":"satıldıkça depo boşalır","tur":"yaz","metin":"depo: satıldıkça boşalır, yenisi gelir"},
-  {"bolum":"coz","ifade":"satılan mamul maliyeti iki milyon","tur":"yaz","metin":"satılan mamul maliyeti 2.835.000"},
-  {"bolum":"coz","ifade":"dönem başı ve dönem sonu tutarları","tur":"yaz","metin":"mamul stoku: dönem başı ve dönem sonu 400.000 · 500.000"},
-  {"bolum":"coz","ifade":"Dört yüz bin artı beş yüz bin","tur":"yaz","metin":"toplam stok: 400.000 + 500.000 = 900.000"},
-  {"bolum":"coz","ifade":"Dokuz yüz bin bölü iki","tur":"yaz","metin":"ortalama stok: 900.000 / 2 = 450.000"},
-  {"bolum":"coz","ifade":"ortalama mamul stokuna bölümüdür","tur":"yaz","kural":true,"metin":"mamul devir hızı = satılan mamul maliyeti / ortalama mamul stoku"},
-  {"bolum":"coz","ifade":"dört yüz elli bine böl","tur":"yaz","metin":"devir hızı: 2.835.000 (satılan mamul maliyeti) / 450.000 (ortalama mamul stoku) = 6,3"},
-  {"bolum":"coz","ifade":"bu, mamul devir hızıdır","tur":"vurgu","metin":"yılda 6,3 kez boşalıp doldu = mamul devir hızı"},
-  {"bolum":"coz","ifade":"Devir hızından süre de çıkar","tur":"temizle","sahne":"Süre"},
-  {"bolum":"coz","ifade":"Devir hızından süre de çıkar","tur":"baslik","metin":"Devir süresi"},
-  {"bolum":"coz","ifade":"gün sayısı bölü devir hızıdır","tur":"yaz","metin":"süre = gün sayısı / devir hızı"},
-  {"bolum":"coz","ifade":"gün sayısı doksandır","tur":"yaz","metin":"üç aylık veri → gün sayısı 90"},
-  {"bolum":"coz","ifade":"stok devir hızı iki çıkmış olsun","tur":"yaz","metin":"stok devir hızı 2"},
-  {"bolum":"coz","ifade":"Doksan gün bölü iki","tur":"yaz","metin":"süre: 90 / 2 = 45 gün"},
-  {"bolum":"coz","ifade":"Deposu doksan günde","tur":"zaman_cizgisi","id":"z1","satirlar":[{"id":"z1-o1","ifade":"Deposu doksan günde","tip":"olay","metin":"dönem başı"},{"id":"z1-o2","ifade":"iki tur dönmüş","tip":"olay","metin":"1. tur"},{"id":"z1-o3","ifade":"iki tur dönmüş","tip":"olay","metin":"2. tur · dönem sonu"},{"id":"z1-s1","ifade":"tur başına kırk beş gün","tip":"sure","bas":"z1-o1","bit":"z1-o2","metin":"45 gün"},{"id":"z1-s2","ifade":"tur başına kırk beş gün","tip":"sure","bas":"z1-o2","bit":"z1-o3","metin":"45 gün"}]},
-  {"bolum":"coz","ifade":"bu da stok devir süresidir","tur":"yaz","metin":"mal depoda ortalama 45 gün = stok devir süresi"},
-  {"bolum":"coz","ifade":"Hız büyüdükçe süre kısalır","tur":"vurgu","metin":"hız büyür → süre kısalır"},
-  {"bolum":"coz","ifade":"Önce kural","tur":"temizle","sahne":"Kural"},
-  {"bolum":"coz","ifade":"Önce kural","tur":"baslik","metin":"Kural"},
-  {"bolum":"coz","ifade":"satışların maliyetinin stoklara bölümüdür","tur":"yaz","kural":true,"metin":"stok devir hızı = satışların maliyeti / stoklar"},
-  {"bolum":"coz","ifade":"dönem başı artı dönem sonu, bölü iki","tur":"yaz","kural":true,"metin":"ortalama stok = (dönem başı + dönem sonu) / 2"},
-  {"bolum":"coz","ifade":"Şimdi verilenler","tur":"temizle","sahne":"Hesap"},
-  {"bolum":"coz","ifade":"Şimdi verilenler","tur":"gelir_tablosu","id":"g1","baslik":"Gelir tablosu (kısmi)","satirlar":[{"id":"g1-ns","ifade":"Net satışlar dört yüz doksan beş bin","kalem":"Net Satışlar","tutar":495000},{"id":"g1-sm","ifade":"Satılan malın maliyeti dört yüz beş bin","kalem":"Satışların Maliyeti (−)","tutar":-405000}]},
-  {"bolum":"coz","ifade":"Pay bu satırdan gelir","tur":"halka","hedef":"g1-sm"},
-  {"bolum":"coz","ifade":"Dönem başı stok otuz bin","tur":"yaz","metin":"dönem başı stok 30.000 · dönem sonu stok 60.000"},
-  {"bolum":"coz","ifade":"Durdur, ortalama stoku sen bul","tur":"dur_dene","metin":"(30.000 + 60.000) / 2 = ?"},
-  {"bolum":"coz","ifade":"Otuz bin artı altmış bin","tur":"yaz","metin":"30.000 + 60.000 = 90.000"},
-  {"bolum":"coz","ifade":"Doksan bin bölü iki","tur":"yaz","metin":"90.000 / 2 = 45.000 (ortalama stok)"},
-  {"bolum":"coz","ifade":"Dört yüz beş bini kırk beş bine böl","tur":"yaz","metin":"405.000 / 45.000 = 9"},
-  {"bolum":"coz","ifade":"doğru şık C","tur":"halka","hedef":"405.000 / 45.000 = 9"},
-  {"bolum":"coz","ifade":"Baştaki soruya dönelim","tur":"yaz","metin":"baştaki tuzak: pay net satış → 495.000 / 45.000 = 11"},
-  {"bolum":"coz","ifade":"İki bin yirmi altının birinci sınavında, dördüncü soruda","tur":"kart_tuzak","metin":"2026/1 S4: net satışla 32 · dönem sonu stokla 50"},
-  {"bolum":"kapx","ifade":"Toparlayalım","tur":"temizle","sahne":"Özet"},
-  {"bolum":"kapx","ifade":"Şimdi sıra sende","tur":"ozet_karti","metin":"pay satışların maliyeti, payda dönem başı ve dönem sonu stokun ortalaması"}
+  {
+   "bolum": "oku",
+   "ifade": "Bu soruda net satışlar da verilmiş",
+   "tur": "baslik",
+   "metin": "Stok devir hızı kaçtır?"
+  },
+  {
+   "tur": "sema",
+   "bolum": "oku",
+   "ifade": "net satışlar da verilmiş",
+   "metin": "satılan malın maliyeti 405.000 · net satışlar 495.000 · dönem başı stok 30.000 · dönem sonu stok 60.000 · ortalama değeri kullanınız",
+   "duzen": "dal",
+   "cocuklar": [
+    "satılan malın maliyeti 405.000",
+    "net satışlar 495.000",
+    "dönem başı stok 30.000",
+    "dönem sonu stok 60.000",
+    "ortalama değeri kullanınız"
+   ]
+  },
+  {
+   "bolum": "oku",
+   "ifade": "şıklardan biri seni hazır bekliyor",
+   "tur": "yaz",
+   "id": "kanca-sA",
+   "buyuk": true,
+   "metin": "A) 4,5"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "şıklardan biri seni hazır bekliyor",
+   "tur": "yaz",
+   "id": "kanca-sB",
+   "buyuk": true,
+   "metin": "B) 6,75"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "şıklardan biri seni hazır bekliyor",
+   "tur": "yaz",
+   "id": "kanca-sC",
+   "buyuk": true,
+   "metin": "C) 9"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "şıklardan biri seni hazır bekliyor",
+   "tur": "yaz",
+   "id": "kanca-sD",
+   "buyuk": true,
+   "metin": "D) 11"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "şıklardan biri seni hazır bekliyor",
+   "tur": "yaz",
+   "id": "kanca-sE",
+   "buyuk": true,
+   "metin": "E) 13,5"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "Sence hangisi?",
+   "tur": "dur_dene",
+   "kanca": true,
+   "metin": "Sence hangisi?"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "Soru, işletmenin stok devir hızını istiyor",
+   "tur": "temizle",
+   "sahne": "Giriş"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "Soru, işletmenin stok devir hızını istiyor",
+   "tur": "baslik",
+   "metin": "Stok devir hızı"
+  },
+  {
+   "bolum": "oku",
+   "ifade": "Elimizde satılan malın maliyeti",
+   "tur": "tablo",
+   "id": "ver",
+   "satirlar": [
+    "satılan malın maliyeti 405.000",
+    "net satışlar 495.000",
+    "dönem başı stok 30.000",
+    "dönem sonu stok 60.000"
+   ]
+  },
+  {
+   "tur": "sema",
+   "bolum": "oku",
+   "ifade": "ortalama değeri kullan",
+   "metin": "kök: ortalama değeri kullan",
+   "duzen": "etiket",
+   "etiket": "kök",
+   "deger": "ortalama değeri kullan"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Önce kavramı oturtalım",
+   "tur": "temizle",
+   "sahne": "Kavram"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Önce kavramı oturtalım",
+   "tur": "baslik",
+   "metin": "Devir hızı nedir?"
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "kaç kez dönüp yenilendiğini söyler",
+   "metin": "devir hızı = kalem yıl içinde kaç kez dönüp yenilendi",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "devir hızı"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "kalem yıl içinde kaç kez dönüp yenilendi",
+     "sonuc": true
+    }
+   ]
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "satıldıkça depo boşalır",
+   "metin": "depo: satıldıkça boşalır, yenisi gelir",
+   "duzen": "etiket",
+   "etiket": "depo",
+   "deger": "satıldıkça boşalır, yenisi gelir"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "satılan mamul maliyeti iki milyon",
+   "tur": "yaz",
+   "metin": "satılan mamul maliyeti 2.835.000"
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "dönem başı ve dönem sonu tutarları",
+   "metin": "mamul stoku: dönem başı ve dönem sonu 400.000 · 500.000",
+   "duzen": "dal",
+   "cocuklar": [
+    "dönem başı ve dönem sonu 400.000",
+    "500.000"
+   ],
+   "kok": "mamul stoku"
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "Dört yüz bin artı beş yüz bin",
+   "metin": "toplam stok: 400.000 + 500.000 = 900.000",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "400.000"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "500.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "900.000",
+     "sonuc": true
+    }
+   ],
+   "etiket": "toplam stok"
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "Dokuz yüz bin bölü iki",
+   "metin": "ortalama stok: 900.000 / 2 = 450.000",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "900.000"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "2"
+      }
+     ]
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "450.000",
+     "sonuc": true
+    }
+   ],
+   "etiket": "ortalama stok"
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "ortalama mamul stokuna bölümüdür",
+   "metin": "mamul devir hızı = satılan mamul maliyeti / ortalama mamul stoku",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "mamul devir hızı"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "satılan mamul maliyeti"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "ortalama mamul stoku"
+      }
+     ]
+    }
+   ],
+   "kural": true
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "dört yüz elli bine böl",
+   "metin": "devir hızı: 2.835.000 (satılan mamul maliyeti) / 450.000 (ortalama mamul stoku) = 6,3",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "2.835.000",
+       "alt": "satılan mamul maliyeti"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "450.000",
+       "alt": "ortalama mamul stoku"
+      }
+     ]
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "6,3",
+     "sonuc": true
+    }
+   ],
+   "etiket": "devir hızı"
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "bu, mamul devir hızıdır",
+   "metin": "yılda 6,3 kez boşalıp doldu = mamul devir hızı",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "yılda 6,3 kez boşalıp doldu"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "mamul devir hızı",
+     "sonuc": true
+    }
+   ]
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Devir hızından süre de çıkar",
+   "tur": "temizle",
+   "sahne": "Süre"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Devir hızından süre de çıkar",
+   "tur": "baslik",
+   "metin": "Devir süresi"
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "gün sayısı bölü devir hızıdır",
+   "metin": "süre = gün sayısı / devir hızı",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "süre"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "gün sayısı"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "devir hızı"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "gün sayısı doksandır",
+   "metin": "üç aylık veri → gün sayısı 90",
+   "duzen": "ok",
+   "sol": "üç aylık veri",
+   "sag": "gün sayısı 90"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "stok devir hızı iki çıkmış olsun",
+   "tur": "yaz",
+   "metin": "stok devir hızı 2"
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "Doksan gün bölü iki",
+   "metin": "süre: 90 / 2 = 45 gün",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "90"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "2"
+      }
+     ]
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "45 gün",
+     "sonuc": true
+    }
+   ],
+   "etiket": "süre"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Deposu doksan günde",
+   "tur": "zaman_cizgisi",
+   "id": "z1",
+   "satirlar": [
+    {
+     "id": "z1-o1",
+     "ifade": "Deposu doksan günde",
+     "tip": "olay",
+     "metin": "dönem başı"
+    },
+    {
+     "id": "z1-o2",
+     "ifade": "iki tur dönmüş",
+     "tip": "olay",
+     "metin": "1. tur"
+    },
+    {
+     "id": "z1-o3",
+     "ifade": "iki tur dönmüş",
+     "tip": "olay",
+     "metin": "2. tur · dönem sonu"
+    },
+    {
+     "id": "z1-s1",
+     "ifade": "tur başına kırk beş gün",
+     "tip": "sure",
+     "bas": "z1-o1",
+     "bit": "z1-o2",
+     "metin": "45 gün"
+    },
+    {
+     "id": "z1-s2",
+     "ifade": "tur başına kırk beş gün",
+     "tip": "sure",
+     "bas": "z1-o2",
+     "bit": "z1-o3",
+     "metin": "45 gün"
+    }
+   ]
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "bu da stok devir süresidir",
+   "metin": "mal depoda ortalama 45 gün = stok devir süresi",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "mal depoda ortalama 45 gün"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "stok devir süresi",
+     "sonuc": true
+    }
+   ]
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "Hız büyüdükçe süre kısalır",
+   "metin": "hız büyür → süre kısalır",
+   "duzen": "ok",
+   "sol": "hız büyür",
+   "sag": "süre kısalır"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Önce kural",
+   "tur": "temizle",
+   "sahne": "Kural"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Önce kural",
+   "tur": "baslik",
+   "metin": "Kural"
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "satışların maliyetinin stoklara bölümüdür",
+   "metin": "stok devir hızı = satışların maliyeti / stoklar",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "stok devir hızı"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "satışların maliyeti"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "stoklar"
+      }
+     ]
+    }
+   ],
+   "kural": true
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "dönem başı artı dönem sonu, bölü iki",
+   "metin": "ortalama stok = (dönem başı + dönem sonu) / 2",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "ortalama stok"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "grup",
+       "ic": [
+        {
+         "k": "kutu",
+         "m": "dönem başı"
+        },
+        {
+         "k": "op",
+         "m": "+"
+        },
+        {
+         "k": "kutu",
+         "m": "dönem sonu"
+        }
+       ]
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "2"
+      }
+     ]
+    }
+   ],
+   "kural": true
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Şimdi verilenler",
+   "tur": "temizle",
+   "sahne": "Hesap"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Şimdi verilenler",
+   "tur": "gelir_tablosu",
+   "id": "g1",
+   "baslik": "Gelir tablosu (kısmi)",
+   "satirlar": [
+    {
+     "id": "g1-ns",
+     "ifade": "Net satışlar dört yüz doksan beş bin",
+     "kalem": "Net Satışlar",
+     "tutar": 495000
+    },
+    {
+     "id": "g1-sm",
+     "ifade": "Satılan malın maliyeti dört yüz beş bin",
+     "kalem": "Satışların Maliyeti (−)",
+     "tutar": -405000
+    }
+   ]
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Pay bu satırdan gelir",
+   "tur": "halka",
+   "hedef": "g1-sm"
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "Dönem başı stok otuz bin",
+   "metin": "dönem başı stok 30.000 · dönem sonu stok 60.000",
+   "duzen": "dal",
+   "cocuklar": [
+    "dönem başı stok 30.000",
+    "dönem sonu stok 60.000"
+   ]
+  },
+  {
+   "bolum": "coz",
+   "ifade": "Durdur, ortalama stoku sen bul",
+   "tur": "dur_dene",
+   "metin": "(30.000 + 60.000) / 2 = ?"
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "Otuz bin artı altmış bin",
+   "metin": "30.000 + 60.000 = 90.000",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "30.000"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "60.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "90.000",
+     "sonuc": true
+    }
+   ]
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "Doksan bin bölü iki",
+   "metin": "90.000 / 2 = 45.000 (ortalama stok)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "90.000"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "2"
+      }
+     ]
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "45.000",
+     "alt": "ortalama stok",
+     "sonuc": true
+    }
+   ]
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "Dört yüz beş bini kırk beş bine böl",
+   "metin": "405.000 / 45.000 = 9",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "405.000"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "45.000"
+      }
+     ]
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "9",
+     "sonuc": true
+    }
+   ]
+  },
+  {
+   "bolum": "coz",
+   "ifade": "doğru şık C",
+   "tur": "halka",
+   "hedef": "405.000 / 45.000 = 9"
+  },
+  {
+   "tur": "sema",
+   "bolum": "coz",
+   "ifade": "Baştaki soruya dönelim",
+   "metin": "baştaki tuzak: pay net satış → 495.000 / 45.000 = 11",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "pay net satış"
+    },
+    {
+     "k": "op",
+     "m": "→"
+    },
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "495.000"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "45.000"
+      }
+     ]
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "11",
+     "sonuc": true
+    }
+   ],
+   "etiket": "baştaki tuzak"
+  },
+  {
+   "bolum": "coz",
+   "ifade": "İki bin yirmi altının birinci sınavında, dördüncü soruda",
+   "tur": "kart_tuzak",
+   "metin": "2026/1 S4: net satışla 32 · dönem sonu stokla 50"
+  },
+  {
+   "bolum": "kapx",
+   "ifade": "Toparlayalım",
+   "tur": "temizle",
+   "sahne": "Özet"
+  },
+  {
+   "bolum": "kapx",
+   "ifade": "Şimdi sıra sende",
+   "tur": "ozet_karti",
+   "metin": "pay satışların maliyeti, payda dönem başı ve dönem sonu stokun ortalaması"
+  }
  ],
  "yanlis": {
   "A": {
    "ses": "Sen A şıkkını, dört virgül beşi seçtin. Muhtemelen şöyle düşündün: Pay satılan malın maliyeti, dört yüz beş bin. Payda için iki stoku da kullanmak gerekiyor. Dönem başı stok otuz bin, dönem sonu stok altmış bin. Otuz bin artı altmış bin... doksan bin. Dört yüz beş bini doksan bine böldün... dört virgül beş. Hata şurada: doksan bin ortalama değil, iki stokun toplamı. Kök ortalama değeri istiyor; ortalama, dönem başı artı dönem sonu, bölü ikidir. Doğrusu böyle: doksan bini ikiye böl... kırk beş bin. Dört yüz beş bini kırk beş bine böl... dokuz. Doğru şık C. Akılda kalsın: ortalama için iki stoku topla, sonra mutlaka ikiye böl.",
    "cizim": [
-    {"bolum":"yanlis","ifade":"Sen A şıkkını","tur":"temizle","sahne":"A şıkkı"},
-    {"bolum":"yanlis","ifade":"Sen A şıkkını","tur":"baslik","metin":"A) 4,5 nereden geldi?"},
-    {"bolum":"yanlis","ifade":"Pay satılan malın maliyeti","tur":"yaz","id":"yA-1","metin":"pay: satılan malın maliyeti 405.000"},
-    {"bolum":"yanlis","ifade":"Dönem başı stok otuz bin","tur":"yaz","id":"yA-2","metin":"dönem başı stok 30.000 · dönem sonu stok 60.000"},
-    {"bolum":"yanlis","ifade":"Otuz bin artı altmış bin","tur":"yaz","id":"yA-3","metin":"payda: 30.000 + 60.000 = 90.000"},
-    {"bolum":"yanlis","ifade":"Dört yüz beş bini doksan bine böldün","tur":"yaz","id":"yA-4","metin":"405.000 / 90.000 = 4,5"},
-    {"bolum":"yanlis","ifade":"Hata şurada","tur":"x","hedef":"yA-3"},
-    {"bolum":"yanlis","ifade":"ortalama, dönem başı artı dönem sonu, bölü ikidir","tur":"yaz","kural":true,"metin":"ortalama stok = (dönem başı + dönem sonu) / 2"},
-    {"bolum":"yanlis","ifade":"doksan bini ikiye böl","tur":"yaz","id":"yA-5","metin":"90.000 / 2 = 45.000 (ortalama stok)"},
-    {"bolum":"yanlis","ifade":"Dört yüz beş bini kırk beş bine böl","tur":"yaz","id":"yA-6","metin":"405.000 / 45.000 = 9"},
-    {"bolum":"yanlis","ifade":"Doğru şık C","tur":"halka","hedef":"yA-6","dogru":true},
-    {"bolum":"yanlis","ifade":"Akılda kalsın","tur":"vurgu","metin":"iki stoku topla, sonra ikiye böl"}
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen A şıkkını",
+     "tur": "temizle",
+     "sahne": "A şıkkı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen A şıkkını",
+     "tur": "baslik",
+     "metin": "A) 4,5 nereden geldi?"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Pay satılan malın maliyeti",
+     "metin": "pay: satılan malın maliyeti 405.000",
+     "id": "yA-1",
+     "duzen": "etiket",
+     "etiket": "pay",
+     "deger": "satılan malın maliyeti 405.000"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Dönem başı stok otuz bin",
+     "metin": "dönem başı stok 30.000 · dönem sonu stok 60.000",
+     "id": "yA-2",
+     "duzen": "dal",
+     "cocuklar": [
+      "dönem başı stok 30.000",
+      "dönem sonu stok 60.000"
+     ]
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Otuz bin artı altmış bin",
+     "metin": "payda: 30.000 + 60.000 = 90.000",
+     "id": "yA-3",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "30.000"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "60.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "90.000",
+       "sonuc": true
+      }
+     ],
+     "etiket": "payda"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Dört yüz beş bini doksan bine böldün",
+     "metin": "405.000 / 90.000 = 4,5",
+     "id": "yA-4",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "405.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "90.000"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "4,5",
+       "sonuc": true
+      }
+     ]
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Hata şurada",
+     "tur": "x",
+     "hedef": "yA-3"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "ortalama, dönem başı artı dönem sonu, bölü ikidir",
+     "metin": "ortalama stok = (dönem başı + dönem sonu) / 2",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "ortalama stok"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "grup",
+         "ic": [
+          {
+           "k": "kutu",
+           "m": "dönem başı"
+          },
+          {
+           "k": "op",
+           "m": "+"
+          },
+          {
+           "k": "kutu",
+           "m": "dönem sonu"
+          }
+         ]
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "2"
+        }
+       ]
+      }
+     ],
+     "kural": true
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "doksan bini ikiye böl",
+     "metin": "90.000 / 2 = 45.000 (ortalama stok)",
+     "id": "yA-5",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "90.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "2"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "45.000",
+       "alt": "ortalama stok",
+       "sonuc": true
+      }
+     ]
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Dört yüz beş bini kırk beş bine böl",
+     "metin": "405.000 / 45.000 = 9",
+     "id": "yA-6",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "405.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "45.000"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "9",
+       "sonuc": true
+      }
+     ]
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Doğru şık C",
+     "tur": "halka",
+     "hedef": "yA-6",
+     "dogru": true
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Akılda kalsın",
+     "tur": "vurgu",
+     "metin": "iki stoku topla, sonra ikiye böl"
+    }
    ]
   },
   "B": {
    "ses": "Sen B şıkkını, altı virgül yetmiş beşi seçtin. Muhtemelen şöyle düşündün: Pay satılan malın maliyeti, dört yüz beş bin. Payda stok; dönem sonu stoğu aldın, altmış bin. Dört yüz beş bini altmış bine böldün... altı virgül yetmiş beş. Hata şurada: payda yalnız dönem sonu stok. Kök ortalama değeri istiyor; ortalama, dönem başı artı dönem sonu, bölü ikidir. Tek bir uçtaki stok ortalama değildir. Doğrusu böyle: otuz bin artı altmış bin... doksan bin. Doksan bin bölü iki... kırk beş bin. Dört yüz beş bini kırk beş bine böl... dokuz. Doğru şık C. Akılda kalsın: kök ortalama istiyorsa payda dönem başı ile dönem sonunun ortalamasıdır.",
    "cizim": [
-    {"bolum":"yanlis","ifade":"Sen B şıkkını","tur":"temizle","sahne":"B şıkkı"},
-    {"bolum":"yanlis","ifade":"Sen B şıkkını","tur":"baslik","metin":"B) 6,75 nereden geldi?"},
-    {"bolum":"yanlis","ifade":"Pay satılan malın maliyeti","tur":"yaz","id":"yB-1","metin":"pay: satılan malın maliyeti 405.000"},
-    {"bolum":"yanlis","ifade":"dönem sonu stoğu aldın","tur":"yaz","id":"yB-2","metin":"payda: dönem sonu stok 60.000"},
-    {"bolum":"yanlis","ifade":"Dört yüz beş bini altmış bine böldün","tur":"yaz","id":"yB-3","metin":"405.000 / 60.000 = 6,75"},
-    {"bolum":"yanlis","ifade":"Hata şurada","tur":"x","hedef":"yB-2"},
-    {"bolum":"yanlis","ifade":"ortalama, dönem başı artı dönem sonu, bölü ikidir","tur":"yaz","kural":true,"metin":"ortalama stok = (dönem başı + dönem sonu) / 2"},
-    {"bolum":"yanlis","ifade":"otuz bin artı altmış bin","tur":"yaz","id":"yB-4","metin":"30.000 + 60.000 = 90.000"},
-    {"bolum":"yanlis","ifade":"Doksan bin bölü iki","tur":"yaz","id":"yB-5","metin":"90.000 / 2 = 45.000 (ortalama stok)"},
-    {"bolum":"yanlis","ifade":"Dört yüz beş bini kırk beş bine böl","tur":"yaz","id":"yB-6","metin":"405.000 / 45.000 = 9"},
-    {"bolum":"yanlis","ifade":"Doğru şık C","tur":"halka","hedef":"yB-6","dogru":true},
-    {"bolum":"yanlis","ifade":"Akılda kalsın","tur":"vurgu","metin":"kök ortalama istiyorsa payda dönem başı ile dönem sonunun ortalaması"}
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen B şıkkını",
+     "tur": "temizle",
+     "sahne": "B şıkkı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen B şıkkını",
+     "tur": "baslik",
+     "metin": "B) 6,75 nereden geldi?"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Pay satılan malın maliyeti",
+     "metin": "pay: satılan malın maliyeti 405.000",
+     "id": "yB-1",
+     "duzen": "etiket",
+     "etiket": "pay",
+     "deger": "satılan malın maliyeti 405.000"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "dönem sonu stoğu aldın",
+     "metin": "payda: dönem sonu stok 60.000",
+     "id": "yB-2",
+     "duzen": "etiket",
+     "etiket": "payda",
+     "deger": "dönem sonu stok 60.000"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Dört yüz beş bini altmış bine böldün",
+     "metin": "405.000 / 60.000 = 6,75",
+     "id": "yB-3",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "405.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "60.000"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "6,75",
+       "sonuc": true
+      }
+     ]
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Hata şurada",
+     "tur": "x",
+     "hedef": "yB-2"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "ortalama, dönem başı artı dönem sonu, bölü ikidir",
+     "metin": "ortalama stok = (dönem başı + dönem sonu) / 2",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "ortalama stok"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "grup",
+         "ic": [
+          {
+           "k": "kutu",
+           "m": "dönem başı"
+          },
+          {
+           "k": "op",
+           "m": "+"
+          },
+          {
+           "k": "kutu",
+           "m": "dönem sonu"
+          }
+         ]
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "2"
+        }
+       ]
+      }
+     ],
+     "kural": true
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "otuz bin artı altmış bin",
+     "metin": "30.000 + 60.000 = 90.000",
+     "id": "yB-4",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "30.000"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "60.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "90.000",
+       "sonuc": true
+      }
+     ]
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Doksan bin bölü iki",
+     "metin": "90.000 / 2 = 45.000 (ortalama stok)",
+     "id": "yB-5",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "90.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "2"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "45.000",
+       "alt": "ortalama stok",
+       "sonuc": true
+      }
+     ]
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Dört yüz beş bini kırk beş bine böl",
+     "metin": "405.000 / 45.000 = 9",
+     "id": "yB-6",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "405.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "45.000"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "9",
+       "sonuc": true
+      }
+     ]
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Doğru şık C",
+     "tur": "halka",
+     "hedef": "yB-6",
+     "dogru": true
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Akılda kalsın",
+     "tur": "vurgu",
+     "metin": "kök ortalama istiyorsa payda dönem başı ile dönem sonunun ortalaması"
+    }
    ]
   },
   "D": {
    "ses": "Sen D şıkkını, on biri seçtin. Muhtemelen şöyle düşündün: Stok devir hızı satışla ilgili, o hâlde pay net satışlar. Net satışlar dört yüz doksan beş bin. Payda ortalama stok, kırk beş bin. Dört yüz doksan beş bini kırk beş bine böldün... on bir. Hata şurada: pay. Stok devir hızının payı satışların maliyetidir; net satış onun yerine geçmez. Bu soruda o tutarın adı satılan malın maliyeti. Doğrusu böyle: payı satılan malın maliyeti yap, dört yüz beş bin. Payda aynı kalır, kırk beş bin. Dört yüz beş bini kırk beş bine böl... dokuz. Doğru şık C. Akılda kalsın: stok devir hızında pay satışların maliyetidir, net satış değil.",
    "cizim": [
-    {"bolum":"yanlis","ifade":"Sen D şıkkını","tur":"temizle","sahne":"D şıkkı"},
-    {"bolum":"yanlis","ifade":"Sen D şıkkını","tur":"baslik","metin":"D) 11 nereden geldi?"},
-    {"bolum":"yanlis","ifade":"Net satışlar dört yüz doksan beş bin","tur":"yaz","id":"yD-1","metin":"pay: net satışlar 495.000"},
-    {"bolum":"yanlis","ifade":"Payda ortalama stok","tur":"yaz","id":"yD-2","metin":"payda: ortalama stok 45.000"},
-    {"bolum":"yanlis","ifade":"Dört yüz doksan beş bini kırk beş bine böldün","tur":"yaz","id":"yD-3","metin":"495.000 / 45.000 = 11"},
-    {"bolum":"yanlis","ifade":"Hata şurada","tur":"x","hedef":"yD-1"},
-    {"bolum":"yanlis","ifade":"Stok devir hızının payı satışların maliyetidir","tur":"yaz","kural":true,"metin":"stok devir hızı = satışların maliyeti / stoklar"},
-    {"bolum":"yanlis","ifade":"payı satılan malın maliyeti yap","tur":"yaz","id":"yD-4","metin":"pay: satılan malın maliyeti 405.000"},
-    {"bolum":"yanlis","ifade":"Dört yüz beş bini kırk beş bine böl","tur":"yaz","id":"yD-5","metin":"405.000 / 45.000 = 9"},
-    {"bolum":"yanlis","ifade":"Doğru şık C","tur":"halka","hedef":"yD-5","dogru":true},
-    {"bolum":"yanlis","ifade":"Akılda kalsın","tur":"vurgu","metin":"pay satışların maliyeti, net satış değil"}
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen D şıkkını",
+     "tur": "temizle",
+     "sahne": "D şıkkı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen D şıkkını",
+     "tur": "baslik",
+     "metin": "D) 11 nereden geldi?"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Net satışlar dört yüz doksan beş bin",
+     "metin": "pay: net satışlar 495.000",
+     "id": "yD-1",
+     "duzen": "etiket",
+     "etiket": "pay",
+     "deger": "net satışlar 495.000"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Payda ortalama stok",
+     "metin": "payda: ortalama stok 45.000",
+     "id": "yD-2",
+     "duzen": "etiket",
+     "etiket": "payda",
+     "deger": "ortalama stok 45.000"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Dört yüz doksan beş bini kırk beş bine böldün",
+     "metin": "495.000 / 45.000 = 11",
+     "id": "yD-3",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "495.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "45.000"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "11",
+       "sonuc": true
+      }
+     ]
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Hata şurada",
+     "tur": "x",
+     "hedef": "yD-1"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Stok devir hızının payı satışların maliyetidir",
+     "metin": "stok devir hızı = satışların maliyeti / stoklar",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "stok devir hızı"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "satışların maliyeti"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "stoklar"
+        }
+       ]
+      }
+     ],
+     "kural": true
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "payı satılan malın maliyeti yap",
+     "metin": "pay: satılan malın maliyeti 405.000",
+     "id": "yD-4",
+     "duzen": "etiket",
+     "etiket": "pay",
+     "deger": "satılan malın maliyeti 405.000"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Dört yüz beş bini kırk beş bine böl",
+     "metin": "405.000 / 45.000 = 9",
+     "id": "yD-5",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "405.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "45.000"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "9",
+       "sonuc": true
+      }
+     ]
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Doğru şık C",
+     "tur": "halka",
+     "hedef": "yD-5",
+     "dogru": true
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Akılda kalsın",
+     "tur": "vurgu",
+     "metin": "pay satışların maliyeti, net satış değil"
+    }
    ]
   },
   "E": {
    "ses": "Sen E şıkkını, on üç virgül beşi seçtin. Muhtemelen şöyle düşündün: Pay satılan malın maliyeti, dört yüz beş bin. Payda stok; dönem başı stoğu aldın, otuz bin. Dört yüz beş bini otuz bine böldün... on üç virgül beş. Hata şurada: payda yalnız dönem başı stok. Kök ortalama değeri istiyor; ortalama, dönem başı artı dönem sonu, bölü ikidir. Tek bir uçtaki stok ortalama değildir. Doğrusu böyle: otuz bin artı altmış bin... doksan bin. Doksan bin bölü iki... kırk beş bin. Dört yüz beş bini kırk beş bine böl... dokuz. Doğru şık C. Akılda kalsın: kök ortalama istiyorsa payda dönem başı ile dönem sonunun ortalamasıdır.",
    "cizim": [
-    {"bolum":"yanlis","ifade":"Sen E şıkkını","tur":"temizle","sahne":"E şıkkı"},
-    {"bolum":"yanlis","ifade":"Sen E şıkkını","tur":"baslik","metin":"E) 13,5 nereden geldi?"},
-    {"bolum":"yanlis","ifade":"Pay satılan malın maliyeti","tur":"yaz","id":"yE-1","metin":"pay: satılan malın maliyeti 405.000"},
-    {"bolum":"yanlis","ifade":"dönem başı stoğu aldın","tur":"yaz","id":"yE-2","metin":"payda: dönem başı stok 30.000"},
-    {"bolum":"yanlis","ifade":"Dört yüz beş bini otuz bine böldün","tur":"yaz","id":"yE-3","metin":"405.000 / 30.000 = 13,5"},
-    {"bolum":"yanlis","ifade":"Hata şurada","tur":"x","hedef":"yE-2"},
-    {"bolum":"yanlis","ifade":"ortalama, dönem başı artı dönem sonu, bölü ikidir","tur":"yaz","kural":true,"metin":"ortalama stok = (dönem başı + dönem sonu) / 2"},
-    {"bolum":"yanlis","ifade":"otuz bin artı altmış bin","tur":"yaz","id":"yE-4","metin":"30.000 + 60.000 = 90.000"},
-    {"bolum":"yanlis","ifade":"Doksan bin bölü iki","tur":"yaz","id":"yE-5","metin":"90.000 / 2 = 45.000 (ortalama stok)"},
-    {"bolum":"yanlis","ifade":"Dört yüz beş bini kırk beş bine böl","tur":"yaz","id":"yE-6","metin":"405.000 / 45.000 = 9"},
-    {"bolum":"yanlis","ifade":"Doğru şık C","tur":"halka","hedef":"yE-6","dogru":true},
-    {"bolum":"yanlis","ifade":"Akılda kalsın","tur":"vurgu","metin":"kök ortalama istiyorsa payda dönem başı ile dönem sonunun ortalaması"}
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen E şıkkını",
+     "tur": "temizle",
+     "sahne": "E şıkkı"
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Sen E şıkkını",
+     "tur": "baslik",
+     "metin": "E) 13,5 nereden geldi?"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Pay satılan malın maliyeti",
+     "metin": "pay: satılan malın maliyeti 405.000",
+     "id": "yE-1",
+     "duzen": "etiket",
+     "etiket": "pay",
+     "deger": "satılan malın maliyeti 405.000"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "dönem başı stoğu aldın",
+     "metin": "payda: dönem başı stok 30.000",
+     "id": "yE-2",
+     "duzen": "etiket",
+     "etiket": "payda",
+     "deger": "dönem başı stok 30.000"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Dört yüz beş bini otuz bine böldün",
+     "metin": "405.000 / 30.000 = 13,5",
+     "id": "yE-3",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "405.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "30.000"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "13,5",
+       "sonuc": true
+      }
+     ]
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Hata şurada",
+     "tur": "x",
+     "hedef": "yE-2"
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "ortalama, dönem başı artı dönem sonu, bölü ikidir",
+     "metin": "ortalama stok = (dönem başı + dönem sonu) / 2",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "ortalama stok"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "grup",
+         "ic": [
+          {
+           "k": "kutu",
+           "m": "dönem başı"
+          },
+          {
+           "k": "op",
+           "m": "+"
+          },
+          {
+           "k": "kutu",
+           "m": "dönem sonu"
+          }
+         ]
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "2"
+        }
+       ]
+      }
+     ],
+     "kural": true
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "otuz bin artı altmış bin",
+     "metin": "30.000 + 60.000 = 90.000",
+     "id": "yE-4",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "30.000"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "60.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "90.000",
+       "sonuc": true
+      }
+     ]
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Doksan bin bölü iki",
+     "metin": "90.000 / 2 = 45.000 (ortalama stok)",
+     "id": "yE-5",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "90.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "2"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "45.000",
+       "alt": "ortalama stok",
+       "sonuc": true
+      }
+     ]
+    },
+    {
+     "tur": "sema",
+     "bolum": "yanlis",
+     "ifade": "Dört yüz beş bini kırk beş bine böl",
+     "metin": "405.000 / 45.000 = 9",
+     "id": "yE-6",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "405.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "45.000"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "9",
+       "sonuc": true
+      }
+     ]
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Doğru şık C",
+     "tur": "halka",
+     "hedef": "yE-6",
+     "dogru": true
+    },
+    {
+     "bolum": "yanlis",
+     "ifade": "Akılda kalsın",
+     "tur": "vurgu",
+     "metin": "kök ortalama istiyorsa payda dönem başı ile dönem sonunun ortalaması"
+    }
    ]
   }
  },

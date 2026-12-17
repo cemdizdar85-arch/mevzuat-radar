@@ -23,34 +23,116 @@
      "metin": "Seçtiğin: A) 40.000 ₺ yüksek"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Altmış bini altıya böldün",
-     "tur": "yaz",
-     "metin": "60.000 / 6 = 10.000 (aylık)"
+     "metin": "60.000 / 6 = 10.000 (aylık)",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "60.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "6"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "10.000",
+       "alt": "aylık",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Kasımdan aralığa: iki ay",
-     "tur": "yaz",
-     "metin": "kasım–aralık: 2 ay"
+     "metin": "kasım–aralık: 2 ay",
+     "duzen": "etiket",
+     "etiket": "kasım–aralık",
+     "deger": "2 ay"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "İki çarpı on bin",
-     "tur": "yaz",
-     "metin": "2 × 10.000 = 20.000"
+     "metin": "2 × 10.000 = 20.000",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "2"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "10.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "20.000",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Altmış bin eksi yirmi bin",
-     "tur": "yaz",
-     "metin": "60.000 − 20.000 = 40.000 fazla gelir"
+     "metin": "60.000 − 20.000 = 40.000 fazla gelir",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "60.000"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "20.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "40.000 fazla gelir",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "kırk bin yüksek dedin",
-     "tur": "yaz",
-     "metin": "yalnız gelir → 40.000 yüksek"
+     "metin": "yalnız gelir → 40.000 yüksek",
+     "duzen": "ok",
+     "sol": "yalnız gelir",
+     "sag": "40.000 yüksek"
     },
     {
      "bolum": "yanlis",
@@ -59,10 +141,13 @@
      "hedef": "yalnız gelir → 40.000 yüksek"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "gider tarafını hiç hesaplamadın",
-     "tur": "yaz",
-     "metin": "hata: gider tarafı (180.000, tamamı gider yazıldı) atlandı"
+     "metin": "hata: gider tarafı (180.000, tamamı gider yazıldı) atlandı",
+     "duzen": "etiket",
+     "etiket": "hata",
+     "deger": "gider tarafı (180.000, tamamı gider yazıldı) atlandı"
     },
     {
      "bolum": "yanlis",
@@ -78,40 +163,185 @@
      "kural": true
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "yüz seksen bini on sekize böl",
-     "tur": "yaz",
-     "metin": "180.000 / 18 = 10.000 (aylık)"
+     "metin": "180.000 / 18 = 10.000 (aylık)",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "180.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "18"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "10.000",
+       "alt": "aylık",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Eylül, ekim, kasım, aralık",
-     "tur": "yaz",
-     "metin": "eylül · ekim · kasım · aralık = 4 ay"
+     "metin": "eylül · ekim · kasım · aralık = 4 ay",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "grup",
+       "ic": [
+        {
+         "k": "kutu",
+         "m": "eylül"
+        },
+        {
+         "k": "kutu",
+         "m": "ekim"
+        },
+        {
+         "k": "kutu",
+         "m": "kasım"
+        },
+        {
+         "k": "kutu",
+         "m": "aralık"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "4 ay",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Dört çarpı on bin",
-     "tur": "yaz",
-     "metin": "4 × 10.000 = 40.000 (bu yılın gideri)"
+     "metin": "4 × 10.000 = 40.000 (bu yılın gideri)",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "4"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "10.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "40.000",
+       "alt": "bu yılın gideri",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Yüz seksen bin eksi kırk bin",
-     "tur": "yaz",
-     "metin": "180.000 − 40.000 = 140.000 fazla gider → kâr düşer"
+     "metin": "180.000 − 40.000 = 140.000 fazla gider → kâr düşer",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "180.000"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "40.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "140.000 fazla gider"
+      },
+      {
+       "k": "op",
+       "m": "→"
+      },
+      {
+       "k": "kutu",
+       "m": "kâr düşer",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Yüz kırk bin eksi kırk bin",
-     "tur": "yaz",
-     "metin": "140.000 − 40.000 = 100.000"
+     "metin": "140.000 − 40.000 = 100.000",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "140.000"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "40.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "100.000",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "kâr yüz bin lira düşük",
-     "tur": "yaz",
-     "metin": "kâr 100.000 ₺ düşük gösterilmiş → E"
+     "metin": "kâr 100.000 ₺ düşük gösterilmiş → E",
+     "duzen": "ok",
+     "sol": "kâr 100.000 ₺ düşük gösterilmiş",
+     "sag": "E"
     },
     {
      "bolum": "yanlis",
@@ -138,34 +368,118 @@
      "metin": "Seçtiğin: B) 140.000 ₺ yüksek"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Yüz seksen bini on sekize böldün",
-     "tur": "yaz",
-     "metin": "180.000 / 18 = 10.000 (aylık)"
+     "metin": "180.000 / 18 = 10.000 (aylık)",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "180.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "18"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "10.000",
+       "alt": "aylık",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Eylülden aralığa: dört ay",
-     "tur": "yaz",
-     "metin": "eylül–aralık: 4 ay"
+     "metin": "eylül–aralık: 4 ay",
+     "duzen": "etiket",
+     "etiket": "eylül–aralık",
+     "deger": "4 ay"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Dört çarpı on bin",
-     "tur": "yaz",
-     "metin": "4 × 10.000 = 40.000"
+     "metin": "4 × 10.000 = 40.000",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "4"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "10.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "40.000",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Yüz seksen bin eksi kırk bin",
-     "tur": "yaz",
-     "metin": "180.000 − 40.000 = 140.000 fazla gider"
+     "metin": "180.000 − 40.000 = 140.000 fazla gider",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "180.000"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "40.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "140.000 fazla gider",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "kâr yüz kırk bin yüksek dedin",
-     "tur": "yaz",
-     "metin": "gelir atlandı · 140.000 yüksek"
+     "metin": "gelir atlandı · 140.000 yüksek",
+     "duzen": "dal",
+     "cocuklar": [
+      "gelir atlandı",
+      "140.000 yüksek"
+     ]
     },
     {
      "bolum": "yanlis",
@@ -174,10 +488,13 @@
      "hedef": "gelir atlandı · 140.000 yüksek"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "yön ters",
-     "tur": "yaz",
-     "metin": "hata 1: yön ters (fazla gider kârı düşürür)"
+     "metin": "hata 1: yön ters (fazla gider kârı düşürür)",
+     "duzen": "etiket",
+     "etiket": "hata 1",
+     "deger": "yön ters (fazla gider kârı düşürür)"
     },
     {
      "bolum": "yanlis",
@@ -186,10 +503,13 @@
      "hedef": "hata 1: yön ters (fazla gider kârı düşürür)"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "gelir tarafı atlandı",
-     "tur": "yaz",
-     "metin": "hata 2: gelir tarafı (60.000, tamamı gelir yazıldı) atlandı"
+     "metin": "hata 2: gelir tarafı (60.000, tamamı gelir yazıldı) atlandı",
+     "duzen": "etiket",
+     "etiket": "hata 2",
+     "deger": "gelir tarafı (60.000, tamamı gelir yazıldı) atlandı"
     },
     {
      "bolum": "yanlis",
@@ -198,46 +518,186 @@
      "hedef": "hata 2: gelir tarafı (60.000, tamamı gelir yazıldı) atlandı"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "yüz kırk bin fazla gider kârı düşürür",
-     "tur": "yaz",
-     "metin": "140.000 fazla gider → kâr düşer"
+     "metin": "140.000 fazla gider → kâr düşer",
+     "duzen": "ok",
+     "sol": "140.000 fazla gider",
+     "sag": "kâr düşer"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "altmış bini altıya böl",
-     "tur": "yaz",
-     "metin": "60.000 / 6 = 10.000 (aylık)"
+     "metin": "60.000 / 6 = 10.000 (aylık)",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "60.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "6"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "10.000",
+       "alt": "aylık",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Kasım ve aralık",
-     "tur": "yaz",
-     "metin": "kasım · aralık = 2 ay"
+     "metin": "kasım · aralık = 2 ay",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "grup",
+       "ic": [
+        {
+         "k": "kutu",
+         "m": "kasım"
+        },
+        {
+         "k": "kutu",
+         "m": "aralık"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "2 ay",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "İki çarpı on bin",
-     "tur": "yaz",
-     "metin": "2 × 10.000 = 20.000 (bu yılın geliri)"
+     "metin": "2 × 10.000 = 20.000 (bu yılın geliri)",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "2"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "10.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "20.000",
+       "alt": "bu yılın geliri",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Altmış bin eksi yirmi bin",
-     "tur": "yaz",
-     "metin": "60.000 − 20.000 = 40.000 fazla gelir → kâr yükselir"
+     "metin": "60.000 − 20.000 = 40.000 fazla gelir → kâr yükselir",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "60.000"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "20.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "40.000 fazla gelir"
+      },
+      {
+       "k": "op",
+       "m": "→"
+      },
+      {
+       "k": "kutu",
+       "m": "kâr yükselir",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Yüz kırk bin eksi kırk bin",
-     "tur": "yaz",
-     "metin": "140.000 − 40.000 = 100.000"
+     "metin": "140.000 − 40.000 = 100.000",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "140.000"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "40.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "100.000",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Kâr yüz bin lira düşük",
-     "tur": "yaz",
-     "metin": "kâr 100.000 ₺ düşük gösterilmiş → E"
+     "metin": "kâr 100.000 ₺ düşük gösterilmiş → E",
+     "duzen": "ok",
+     "sol": "kâr 100.000 ₺ düşük gösterilmiş",
+     "sag": "E"
     },
     {
      "bolum": "yanlis",
@@ -264,58 +724,240 @@
      "metin": "Seçtiğin: C) 100.000 ₺ yüksek"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "yüz seksen bini on sekize böldün",
-     "tur": "yaz",
-     "metin": "180.000 / 18 = 10.000 (aylık)"
+     "metin": "180.000 / 18 = 10.000 (aylık)",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "180.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "18"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "10.000",
+       "alt": "aylık",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Eylülden aralığa: dört ay",
-     "tur": "yaz",
-     "metin": "eylül–aralık: 4 ay"
+     "metin": "eylül–aralık: 4 ay",
+     "duzen": "etiket",
+     "etiket": "eylül–aralık",
+     "deger": "4 ay"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Dört çarpı on bin",
-     "tur": "yaz",
-     "metin": "4 × 10.000 = 40.000"
+     "metin": "4 × 10.000 = 40.000",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "4"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "10.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "40.000",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Yüz seksen bin eksi kırk bin",
-     "tur": "yaz",
-     "metin": "180.000 − 40.000 = 140.000 fazla gider"
+     "metin": "180.000 − 40.000 = 140.000 fazla gider",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "180.000"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "40.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "140.000 fazla gider",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "altmış bini altıya böldün",
-     "tur": "yaz",
-     "metin": "60.000 / 6 = 10.000 (aylık)"
+     "metin": "60.000 / 6 = 10.000 (aylık)",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "60.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "6"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "10.000",
+       "alt": "aylık",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Kasımdan aralığa: iki ay",
-     "tur": "yaz",
-     "metin": "kasım–aralık: 2 ay"
+     "metin": "kasım–aralık: 2 ay",
+     "duzen": "etiket",
+     "etiket": "kasım–aralık",
+     "deger": "2 ay"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "İki çarpı on bin",
-     "tur": "yaz",
-     "metin": "2 × 10.000 = 20.000"
+     "metin": "2 × 10.000 = 20.000",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "2"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "10.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "20.000",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Altmış bin eksi yirmi bin",
-     "tur": "yaz",
-     "metin": "60.000 − 20.000 = 40.000 fazla gelir"
+     "metin": "60.000 − 20.000 = 40.000 fazla gelir",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "60.000"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "20.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "40.000 fazla gelir",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Yüz kırk bin eksi kırk bin",
-     "tur": "yaz",
-     "metin": "140.000 − 40.000 = 100.000 ✓"
+     "metin": "140.000 − 40.000 = 100.000 ✓",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "140.000"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "40.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "100.000 ✓",
+       "sonuc": true
+      }
+     ]
     },
     {
      "bolum": "yanlis",
@@ -330,10 +972,13 @@
      "hedef": "100.000 yüksek"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Hata şurada: yön",
-     "tur": "yaz",
-     "metin": "hata: yön ters"
+     "metin": "hata: yön ters",
+     "duzen": "etiket",
+     "etiket": "hata",
+     "deger": "yön ters"
     },
     {
      "bolum": "yanlis",
@@ -342,23 +987,38 @@
      "hedef": "hata: yön ters"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Fazla yazılan gider kârı düşürür",
-     "tur": "yaz",
      "metin": "gider arttıkça dönem kârı azalır · fazla gider → kâr düşer · fazla gelir → kâr yükselir",
+     "duzen": "dal",
+     "cocuklar": [
+      "gider arttıkça dönem kârı azalır",
+      "fazla gider → kâr düşer",
+      "fazla gelir → kâr yükselir"
+     ],
      "kural": true
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "düşüren yüz kırk bin",
-     "tur": "yaz",
-     "metin": "düşüren: 140.000 · yükselten: 40.000 → düşüren büyük"
+     "metin": "düşüren: 140.000 · yükselten: 40.000 → düşüren büyük",
+     "duzen": "dal",
+     "cocuklar": [
+      "140.000",
+      "yükselten: 40.000 → düşüren büyük"
+     ],
+     "kok": "düşüren"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "kâr yüz bin lira düşük",
-     "tur": "yaz",
-     "metin": "kâr 100.000 ₺ düşük gösterilmiş → E"
+     "metin": "kâr 100.000 ₺ düşük gösterilmiş → E",
+     "duzen": "ok",
+     "sol": "kâr 100.000 ₺ düşük gösterilmiş",
+     "sag": "E"
     },
     {
      "bolum": "yanlis",
@@ -385,34 +1045,116 @@
      "metin": "Seçtiğin: D) 140.000 ₺ düşük"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Yüz seksen bini on sekize böldün",
-     "tur": "yaz",
-     "metin": "180.000 / 18 = 10.000 (aylık)"
+     "metin": "180.000 / 18 = 10.000 (aylık)",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "180.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "18"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "10.000",
+       "alt": "aylık",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Eylülden aralığa: dört ay",
-     "tur": "yaz",
-     "metin": "eylül–aralık: 4 ay"
+     "metin": "eylül–aralık: 4 ay",
+     "duzen": "etiket",
+     "etiket": "eylül–aralık",
+     "deger": "4 ay"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Dört çarpı on bin",
-     "tur": "yaz",
-     "metin": "4 × 10.000 = 40.000"
+     "metin": "4 × 10.000 = 40.000",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "4"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "10.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "40.000",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Yüz seksen bin eksi kırk bin",
-     "tur": "yaz",
-     "metin": "180.000 − 40.000 = 140.000 fazla gider"
+     "metin": "180.000 − 40.000 = 140.000 fazla gider",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "180.000"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "40.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "140.000 fazla gider",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "yüz kırk bin düşük dedin",
-     "tur": "yaz",
-     "metin": "yalnız gider → 140.000 düşük"
+     "metin": "yalnız gider → 140.000 düşük",
+     "duzen": "ok",
+     "sol": "yalnız gider",
+     "sag": "140.000 düşük"
     },
     {
      "bolum": "yanlis",
@@ -421,10 +1163,13 @@
      "hedef": "yalnız gider → 140.000 düşük"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "gelir tarafını hiç hesaplamadın",
-     "tur": "yaz",
-     "metin": "hata: gelir tarafı (60.000, tamamı gelir yazıldı) atlandı"
+     "metin": "hata: gelir tarafı (60.000, tamamı gelir yazıldı) atlandı",
+     "duzen": "etiket",
+     "etiket": "hata",
+     "deger": "gelir tarafı (60.000, tamamı gelir yazıldı) atlandı"
     },
     {
      "bolum": "yanlis",
@@ -440,40 +1185,177 @@
      "kural": true
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "altmış bini altıya böl",
-     "tur": "yaz",
-     "metin": "60.000 / 6 = 10.000 (aylık)"
+     "metin": "60.000 / 6 = 10.000 (aylık)",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kesir",
+       "pay": [
+        {
+         "k": "kutu",
+         "m": "60.000"
+        }
+       ],
+       "payda": [
+        {
+         "k": "kutu",
+         "m": "6"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "10.000",
+       "alt": "aylık",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Kasım ve aralık",
-     "tur": "yaz",
-     "metin": "kasım · aralık = 2 ay"
+     "metin": "kasım · aralık = 2 ay",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "grup",
+       "ic": [
+        {
+         "k": "kutu",
+         "m": "kasım"
+        },
+        {
+         "k": "kutu",
+         "m": "aralık"
+        }
+       ]
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "2 ay",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "İki çarpı on bin",
-     "tur": "yaz",
-     "metin": "2 × 10.000 = 20.000 (bu yılın geliri)"
+     "metin": "2 × 10.000 = 20.000 (bu yılın geliri)",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "2"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "10.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "20.000",
+       "alt": "bu yılın geliri",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Altmış bin eksi yirmi bin",
-     "tur": "yaz",
-     "metin": "60.000 − 20.000 = 40.000 fazla gelir → kâr yükselir"
+     "metin": "60.000 − 20.000 = 40.000 fazla gelir → kâr yükselir",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "60.000"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "20.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "40.000 fazla gelir"
+      },
+      {
+       "k": "op",
+       "m": "→"
+      },
+      {
+       "k": "kutu",
+       "m": "kâr yükselir",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Yüz kırk bin eksi kırk bin",
-     "tur": "yaz",
-     "metin": "140.000 − 40.000 = 100.000"
+     "metin": "140.000 − 40.000 = 100.000",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "140.000"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "40.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "100.000",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "kâr yüz bin lira düşük",
-     "tur": "yaz",
-     "metin": "kâr 100.000 ₺ düşük gösterilmiş → E"
+     "metin": "kâr 100.000 ₺ düşük gösterilmiş → E",
+     "duzen": "ok",
+     "sol": "kâr 100.000 ₺ düşük gösterilmiş",
+     "sag": "E"
     },
     {
      "bolum": "yanlis",
@@ -493,16 +1375,24 @@
    "metin": "2026 kârı kaç ₺ yüksek ya da düşük?"
   },
   {
+   "tur": "sema",
    "bolum": "oku",
    "ifade": "iki ayrı hata var",
-   "tur": "yaz",
-   "metin": "eylül: 18 aylık kira 180.000 peşin ödendi → tamamı Genel Yönetim Giderleri"
+   "metin": "eylül: 18 aylık kira 180.000 peşin ödendi → tamamı Genel Yönetim Giderleri",
+   "duzen": "ok",
+   "sol": "18 aylık kira 180.000 peşin ödendi",
+   "sag": "tamamı Genel Yönetim Giderleri",
+   "etiket": "eylül"
   },
   {
+   "tur": "sema",
    "bolum": "oku",
    "ifade": "yalnız bir tarafa bakarsan",
-   "tur": "yaz",
-   "metin": "kasım: 6 aylık kira 60.000 peşin tahsil edildi → tamamı gelir"
+   "metin": "kasım: 6 aylık kira 60.000 peşin tahsil edildi → tamamı gelir",
+   "duzen": "ok",
+   "sol": "6 aylık kira 60.000 peşin tahsil edildi",
+   "sag": "tamamı gelir",
+   "etiket": "kasım"
   },
   {
    "bolum": "oku",
@@ -574,10 +1464,13 @@
    ]
   },
   {
+   "tur": "sema",
    "bolum": "oku",
    "ifade": "kaç lira yüksek ya da düşük",
-   "tur": "vurgu",
-   "metin": "2026 kârı: kaç ₺, hangi yönde?"
+   "metin": "2026 kârı: kaç ₺, hangi yönde?",
+   "duzen": "etiket",
+   "etiket": "2026 kârı",
+   "deger": "kaç ₺, hangi yönde?"
   },
   {
    "bolum": "coz",
@@ -592,23 +1485,64 @@
    "metin": "Kavram: peşin ödenen gider · peşin tahsil edilen gelir"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Bir yıllık kirayı peşin veren bir dükkân sahibi düşün",
-   "tur": "yaz",
-   "metin": "dükkân sahibi: kirayı peşin verdi → karşılığını aylar boyunca kullanacak"
+   "metin": "dükkân sahibi: kirayı peşin verdi → karşılığını aylar boyunca kullanacak",
+   "duzen": "ok",
+   "sol": "kirayı peşin verdi",
+   "sag": "karşılığını aylar boyunca kullanacak",
+   "etiket": "dükkân sahibi"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "kirayı peşin alan bir ev sahibi düşün",
-   "tur": "yaz",
-   "metin": "ev sahibi: kirayı peşin aldı → evi kullandırma borcu sürüyor"
+   "metin": "ev sahibi: kirayı peşin aldı → evi kullandırma borcu sürüyor",
+   "duzen": "ok",
+   "sol": "kirayı peşin aldı",
+   "sag": "evi kullandırma borcu sürüyor",
+   "etiket": "ev sahibi"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Muhasebede dönem, muhasebe yılıdır",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "dönem = muhasebe yılı · dönem sonu = bilanço günü"
+   "metin": "dönem = muhasebe yılı · dönem sonu = bilanço günü",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "dönem"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "grup",
+     "ic": [
+      {
+       "k": "kutu",
+       "m": "muhasebe yılı"
+      },
+      {
+       "k": "kutu",
+       "m": "dönem sonu"
+      }
+     ]
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "bilanço günü",
+     "sonuc": true
+    }
+   ],
+   "kural": true
   },
   {
    "bolum": "coz",
@@ -623,16 +1557,50 @@
    "metin": "Örnek (gider tarafı): peşin ödenen sigorta"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "1 Aralık'ta on iki aylık bin iki yüz lira sigorta peşin ödendi",
-   "tur": "yaz",
-   "metin": "1 Aralık: 12 aylık sigorta · 1.200 peşin ödendi"
+   "metin": "1 Aralık: 12 aylık sigorta · 1.200 peşin ödendi",
+   "duzen": "dal",
+   "cocuklar": [
+    "12 aylık sigorta",
+    "1.200 peşin ödendi"
+   ],
+   "kok": "1 Aralık"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Bin iki yüzü on ikiye böl",
-   "tur": "yaz",
-   "metin": "1.200 / 12 = 100 (aylık)"
+   "metin": "1.200 / 12 = 100 (aylık)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "1.200"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "12"
+      }
+     ]
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "100",
+     "alt": "aylık",
+     "sonuc": true
+    }
+   ]
   },
   {
    "bolum": "coz",
@@ -678,34 +1646,115 @@
    ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "On iki eksi bir",
-   "tur": "yaz",
-   "metin": "12 − 1 = 11 ay (gelecek yıla)"
+   "metin": "12 − 1 = 11 ay (gelecek yıla)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "12"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "1"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "11 ay",
+     "alt": "gelecek yıla",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Bir çarpı yüz",
-   "tur": "yaz",
-   "metin": "1 × 100 = 100 (bu yılın gideri)"
+   "metin": "1 × 100 = 100 (bu yılın gideri)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "1"
+    },
+    {
+     "k": "op",
+     "m": "×"
+    },
+    {
+     "k": "kutu",
+     "m": "100"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "100",
+     "alt": "bu yılın gideri",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Bin iki yüz eksi yüz",
-   "tur": "yaz",
-   "metin": "1.200 − 100 = 1.100 (gelecek döneme ait kısım)"
+   "metin": "1.200 − 100 = 1.100 (gelecek döneme ait kısım)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "1.200"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "100"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "1.100",
+     "alt": "gelecek döneme ait kısım",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "bu yılın gideri değildir",
-   "tur": "vurgu",
-   "metin": "1.100 → bu yılın gideri değil"
+   "metin": "1.100 → bu yılın gideri değil",
+   "duzen": "ok",
+   "sol": "1.100",
+   "sag": "bu yılın gideri değil"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Bin iki yüzün tamamını gider demek yanlış olur",
-   "tur": "yaz",
-   "metin": "1.200 tamamı gider → yanlış"
+   "metin": "1.200 tamamı gider → yanlış",
+   "duzen": "ok",
+   "sol": "1.200 tamamı gider",
+   "sag": "yanlış"
   },
   {
    "bolum": "coz",
@@ -726,16 +1775,50 @@
    "metin": "Örnek (gelir tarafı): peşin tahsil edilen kira"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "1 Temmuz'da bir işletme yirmi dört aylık yirmi dört bin lira kirayı peşin tahsil etti",
-   "tur": "yaz",
-   "metin": "1 Temmuz: 24 aylık kira · 24.000 peşin tahsil edildi"
+   "metin": "1 Temmuz: 24 aylık kira · 24.000 peşin tahsil edildi",
+   "duzen": "dal",
+   "cocuklar": [
+    "24 aylık kira",
+    "24.000 peşin tahsil edildi"
+   ],
+   "kok": "1 Temmuz"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Yirmi dört bini yirmi dörde böl",
-   "tur": "yaz",
-   "metin": "24.000 / 24 = 1.000 (aylık)"
+   "metin": "24.000 / 24 = 1.000 (aylık)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "24.000"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "24"
+      }
+     ]
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "1.000",
+     "alt": "aylık",
+     "sonuc": true
+    }
+   ]
   },
   {
    "bolum": "coz",
@@ -781,47 +1864,205 @@
    ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "yirmi dört eksi altı... on sekiz ay",
-   "tur": "yaz",
-   "metin": "24 − 6 = 18 ay (bu işletmenin gelecek dönemleri)"
+   "metin": "24 − 6 = 18 ay (bu işletmenin gelecek dönemleri)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "24"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "6"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "18 ay",
+     "alt": "bu işletmenin gelecek dönemleri",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Altı çarpı bin",
-   "tur": "yaz",
-   "metin": "6 × 1.000 = 6.000 (bu yılın geliri)"
+   "metin": "6 × 1.000 = 6.000 (bu yılın geliri)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "6"
+    },
+    {
+     "k": "op",
+     "m": "×"
+    },
+    {
+     "k": "kutu",
+     "m": "1.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "6.000",
+     "alt": "bu yılın geliri",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Yirmi dört bin eksi altı bin",
-   "tur": "yaz",
-   "metin": "24.000 − 6.000 = 18.000 (gelecek döneme ait kısım)"
+   "metin": "24.000 − 6.000 = 18.000 (gelecek döneme ait kısım)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "24.000"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "6.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "18.000",
+     "alt": "gelecek döneme ait kısım",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "henüz gelir değildir",
-   "tur": "vurgu",
-   "metin": "18.000 → henüz gelir değil"
+   "metin": "18.000 → henüz gelir değil",
+   "duzen": "ok",
+   "sol": "18.000",
+   "sag": "henüz gelir değil"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "on iki çarpı bin",
-   "tur": "yaz",
-   "metin": "12 × 1.000 = 12.000 → 380 Gelecek Aylara Ait Gelirler"
+   "metin": "12 × 1.000 = 12.000 → 380 Gelecek Aylara Ait Gelirler",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "12"
+    },
+    {
+     "k": "op",
+     "m": "×"
+    },
+    {
+     "k": "kutu",
+     "m": "1.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "12.000"
+    },
+    {
+     "k": "op",
+     "m": "→"
+    },
+    {
+     "k": "kutu",
+     "m": "380 Gelecek Aylara Ait Gelirler",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "On sekiz bin eksi on iki bin",
-   "tur": "yaz",
-   "metin": "18.000 − 12.000 = 6.000 → 480 Gelecek Yıllara Ait Gelirler"
+   "metin": "18.000 − 12.000 = 6.000 → 480 Gelecek Yıllara Ait Gelirler",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "18.000"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "12.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "6.000"
+    },
+    {
+     "k": "op",
+     "m": "→"
+    },
+    {
+     "k": "kutu",
+     "m": "480 Gelecek Yıllara Ait Gelirler",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Gelecek Yıllara Ait Gelirler, peşin tahsil olunan gelirin",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "480 Gelecek Yıllara Ait Gelirler = peşin tahsil olunan gelirin bir yıldan uzun süreye ait kısmı"
+   "metin": "480 Gelecek Yıllara Ait Gelirler = peşin tahsil olunan gelirin bir yıldan uzun süreye ait kısmı",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "480 Gelecek Yıllara Ait Gelirler"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "peşin tahsil olunan gelirin bir yıldan uzun süreye ait kısmı",
+     "sonuc": true
+    }
+   ],
+   "kural": true
   },
   {
    "bolum": "coz",
@@ -836,24 +2077,35 @@
    "metin": "Tanım"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Gelecek dönemlere ait olarak önceden ödenen giderler de",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "bilançoda ayrıca: gelecek dönemlere ait olarak önceden ödenen giderler"
+   "metin": "bilançoda ayrıca: gelecek dönemlere ait olarak önceden ödenen giderler",
+   "duzen": "etiket",
+   "etiket": "bilançoda ayrıca",
+   "deger": "gelecek dönemlere ait olarak önceden ödenen giderler",
+   "kural": true
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "önceden tahsil edilen hasılat da",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "bilançoda ayrıca: gelecek dönemlere ait olarak önceden tahsil edilen hasılat"
+   "metin": "bilançoda ayrıca: gelecek dönemlere ait olarak önceden tahsil edilen hasılat",
+   "duzen": "etiket",
+   "etiket": "bilançoda ayrıca",
+   "deger": "gelecek dönemlere ait olarak önceden tahsil edilen hasılat",
+   "kural": true
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "gelecek döneme ait kısmı gider değildir",
-   "tur": "yaz",
-   "metin": "peşin ödenen giderin gelecek döneme ait kısmı → gider değil · peşin tahsil edilen gelirin gelecek döneme ait kısmı → henüz gelir değil"
+   "metin": "peşin ödenen giderin gelecek döneme ait kısmı → gider değil · peşin tahsil edilen gelirin gelecek döneme ait kısmı → henüz gelir değil",
+   "duzen": "dal",
+   "cocuklar": [
+    "peşin ödenen giderin gelecek döneme ait kısmı → gider değil",
+    "peşin tahsil edilen gelirin gelecek döneme ait kısmı → henüz gelir değil"
+   ]
   },
   {
    "bolum": "coz",
@@ -868,11 +2120,29 @@
    "metin": "Kural: ait olduğu dönem"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "ait olduğu döneme göre yazılır",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "ödeme / tahsil günü değil, ait olduğu dönem"
+   "metin": "ödeme / tahsil günü değil, ait olduğu dönem",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "ödeme"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "tahsil günü değil, ait olduğu dönem"
+      }
+     ]
+    }
+   ],
+   "kural": true
   },
   {
    "bolum": "coz",
@@ -908,40 +2178,156 @@
    "metin": "Gider tarafı"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Soru ayrı bir başlangıç günü vermediği için",
-   "tur": "yaz",
-   "metin": "varsayım: kira ödendiği ay başlar (eylül)"
+   "metin": "varsayım: kira ödendiği ay başlar (eylül)",
+   "duzen": "etiket",
+   "etiket": "varsayım",
+   "deger": "kira ödendiği ay başlar (eylül)"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Yüz seksen bini on sekize böl",
-   "tur": "yaz",
-   "metin": "180.000 / 18 = 10.000 (aylık)"
+   "metin": "180.000 / 18 = 10.000 (aylık)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "180.000"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "18"
+      }
+     ]
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "10.000",
+     "alt": "aylık",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Eylül, ekim, kasım, aralık",
-   "tur": "yaz",
-   "metin": "eylül · ekim · kasım · aralık = 4 ay"
+   "metin": "eylül · ekim · kasım · aralık = 4 ay",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "grup",
+     "ic": [
+      {
+       "k": "kutu",
+       "m": "eylül"
+      },
+      {
+       "k": "kutu",
+       "m": "ekim"
+      },
+      {
+       "k": "kutu",
+       "m": "kasım"
+      },
+      {
+       "k": "kutu",
+       "m": "aralık"
+      }
+     ]
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "4 ay",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Dört çarpı on bin",
-   "tur": "yaz",
-   "metin": "4 × 10.000 = 40.000 (bu yılın gideri)"
+   "metin": "4 × 10.000 = 40.000 (bu yılın gideri)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "4"
+    },
+    {
+     "k": "op",
+     "m": "×"
+    },
+    {
+     "k": "kutu",
+     "m": "10.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "40.000",
+     "alt": "bu yılın gideri",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Yüz seksen bin eksi kırk bin",
-   "tur": "yaz",
-   "metin": "180.000 − 40.000 = 140.000 fazla gider"
+   "metin": "180.000 − 40.000 = 140.000 fazla gider",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "180.000"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "40.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "140.000 fazla gider",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Fazla gider kârı düşürür",
-   "tur": "vurgu",
-   "metin": "fazla gider → kâr düşer"
+   "metin": "fazla gider → kâr düşer",
+   "duzen": "ok",
+   "sol": "fazla gider",
+   "sag": "kâr düşer"
   },
   {
    "bolum": "coz",
@@ -968,34 +2354,139 @@
    "metin": "kira, kiraya verildiği 1 kasımda başlar (soruda)"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Altmış bini altıya böl",
-   "tur": "yaz",
-   "metin": "60.000 / 6 = 10.000 (aylık)"
+   "metin": "60.000 / 6 = 10.000 (aylık)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kesir",
+     "pay": [
+      {
+       "k": "kutu",
+       "m": "60.000"
+      }
+     ],
+     "payda": [
+      {
+       "k": "kutu",
+       "m": "6"
+      }
+     ]
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "10.000",
+     "alt": "aylık",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Kasım ve aralık",
-   "tur": "yaz",
-   "metin": "kasım · aralık = 2 ay"
+   "metin": "kasım · aralık = 2 ay",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "grup",
+     "ic": [
+      {
+       "k": "kutu",
+       "m": "kasım"
+      },
+      {
+       "k": "kutu",
+       "m": "aralık"
+      }
+     ]
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "2 ay",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "İki çarpı on bin",
-   "tur": "yaz",
-   "metin": "2 × 10.000 = 20.000 (bu yılın geliri)"
+   "metin": "2 × 10.000 = 20.000 (bu yılın geliri)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "2"
+    },
+    {
+     "k": "op",
+     "m": "×"
+    },
+    {
+     "k": "kutu",
+     "m": "10.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "20.000",
+     "alt": "bu yılın geliri",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Altmış bin eksi yirmi bin",
-   "tur": "yaz",
-   "metin": "60.000 − 20.000 = 40.000 fazla gelir"
+   "metin": "60.000 − 20.000 = 40.000 fazla gelir",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "60.000"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "20.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "40.000 fazla gelir",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Fazla gelir kârı yükseltir",
-   "tur": "vurgu",
-   "metin": "fazla gelir → kâr yükselir"
+   "metin": "fazla gelir → kâr yükselir",
+   "duzen": "ok",
+   "sol": "fazla gelir",
+   "sag": "kâr yükselir"
   },
   {
    "bolum": "coz",
@@ -1010,16 +2501,46 @@
    "metin": "Net etki"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Yüz kırk bin düşüren",
-   "tur": "yaz",
-   "metin": "düşüren: 140.000 · yükselten: 40.000"
+   "metin": "düşüren: 140.000 · yükselten: 40.000",
+   "duzen": "dal",
+   "cocuklar": [
+    "140.000",
+    "yükselten: 40.000"
+   ],
+   "kok": "düşüren"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Yüz kırk bin eksi kırk bin",
-   "tur": "yaz",
-   "metin": "140.000 − 40.000 = 100.000"
+   "metin": "140.000 − 40.000 = 100.000",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "140.000"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "40.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "100.000",
+     "sonuc": true
+    }
+   ]
   },
   {
    "bolum": "coz",
@@ -1034,10 +2555,14 @@
    "hedef": "kâr 100.000 ₺ düşük gösterilmiş"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Baştaki soruya dönelim",
-   "tur": "yaz",
-   "metin": "baştaki soru: yalnız gider tarafı → 140.000 düşük (tuzak)"
+   "metin": "baştaki soru: yalnız gider tarafı → 140.000 düşük (tuzak)",
+   "duzen": "ok",
+   "sol": "yalnız gider tarafı",
+   "sag": "140.000 düşük (tuzak)",
+   "etiket": "baştaki soru"
   },
   {
    "bolum": "coz",
@@ -1052,29 +2577,133 @@
    "metin": "Dönem sonu düzeltmesi"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Dönem sonunda ölçü bilanço günüdür",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "dönem sonu ölçüsü: bilanço gününden sonraki 12 ay → 180 · ötesi → 280"
+   "metin": "dönem sonu ölçüsü: bilanço gününden sonraki 12 ay → 180 · ötesi → 280",
+   "duzen": "dal",
+   "cocuklar": [
+    "bilanço gününden sonraki 12 ay → 180",
+    "ötesi → 280"
+   ],
+   "kok": "dönem sonu ölçüsü",
+   "kural": true
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "On iki çarpı on bin",
-   "tur": "yaz",
-   "metin": "2027: 12 × 10.000 = 120.000 → 180"
+   "metin": "2027: 12 × 10.000 = 120.000 → 180",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "12"
+    },
+    {
+     "k": "op",
+     "m": "×"
+    },
+    {
+     "k": "kutu",
+     "m": "10.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "120.000"
+    },
+    {
+     "k": "op",
+     "m": "→"
+    },
+    {
+     "k": "kutu",
+     "m": "180",
+     "sonuc": true
+    }
+   ],
+   "etiket": "2027"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "On sekiz aydan bu yılın dört ayını",
-   "tur": "yaz",
-   "metin": "18 − 4 − 12 = 2 ay (2028 ocak–şubat)"
+   "metin": "18 − 4 − 12 = 2 ay (2028 ocak–şubat)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "18"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "4"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "12"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "2 ay",
+     "alt": "2028 ocak–şubat",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "İki çarpı on bin... yirmi bin; bu Gelecek Yıllara",
-   "tur": "yaz",
-   "metin": "2 × 10.000 = 20.000 → 280"
+   "metin": "2 × 10.000 = 20.000 → 280",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "2"
+    },
+    {
+     "k": "op",
+     "m": "×"
+    },
+    {
+     "k": "kutu",
+     "m": "10.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "20.000"
+    },
+    {
+     "k": "op",
+     "m": "→"
+    },
+    {
+     "k": "kutu",
+     "m": "280",
+     "sonuc": true
+    }
+   ]
   },
   {
    "bolum": "coz",
@@ -1107,10 +2736,52 @@
    ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "altı aydan bu yılın iki ayı çıkınca",
-   "tur": "yaz",
-   "metin": "gelir: 6 − 2 = 4 ay (2027 ocak–nisan) = 40.000 → tamamı 380"
+   "metin": "gelir: 6 − 2 = 4 ay (2027 ocak–nisan) = 40.000 → tamamı 380",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "6"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "2"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "4 ay",
+     "alt": "2027 ocak–nisan"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "40.000"
+    },
+    {
+     "k": "op",
+     "m": "→"
+    },
+    {
+     "k": "kutu",
+     "m": "tamamı 380",
+     "sonuc": true
+    }
+   ],
+   "etiket": "gelir"
   },
   {
    "bolum": "coz",

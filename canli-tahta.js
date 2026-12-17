@@ -190,6 +190,29 @@
     '.ctZs{position:relative;margin-top:8px;padding-top:10px;text-align:center;font-size:.8em;font-weight:700;line-height:1.2}',
     '.ctZs::before{content:"";position:absolute;left:var(--sl,0);right:var(--sr,0);top:0;height:8px;border:2.5px solid var(--metin);border-bottom:0;border-radius:4px 4px 0 0}',
     '.ctZs.ctAcik::before{border-right:0;border-radius:4px 0 0 0}',
+    // şema (17.12): el çizimi kutular, işaretler, kesir, kökten dallar
+    '.ctSema{margin:6px 0 14px;max-width:760px}',
+    '.ctSmEt{display:inline-block;font-weight:800;color:var(--mavi);border-bottom:2.5px solid var(--mavi);margin:0 0 8px;padding:0 2px;line-height:1.25}',
+    '.ctSmSat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px}',
+    '.ctSmD{display:inline-flex;flex-direction:column;align-items:center;border:2.5px solid var(--metin);border-radius:16px 7px 15px 8px/8px 15px 7px 16px;padding:4px 12px;background:var(--kart);text-align:center;max-width:100%;line-height:1.3}',
+    '.ctSmD small{font:700 .66em/1.2 system-ui,sans-serif;color:var(--dim);margin-top:2px}',
+    '.ctSmS{border-width:3px;border-color:var(--mavi);color:var(--mavi);font-weight:800;background:color-mix(in srgb,var(--mavi) 9%,var(--kart))}',
+    '.ctSmK{border-width:3px;border-color:var(--mavi);color:var(--mavi);font-weight:800;font-size:1.06em}',
+    '.ctSmX{border-style:dashed;border-color:var(--kirmizi);color:var(--kirmizi)}',
+    '.ctSmRef{border-style:dashed;opacity:.85}',
+    '.ctSmOp{font-weight:800;font-size:1.35em;line-height:1;padding:0 1px}',
+    '.ctSmKes{display:inline-flex;flex-direction:column;align-items:center;gap:4px;vertical-align:middle}',
+    '.ctSmPay,.ctSmPd{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}',
+    '.ctSmCiz{display:block;align-self:stretch;height:0;border-top:3px solid var(--metin);margin:1px -4px}',
+    '.ctSmGrup{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 8px;border:2px dotted var(--dim);border-radius:12px}',
+    '.ctSm-dal:has(.ctSmUst){display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);column-gap:58px;align-items:center}',
+    '.ctSm-dal>.ctSmEt{grid-column:1/-1}',
+    '.ctSmBir{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:inherit}',
+    '.ctSmUst{text-align:center}',
+    '.ctSmCoc{display:flex;flex-direction:column;align-items:flex-start;gap:12px}',
+    '.ctSmCoc.ctSmCip{flex-direction:row;flex-wrap:wrap;gap:10px}',
+    '.ctSmBos{flex:0 0 74px;min-height:10px;align-self:center;padding-bottom:30px;font:800 .68em/1.1 system-ui,sans-serif;color:var(--kirmizi);text-align:center}',
+    '@media (max-width:560px){.ctSm-dal:has(.ctSmUst){column-gap:34px}.ctSmCoc{gap:9px}.ctSmD{padding:3px 9px}.ctSmOkS{flex-direction:column;align-items:flex-start;gap:0}.ctSmOkS .ctSmBos{flex:0 0 auto;align-self:flex-start;min-height:40px;padding:12px 0 0 40px;text-align:left}}',
     '.ctGr svg{width:100%;max-width:520px;height:auto;display:block}',
     '.ctGr text{font-size:13px;fill:var(--metin);font-family:system-ui,sans-serif}',
     '.ctOdakli .ctKap>*:not(.ctOdakA){opacity:.28;transition:opacity .4s}',
@@ -353,9 +376,63 @@
         if (tur === 'ustunu_ciz') o.salla = { b: c.bolum, lt: t };
         sahne.isaretler.push(o); return;
       }
+      if (tur === 'sema') return semaKur(c, t, kim);
       if (c.metin) return metinYaz(c, '', t);       // bilinmeyen tür: metni varsa yazı olarak
       api.eksik.push(kim + ' bilinmeyen tür');
     });
+
+    /* ---- ŞEMA (17.12 Cem: "çözüm çizimle anlatılır, satır satır yazı değil") ----
+       Bir yazı satırının çizim karşılığı; satırla bire bir, aynı ifade/id/metin (halka-x hedefi metinden de bulunur).
+       duzen: 'denklem' (terimler: kutu · op · kesir · grup; sonuç kutusu mavi) · 'dal' (kök + dallar, kökten oklar)
+              'etiket' (küçük etiket + kutu) · 'ok' (sol kutu → sağ kutu; kes:true ise ok üstünde ✕ = "girmez").
+       Aynı sahnede bir denklemin ilk kutusu bir öncekinin sonucuysa iki kutu arasına ok çizilir (merdiven).
+       Eski oynatıcı 'sema'yı tanımaz → metni yazı olarak basar (geri uyumlu). */
+    function semaKur(c, t, kim) {
+      var f = el('div', 'ctSema ctSm-' + (c.duzen || 'denklem')); if (c.id) kayit[c.id] = f;
+      if (c.metin) metinKayit.push([String(c.metin).trim(), f]);
+      blok(f); olay(f, c.bolum, t, 0.2, 'goster');
+      var ts = t, ilk = null, son = null;
+      function kutu(m, sinif, alt) {
+        var k = el('div', 'ctSmD' + (sinif ? ' ' + sinif : ''), '<span class="ctY">' + esc(m) + '</span>' + (alt ? '<small>' + esc(alt) + '</small>' : ''));
+        olay(k, c.bolum, ts, 0.25, 'goster'); olay(k.firstChild, c.bolum, ts + 0.05, Math.min(1.2, yaziSuresi(m)), 'yazi');
+        metinKayit.push([String(m).trim(), k]); ts += Math.min(0.9, 0.3 + String(m).length * 0.02); return k;
+      }
+      function op(m, kap) { var o = el('span', 'ctSmOp', esc(m)); kap.appendChild(o); olay(o, c.bolum, ts, 0.2, 'goster'); ts += 0.15; }
+      function dizi(liste, kap0) {
+        var bir = null;   // '=' / '→' ile ardındaki terim aynı satırda kalır (telefonda sonuç tek başına alta düşmesin)
+        (liste || []).forEach(function (n) {
+          var kap = bir || kap0; bir = null;
+          if (n.k === 'op' && (n.m === '=' || n.m === '→')) { bir = el('span', 'ctSmBir'); kap0.appendChild(bir); return op(n.m, bir); }
+          if (n.k === 'op') return op(n.m, kap);
+          if (n.k === 'kesir') { var kk = el('span', 'ctSmKes'), p = el('span', 'ctSmPay'), cz = el('span', 'ctSmCiz'), pd = el('span', 'ctSmPd'); kk.appendChild(p); kk.appendChild(cz); kk.appendChild(pd); kap.appendChild(kk);
+            dizi(n.pay, p); olay(cz, c.bolum, ts, 0.3, 'yazi'); ts += 0.2; dizi(n.payda, pd); return; }
+          if (n.k === 'grup') { var g = el('span', 'ctSmGrup'); kap.appendChild(g); dizi(n.ic, g); return; }
+          var k = kutu(n.m, n.sonuc ? 'ctSmS' : '', n.alt); kap.appendChild(k); if (!ilk) ilk = k; if (n.sonuc) son = k;
+        });
+      }
+      if (c.etiket) { var et = el('div', 'ctSmEt', esc(c.etiket)); f.appendChild(et); olay(et, c.bolum, ts, 0.5, 'yazi'); ts += 0.3; }
+      var d = c.duzen || 'denklem';
+      if (d === 'denklem') {
+        var sat = el('div', 'ctSmSat'); f.appendChild(sat); dizi(c.terimler, sat);
+        // merdiven: bir önceki satırın sonucuyla başlıyorsa ilk kutu kesik çizgili (yukarıdan gelen); ok çizilmez (tahtayı çaprazlama kesiyordu)
+        var onceki = sahne.__sonSonuc;
+        if (onceki && ilk && onceki.m === (ilk.firstChild.textContent || '').trim() && onceki.k !== ilk) ilk.classList.add('ctSmRef');
+        sahne.__sonSonuc = son ? { m: (son.firstChild.textContent || '').trim(), k: son } : null;
+      } else if (d === 'dal') {
+        var kok = null;
+        if (c.kok) { var ust = el('div', 'ctSmUst'); f.appendChild(ust); kok = kutu(c.kok, 'ctSmK'); ust.appendChild(kok); }
+        var coc = el('div', 'ctSmCoc' + (kok ? '' : ' ctSmCip')); f.appendChild(coc);
+        (c.cocuklar || []).forEach(function (m) { var t1 = ts, k = kutu(m); coc.appendChild(k); if (kok) sahne.isaretler.push(olay(null, c.bolum, t1, 0.45, 'isaret', { isaret: 'bag', kaynak: kok, hedef: k })); ts += 0.25; });
+      } else if (d === 'etiket') {
+        var s2 = el('div', 'ctSmSat'); f.appendChild(s2); s2.appendChild(kutu(c.deger, c.sonuc ? 'ctSmS' : ''));
+      } else if (d === 'ok') {
+        var s3 = el('div', 'ctSmSat ctSmOkS'); f.appendChild(s3); var a = kutu(c.sol); s3.appendChild(a);
+        var bos = el('span', 'ctSmBos', c.not ? esc(c.not) : ''); s3.appendChild(bos); if (c.not) olay(bos, c.bolum, ts, 0.3, 'goster'); ts += 0.2;
+        var b = kutu(c.sag, c.kes ? 'ctSmX' : 'ctSmS'); s3.appendChild(b);
+        sahne.isaretler.push(olay(null, c.bolum, ts - 0.4, 0.5, 'isaret', { isaret: 'bag', kaynak: a, hedef: b, kes: !!c.kes }));
+      }
+      return f;
+    }
 
     /* ---- biçim öğeleri ---- */
     function cerceve(c, t, sinif) {
@@ -599,6 +676,21 @@
         ' M ' + tx + ' ' + ty + ' L ' + (tx - L * Math.cos(ang - 0.45)) + ' ' + (ty - L * Math.sin(ang - 0.45)) +
         ' M ' + tx + ' ' + ty + ' L ' + (tx - L * Math.cos(ang + 0.45)) + ' ' + (ty - L * Math.sin(ang + 0.45));
       renk = 'var(--metin)'; gen = 3;
+    } else if (o.isaret === 'bag') {
+      // şema oku: kutudan kutuya, hafif kavisli el çizgisi; kes:true ise ortasında kırmızı ✕ ("girmez")
+      var q = goreli(o.kaynak, s.e), sx2, sy2, tx2, ty2;
+      // önce yan (kökten sağa açılan dallar kutuları kesmesin), sonra alt
+      if (g.x >= q.x + q.w - 2) { sx2 = q.x + q.w + 3; sy2 = q.y + q.h / 2; tx2 = g.x - 5; ty2 = g.y + g.h / 2; }
+      else if (g.x + g.w <= q.x + 2) { sx2 = q.x - 3; sy2 = q.y + q.h / 2; tx2 = g.x + g.w + 5; ty2 = g.y + g.h / 2; }
+      else if (g.y >= q.y + q.h - 2) { sx2 = q.x + q.w / 2; sy2 = q.y + q.h + 3; tx2 = g.x + g.w / 2; ty2 = g.y - 4; }
+      else { sx2 = q.x + q.w / 2; sy2 = q.y - 3; tx2 = g.x + g.w / 2; ty2 = g.y + g.h + 4; }
+      var mx2 = (sx2 + tx2) / 2 + (ty2 - sy2) * 0.08, my2 = (sy2 + ty2) / 2 - (tx2 - sx2) * 0.08;
+      var an2 = Math.atan2(ty2 - my2, tx2 - mx2), L2 = 11;
+      d = 'M ' + sx2 + ' ' + sy2 + ' Q ' + mx2 + ' ' + my2 + ', ' + tx2 + ' ' + ty2 +
+        ' M ' + tx2 + ' ' + ty2 + ' L ' + (tx2 - L2 * Math.cos(an2 - 0.45)) + ' ' + (ty2 - L2 * Math.sin(an2 - 0.45)) +
+        ' M ' + tx2 + ' ' + ty2 + ' L ' + (tx2 - L2 * Math.cos(an2 + 0.45)) + ' ' + (ty2 - L2 * Math.sin(an2 + 0.45));
+      renk = 'var(--metin)'; gen = 2.6;
+      if (o.kes) { var ox = (sx2 + 2 * mx2 + tx2) / 4, oy = (sy2 + 2 * my2 + ty2) / 4; d += ' M ' + (ox - 9) + ' ' + (oy - 9) + ' L ' + (ox + 9) + ' ' + (oy + 9) + ' M ' + (ox - 9) + ' ' + (oy + 9) + ' L ' + (ox + 9) + ' ' + (oy - 9); renk = 'var(--kirmizi)'; gen = 3; }
     }
     var p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); p.setAttribute('pathLength', '1'); p.setAttribute('stroke', renk); p.setAttribute('stroke-width', gen);
     if (opak < 1) p.setAttribute('stroke-opacity', opak);

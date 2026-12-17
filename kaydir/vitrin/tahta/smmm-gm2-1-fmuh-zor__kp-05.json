@@ -91,10 +91,13 @@
      "hedef": "ya1-fin"
     },
     {
-     "tur": "yaz",
-     "kural": true,
+     "tur": "sema",
      "ifade": "Finansman giderleri faaliyet giderlerine girmez",
-     "metin": "finansman giderleri faaliyet giderlerine girmez → olağan kârdan önce ayrı bölüm"
+     "metin": "finansman giderleri faaliyet giderlerine girmez → olağan kârdan önce ayrı bölüm",
+     "duzen": "ok",
+     "sol": "finansman giderleri faaliyet giderlerine girmez",
+     "sag": "olağan kârdan önce ayrı bölüm",
+     "kural": true
     },
     {
      "tur": "gelir_tablosu",
@@ -247,16 +250,73 @@
      "hedef": "yb1-fin"
     },
     {
-     "tur": "yaz",
-     "kural": true,
+     "tur": "sema",
      "ifade": "Faaliyet kârına diğer faaliyetlerden olağan gelir ve kârlar eklenir",
-     "metin": "faaliyet kârı + diğer faaliyetlerden olağan gelir ve kârlar − diğer faaliyetlerden olağan gider ve zararlar − finansman giderleri = olağan kâr"
+     "metin": "faaliyet kârı + diğer faaliyetlerden olağan gelir ve kârlar − diğer faaliyetlerden olağan gider ve zararlar − finansman giderleri = olağan kâr",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "faaliyet kârı"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "diğer faaliyetlerden olağan gelir ve kârlar"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "diğer faaliyetlerden olağan gider ve zararlar"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "finansman giderleri"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "olağan kâr",
+       "sonuc": true
+      }
+     ],
+     "kural": true
     },
     {
-     "tur": "yaz",
-     "id": "yb-d1",
+     "tur": "sema",
      "ifade": "üç yüz doksan beş bin beş yüzde dur",
-     "metin": "faaliyet kârı = 395.500 (bir alt basamağa inilmez)"
+     "metin": "faaliyet kârı = 395.500 (bir alt basamağa inilmez)",
+     "id": "yb-d1",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "faaliyet kârı"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "395.500",
+       "alt": "bir alt basamağa inilmez",
+       "sonuc": true
+      }
+     ]
     },
     {
      "tur": "halka",
@@ -356,22 +416,45 @@
      "hedef": "yd1-dfg"
     },
     {
-     "tur": "yaz",
-     "kural": true,
+     "tur": "sema",
      "ifade": "Esas faaliyet dışındaki sürekli gelirler",
-     "metin": "esas faaliyet dışındaki sürekli gelirler → diğer faaliyetlerden olağan gelir ve kârlar"
+     "metin": "esas faaliyet dışındaki sürekli gelirler → diğer faaliyetlerden olağan gelir ve kârlar",
+     "duzen": "ok",
+     "sol": "esas faaliyet dışındaki sürekli gelirler",
+     "sag": "diğer faaliyetlerden olağan gelir ve kârlar",
+     "kural": true
     },
     {
-     "tur": "yaz",
-     "kural": true,
+     "tur": "sema",
      "ifade": "Bu bölüm faaliyet kârından sonra gelir",
-     "metin": "bu bölüm faaliyet kârından sonra → olağan kâr basamağı"
+     "metin": "bu bölüm faaliyet kârından sonra → olağan kâr basamağı",
+     "duzen": "ok",
+     "sol": "bu bölüm faaliyet kârından sonra",
+     "sag": "olağan kâr basamağı",
+     "kural": true
     },
     {
-     "tur": "yaz",
-     "id": "yd-d1",
+     "tur": "sema",
      "ifade": "üç yüz doksan beş bin beş yüzde dur",
-     "metin": "faaliyet kârı = 395.500 (31.500 eklenmez)"
+     "metin": "faaliyet kârı = 395.500 (31.500 eklenmez)",
+     "id": "yd-d1",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "faaliyet kârı"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "395.500",
+       "alt": "31.500 eklenmez",
+       "sonuc": true
+      }
+     ]
     },
     {
      "tur": "halka",
@@ -447,16 +530,64 @@
      "hedef": "ye1-sk"
     },
     {
-     "tur": "yaz",
-     "kural": true,
+     "tur": "sema",
      "ifade": "Net satışlardan satışların maliyeti düşülünce brüt satış kârı çıkar",
-     "metin": "net satışlar − satışların maliyeti = brüt satış kârı"
+     "metin": "net satışlar − satışların maliyeti = brüt satış kârı",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "net satışlar"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "satışların maliyeti"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "brüt satış kârı",
+       "sonuc": true
+      }
+     ],
+     "kural": true
     },
     {
-     "tur": "yaz",
-     "kural": true,
+     "tur": "sema",
      "ifade": "Brüt satış kârından faaliyet giderleri düşülünce faaliyet kârı çıkar",
-     "metin": "brüt satış kârı − faaliyet giderleri = faaliyet kârı"
+     "metin": "brüt satış kârı − faaliyet giderleri = faaliyet kârı",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "brüt satış kârı"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "faaliyet giderleri"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "faaliyet kârı",
+       "sonuc": true
+      }
+     ],
+     "kural": true
     },
     {
      "tur": "gelir_tablosu",
@@ -513,10 +644,34 @@
      "hedef": "ye2-fk"
     },
     {
-     "tur": "yaz",
-     "kural": true,
+     "tur": "sema",
      "ifade": "Akılda kalsın",
-     "metin": "brüt satış kârı − faaliyet giderleri = faaliyet kârı"
+     "metin": "brüt satış kârı − faaliyet giderleri = faaliyet kârı",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "brüt satış kârı"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "faaliyet giderleri"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "faaliyet kârı",
+       "sonuc": true
+      }
+     ],
+     "kural": true
     }
    ]
   }
@@ -529,10 +684,19 @@
    "metin": "Faaliyet kârı kaç ₺'dir?"
   },
   {
+   "tur": "sema",
    "bolum": "oku",
    "ifade": "faaliyet kârının altındaki iki kalem de verilmiş",
-   "tur": "yaz",
-   "metin": "net satışlar 1.500.000 · satışların maliyeti 900.000 · pazarlama satış ve dağıtım giderleri 120.000 · genel yönetim giderleri 84.500 · finansman giderleri 52.000 · diğer faaliyetlerden olağan gelir ve kârlar 31.500"
+   "metin": "net satışlar 1.500.000 · satışların maliyeti 900.000 · pazarlama satış ve dağıtım giderleri 120.000 · genel yönetim giderleri 84.500 · finansman giderleri 52.000 · diğer faaliyetlerden olağan gelir ve kârlar 31.500",
+   "duzen": "dal",
+   "cocuklar": [
+    "net satışlar 1.500.000",
+    "satışların maliyeti 900.000",
+    "pazarlama satış ve dağıtım giderleri 120.000",
+    "genel yönetim giderleri 84.500",
+    "finansman giderleri 52.000",
+    "diğer faaliyetlerden olağan gelir ve kârlar 31.500"
+   ]
   },
   {
    "bolum": "oku",
@@ -614,10 +778,15 @@
    ]
   },
   {
+   "tur": "sema",
    "bolum": "oku",
    "ifade": "bir finansman gideri ve diğer faaliyetlerden olağan gelir ve kârlar",
-   "tur": "vurgu",
-   "metin": "finansman gideri · diğer faaliyetlerden olağan gelir ve kârlar"
+   "metin": "finansman gideri · diğer faaliyetlerden olağan gelir ve kârlar",
+   "duzen": "dal",
+   "cocuklar": [
+    "finansman gideri",
+    "diğer faaliyetlerden olağan gelir ve kârlar"
+   ]
   },
   {
    "bolum": "coz",
@@ -638,10 +807,15 @@
    "metin": "asıl işinden kazancı"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "bankadan aldığı faiz ve ödediği kredi faizi",
-   "tur": "yaz",
-   "metin": "bankadan aldığı faiz · ödediği kredi faizi"
+   "metin": "bankadan aldığı faiz · ödediği kredi faizi",
+   "duzen": "dal",
+   "cocuklar": [
+    "bankadan aldığı faiz",
+    "ödediği kredi faizi"
+   ]
   },
   {
    "bolum": "coz",
@@ -872,16 +1046,30 @@
    "sahne": "Tanım"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Gelir tablosu belli bir dönemde",
-   "tur": "yaz",
-   "metin": "gelir tablosu: bir dönemin gelirleri · maliyet ve giderleri · dönem net kârı ya da zararı"
+   "metin": "gelir tablosu: bir dönemin gelirleri · maliyet ve giderleri · dönem net kârı ya da zararı",
+   "duzen": "dal",
+   "cocuklar": [
+    "bir dönemin gelirleri",
+    "maliyet ve giderleri",
+    "dönem net kârı ya da zararı"
+   ],
+   "kok": "gelir tablosu"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "süreklilik göstermeyen olağandışı gelirler ayrı ayrı gösterilir",
-   "tur": "yaz",
-   "metin": "ayrı ayrı: esas faaliyet · süreklilik gösteren diğer olağan faaliyet · süreklilik göstermeyen olağandışı"
+   "metin": "ayrı ayrı: esas faaliyet · süreklilik gösteren diğer olağan faaliyet · süreklilik göstermeyen olağandışı",
+   "duzen": "dal",
+   "cocuklar": [
+    "esas faaliyet",
+    "süreklilik gösteren diğer olağan faaliyet",
+    "süreklilik göstermeyen olağandışı"
+   ],
+   "kok": "ayrı ayrı"
   },
   {
    "bolum": "coz",
@@ -896,46 +1084,162 @@
    "metin": "Gelir tablosu: yukarıdan aşağıya"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Brüt satışlardan satış indirimleri düşülünce net satışlar çıkar",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "brüt satışlar − satış indirimleri = net satışlar"
+   "metin": "brüt satışlar − satış indirimleri = net satışlar",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "brüt satışlar"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "satış indirimleri"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "net satışlar",
+     "sonuc": true
+    }
+   ],
+   "kural": true
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Net satışlardan satışların maliyeti düşülünce brüt satış kârı çıkar",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "net satışlar − satışların maliyeti = brüt satış kârı"
+   "metin": "net satışlar − satışların maliyeti = brüt satış kârı",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "net satışlar"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "satışların maliyeti"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "brüt satış kârı",
+     "sonuc": true
+    }
+   ],
+   "kural": true
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Brüt satış kârından faaliyet giderleri düşülünce faaliyet kârı çıkar",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "brüt satış kârı − faaliyet giderleri = faaliyet kârı"
+   "metin": "brüt satış kârı − faaliyet giderleri = faaliyet kârı",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "brüt satış kârı"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "faaliyet giderleri"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "faaliyet kârı",
+     "sonuc": true
+    }
+   ],
+   "kural": true
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Faaliyet giderleri üç kalemdir",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "faaliyet giderleri: araştırma ve geliştirme · pazarlama satış ve dağıtım · genel yönetim"
+   "metin": "faaliyet giderleri: araştırma ve geliştirme · pazarlama satış ve dağıtım · genel yönetim",
+   "duzen": "dal",
+   "cocuklar": [
+    "araştırma ve geliştirme",
+    "pazarlama satış ve dağıtım",
+    "genel yönetim"
+   ],
+   "kok": "faaliyet giderleri",
+   "kural": true
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Finansman giderleri faaliyet giderlerine girmez",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "finansman giderleri faaliyet giderlerine girmez"
+   "metin": "finansman giderleri faaliyet giderlerine girmez",
+   "duzen": "ok",
+   "sol": "finansman giderleri",
+   "sag": "faaliyet giderleri",
+   "kes": true,
+   "not": "girmez",
+   "kural": true
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "onlar olağan kâra giden basamaktadır",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "faaliyet kârı + diğer faaliyetlerden olağan gelir ve kârlar − finansman giderleri → olağan kâr"
+   "metin": "faaliyet kârı + diğer faaliyetlerden olağan gelir ve kârlar − finansman giderleri → olağan kâr",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "faaliyet kârı"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "diğer faaliyetlerden olağan gelir ve kârlar"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "finansman giderleri"
+    },
+    {
+     "k": "op",
+     "m": "→"
+    },
+    {
+     "k": "kutu",
+     "m": "olağan kâr",
+     "sonuc": true
+    }
+   ],
+   "kural": true
   },
   {
    "bolum": "coz",
@@ -1022,10 +1326,43 @@
    "metin": "395.500 + 31.500 − 52.000 = ?"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "üç yüz yetmiş beş bine varır",
-   "tur": "yaz",
-   "metin": "395.500 + 31.500 − 52.000 = 375.000 (tuzak)"
+   "metin": "395.500 + 31.500 − 52.000 = 375.000 (tuzak)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "395.500"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "31.500"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "52.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "375.000",
+     "alt": "tuzak",
+     "sonuc": true
+    }
+   ]
   },
   {
    "bolum": "coz",

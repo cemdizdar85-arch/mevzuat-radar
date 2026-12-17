@@ -14,10 +14,20 @@
    "metin": "Tamamlanıp devredilen mamullerin maliyeti kaç ₺'dir?"
   },
   {
+   "tur": "sema",
    "bolum": "oku",
    "ifade": "dönüşüm işinin yüzde kırkı geçen dönem yapılmış",
-   "tur": "yaz",
-   "metin": "ilk giren ilk çıkar · dönem başı yarı mamul 2.000 birim (ilk madde %100, dönüşüm %40), devreden maliyet 268.000 · başlanan 10.000 · dönem sonu yarı mamul 1.500 (ilk madde %100, dönüşüm %30) · ilk madde gideri 1.050.000 · dönüşüm gideri 913.500 · üretim kaybı yok"
+   "metin": "ilk giren ilk çıkar · dönem başı yarı mamul 2.000 birim (ilk madde %100, dönüşüm %40), devreden maliyet 268.000 · başlanan 10.000 · dönem sonu yarı mamul 1.500 (ilk madde %100, dönüşüm %30) · ilk madde gideri 1.050.000 · dönüşüm gideri 913.500 · üretim kaybı yok",
+   "duzen": "dal",
+   "cocuklar": [
+    "ilk giren ilk çıkar",
+    "dönem başı yarı mamul 2.000 birim (ilk madde %100, dönüşüm %40), devreden maliyet 268.000",
+    "başlanan 10.000",
+    "dönem sonu yarı mamul 1.500 (ilk madde %100, dönüşüm %30)",
+    "ilk madde gideri 1.050.000",
+    "dönüşüm gideri 913.500",
+    "üretim kaybı yok"
+   ]
   },
   {
    "bolum": "oku",
@@ -97,10 +107,13 @@
    ]
   },
   {
+   "tur": "sema",
    "bolum": "oku",
    "ifade": "üretim kaybı yok",
-   "tur": "vurgu",
-   "metin": "kök: üretim kaybı yok"
+   "metin": "kök: üretim kaybı yok",
+   "duzen": "etiket",
+   "etiket": "kök",
+   "deger": "üretim kaybı yok"
   },
   {
    "bolum": "coz",
@@ -115,40 +128,108 @@
    "metin": "Kavram: safha, yarı mamul, eşdeğer birim"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Her aşamaya safha denir",
-   "tur": "yaz",
-   "metin": "safha: art arda üretim aşamalarının her biri"
+   "metin": "safha: art arda üretim aşamalarının her biri",
+   "duzen": "etiket",
+   "etiket": "safha",
+   "deger": "art arda üretim aşamalarının her biri"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "birime yarı mamul denir",
-   "tur": "yaz",
-   "metin": "yarı mamul: dönem sonunda üretimi bitmemiş birim · dönem başında ve sonunda stok"
+   "metin": "yarı mamul: dönem sonunda üretimi bitmemiş birim · dönem başında ve sonunda stok",
+   "duzen": "dal",
+   "cocuklar": [
+    "dönem sonunda üretimi bitmemiş birim",
+    "dönem başında ve sonunda stok"
+   ],
+   "kok": "yarı mamul"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Sınıfa sabah yirmi öğrenci vardı",
-   "tur": "yaz",
-   "metin": "sınıf: sabah 20 öğrenci · gün içinde 5 kişi geldi"
+   "metin": "sınıf: sabah 20 öğrenci · gün içinde 5 kişi geldi",
+   "duzen": "dal",
+   "cocuklar": [
+    "sabah 20 öğrenci",
+    "gün içinde 5 kişi geldi"
+   ],
+   "kok": "sınıf"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Yirmi artı beş... yirmi beş kişi girdi",
-   "tur": "yaz",
-   "metin": "giren: 20 + 5 = 25"
+   "metin": "giren: 20 + 5 = 25",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "20"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "5"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "25",
+     "sonuc": true
+    }
+   ],
+   "etiket": "giren"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Akşam yirmi ikisi çıktı",
-   "tur": "yaz",
-   "metin": "akşam çıkan: 22"
+   "metin": "akşam çıkan: 22",
+   "duzen": "etiket",
+   "etiket": "akşam çıkan",
+   "deger": "22"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Yirmi beşten yirmi ikiyi çıkar",
-   "tur": "yaz",
-   "metin": "içeride kalan: 25 − 22 = 3"
+   "metin": "içeride kalan: 25 − 22 = 3",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "25"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "22"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "3",
+     "sonuc": true
+    }
+   ],
+   "etiket": "içeride kalan"
   },
   {
    "bolum": "coz",
@@ -157,10 +238,35 @@
    "metin": "çıkan 22 kişinin 20’si sabahtan beri içerideydi"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Yirmi ikiden yirmiyi çıkar",
-   "tur": "yaz",
-   "metin": "gün içinde gelip çıkan: 22 − 20 = 2"
+   "metin": "gün içinde gelip çıkan: 22 − 20 = 2",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "22"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "20"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "2",
+     "sonuc": true
+    }
+   ],
+   "etiket": "gün içinde gelip çıkan"
   },
   {
    "bolum": "coz",
@@ -241,10 +347,15 @@
    ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Başlanan bin adedin üç yüzü hâlâ yarı mamul",
-   "tur": "yaz",
-   "metin": "başlanan 1.000 ≠ başlanıp tamamlanan 700 · 300 hâlâ yarı mamul"
+   "metin": "başlanan 1.000 ≠ başlanıp tamamlanan 700 · 300 hâlâ yarı mamul",
+   "duzen": "dal",
+   "cocuklar": [
+    "başlanan 1.000 ≠ başlanıp tamamlanan 700",
+    "300 hâlâ yarı mamul"
+   ]
   },
   {
    "bolum": "coz",
@@ -253,28 +364,60 @@
    "sahne": "Örnek: eşdeğer birim"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "yarısı boyanmış iki duvar",
-   "tur": "yaz",
-   "metin": "yarısı boyanmış 2 duvar = 1 tam duvarlık iş"
+   "metin": "yarısı boyanmış 2 duvar = 1 tam duvarlık iş",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "yarısı boyanmış 2 duvar"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "1 tam duvarlık iş",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "mamul eşdeğeri, yani eşdeğer birim denir",
-   "tur": "yaz",
-   "metin": "eşdeğer birim (mamul eşdeğeri): yarı mamulün mamul cinsinden ifadesi"
+   "metin": "eşdeğer birim (mamul eşdeğeri): yarı mamulün mamul cinsinden ifadesi",
+   "duzen": "etiket",
+   "etiket": "eşdeğer birim (mamul eşdeğeri)",
+   "deger": "yarı mamulün mamul cinsinden ifadesi"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Maliyet unsurları direkt ilk madde ve malzeme",
-   "tur": "yaz",
-   "metin": "unsurlar: direkt ilk madde ve malzeme · direkt işçilik · genel üretim gideri"
+   "metin": "unsurlar: direkt ilk madde ve malzeme · direkt işçilik · genel üretim gideri",
+   "duzen": "dal",
+   "cocuklar": [
+    "direkt ilk madde ve malzeme",
+    "direkt işçilik",
+    "genel üretim gideri"
+   ],
+   "kok": "unsurlar"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Tamamlanma derecesi direkt ilk madde ve malzeme için",
-   "tur": "yaz",
-   "metin": "tamamlanma derecesi: ilk madde için · direkt işçilik ile genel üretim gideri için ayrı → mamul eşdeğeri her unsur için ayrı"
+   "metin": "tamamlanma derecesi: ilk madde için · direkt işçilik ile genel üretim gideri için ayrı → mamul eşdeğeri her unsur için ayrı",
+   "duzen": "dal",
+   "cocuklar": [
+    "ilk madde için",
+    "direkt işçilik ile genel üretim gideri için ayrı → mamul eşdeğeri her unsur için ayrı"
+   ],
+   "kok": "tamamlanma derecesi"
   },
   {
    "bolum": "coz",
@@ -283,22 +426,55 @@
    "sahne": "Örnek: direkt işçilik"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Dönem başındaki iki yüz adedin direkt işçiliği yüzde altmış",
-   "tur": "yaz",
-   "metin": "dönem başı 200 adet · direkt işçilik %60 tamamlanmış"
+   "metin": "dönem başı 200 adet · direkt işçilik %60 tamamlanmış",
+   "duzen": "dal",
+   "cocuklar": [
+    "dönem başı 200 adet",
+    "direkt işçilik %60 tamamlanmış"
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "bu dönem yalnız kalan iş yapılır",
-   "tur": "yaz",
-   "metin": "%60 geçen dönemde yapıldı → bu dönem yalnız kalan iş"
+   "metin": "%60 geçen dönemde yapıldı → bu dönem yalnız kalan iş",
+   "duzen": "ok",
+   "sol": "%60 geçen dönemde yapıldı",
+   "sag": "bu dönem yalnız kalan iş"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Yüzden altmışı çıkar... kalan yüzde kırk",
-   "tur": "yaz",
-   "metin": "kalan: %100 − %60 = %40"
+   "metin": "kalan: %100 − %60 = %40",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "%100"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "%60"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "%40",
+     "sonuc": true
+    }
+   ],
+   "etiket": "kalan"
   },
   {
    "bolum": "coz",
@@ -340,16 +516,46 @@
    ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "onun eşdeğeri de dokuz yüz",
-   "tur": "yaz",
-   "metin": "genel üretim gideri: aynı derece → 900"
+   "metin": "genel üretim gideri: aynı derece → 900",
+   "duzen": "ok",
+   "sol": "aynı derece",
+   "sag": "900",
+   "etiket": "genel üretim gideri"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "ikisi tek bir dönüştürme unsuru olarak hesaplanır",
-   "tur": "yaz",
-   "metin": "direkt işçilik + genel üretim gideri (aynı derece) → tek unsur: dönüştürme (soruda: dönüşüm maliyeti)"
+   "metin": "direkt işçilik + genel üretim gideri (aynı derece) → tek unsur: dönüştürme (soruda: dönüşüm maliyeti)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "direkt işçilik"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "genel üretim gideri",
+     "alt": "aynı derece"
+    },
+    {
+     "k": "op",
+     "m": "→"
+    },
+    {
+     "k": "kutu",
+     "m": "tek unsur: dönüştürme",
+     "alt": "soruda: dönüşüm maliyeti",
+     "sonuc": true
+    }
+   ]
   },
   {
    "bolum": "coz",
@@ -397,16 +603,25 @@
    ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Kısa tanım",
-   "tur": "yaz",
-   "metin": "dönem başı yarı mamul: bu dönem kalan iş · dönem sonu yarı mamul: yapılan iş"
+   "metin": "dönem başı yarı mamul: bu dönem kalan iş · dönem sonu yarı mamul: yapılan iş",
+   "duzen": "dal",
+   "cocuklar": [
+    "bu dönem kalan iş",
+    "dönem sonu yarı mamul: yapılan iş"
+   ],
+   "kok": "dönem başı yarı mamul"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Örnekteki oranlar başka",
-   "tur": "yaz",
-   "metin": "örnekteki oranlar başka → sorunun kendi oranlarına bak"
+   "metin": "örnekteki oranlar başka → sorunun kendi oranlarına bak",
+   "duzen": "ok",
+   "sol": "örnekteki oranlar başka",
+   "sag": "sorunun kendi oranlarına bak"
   },
   {
    "bolum": "coz",
@@ -421,46 +636,193 @@
    "metin": "Kural"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Üretim kaybı yokken üretime giren miktar",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "dönem başı + başlanan = tamamlanan + dönem sonu"
+   "metin": "dönem başı + başlanan = tamamlanan + dönem sonu",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "dönem başı"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "başlanan"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "tamamlanan"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "dönem sonu",
+     "sonuc": true
+    }
+   ],
+   "kural": true
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Dönemde başlanıp tamamlanan, tamamlananlardan",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "başlanıp tamamlanan = tamamlanan − dönem başı"
+   "metin": "başlanıp tamamlanan = tamamlanan − dönem başı",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "başlanıp tamamlanan"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "tamamlanan"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "dönem başı",
+     "sonuc": true
+    }
+   ],
+   "kural": true
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "bu dönem yalnız kalan iş alınır",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "dönem başında bu dönem: yalnız kalan iş"
+   "metin": "dönem başında bu dönem: yalnız kalan iş",
+   "duzen": "etiket",
+   "etiket": "dönem başında bu dönem",
+   "deger": "yalnız kalan iş",
+   "kural": true
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "İlk giren ilk çıkarda eşdeğer birim her unsur için ayrı",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "eşdeğer birim = dönem başında kalan iş + başlanıp tamamlanan + dönem sonunda yapılan iş"
+   "metin": "eşdeğer birim = dönem başında kalan iş + başlanıp tamamlanan + dönem sonunda yapılan iş",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "eşdeğer birim"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "dönem başında kalan iş"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "başlanıp tamamlanan"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "dönem sonunda yapılan iş",
+     "sonuc": true
+    }
+   ],
+   "kural": true
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Unsurun dönem gideri kendi eşdeğer birimine bölünür",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "eşdeğer birim maliyeti = unsurun dönem gideri ÷ eşdeğer birim"
+   "metin": "eşdeğer birim maliyeti = unsurun dönem gideri ÷ eşdeğer birim",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "eşdeğer birim maliyeti"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "unsurun dönem gideri ÷ eşdeğer birim",
+     "sonuc": true
+    }
+   ],
+   "kural": true
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Tamamlananların maliyeti üç parçadır",
-   "tur": "yaz",
-   "kural": true,
-   "metin": "tamamlananlar = dönem başının geçen dönem maliyeti + dönem başını tamamlama + başlanıp tamamlanan × birim maliyet"
+   "metin": "tamamlananlar = dönem başının geçen dönem maliyeti + dönem başını tamamlama + başlanıp tamamlanan × birim maliyet",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "tamamlananlar"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "dönem başının geçen dönem maliyeti"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "dönem başını tamamlama"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "başlanıp tamamlanan"
+    },
+    {
+     "k": "op",
+     "m": "×"
+    },
+    {
+     "k": "kutu",
+     "m": "birim maliyet",
+     "sonuc": true
+    }
+   ],
+   "kural": true
   },
   {
    "bolum": "coz",
@@ -469,22 +831,97 @@
    "sahne": "Miktar"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "İki bin artı on bin",
-   "tur": "yaz",
-   "metin": "2.000 + 10.000 = 12.000 (giren)"
+   "metin": "2.000 + 10.000 = 12.000 (giren)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "2.000"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "10.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "12.000",
+     "alt": "giren",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "on iki binden bin beş yüzü çıkar",
-   "tur": "yaz",
-   "metin": "12.000 − 1.500 = 10.500 (tamamlanan)"
+   "metin": "12.000 − 1.500 = 10.500 (tamamlanan)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "12.000"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "1.500"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "10.500",
+     "alt": "tamamlanan",
+     "sonuc": true
+    }
+   ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "On bin beş yüzden dönem başı iki bini çıkar",
-   "tur": "yaz",
-   "metin": "10.500 − 2.000 = 8.500 (başlanıp tamamlanan)"
+   "metin": "10.500 − 2.000 = 8.500 (başlanıp tamamlanan)",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "10.500"
+    },
+    {
+     "k": "op",
+     "m": "−"
+    },
+    {
+     "k": "kutu",
+     "m": "2.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "8.500",
+     "alt": "başlanıp tamamlanan",
+     "sonuc": true
+    }
+   ]
   },
   {
    "bolum": "coz",
@@ -571,22 +1008,81 @@
    ]
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Bir milyon elli bini on bine böl",
-   "tur": "yaz",
-   "metin": "ilk madde: 1.050.000 ÷ 10.000 = 105"
+   "metin": "ilk madde: 1.050.000 ÷ 10.000 = 105",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "1.050.000 ÷ 10.000"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "105",
+     "sonuc": true
+    }
+   ],
+   "etiket": "ilk madde"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Dokuz yüz on üç bin beş yüzü on bin yüz elliye böl",
-   "tur": "yaz",
-   "metin": "dönüşüm: 913.500 ÷ 10.150 = 90"
+   "metin": "dönüşüm: 913.500 ÷ 10.150 = 90",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "913.500 ÷ 10.150"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "90",
+     "sonuc": true
+    }
+   ],
+   "etiket": "dönüşüm"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Yüz beş artı doksan",
-   "tur": "yaz",
-   "metin": "birim maliyet: 105 + 90 = 195"
+   "metin": "birim maliyet: 105 + 90 = 195",
+   "duzen": "denklem",
+   "terimler": [
+    {
+     "k": "kutu",
+     "m": "105"
+    },
+    {
+     "k": "op",
+     "m": "+"
+    },
+    {
+     "k": "kutu",
+     "m": "90"
+    },
+    {
+     "k": "op",
+     "m": "="
+    },
+    {
+     "k": "kutu",
+     "m": "195",
+     "sonuc": true
+    }
+   ],
+   "etiket": "birim maliyet"
   },
   {
    "bolum": "coz",
@@ -646,11 +1142,15 @@
    "hedef": "m1-t"
   },
   {
+   "tur": "sema",
    "bolum": "coz",
    "ifade": "Baştaki soruya dönelim",
-   "tur": "yaz",
+   "metin": "baştaki soru: dönem başında %60 yerine %40 → 1.997.500 (tuzak)",
    "id": "kcvp-1",
-   "metin": "baştaki soru: dönem başında %60 yerine %40 → 1.997.500 (tuzak)"
+   "duzen": "ok",
+   "sol": "dönem başında %60 yerine %40",
+   "sag": "1.997.500 (tuzak)",
+   "etiket": "baştaki soru"
   },
   {
    "bolum": "kapx",
@@ -682,39 +1182,138 @@
      "metin": "Seçtiğin: B) 1.997.500"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Muhtemelen şöyle düşündün",
-     "tur": "yaz",
+     "metin": "dönem başı dönüşüm %40 → bu dönem de %40 alındı",
      "id": "yB-1",
-     "metin": "dönem başı dönüşüm %40 → bu dönem de %40 alındı"
+     "duzen": "ok",
+     "sol": "dönem başı dönüşüm %40",
+     "sag": "bu dönem de %40 alındı"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "İki bin çarpı yüzde kırk",
-     "tur": "yaz",
+     "metin": "2.000 × %40 = 800",
      "id": "yB-2",
-     "metin": "2.000 × %40 = 800"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "2.000"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "%40"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "800",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Sekiz yüz çarpı doksan",
-     "tur": "yaz",
+     "metin": "800 × 90 = 72.000",
      "id": "yB-3",
-     "metin": "800 × 90 = 72.000"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "800"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "90"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "72.000",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "İki yüz altmış sekiz bin artı yetmiş iki bin",
-     "tur": "yaz",
+     "metin": "268.000 + 72.000 = 340.000",
      "id": "yB-4",
-     "metin": "268.000 + 72.000 = 340.000"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "268.000"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "72.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "340.000",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Üç yüz kırk bin artı",
-     "tur": "yaz",
+     "metin": "340.000 + 1.657.500 = 1.997.500",
      "id": "yB-5",
-     "metin": "340.000 + 1.657.500 = 1.997.500"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "340.000"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "1.657.500"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "1.997.500",
+       "sonuc": true
+      }
+     ]
     },
     {
      "bolum": "yanlis",
@@ -729,11 +1328,14 @@
      "hedef": "yB-2"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "bu dönem yalnız kalan iş alınır",
-     "tur": "yaz",
-     "kural": true,
-     "metin": "dönem başında bu dönem: yalnız kalan iş"
+     "metin": "dönem başında bu dönem: yalnız kalan iş",
+     "duzen": "etiket",
+     "etiket": "dönem başında bu dönem",
+     "deger": "yalnız kalan iş",
+     "kural": true
     },
     {
      "bolum": "yanlis",
@@ -742,32 +1344,138 @@
      "metin": "2026/2 S18: kalan iş oranı tamamlanma derecesi sanıldı"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "yüzden kırkı çıkar",
-     "tur": "yaz",
+     "metin": "kalan: %100 − %40 = %60",
      "id": "yB-6",
-     "metin": "kalan: %100 − %40 = %60"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "%100"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "%40"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "%60",
+       "sonuc": true
+      }
+     ],
+     "etiket": "kalan"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "İki bin çarpı yüzde altmış",
-     "tur": "yaz",
+     "metin": "2.000 × %60 = 1.200",
      "id": "yB-7",
-     "metin": "2.000 × %60 = 1.200"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "2.000"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "%60"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "1.200",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Bin iki yüz çarpı doksan",
-     "tur": "yaz",
+     "metin": "1.200 × 90 = 108.000",
      "id": "yB-8",
-     "metin": "1.200 × 90 = 108.000"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "1.200"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "90"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "108.000",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "İki yüz altmış sekiz bin artı yüz sekiz bin",
-     "tur": "yaz",
+     "metin": "268.000 + 108.000 + 1.657.500 = 2.033.500 (A)",
      "id": "yB-9",
-     "metin": "268.000 + 108.000 + 1.657.500 = 2.033.500 (A)"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "268.000"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "108.000"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "1.657.500"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "2.033.500",
+       "alt": "A",
+       "sonuc": true
+      }
+     ]
     },
     {
      "bolum": "yanlis",
@@ -794,25 +1502,99 @@
      "metin": "Seçtiğin: C) 1.765.500"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Dönem başını tamamlama, bin iki yüz çarpı doksan",
-     "tur": "yaz",
+     "metin": "dönem başını tamamlama: 1.200 × 90 = 108.000",
      "id": "yC-1",
-     "metin": "dönem başını tamamlama: 1.200 × 90 = 108.000"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "1.200"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "90"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "108.000",
+       "sonuc": true
+      }
+     ],
+     "etiket": "dönem başını tamamlama"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Başlanıp tamamlananlar, sekiz bin beş yüz",
-     "tur": "yaz",
+     "metin": "başlanıp tamamlanan: 8.500 × 195 = 1.657.500",
      "id": "yC-2",
-     "metin": "başlanıp tamamlanan: 8.500 × 195 = 1.657.500"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "8.500"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "195"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "1.657.500",
+       "sonuc": true
+      }
+     ],
+     "etiket": "başlanıp tamamlanan"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Yüz sekiz bin artı",
-     "tur": "yaz",
+     "metin": "108.000 + 1.657.500 = 1.765.500",
      "id": "yC-3",
-     "metin": "108.000 + 1.657.500 = 1.765.500"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "108.000"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "1.657.500"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "1.765.500",
+       "sonuc": true
+      }
+     ]
     },
     {
      "bolum": "yanlis",
@@ -821,32 +1603,103 @@
      "hedef": "yC-3"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "hesaba girmedi",
-     "tur": "yaz",
+     "metin": "eksik: dönem başının geçen dönem maliyeti 268.000",
      "id": "yC-4",
-     "metin": "eksik: dönem başının geçen dönem maliyeti 268.000"
+     "duzen": "etiket",
+     "etiket": "eksik",
+     "deger": "dönem başının geçen dönem maliyeti 268.000"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Tamamlananların maliyeti üç parçadır",
-     "tur": "yaz",
-     "kural": true,
-     "metin": "tamamlananlar = dönem başının geçen dönem maliyeti + dönem başını tamamlama + başlanıp tamamlanan × birim maliyet"
+     "metin": "tamamlananlar = dönem başının geçen dönem maliyeti + dönem başını tamamlama + başlanıp tamamlanan × birim maliyet",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "tamamlananlar"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "dönem başının geçen dönem maliyeti"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "dönem başını tamamlama"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "başlanıp tamamlanan"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "birim maliyet",
+       "sonuc": true
+      }
+     ],
+     "kural": true
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Bu tutar birim maliyetin bölmesine katılmaz",
-     "tur": "yaz",
-     "kural": true,
-     "metin": "geçen dönem maliyeti bölmeye katılmaz → 195'in içinde yok, ayrıca eklenir"
+     "metin": "geçen dönem maliyeti bölmeye katılmaz → 195'in içinde yok, ayrıca eklenir",
+     "duzen": "ok",
+     "sol": "geçen dönem maliyeti bölmeye katılmaz",
+     "sag": "195'in içinde yok, ayrıca eklenir",
+     "kural": true
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "iki yüz altmış sekiz bini ekle",
-     "tur": "yaz",
+     "metin": "1.765.500 + 268.000 = 2.033.500 (A)",
      "id": "yC-5",
-     "metin": "1.765.500 + 268.000 = 2.033.500 (A)"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "1.765.500"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "268.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "2.033.500",
+       "alt": "A",
+       "sonuc": true
+      }
+     ]
     },
     {
      "bolum": "yanlis",
@@ -873,11 +1726,35 @@
      "metin": "Seçtiğin: D) 2.047.500"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "On bin beş yüz çarpı yüz doksan beş",
-     "tur": "yaz",
+     "metin": "tamamlanan 10.500 × 195 = 2.047.500",
      "id": "yD-1",
-     "metin": "tamamlanan 10.500 × 195 = 2.047.500"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "tamamlanan 10.500"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "195"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "2.047.500",
+       "sonuc": true
+      }
+     ]
     },
     {
      "bolum": "yanlis",
@@ -886,32 +1763,90 @@
      "hedef": "yD-1"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "iki bini dönem başı yarı mamuldü",
-     "tur": "yaz",
+     "metin": "10.500'ün 2.000'i dönem başı yarı mamul → 195 ile çarpılmaz",
      "id": "yD-2",
-     "metin": "10.500'ün 2.000'i dönem başı yarı mamul → 195 ile çarpılmaz"
+     "duzen": "ok",
+     "sol": "10.500'ün 2.000'i dönem başı yarı mamul",
+     "sag": "195 ile çarpılmaz"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Bu iki bin birime bu dönem yalnız kalan iş yapıldı",
-     "tur": "yaz",
-     "kural": true,
-     "metin": "dönem başına bu dönem yalnız kalan iş: ilk madde %0 · dönüşüm %60"
+     "metin": "dönem başına bu dönem yalnız kalan iş: ilk madde %0 · dönüşüm %60",
+     "duzen": "dal",
+     "cocuklar": [
+      "ilk madde %0",
+      "dönüşüm %60"
+     ],
+     "kok": "dönem başına bu dönem yalnız kalan iş",
+     "kural": true
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Başlanıp tamamlanan, tamamlananlardan dönem başı çıkarılarak bulunur",
-     "tur": "yaz",
-     "kural": true,
-     "metin": "başlanıp tamamlanan = tamamlanan − dönem başı"
+     "metin": "başlanıp tamamlanan = tamamlanan − dönem başı",
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "başlanıp tamamlanan"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "tamamlanan"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "dönem başı",
+       "sonuc": true
+      }
+     ],
+     "kural": true
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "on bin beş yüzden iki bini çıkar",
-     "tur": "yaz",
+     "metin": "10.500 − 2.000 = 8.500 (başlanıp tamamlanan)",
      "id": "yD-3",
-     "metin": "10.500 − 2.000 = 8.500 (başlanıp tamamlanan)"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "10.500"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "2.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "8.500",
+       "alt": "başlanıp tamamlanan",
+       "sonuc": true
+      }
+     ]
     },
     {
      "bolum": "yanlis",
@@ -977,32 +1912,123 @@
      "metin": "Seçtiğin: E) 2.159.500"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "bu yüzdeyi ilk maddeye de uyguladın",
-     "tur": "yaz",
+     "metin": "dönüşümün kalanı %60 → ilk maddeye de uygulandı",
      "id": "yE-1",
-     "metin": "dönüşümün kalanı %60 → ilk maddeye de uygulandı"
+     "duzen": "ok",
+     "sol": "dönüşümün kalanı %60",
+     "sag": "ilk maddeye de uygulandı"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "İki bin çarpı yüzde altmış",
-     "tur": "yaz",
+     "metin": "2.000 × %60 = 1.200",
      "id": "yE-2",
-     "metin": "2.000 × %60 = 1.200"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "2.000"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "%60"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "1.200",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Bin iki yüz çarpı yüz beş",
-     "tur": "yaz",
+     "metin": "1.200 × 105 = 126.000",
      "id": "yE-3",
-     "metin": "1.200 × 105 = 126.000"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "1.200"
+      },
+      {
+       "k": "op",
+       "m": "×"
+      },
+      {
+       "k": "kutu",
+       "m": "105"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "126.000",
+       "sonuc": true
+      }
+     ]
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "İki yüz altmış sekiz bin artı yüz sekiz bin artı yüz yirmi altı bin",
-     "tur": "yaz",
+     "metin": "268.000 + 108.000 + 126.000 + 1.657.500 = 2.159.500",
      "id": "yE-4",
-     "metin": "268.000 + 108.000 + 126.000 + 1.657.500 = 2.159.500"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "268.000"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "108.000"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "126.000"
+      },
+      {
+       "k": "op",
+       "m": "+"
+      },
+      {
+       "k": "kutu",
+       "m": "1.657.500"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "2.159.500",
+       "sonuc": true
+      }
+     ]
     },
     {
      "bolum": "yanlis",
@@ -1025,11 +2051,36 @@
      "metin": "dönem başı ilk madde %100 tamam"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "Yüzden yüzü çıkar",
-     "tur": "yaz",
+     "metin": "kalan: %100 − %100 = %0",
      "id": "yE-7",
-     "metin": "kalan: %100 − %100 = %0"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "%100"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "%100"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "%0",
+       "sonuc": true
+      }
+     ],
+     "etiket": "kalan"
     },
     {
      "bolum": "yanlis",
@@ -1038,11 +2089,36 @@
      "hedef": "yE-3"
     },
     {
+     "tur": "sema",
      "bolum": "yanlis",
      "ifade": "yüz yirmi altı bini çıkar",
-     "tur": "yaz",
+     "metin": "2.159.500 − 126.000 = 2.033.500 (A)",
      "id": "yE-6",
-     "metin": "2.159.500 − 126.000 = 2.033.500 (A)"
+     "duzen": "denklem",
+     "terimler": [
+      {
+       "k": "kutu",
+       "m": "2.159.500"
+      },
+      {
+       "k": "op",
+       "m": "−"
+      },
+      {
+       "k": "kutu",
+       "m": "126.000"
+      },
+      {
+       "k": "op",
+       "m": "="
+      },
+      {
+       "k": "kutu",
+       "m": "2.033.500",
+       "alt": "A",
+       "sonuc": true
+      }
+     ]
     },
     {
      "bolum": "yanlis",
