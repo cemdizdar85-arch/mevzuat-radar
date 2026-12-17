@@ -518,12 +518,15 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
 <style>
 .up{padding:18px 0 6px}
 .up-ic{max-width:1180px;margin:0 auto;padding:0 18px}
-.up-hero{background:var(--ink);color:var(--bg);border-radius:18px;padding:22px 24px;margin:0 0 18px}
-.up-hero h2{margin:4px 0 6px;font-size:clamp(24px,4vw,34px);line-height:1.15;color:var(--bg)}
-.up-hero p{margin:0 0 14px;font-size:15.5px;opacity:.9}
-.up-et{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-dolgu)}
+.up-hero{display:grid;grid-template-columns:1fr minmax(0,300px);gap:18px;align-items:center;background:var(--kagit);color:var(--ink);border:2px solid var(--amber-dolgu);border-radius:18px;padding:22px 24px;margin:0 0 18px}
+.up-hero-img{grid-column:2;grid-row:1;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.up-hero-sol{grid-column:1;grid-row:1}
+.up-hero h2{margin:4px 0 6px;font-size:clamp(24px,4vw,34px);line-height:1.15;color:var(--ink)}
+.up-hero p{margin:0 0 14px;font-size:15.5px;color:var(--muted)}
+.up-hero p b{color:var(--ink)}
+.up-et{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
 .up-dug{display:flex;gap:10px;flex-wrap:wrap}
-.up-b{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none;font-size:15.5px;border:2px solid var(--bg);color:var(--bg)}
+.up-b{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none;font-size:15.5px;border:2px solid var(--ink);color:var(--ink);background:var(--kagit)}
 .up-b.ana{background:var(--amber-dolgu);border-color:var(--amber-dolgu);color:var(--amber-uzeri)}
 .up-raf{margin:0 0 20px}
 .up-rbas{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -532,7 +535,11 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
 .up-acik{margin:2px 0 8px;color:var(--muted);font-size:14px}
 .up-serit{display:flex;gap:12px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x proximity;scrollbar-width:thin}
 .up-k{flex:0 0 232px;scroll-snap-align:start;text-decoration:none;color:var(--ink)}
-.up-kapak{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:16/9;border-radius:12px;background:var(--ink);color:var(--bg);padding:10px 12px 14px;overflow:hidden}
+.up-kapak{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:16/9;border-radius:12px;background:var(--panel2);color:var(--ink);padding:10px 12px 14px;overflow:hidden}
+/* resimli kapakta yazı resmin üstünde: ana sayfa ders rafıyla (.dr-k .kp-ort) aynı karartma, yalnız alt yarı */
+.up-kapak img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.up-ort{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.05) 70%)}
+.up-kapak:has(img){color:#fff}.up-kapak:has(img) small,.up-kapak:has(img) b{position:relative;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .up-kapak small{font-size:11px;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.04em}
 .up-kapak b{font-size:15.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .up-sure{position:absolute;right:8px;top:8px;font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--amber-dolgu);color:var(--amber-uzeri)}
@@ -550,7 +557,7 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
 .up-dsay{font-size:13.5px;color:var(--muted)}
 .up-dsay b{color:var(--ink)}
 .up-not{font-size:13px;color:var(--muted);margin:0 0 8px}
-@media (max-width:600px){.up-hero{padding:18px}.up-b{flex:1 1 100%;text-align:center}.up-k{flex-basis:200px}}
+@media (max-width:600px){.up-hero{padding:18px;grid-template-columns:1fr}.up-hero-img{grid-column:1;grid-row:1;aspect-ratio:5/2;object-position:right center}.up-hero-sol{grid-row:2}.up-b{flex:1 1 100%;text-align:center}.up-k{flex-basis:200px}}
 </style>
 <section class="kah">
     <div class="ic">
@@ -869,7 +876,7 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
 <script src="paket-kartlari.js?v=16"></script>
 <script src="gkt.js?v=20261101g5"></script>
 <script src="uye-durumu.js?v=20261123a"></script>
-<script src="uye-pano.js?v=1" defer></script>
+<script src="uye-pano.js?v=2" defer></script>
 <script src="son20-kart.js?v=20261116b"></script>
 <script src="uygulama-indir.js?v=20261028m"></script>
 <script>

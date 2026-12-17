@@ -68,11 +68,15 @@
   }
   var konuAdr = function (x) { return 'konu.html?ders=' + encodeURIComponent(x.kod) + '&konu=' + encodeURIComponent(x.ad); };
   var cozAdr = function (x) { return x.sayfa + '?konu=' + encodeURIComponent(x.ad) + '&adet=10'; };
+  /* 18.12 Cem "ekranlar kapkara olmasa": kapak = dersin kapak resmi (ana sayfa ders rafıyla aynı gorsel/ders/*.webp) */
+  var KAPAK = { 'finansal-muhasebe': 1, 'maliyet-muhasebesi': 1, hukuk: 1, 'meslek-hukuku': 1, 'sermaye-piyasasi': 1 }, ESLE = { 'finansal-tablolar': 'mali-tablolar-analizi', 'muhasebe-denetimi': 'denetim', vergi: 'vergi-hukuku' };
+  var resim = function (kod) { var b = ESLE[kod] || kod; return (KAPAK[b] || ESLE[kod]) ? 'gorsel/ders/' + b + '.webp' : ''; };
   var ETK = { g: 'Güçlü', o: 'Orta', z: 'Zayıf', a: 'Az çözdün', b: 'Başlamadın' };
 
   /* YouTube kartı: koyu kapak + konu adı + süre etiketi + altta ilerleme çizgisi; altında ders adı ve durum */
   function kart(x, alt) {
-    return '<a class="up-k" href="' + esc(konuAdr(x)) + '"><span class="up-kapak"><small>' + esc(x.ders) + '</small><b>' + esc(buyuk(x.ad)) + '</b>'
+    var rs = resim(x.kod);
+    return '<a class="up-k" href="' + esc(konuAdr(x)) + '"><span class="up-kapak">' + (rs ? '<img src="' + rs + '" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="up-ort"></span>' : '') + '<small>' + esc(x.ders) + '</small><b>' + esc(buyuk(x.ad)) + '</b>'
       + (x.dk ? '<span class="up-sure">▶ ' + x.dk + ' dk</span>' : '')
       + (x.gor ? '<span class="up-cizgi"><i style="width:' + x.gor + '%"></i></span>' : '') + '</span>'
       + '<span class="up-alt">' + alt + '</span></a>';
@@ -96,7 +100,8 @@
     if (hoca) {
       var neden = hoca.du === 'z' || hoca.du === 'o' ? 'Doğru oranın <b>%' + hoca.oran + '</b>' + (hoca.du === 'o' ? ', güçlü sayılmak için %70 gerek' : '') + '. '
         : hoca.du === 'a' ? 'Bu konuda yalnız ' + (+hoca.b.cevap) + ' soru çözdün. ' : 'Bu konudan henüz soru çözmedin. ';
-      h += '<div class="up-hero"><div class="up-hero-sol"><span class="up-et">Sıradaki adımın · ' + esc(hoca.ders) + '</span><h2>' + esc(buyuk(hoca.ad)) + '</h2>'
+      var hr = resim(hoca.kod);
+      h += '<div class="up-hero">' + (hr ? '<img class="up-hero-img" src="' + hr + '" alt="" decoding="async" width="480" height="270">' : '') + '<div class="up-hero-sol"><span class="up-et">Sıradaki adımın · ' + esc(hoca.ders) + '</span><h2>' + esc(buyuk(hoca.ad)) + '</h2>'
         + '<p>' + neden + '2016\'dan bu yana Yeterlilik\'te <b>' + hoca.donem + ' sınavda</b> soruldu · en son ' + esc(hoca.son) + '.</p>'
         + '<div class="up-dug">' + (hoca.dk ? '<a class="up-b ana" href="' + esc(konuAdr(hoca)) + '">▶ Önce konuyu oku · ' + hoca.dk + ' dk</a>' : '')
         + '<a class="up-b' + (hoca.dk ? '' : ' ana') + '" href="' + esc(cozAdr(hoca)) + '">✏️ ' + (hoca.dk ? 'Sonra ' : '') + '10 soru çöz</a></div></div></div>';
