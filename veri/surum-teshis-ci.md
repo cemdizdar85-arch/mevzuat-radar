@@ -3,14 +3,14 @@
 > TFRS 16 kuru kosusu. Soru: betik hic mi calismiyor, yoksa ambardan 0 kayit mi okuyor?
 
 ## kosu kimligi
-- zaman: 2026-12-16 18:49:08 UTC
-- commit: 577d908a9bf1783ea38db06af43aa0e9982f0a3e
-- kosu no: 144
+- zaman: 2026-12-17 15:01:09 UTC
+- commit: 13903c6f1440c0459175adcddd73b2f957ea3b2c
+- kosu no: 145
 
 ## ortam
 - pdftotext: /usr/bin/pdftotext
 - SUPABASE_SERVICE_KEY uzunluk: 219
-- pwsh: 7.6.11 · OS: Ubuntu 26.04.1 LTS
+- pwsh: 7.6.10 · OS: Ubuntu 26.04.1 LTS
 
 ## standart-yut.ps1 -standart 'TFRS 16' ciktisi
 
