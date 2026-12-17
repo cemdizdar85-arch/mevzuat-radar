@@ -512,6 +512,46 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
   <span class="kayan-iz" aria-hidden="true"><span>🎯 <b>YENİ</b> · Sınavda en çok çıkan konulardan sorular · SMMM Yeterlilik ve Staja Giriş · ders ders 20 soru · son 10 yılın çıkmış soruları tek tek okunarak · <u>Hemen gör →</u></span><span>🎯 <b>YENİ</b> · Sınavda en çok çıkan konulardan sorular · SMMM Yeterlilik ve Staja Giriş · ders ders 20 soru · son 10 yılın çıkmış soruları tek tek okunarak · <u>Hemen gör →</u></span></span></a>
   <button type="button" class="kayan-x" id="kayanX" aria-label="Duyuruyu kapat">✕</button></div>
 <div class="uye-hos" id="uyeHos" hidden><div class="ic"><span id="uyeHosMetin"></span><a class="btn btn-ana" id="uyeHosBtn" href="ogrenci.html">Devam et →</a><button type="button" class="uye-hos-x" id="uyeHosX" aria-label="Kapat">✕</button></div></div>
+<!-- 18.12 ÜYE PANOSU (Cem "üye olanın gördüğü ekran bu olmalı" + "amazon, youtube, netflix örnek alsak" → "Evet, kur"): yalnız girişli
+     üyede, Yeterlilik seçiliyken; içerik uye-pano.js. Ziyaretçide gizli kalır, sayfanın geri kalanı aynen. -->
+<section class="up" id="uyePano" aria-label="Senin çalışman" hidden><div class="up-ic" id="upIc"></div></section>
+<style>
+.up{padding:18px 0 6px}
+.up-ic{max-width:1180px;margin:0 auto;padding:0 18px}
+.up-hero{background:var(--ink);color:var(--bg);border-radius:18px;padding:22px 24px;margin:0 0 18px}
+.up-hero h2{margin:4px 0 6px;font-size:clamp(24px,4vw,34px);line-height:1.15;color:var(--bg)}
+.up-hero p{margin:0 0 14px;font-size:15.5px;opacity:.9}
+.up-et{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-dolgu)}
+.up-dug{display:flex;gap:10px;flex-wrap:wrap}
+.up-b{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none;font-size:15.5px;border:2px solid var(--bg);color:var(--bg)}
+.up-b.ana{background:var(--amber-dolgu);border-color:var(--amber-dolgu);color:var(--amber-uzeri)}
+.up-raf{margin:0 0 20px}
+.up-rbas{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.up-rbas h3{margin:0;font-size:19px}
+.up-rbas a{font-weight:700;font-size:14px}
+.up-acik{margin:2px 0 8px;color:var(--muted);font-size:14px}
+.up-serit{display:flex;gap:12px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.up-k{flex:0 0 232px;scroll-snap-align:start;text-decoration:none;color:var(--ink)}
+.up-kapak{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:16/9;border-radius:12px;background:var(--ink);color:var(--bg);padding:10px 12px 14px;overflow:hidden}
+.up-kapak small{font-size:11px;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.04em}
+.up-kapak b{font-size:15.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.up-sure{position:absolute;right:8px;top:8px;font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--amber-dolgu);color:var(--amber-uzeri)}
+.up-cizgi{position:absolute;left:0;right:0;bottom:0;height:5px;background:color-mix(in srgb,var(--bg) 25%,transparent)}
+.up-cizgi i{display:block;height:100%;background:var(--red)}
+.up-alt{display:block;margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.35}
+.up-alt b{color:var(--ink)}
+.up-g{color:var(--green)!important}.up-o{color:var(--amber)!important}.up-z{color:var(--red)!important}
+.up-dler{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.up-d{display:grid;grid-template-columns:1fr;gap:5px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--kagit);text-decoration:none;color:var(--ink)}
+.up-dad{font-weight:800;font-size:15.5px}
+.up-cubuk{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.up-cubuk i{display:block;height:100%;background:var(--line2)}
+.up-cubuk i.up-g{background:var(--green)}.up-cubuk i.up-o{background:var(--amber-dolgu)}.up-cubuk i.up-z{background:var(--red)}.up-cubuk i.up-a{background:var(--line2)}
+.up-dsay{font-size:13.5px;color:var(--muted)}
+.up-dsay b{color:var(--ink)}
+.up-not{font-size:13px;color:var(--muted);margin:0 0 8px}
+@media (max-width:600px){.up-hero{padding:18px}.up-b{flex:1 1 100%;text-align:center}.up-k{flex-basis:200px}}
+</style>
 <section class="kah">
     <div class="ic">
     <!-- 17.10 Cem: Duolingo düzeni + kendi maskotumuz (kâğıt baykuş; _yerel-veri-kasasi/bolum2/ref/oda-B1-maskot.png kırpması) -->
@@ -829,6 +869,7 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
 <script src="paket-kartlari.js?v=16"></script>
 <script src="gkt.js?v=20261101g5"></script>
 <script src="uye-durumu.js?v=20261123a"></script>
+<script src="uye-pano.js?v=1" defer></script>
 <script src="son20-kart.js?v=20261116b"></script>
 <script src="uygulama-indir.js?v=20261028m"></script>
 <script>
