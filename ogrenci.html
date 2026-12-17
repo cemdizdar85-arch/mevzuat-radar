@@ -1462,7 +1462,9 @@
       var coz=r.d&&r.d.cozulen?+r.d.cozulen:0, yz=r.banka?Math.min(100,Math.round(100*coz/r.banka)):0;
       if(coz>0&&yz<1) yz=1;
       var alt=devam?('<b>%'+yz+'</b>'+(r.d&&r.d.son?' · son çalışma '+esc(opTarih(r.d.son)):'')):'Başla →';
-      return '<a class="op-rk" href="'+esc(r.sayfa||'sorular.html')+'"><span class="op-rk-kapak" style="background:linear-gradient(135deg,'+REN[i%REN.length]+')">'+kapakImg(r.sayfa)+'<small>'+ETK+'</small><b>'+esc(r.ad)+'</b>'
+      /* 18.12 Cem "bulamadım": Yeterlilik ders kartı soru sayfasına değil konu listesine (konu → çalış/çöz) */
+      var kyol=/^kaydir\/smmm\//.test(r.sayfa||'')?'konular.html?ders='+String(r.sayfa).split('/').pop().replace(/\.html$/,''):(r.sayfa||'sorular.html');
+      return '<a class="op-rk" href="'+esc(kyol)+'"><span class="op-rk-kapak" style="background:linear-gradient(135deg,'+REN[i%REN.length]+')">'+kapakImg(r.sayfa)+'<small>'+ETK+'</small><b>'+esc(r.ad)+'</b>'
         +(devam?'<span class="op-rk-bar"><i style="width:'+yz+'%"></i></span>':'')+'</span><span class="op-rk-alt">'+alt+'</span></a>';
     };
     var sirali=satir.map(function(r,i){ return {r:r,i:i}; }).filter(function(x){ return x.r.sayfa; });
