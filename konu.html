@@ -155,7 +155,8 @@ html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-t
     $('kCalis').setAttribute('aria-disabled',String(!DERSLER.length));
     $('kCalisAlt').textContent=DERSLER.length?'sesli ders · '+KONU.dk+' dk · tahtada çizerek':'bu konunun dersi hazırlanıyor';
     /* ilk dersin adı konuyla eşleşmiyorsa ders, konunun sorularında anlatılan komşu derstir (arac/konu-dersi-esle.js oy kuralı): "İlgili dersler" */
-    var yal=function(t){ return nrm(t).replace(/^[^›]*›\s*/,''); }, a0=DERSLER[0]?yal(DERSLER[0].ad):'', k0=yal(KONU.ad), kendi=!!a0&&(a0===k0||(Math.min(a0.length,k0.length)>=8&&(a0.indexOf(k0)>-1||k0.indexOf(a0)>-1)));
+    var yal=function(t){ return nrm(t).replace(/^[^›]*›\s*/,''); }, a0=DERSLER[0]?yal(DERSLER[0].ad):'', k0=yal(KONU.ad), kel=function(t){ return t.split(/[^a-zçğıöşüâîû0-9]+/).filter(function(w){ return w.length>=3; }); }, ak=kel(a0), kk=kel(k0), ort=ak.filter(function(w){ return kk.some(function(v){ return v.slice(0,5)===w.slice(0,5); }); }).length,
+      kendi=!!a0&&(a0===k0||(Math.min(a0.length,k0.length)>=8&&(a0.indexOf(k0)>-1||k0.indexOf(a0)>-1))||(ak.length>0&&ort/ak.length>=0.6));   /* 18.12: "Maliyet-hacim-kâr analizi" ↔ "… (başabaş) analizi" kelime örtüşmesi */
     $('kDersBas').textContent=!DERSLER.length?'Bu konunun dersi':kendi?(DERSLER.length>1?'Bu konunun dersleri ('+DERSLER.length+')':'Bu konunun dersi'):'İlgili dersler';
     $('kDersler').innerHTML=!DERSLER.length?'<p class="bos">Bu konunun sesli dersi hazırlanıyor. Şimdilik soruları çöz: her cevaptan sonra konunun özeti ve dayandığı madde açılır.</p>'
       :DERSLER.map(function(x,j){
