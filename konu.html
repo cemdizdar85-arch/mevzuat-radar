@@ -80,6 +80,7 @@ html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-t
   .ders .kapak{aspect-ratio:16/8}
 }
 </style>
+<style>.ders .kapak{overflow:hidden}.ders .kapak .kres{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}.ders .kapak .oyn,.ders .kapak .sure,.ders .kapak .kilit{z-index:1}</style>
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe atla</a>
@@ -142,8 +143,8 @@ html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-t
     $('kSinav').innerHTML=KONU.donem?pb+'\'dan bu yana Yeterlilik\'te <b>'+KONU.donem+' sınavda</b> soruldu · en son '+esc(KONU.son):pb+'\'dan bu yana sınavda sorulmadı';
     $('kDonem').innerHTML=KONU.donem?'<details class="donem"><summary>Hangi sınavlarda? ›</summary><div class="donemler">'+KONU.sira.map(function(d){ return '<span>'+esc(d)+' · S'+esc(KONU.dm[d].join(', S'))+'</span>'; }).join('')+'</div></details>':'';
     /* soru çöz: ders sayfası ?konu= (konular.html ile aynı adres; 10 soruluk set) */
-    $('kCoz').href=D.sayfa+'?konu='+encodeURIComponent(KONU.ad)+'&adet=10';
-    $('kCozAlt').textContent=GIRIS===false?'pakette · 1 örnek soru ücretsiz':'yalnız bu konunun soruları';
+    $('kCoz').href=GIRIS===false?'kaydir/vitrin/ornek-smmm.html':D.sayfa+'?konu='+encodeURIComponent(KONU.ad)+'&adet=10';   /* 18.12: ziyaretçide ders sayfası başka konudan tek önizleme sorusu açıyordu */
+    $('kCozAlt').textContent=GIRIS===false?'üye olmadan 5 örnek soru · konunun soruları pakette':'yalnız bu konunun soruları';
     /* benim durumum */
     var b=null; ((OZET&&OZET.konular)||[]).forEach(function(x){ if(x.sinav==='smmm'&&nrm(x.ders)===nrm(D.ad)&&nrm(x.konu)===nrm(KONU.ad)) b=x; });
     if(GIRIS&&b&&+b.cevap){ var o=Math.round(100*b.dogru/b.cevap), r=o>=70?'var(--green)':o>=55?'var(--amber-dolgu)':'var(--red)';
@@ -160,7 +161,8 @@ html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-t
     $('kDersBas').textContent=!DERSLER.length?'Bu konunun dersi':kendi?(DERSLER.length>1?'Bu konunun dersleri ('+DERSLER.length+')':'Bu konunun dersi'):'İlgili dersler';
     $('kDersler').innerHTML=!DERSLER.length?'<p class="bos">Bu konunun sesli dersi hazırlanıyor. Şimdilik soruları çöz: her cevaptan sonra konunun özeti ve dayandığı madde açılır.</p>'
       :DERSLER.map(function(x,j){
-        return '<div class="ders"><button type="button" class="kapak" data-j="'+j+'" aria-label="'+esc(x.ad)+' dersini başlat"><span class="oyn">▶</span><span class="sure">'+(+x.dk||1)+' dk</span>'+(GIRIS===false?'<span class="kilit" aria-hidden="true">🔒</span>':'')+'</button>'
+        var kres='gorsel/ders/'+({'finansal-tablolar':'mali-tablolar-analizi','muhasebe-denetimi':'denetim',vergi:'vergi-hukuku'}[D.kod]||D.kod)+'.webp';   /* 18.12 Cem "kapkara olmasın" */
+        return '<div class="ders"><button type="button" class="kapak" data-j="'+j+'" aria-label="'+esc(x.ad)+' dersini başlat"><img class="kres" src="'+kres+'" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="oyn">▶</span><span class="sure">'+(+x.dk||1)+' dk</span>'+(GIRIS===false?'<span class="kilit" aria-hidden="true">🔒</span>':'')+'</button>'
           +'<div><p class="ad">'+esc(buyuk(x.ad))+'</p><p class="alt">Sesli ders · Nöbetçi tahtada çizerek anlatır · '+(+x.dk||1)+' dk</p>'
           +(x.basliklar&&x.basliklar.length?'<ol>'+x.basliklar.map(function(t){ return '<li>'+esc(buyuk(t))+'</li>'; }).join('')+'</ol>':'')
           +'<p class="not" data-not="'+j+'" role="status"></p></div></div>'; }).join('');

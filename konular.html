@@ -197,7 +197,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
         return '<div class="konu'+(GIRIS&&dk==='z'?' z':'')+'"><a class="kapak" href="'+kh+'" aria-hidden="true" tabindex="-1">'+(KRES?'<img src="'+KRES+'" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="ort"></span>':'')
           +'<span class="no">#'+(j+1)+'</span>'+(kd.length?'<span class="sure">▶ '+kdk+' dk</span>':'')+(GIRIS&&x.gor?'<span class="cizgi"><i style="width:'+x.gor+'%"></i></span>':'')+'</a>'
           +'<div class="govde"><a class="ad" href="'+kh+'">'+esc(buyuk(x.ad))+'</a><div class="sinav">'+(x.donem?'<b>'+x.donem+' sınavda</b> soruldu · en son '+esc(x.son):'sınavda sorulmadı')+'</div>'+drm
-          +'<div class="alt"><a class="kbtn kucuk'+(x===hoca?' ana':'')+'" data-konu="'+esc(x.ad)+'" href="'+esc(adres(x))+'">'+(bVar?'Devam et →':'Soru çöz →')+'</a>'+kan+'</div></div></div>'; }).join('');
+          +'<div class="alt">'+(GIRIS===false?'<a class="kbtn kucuk" href="'+kh+'">Konuyu aç →</a>':'<a class="kbtn kucuk'+(x===hoca?' ana':'')+'" data-konu="'+esc(x.ad)+'" href="'+esc(adres(x))+'">'+(bVar?'Devam et →':'Soru çöz →')+'</a>')   /* 18.12: ziyaretçinin Soru çöz'ü başka konudan önizleme açıyordu */+kan+'</div></div></div>'; }).join('');
     $('kNot').textContent='Sınav sayısı: '+String(KANIT.pencere||'').replace('-','–')+' arasındaki Yeterlilik sınavlarının soruları tek tek okunarak sayıldı (her konunun altında dönem ve soru no). '
       +(GIRIS?'Durum: hesabındaki bütün cevaplar, telefon ve bilgisayar birlikte. Güçlü: doğru ≥ %70 · Orta: %55–69 · Zayıf: %55 altı (konuda en az 5 cevap). Çöz düğmesi yalnız o konunun sorularını açar, önce çözmediklerin gelir.':'Çöz düğmesi yalnız o konunun sorularını açar.');
   }

@@ -521,7 +521,7 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
      B üyede (pano açıkken) hoş geldin şeridi + büyük karşılama gizli; sınav seçimi kalır. -->
 <style>
 .secim-bolum,#araBas,.kisayol .kisa,#dene30,#sikSerit,#nasil .ozellik a{display:none!important}
-.paketler [data-pk-kartlar]{display:none}
+.paketler [data-pk-kartlar],.paketler .paket-bas a{display:none}
 .pk-tek{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--kagit);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
 .pk-tek p{margin:0;font-size:15px;color:var(--muted)}
 .pk-tek p b{color:var(--ink)}
@@ -1344,7 +1344,7 @@ body.uye-pano-acik .kah .maskot,body.uye-pano-acik .kah .kah-ust,body.uye-pano-a
       var y=ilr[d.sayfa], bol=String(d.bolum||'').replace(/^Yeterlilik$/,'').toLocaleUpperCase('tr-TR');
       var kyol=/^kaydir\/smmm\//.test(d.sayfa||'')?'konular.html?ders='+String(d.sayfa).split('/').pop().replace(/\.html$/,''):d.sayfa;   /* 18.12 Cem: Yeterlilik ders kartı konu listesine */
       return '<a class="dr-kart dr-k" href="'+esc(kyol)+'"><span class="dr-kapak" style="background:linear-gradient(135deg,'+REN[i%REN.length]+')">'+kapakImg(d.sayfa)+'<small>'+esc(bol)+'</small><b>'+esc(d.ad)+'</b>'
-        +(y>0?'<span class="dr-bar"><i style="width:'+y+'%"></i></span>':'')+'</span><span class="dr-git">'+(y>0?'%'+y+' · devam et →':'Soru çöz →')+'</span></a>';   /* 23.11 Cem: soru sayısı yazılmaz */
+        +(y>0?'<span class="dr-bar"><i style="width:'+y+'%"></i></span>':'')+'</span><span class="dr-git">'+(y>0?'%'+y+' · devam et →':(kyol!==d.sayfa?'Konular →':'Soru çöz →'))+'</span></a>';   /* 23.11 Cem: soru sayısı yazılmaz */
     }).join('')+'<a class="dr-kart dr-tum" href="sorular.html#'+ANAH[k]+'">Tüm dersler →</a>';
     raf.scrollLeft=0;
   }
