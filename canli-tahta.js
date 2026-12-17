@@ -211,8 +211,8 @@
     '.ctSmUst{text-align:center}',
     '.ctSmCoc{display:flex;flex-direction:column;align-items:flex-start;gap:12px}',
     '.ctSmCoc.ctSmCip{flex-direction:row;flex-wrap:wrap;gap:10px}',
-    '.ctSmBos{flex:0 0 74px;min-height:10px;align-self:center;padding-bottom:30px;font:800 .68em/1.1 system-ui,sans-serif;color:var(--kirmizi);text-align:center}',
-    '@media (max-width:560px){.ctSm-dal:has(.ctSmUst){column-gap:34px}.ctSmCoc{gap:9px}.ctSmD{padding:3px 9px}.ctSmOkS{flex-direction:column;align-items:flex-start;gap:0}.ctSmOkS .ctSmBos{flex:0 0 auto;align-self:flex-start;min-height:40px;padding:12px 0 0 40px;text-align:left}}',
+    '.ctSmBos{flex:0 0 74px;min-height:10px;align-self:center;padding-bottom:46px;font:800 .68em/1.1 system-ui,sans-serif;color:var(--kirmizi);text-align:center}',
+    '@media (max-width:560px){.ctSm-dal:has(.ctSmUst){column-gap:34px}.ctSmCoc{gap:9px}.ctSmD{padding:3px 9px}.ctSmOkS{flex-direction:column;align-items:flex-start;gap:0}.ctSmOkS .ctSmBos{flex:0 0 auto;align-self:flex-start;min-height:54px;padding:18px 0 0 40px;text-align:left}}',
     '.ctGr svg{width:100%;max-width:520px;height:auto;display:block}',
     '.ctGr text{font-size:13px;fill:var(--metin);font-family:system-ui,sans-serif}',
     '.ctOdakli .ctKap>*:not(.ctOdakA){opacity:.28;transition:opacity .4s}',
@@ -429,7 +429,7 @@
         var s3 = el('div', 'ctSmSat ctSmOkS'); f.appendChild(s3); var a = kutu(c.sol); s3.appendChild(a);
         var bos = el('span', 'ctSmBos', c.not ? esc(c.not) : ''); s3.appendChild(bos); if (c.not) olay(bos, c.bolum, ts, 0.3, 'goster'); ts += 0.2;
         var b = kutu(c.sag, c.kes ? 'ctSmX' : 'ctSmS'); s3.appendChild(b);
-        sahne.isaretler.push(olay(null, c.bolum, ts - 0.4, 0.5, 'isaret', { isaret: 'bag', kaynak: a, hedef: b, kes: !!c.kes }));
+        sahne.isaretler.push(olay(null, c.bolum, ts - 0.4, 0.5, 'isaret', { isaret: 'bag', kaynak: a, hedef: b, kes: !!c.kes, notEl: c.not ? bos : null }));
       }
       return f;
     }
@@ -618,8 +618,12 @@
         var a = (sira[s.bas] != null ? sira[s.bas] : 0), b = s.bit != null && sira[s.bit] != null ? sira[s.bit] : null;
         var bas = Math.min(a, b == null ? a : b), bit = b == null ? n - 1 : Math.max(a, b), span = bit - bas + 1;
         var ss = el('div', 'ctZs' + (b == null ? ' ctAcik' : ''), esc(s.metin || '') + (b == null ? ' →' : ''));
-        ss.style.gridColumn = (bas + 1) + ' / span ' + span; ss.style.gridRow = String(sonrakiSatir++);
+        // çakışmayan süreler aynı satırda yan yana (45 gün · 45 gün)
+        var zr = null; (g.__sureSat || (g.__sureSat = [])).some(function (r) { if (r.bit <= bas || r.bas >= bit) { zr = r; return true; } return false; });
+        if (zr && zr.son === sonrakiSatir - 1) { zr.bas = Math.min(zr.bas, bas); zr.bit = Math.max(zr.bit, bit); } else { zr = { satir: sonrakiSatir++, bas: bas, bit: bit }; g.__sureSat.push(zr); } zr.son = zr.satir;
+        ss.style.gridColumn = (bas + 1) + ' / span ' + span; ss.style.gridRow = String(zr.satir);
         ss.style.setProperty('--sl', (50 / span) + '%'); ss.style.setProperty('--sr', b == null ? '0%' : (50 / span) + '%');
+        ss.style.paddingLeft = (50 / span) + '%'; ss.style.paddingRight = b == null ? '0' : (50 / span) + '%';   /* yazı parantezin ortasında */
         g.appendChild(ss); t0 = satirOlay(c, s, ss, t0, kim);
       });
     }
@@ -682,7 +686,7 @@
       // önce yan (kökten sağa açılan dallar kutuları kesmesin), sonra alt
       if (g.x >= q.x + q.w - 2) { sx2 = q.x + q.w + 3; sy2 = q.y + q.h / 2; tx2 = g.x - 5; ty2 = g.y + g.h / 2; }
       else if (g.x + g.w <= q.x + 2) { sx2 = q.x - 3; sy2 = q.y + q.h / 2; tx2 = g.x + g.w + 5; ty2 = g.y + g.h / 2; }
-      else if (g.y >= q.y + q.h - 2) { sx2 = q.x + q.w / 2; sy2 = q.y + q.h + 3; tx2 = g.x + g.w / 2; ty2 = g.y - 4; }
+      else if (g.y >= q.y + q.h - 2) { sx2 = tx2 = Math.min(q.x + q.w / 2, g.x + g.w / 2); sy2 = q.y + q.h + 3; ty2 = g.y - 4; var dik = true; }
       else { sx2 = q.x + q.w / 2; sy2 = q.y - 3; tx2 = g.x + g.w / 2; ty2 = g.y + g.h + 4; }
       var mx2 = (sx2 + tx2) / 2 + (ty2 - sy2) * 0.08, my2 = (sy2 + ty2) / 2 - (tx2 - sx2) * 0.08;
       var an2 = Math.atan2(ty2 - my2, tx2 - mx2), L2 = 11;
@@ -691,6 +695,8 @@
         ' M ' + tx2 + ' ' + ty2 + ' L ' + (tx2 - L2 * Math.cos(an2 + 0.45)) + ' ' + (ty2 - L2 * Math.sin(an2 + 0.45));
       renk = 'var(--metin)'; gen = 2.6;
       if (o.kes) { var ox = (sx2 + 2 * mx2 + tx2) / 4, oy = (sy2 + 2 * my2 + ty2) / 4; d += ' M ' + (ox - 9) + ' ' + (oy - 9) + ' L ' + (ox + 9) + ' ' + (oy + 9) + ' M ' + (ox - 9) + ' ' + (oy + 9) + ' L ' + (ox + 9) + ' ' + (oy - 9); renk = 'var(--kirmizi)'; gen = 3; }
+      // alt alta dizilen okta (telefon) yazı oku ve ✕'i örtmesin: çizginin sağına
+      if (dik && o.notEl) { var nb = goreli(o.notEl, s.e); o.notEl.style.paddingLeft = Math.max(0, Math.round(mx2 + 18 - nb.x)) + 'px'; }
     }
     var p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); p.setAttribute('pathLength', '1'); p.setAttribute('stroke', renk); p.setAttribute('stroke-width', gen);
     if (opak < 1) p.setAttribute('stroke-opacity', opak);
@@ -948,6 +954,8 @@
       // en son çizilen görünsün: tahta kendiliğinden aşağı kayar
       var odakG = odak ? goreli(odak, s.e) : null;
       hedefKay = Math.max(0, (odakG ? odakG.y + odakG.h / 2 + kaydir.clientHeight * 0.1 : enAlt + 28) - kaydir.clientHeight * (odakG ? 0.6 : 0.92));
+      // 17.12 Cem: üstte yarım kesik kutu kalmasın: kesilecek kutunun tepesine (sığmazsa altına) hizala
+      if (hedefKay > 0) { var altS = odakG ? odakG.y + odakG.h + 8 : enAlt + 28; for (var ci = 0; ci < s.kap.children.length; ci++) { var gc = goreli(s.kap.children[ci], s.e); if (gc.h && gc.y < hedefKay + 2 && gc.y + gc.h > hedefKay + 2) { hedefKay = altS - (gc.y - 10) <= kaydir.clientHeight ? Math.max(0, gc.y - 10) : gc.y + gc.h + 4; break; } } }
       if (atla) kaydir.scrollTop = hedefKay;
       no.innerHTML = 'Sahne ' + s.no + '/' + S.length + (s.ad ? '<span class="ctNoAd"> · ' + esc(s.ad) + '</span>' : '');   // telefonda sahne adı gizlenir, başlık okunur
       if (!rng.__surukle) rng.value = t.toFixed(1);
