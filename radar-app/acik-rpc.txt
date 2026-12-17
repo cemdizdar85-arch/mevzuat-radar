@@ -115,3 +115,4 @@ yonetim_sgs_donem_tarih        U  # sayfa: yonetim.html (23.11 SGS 2027 sınav t
 kasa_onizleme                  A  # sayfa: kaydir/sgs|smmm ders sayfaları (23.11 ziyaretçiye ders başına 1 soru önizlemesi, IP 3000/10 dk)
 soru_dersi_getir               U  # sayfa: soru-dersi.js (27.11 sesli soru dersi verisi, paket_erisim_var kapılı)
 soru_dersi_liste               U  # sayfa: soru-dersi.js (27.11 sayfadaki dersli soru kimlikleri, paket_erisim_var kapılı)
+konu_dersi_getir               U  # sayfa: konu.html (18.12 sesli konu dersi verisi, _konu_dersi_erisim → paket_erisim_var kapılı)

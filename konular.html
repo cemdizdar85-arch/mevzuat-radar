@@ -49,6 +49,10 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
 .konu{background:var(--kagit);border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:grid;grid-template-columns:34px 1fr auto;gap:4px 12px;align-items:center}
 .konu .no{font-weight:800;font-size:15px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
 .konu .ad{font-weight:700;font-size:16px;line-height:1.3}
+.konu .ad a{color:var(--ink);text-decoration:none}
+.konu .ad a:hover{text-decoration:underline}
+.konu .dg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.kbtn.calis{border-color:var(--amber-dolgu);color:var(--ink)}
 .konu .sinav{font-size:13.5px;color:var(--muted);margin-top:2px}
 .konu .sinav b{color:var(--ink)}
 .konu .durum{grid-column:2/4;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;margin-top:4px}
@@ -66,7 +70,8 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
 .bos{color:var(--muted);padding:18px 0}
 @media(max-width:560px){
   .konu{grid-template-columns:26px 1fr;padding:12px 12px}
-  .konu .git{grid-column:1/3;justify-self:stretch;text-align:center}
+  .konu .dg{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr}
+  .konu .dg .kbtn{text-align:center;white-space:normal}
   .konu .durum,.konu details{grid-column:1/3}
   .hoca .kbtn{width:100%;text-align:center}
 }
@@ -94,7 +99,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
 <div class="wrap" id="icerik" role="main">
   <div class="top"><span class="marka-rozet" style="--rozet-olcu:16px" aria-hidden="true"></span><a href="index.html">Tetikte</a> · <a href="ogrenci.html">Hesabım</a> · <a href="sorular.html#smmm">Sorular</a> · <span id="kTop">Konular</span></div>
   <h1 id="kBas">Konu konu çöz</h1>
-  <p class="alt" id="kAlt">Konular, çıkmış Yeterlilik sınavlarında kaç kez sorulduklarına göre sıralı. İstediğin konudan başla.</p>
+  <p class="alt" id="kAlt">Konular, çıkmış Yeterlilik sınavlarında kaç kez sorulduklarına göre sıralı. Konuyu sesli derste çalış ya da doğrudan soruları çöz.</p>
   <nav class="dersler" id="kDersler" aria-label="Dersler"></nav>
   <div class="hoca" id="kHoca" hidden></div>
   <div class="ozet" id="kOzet"></div>
@@ -124,7 +129,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
   var q=new URLSearchParams(location.search), dersQ=(q.get('ders')||'').replace(/[^a-z0-9-]/g,'');
   var SIRA='sinav'; try{ var ks=localStorage.getItem('kn_sira'); if(/^(sinav|zayif|baslamadi)$/.test(ks||'')) SIRA=ks; }catch(e){}
   var getir=function(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); };
-  var HAVUZ=null, KANIT=null, OZET=null, GIRIS=null;
+  var HAVUZ=null, KANIT=null, OZET=null, GIRIS=null, KD=null;
   var sb=null; try{ sb=window.supabase.createClient('https://bjrleanjpyujtajmazxn.supabase.co','sb_publishable_kTZpYwrL7skw8Ryj5Vs8_Q_-5_Fhkcg'); }catch(e){}
 
   /* ders listesi: havuzdaki sayfa adı → ders */
@@ -175,8 +180,9 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
         var drm=!GIRIS?'':'<div class="durum">'+(bVar?'<span class="cubuk" title="Doğru oranı"><i style="width:'+Math.max(3,x.oran)+'%;background:'+RENK[x.du[0]]+'"></i></span><span><b>%'+x.oran+'</b> doğru · '+(+x.b.cevap)+' cevap · konunun %'+x.gor+'\'ini gördün</span>':'<span class="cubuk"><i style="width:0"></i></span><span>Henüz soru çözmedin</span>')
           +' <span class="et '+dk+'">'+(bVar?x.du[1]:'Başlamadın')+'</span></div>';
         var kan=x.donem?'<details><summary>Hangi sınavlarda? ›</summary><div class="donemler">'+x.sira.map(function(d){ return '<span>'+esc(d)+' · S'+esc(x.dm[d].join(', S'))+'</span>'; }).join('')+'</div></details>':'';
-        return '<div class="konu'+(GIRIS&&dk==='z'?' z':'')+'"><span class="no">'+(j+1)+'</span><div><div class="ad">'+esc(buyuk(x.ad))+'</div><div class="sinav">'+sinavYazi(x)+'</div></div>'
-          +'<a class="kbtn'+(x===hoca?' ana':'')+' git" data-konu="'+esc(x.ad)+'" href="'+esc(adres(x))+'">'+(bVar?'Devam et →':'Çöz →')+'</a>'+drm+kan+'</div>'; }).join('');
+        var kh='konu.html?ders='+esc(D.kod)+'&konu='+encodeURIComponent(x.ad), kd=(KD&&KD.dersler&&KD.dersler[D.ad]&&KD.dersler[D.ad][x.ad])||[], kdk=kd.reduce(function(t,y){ return t+(+y.dk||0); },0);
+        return '<div class="konu'+(GIRIS&&dk==='z'?' z':'')+'"><span class="no">'+(j+1)+'</span><div><div class="ad"><a href="'+kh+'">'+esc(buyuk(x.ad))+'</a></div><div class="sinav">'+sinavYazi(x)+'</div></div>'
+          +'<div class="dg">'+(kd.length?'<a class="kbtn calis" href="'+kh+'">▶ Çalış · '+kdk+' dk</a>':'')+'<a class="kbtn'+(x===hoca?' ana':'')+' git" data-konu="'+esc(x.ad)+'" href="'+esc(adres(x))+'">'+(bVar?'Devam et →':'Çöz →')+'</a></div>'+drm+kan+'</div>'; }).join('');
     $('kNot').textContent='Sınav sayısı: '+String(KANIT.pencere||'').replace('-','–')+' arasındaki Yeterlilik sınavlarının soruları tek tek okunarak sayıldı (her konunun altında dönem ve soru no). '
       +(GIRIS?'Durum: hesabındaki bütün cevaplar, telefon ve bilgisayar birlikte. Güçlü: doğru ≥ %70 · Orta: %55–69 · Zayıf: %55 altı (konuda en az 5 cevap). Çöz düğmesi yalnız o konunun sorularını açar, önce çözmediklerin gelir.':'Çöz düğmesi yalnız o konunun sorularını açar.');
   }
@@ -210,7 +216,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
   var uye=SAHTE?new Promise(function(ok){ var bekle=function(){ if(!HAVUZ) return setTimeout(bekle,100); var L=[]; Object.keys(HAVUZ.dersler).forEach(function(d){ HAVUZ.dersler[d].konular.forEach(function(k,i){ if(!k||i%3===2) return; var c=3+((i*7)%15), dg=Math.round(c*[0.3,0.5,0.62,0.8,0.9][i%5]); L.push({sinav:'smmm',ders:d,konu:k,cevap:c,dogru:dg,cozulen:c-1}); }); }); OZET={konular:L}; ok(true); }; bekle(); })
     :!sb?Promise.resolve(false):sb.auth.getSession().then(function(r){ var s=r&&r.data&&r.data.session; if(!s) return false;
     return sb.rpc('uye_calisma_ozetim').then(function(x){ OZET=(x&&!x.error&&x.data)?x.data:null; return true; },function(){ return true; }); },function(){ return false; });
-  Promise.all([getir('veri/deneme/smmm-ders-havuz.json'),getir('veri/deneme/smmm-konu-kanit.json')]).then(function(r){ HAVUZ=r[0]; KANIT=r[1]; ciz();
+  Promise.all([getir('veri/deneme/smmm-ders-havuz.json'),getir('veri/deneme/smmm-konu-kanit.json'),getir('veri/deneme/smmm-konu-dersi.json')]).then(function(r){ HAVUZ=r[0]; KANIT=r[1]; KD=r[2]; ciz();
     uye.then(function(g){ GIRIS=g; ciz(); }); });
 })();
 </script>

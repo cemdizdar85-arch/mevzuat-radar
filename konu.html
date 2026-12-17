@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: mevzuatradar.goatcounter.com; media-src 'self' blob: https://bjrleanjpyujtajmazxn.supabase.co; connect-src 'self' https://bjrleanjpyujtajmazxn.supabase.co mevzuatradar.goatcounter.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<script src="tema-bas.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konu | Tetikte</title>
+<meta name="description" content="Konuyu sesli derste öğren, aynı yerde o konunun sorularını çöz.">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="stil.css">
+<!-- 18.12 Cem ("ders ders, dersin altında konu konu; hem konu görebilecekleri, konu çalışacakları hem soru çözebilecekleri bir yer;
+     site YouTube, Amazon, Netflix gibi; üye olarak ve üye olmadan kullanımı kolay olsun" → "Evet, başla").
+     KONU SAYFASI (YouTube izleme sayfası kalıbı): üstte konu + sınavda kaç kez çıktığı · "Konuyu çalış" = sesli konu dersi (canlı tahta)
+     · "Soru çöz" = ders sayfası ?konu= · altta "Sıradaki konu" ve dersin öbür konuları (Netflix "sıradaki bölüm").
+     Veri:
+       konu listesi   veri/deneme/smmm-ders-havuz.json · sınav sayısı veri/deneme/smmm-konu-kanit.json (konular.html ile AYNI)
+       konu dersleri  veri/deneme/smmm-konu-dersi.json (arac/konu-dersi-esle.js; yalnız kuşkusuz dersler, metin YOK)
+       ders verisi    konu_dersi_getir (paket kapılı RPC) · ses cizim-ses-paket/konu__<ad>/tahta-<bölüm>.mp3 (30 dk imzalı)
+       senin durumun  uye_calisma_ozetim() — girişsizse yalnız liste
+     Ziyaretçi her şeyi görür (konu, sınav sayısı, ders başlıkları, süre); dersi açmak ve konunun sorularını çözmek pakette
+     (Netflix/Amazon önizleme kalıbı). Ders sayfası ziyaretçiye 1 örnek soru gösterir (kasa_onizleme).
+     🚫 GÖRMEZ: SGS ve KGK (bu sürümde yalnız Yeterlilik) · dersi dinleyip dinlemediğin (sayılmaz) · paketi olmayan üye için
+     ders düğmesi denenene kadar kilitli görünmez (getir boş dönünce kilit açıklaması gelir). -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",system-ui,Roboto,Arial,sans-serif;line-height:1.55}
+a{color:var(--link)}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 90px}
+.yol{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.yol a{color:var(--muted);font-weight:600;text-decoration:none}
+.yol a:hover{text-decoration:underline}
+h1{font-size:clamp(24px,4.4vw,32px);letter-spacing:-.5px;line-height:1.2;margin:2px 0 6px}
+.sinav{color:var(--muted);font-size:15px;margin:0 0 4px}
+.sinav b{color:var(--ink)}
+details.donem summary{cursor:pointer;color:var(--link);font-weight:600;font-size:14px;list-style:none;display:inline-block;padding:2px 0}
+details.donem summary::-webkit-details-marker{display:none}
+.donemler{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;font-size:13px}
+.donemler span{padding:2px 7px;border:1px solid var(--line);border-radius:6px;font-variant-numeric:tabular-nums}
+.benim{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;margin:10px 0 0}
+.cubuk{flex:1 1 160px;max-width:260px;height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.cubuk i{display:block;height:100%;border-radius:99px}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+.iki a,.iki button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:10px 12px;border-radius:14px;font:inherit;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer;text-align:center;line-height:1.2}
+.iki small{font-weight:500;font-size:12.5px;opacity:.85}
+.iki .calis{background:var(--amber-dolgu);border:2px solid var(--amber-dolgu);color:var(--amber-uzeri)}
+.iki .coz{background:var(--kagit);border:2px solid var(--ink);color:var(--ink)}
+.iki [aria-disabled="true"]{opacity:.55;cursor:default}
+html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+.dersler{display:flex;flex-direction:column;gap:10px}
+.ders{display:grid;grid-template-columns:118px 1fr;gap:14px;background:var(--kagit);border:1px solid var(--line);border-radius:14px;padding:12px;align-items:start}
+.ders .kapak{position:relative;aspect-ratio:16/10;border-radius:10px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;border:0;font:inherit;cursor:pointer;padding:0;width:100%}
+.ders .kapak .oyn{width:44px;height:44px;border-radius:50%;background:var(--amber-dolgu);color:var(--amber-uzeri);display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px}
+.ders .kapak .sure{position:absolute;right:6px;bottom:6px;font-size:12px;font-weight:700;padding:1px 6px;border-radius:5px;background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink)}
+.ders .kapak .kilit{position:absolute;left:6px;top:6px;font-size:13px}
+.ders .ad{font-weight:800;font-size:16px;line-height:1.3;margin:0 0 2px}
+.ders .alt{font-size:13px;color:var(--muted);margin:0 0 6px}
+.ders ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink)}
+.ders ol li{margin:1px 0}
+.ders .not{font-size:13px;color:var(--red);margin:6px 0 0}
+.bos{color:var(--muted);font-size:14.5px;background:var(--panel);border-radius:12px;padding:12px 14px;margin:0}
+.kilitKutu{background:var(--kagit);border:1.5px solid var(--amber-dolgu);border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.kilitKutu p{margin:0 0 10px;font-size:15px}
+.kilitKutu .dg{display:flex;gap:8px;flex-wrap:wrap}
+.kbtn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px;border:1.5px solid var(--line2);color:var(--ink);background:var(--kagit)}
+.kbtn.ana{background:var(--amber-dolgu);border-color:var(--amber-dolgu);color:var(--amber-uzeri)}
+.sira{display:flex;flex-direction:column;gap:8px}
+.sira a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--kagit);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.sira a b{font-size:15px;line-height:1.3}
+.sira a small{grid-column:1/2;color:var(--muted);font-size:12.5px}
+.sira a span{grid-row:1/3;grid-column:2;font-size:13px;color:var(--muted);white-space:nowrap}
+.sira a.ilk{border:2px solid var(--amber-dolgu)}
+.sira a.ilk .et{display:block;font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--amber);grid-column:1/2}
+.tumu{display:inline-block;margin-top:10px;font-weight:700}
+@media(max-width:520px){
+  .ders{grid-template-columns:1fr}
+  .ders .kapak{aspect-ratio:16/8}
+}
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe atla</a>
+<div class="wrap" id="icerik" role="main">
+  <div class="top"><a href="index.html">Tetikte</a> · <a href="sorular.html#smmm">Sorular</a></div>
+  <nav class="yol" id="kYol" aria-label="Bulunduğun yer"><a href="sorular.html#smmm">Yeterlilik</a> › <a href="konular.html" id="kYolDers">Ders</a> › <span id="kYolKonu">Konu</span></nav>
+  <h1 id="kBas">Konu</h1>
+  <p class="sinav" id="kSinav"></p>
+  <div id="kDonem"></div>
+  <div class="benim" id="kBenim" hidden></div>
+  <div class="iki">
+    <button type="button" class="calis" id="kCalis"><span>▶ Konuyu çalış</span><small id="kCalisAlt">sesli ders · tahtada çizerek</small></button>
+    <a class="coz" id="kCoz" href="#"><span>✏️ Soru çöz</span><small id="kCozAlt">yalnız bu konunun soruları</small></a>
+  </div>
+  <div id="kKilit"></div>
+  <h2 class="bas" id="kDersBas">Bu konunun dersleri</h2>
+  <div class="dersler" id="kDersler"><p class="bos">Okunuyor…</p></div>
+  <h2 class="bas">Sıradaki konular</h2>
+  <div class="sira" id="kSira"></div>
+  <a class="tumu" id="kTumu" href="konular.html">Dersin bütün konuları →</a>
+</div>
+<script src="kutuphane/supabase-2.112.3.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $=function(i){ return document.getElementById(i); };
+  var esc=function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var nrm=function(t){ return String(t||'').toLocaleLowerCase('tr-TR').replace(/\s+/g,' ').trim(); };
+  var buyuk=function(s){ s=String(s||''); return s.charAt(0).toLocaleUpperCase('tr-TR')+s.slice(1); };
+  var q=new URLSearchParams(location.search), dersQ=(q.get('ders')||'').replace(/[^a-z0-9-]/g,''), konuQ=q.get('konu')||'';
+  var getir=function(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); };
+  var say=function(yol,bas){ try{ var gc=window.goatcounter; if(gc&&typeof gc.count==='function') gc.count({path:yol,title:bas,event:true}); }catch(e){} };
+  var KOVA='cizim-ses-paket';
+  var sb=null; try{ sb=window.supabase.createClient('https://bjrleanjpyujtajmazxn.supabase.co','sb_publishable_kTZpYwrL7skw8Ryj5Vs8_Q_-5_Fhkcg'); }catch(e){}
+  var HAVUZ=null, KANIT=null, KD=null, OZET=null, GIRIS=null, D=null, KONU=null, DERSLER=[];
+
+  function konuBul(){
+    var DL=Object.keys(HAVUZ.dersler).map(function(ad){ var d=HAVUZ.dersler[ad]; return { ad:ad, sayfa:d.sayfa, kod:String(d.sayfa||'').split('/').pop().replace(/\.html$/,'') }; });
+    D=DL.filter(function(x){ return x.kod===dersQ; })[0]||null;
+    if(!D){ DL.some(function(x){ if(HAVUZ.dersler[x.ad].konular.some(function(k){ return nrm(k)===nrm(konuQ); })){ D=x; return true; } return false; }); }
+    if(!D) D=DL[0];
+    var H=HAVUZ.dersler[D.ad], KN=(KANIT&&KANIT.dersler&&KANIT.dersler[D.ad])||{}, sayi={};
+    (H.sorular||[]).forEach(function(s){ sayi[s[1]]=(sayi[s[1]]||0)+1; });
+    var L=(H.konular||[]).map(function(ad,i){ if(!ad||!sayi[i]) return null;
+      var dm={}, sira=[]; (KN[ad]||[]).forEach(function(p){ if(!dm[p[0]]){ dm[p[0]]=[]; sira.push(p[0]); } dm[p[0]].push(p[1]); });
+      sira.sort(function(a,b){ return b.localeCompare(a,'tr',{numeric:true}); });
+      var dr=(KD&&KD.dersler&&KD.dersler[D.ad]&&KD.dersler[D.ad][ad])||[];
+      return { ad:ad, i:i, donem:sira.length, son:sira[0]||'', dm:dm, sira:sira, dersler:dr, dk:dr.reduce(function(t,x){ return t+(+x.dk||0); },0) }; }).filter(Boolean);
+    L.sort(function(a,b){ return (b.donem-a.donem)||(a.i-b.i); });
+    KONU=L.filter(function(x){ return nrm(x.ad)===nrm(konuQ); })[0]||L[0];
+    return L;
+  }
+  function ciz(){
+    if(!HAVUZ){ $('kDersler').innerHTML='<p class="bos">Konu şu an okunamadı. Sayfayı yenile.</p>'; return; }
+    var L=konuBul(), pb=String((KANIT&&KANIT.pencere)||'2016/1').split('/')[0];
+    document.title=buyuk(KONU.ad)+' · '+D.ad+' | Tetikte';
+    $('kBas').textContent=buyuk(KONU.ad);
+    $('kYolDers').textContent=D.ad; $('kYolDers').href='konular.html?ders='+D.kod; $('kYolKonu').textContent=buyuk(KONU.ad);
+    $('kTumu').href='konular.html?ders='+D.kod; $('kTumu').textContent=D.ad+': bütün konular →';
+    $('kSinav').innerHTML=KONU.donem?pb+'\'dan bu yana Yeterlilik\'te <b>'+KONU.donem+' sınavda</b> soruldu · en son '+esc(KONU.son):pb+'\'dan bu yana sınavda sorulmadı';
+    $('kDonem').innerHTML=KONU.donem?'<details class="donem"><summary>Hangi sınavlarda? ›</summary><div class="donemler">'+KONU.sira.map(function(d){ return '<span>'+esc(d)+' · S'+esc(KONU.dm[d].join(', S'))+'</span>'; }).join('')+'</div></details>':'';
+    /* soru çöz: ders sayfası ?konu= (konular.html ile aynı adres; 10 soruluk set) */
+    $('kCoz').href=D.sayfa+'?konu='+encodeURIComponent(KONU.ad)+'&adet=10';
+    $('kCozAlt').textContent=GIRIS===false?'pakette · 1 örnek soru ücretsiz':'yalnız bu konunun soruları';
+    /* benim durumum */
+    var b=null; ((OZET&&OZET.konular)||[]).forEach(function(x){ if(x.sinav==='smmm'&&nrm(x.ders)===nrm(D.ad)&&nrm(x.konu)===nrm(KONU.ad)) b=x; });
+    if(GIRIS&&b&&+b.cevap){ var o=Math.round(100*b.dogru/b.cevap), r=o>=70?'var(--green)':o>=55?'var(--amber-dolgu)':'var(--red)';
+      $('kBenim').innerHTML='<span class="cubuk" title="Doğru oranı"><i style="width:'+Math.max(3,o)+'%;background:'+r+'"></i></span><span><b>%'+o+'</b> doğru · '+(+b.cevap)+' cevap</span>'; $('kBenim').hidden=false; }
+    else if(GIRIS){ $('kBenim').innerHTML='<span>Bu konudan henüz soru çözmedin.</span>'; $('kBenim').hidden=false; }
+    else $('kBenim').hidden=true;
+    /* dersler */
+    DERSLER=KONU.dersler;
+    $('kCalis').setAttribute('aria-disabled',String(!DERSLER.length));
+    $('kCalisAlt').textContent=DERSLER.length?'sesli ders · '+KONU.dk+' dk · tahtada çizerek':'bu konunun dersi hazırlanıyor';
+    /* ilk dersin adı konuyla eşleşmiyorsa ders, konunun sorularında anlatılan komşu derstir (arac/konu-dersi-esle.js oy kuralı): "İlgili dersler" */
+    var yal=function(t){ return nrm(t).replace(/^[^›]*›\s*/,''); }, a0=DERSLER[0]?yal(DERSLER[0].ad):'', k0=yal(KONU.ad), kendi=!!a0&&(a0===k0||(Math.min(a0.length,k0.length)>=8&&(a0.indexOf(k0)>-1||k0.indexOf(a0)>-1)));
+    $('kDersBas').textContent=!DERSLER.length?'Bu konunun dersi':kendi?(DERSLER.length>1?'Bu konunun dersleri ('+DERSLER.length+')':'Bu konunun dersi'):'İlgili dersler';
+    $('kDersler').innerHTML=!DERSLER.length?'<p class="bos">Bu konunun sesli dersi hazırlanıyor. Şimdilik soruları çöz: her cevaptan sonra konunun özeti ve dayandığı madde açılır.</p>'
+      :DERSLER.map(function(x,j){
+        return '<div class="ders"><button type="button" class="kapak" data-j="'+j+'" aria-label="'+esc(x.ad)+' dersini başlat"><span class="oyn">▶</span><span class="sure">'+(+x.dk||1)+' dk</span>'+(GIRIS===false?'<span class="kilit" aria-hidden="true">🔒</span>':'')+'</button>'
+          +'<div><p class="ad">'+esc(buyuk(x.ad))+'</p><p class="alt">Sesli ders · Nöbetçi tahtada çizerek anlatır · '+(+x.dk||1)+' dk</p>'
+          +(x.basliklar&&x.basliklar.length?'<ol>'+x.basliklar.map(function(t){ return '<li>'+esc(buyuk(t))+'</li>'; }).join('')+'</ol>':'')
+          +'<p class="not" data-not="'+j+'" role="status"></p></div></div>'; }).join('');
+    /* sıradaki konular: bu konudan sonra sınavda en çok çıkanlar (Netflix "sıradaki bölüm") */
+    var k=L.indexOf(KONU), sonra=L.slice(k+1).concat(L.slice(0,k)).slice(0,5);
+    $('kSira').innerHTML=sonra.map(function(x,j){
+      return '<a href="konu.html?ders='+esc(D.kod)+'&konu='+encodeURIComponent(x.ad)+'"'+(j===0?' class="ilk"':'')+'>'+(j===0?'<em class="et">Sıradaki</em>':'')+'<b>'+esc(buyuk(x.ad))+'</b><small>'+(x.donem?x.donem+' sınavda soruldu':'sınavda sorulmadı')+'</small><span>'+(x.dersler.length?'▶ '+x.dk+' dk':'✏️ soru')+'</span></a>'; }).join('');
+    kilitYaz('');
+  }
+  function kilitYaz(neden){
+    var p='fiyat.html', gir='ogrenci.html?sonra='+encodeURIComponent('konu.html'+location.search);
+    if(neden==='giris') $('kKilit').innerHTML='<div class="kilitKutu"><p><b>Konu dersleri pakette.</b> Yeterlilik paketiyle her konunun sesli dersini aç, aynı yerde konunun bütün sorularını çöz; yanlışların ertesi gün yeniden karşına gelir.</p><div class="dg"><a class="kbtn ana" href="'+p+'">Paketleri gör</a><a class="kbtn" href="'+esc(gir)+'">Paketim var, giriş yap</a></div></div>';
+    else if(neden==='paket') $('kKilit').innerHTML='<div class="kilitKutu"><p><b>Bu ders paketinde yok.</b> Konu dersleri, o dersi içeren Yeterlilik paketinde açılır.</p><div class="dg"><a class="kbtn ana" href="'+p+'">Paketleri gör</a></div></div>';
+    else $('kKilit').innerHTML='';
+    if(neden) try{ $('kKilit').scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+  }
+  /* canlı tahta oynatıcısı: üye kipinde (soru-dersi.js ile aynı yol) bir kez yüklenir */
+  var tahtaP=null;
+  function tahtaYukle(){
+    if(window.__canliTahta&&window.__canliTahta.uyeAc) return Promise.resolve();
+    if(tahtaP) return tahtaP; window.__ctUye=true;
+    tahtaP=new Promise(function(ok,no){ var s=document.createElement('script'); s.src='canli-tahta.js?v=24'; s.onload=ok; s.onerror=function(){ tahtaP=null; no(); }; document.head.appendChild(s); });
+    return tahtaP;
+  }
+  function dersAc(j){
+    var x=DERSLER[j]; if(!x) return;
+    var not=document.querySelector('[data-not="'+j+'"]'); if(not) not.textContent='';
+    if(!sb||GIRIS===false){ kilitYaz('giris'); say('konu-dersi/kilit-giris','Konu dersi: girişsiz'); return; }
+    if(GIRIS==null){ if(not) not.textContent='Hesabın okunuyor, bir saniye sonra yeniden dene.'; return; }
+    var kl=x.id.replace(/\//g,'__');
+    sb.rpc('konu_dersi_getir',{p_id:x.id}).then(function(r){
+      var t=r&&!r.error&&r.data&&r.data.tahta;
+      if(!t){ kilitYaz('paket'); say('konu-dersi/kilit-paket','Konu dersi: paket yok ya da ders yayında değil'); return; }
+      var bl=Object.keys(t.hiz||{});
+      return Promise.all([tahtaYukle(),sb.storage.from(KOVA).createSignedUrls(bl.map(function(b){ return kl+'/tahta-'+b+'.mp3'; }),1800)]).then(function(rr){
+        var u=(rr[1]&&!rr[1].error&&rr[1].data)||[], ses={};
+        bl.forEach(function(b,i){ if(u[i]&&u[i].signedUrl) ses[b]=u[i].signedUrl; });
+        if(!ses.oku&&!ses.coz||!window.__canliTahta||!window.__canliTahta.uyeAc){ if(not) not.textContent='Ders şu an açılamadı. Biraz sonra yeniden dene.'; say('konu-dersi/acilamadi','Konu dersi açılamadı'); return; }
+        window.__canliTahta.uyeAc(t,ses,'',{},{ id:x.id, konu:buyuk(KONU.ad), dogru:null });
+        say('konu-dersi/ac','Konu dersi açıldı');
+      });
+    }).catch(function(){ if(not) not.textContent='Ders şu an açılamadı. Bağlantını kontrol et.'; });
+  }
+  $('kCalis').addEventListener('click',function(){ if(!DERSLER.length){ try{ $('kDersler').scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} return; } dersAc(0); });
+  $('kDersler').addEventListener('click',function(e){ var b=e.target.closest('button.kapak'); if(b) dersAc(+b.getAttribute('data-j')); });
+  $('kCoz').addEventListener('click',function(){ say('konu/coz','Konu sayfası: soru çöz'); });
+
+  var uye=!sb?Promise.resolve(false):sb.auth.getSession().then(function(r){ var s=r&&r.data&&r.data.session; if(!s) return false;
+    return sb.rpc('uye_calisma_ozetim').then(function(x){ OZET=(x&&!x.error&&x.data)?x.data:null; return true; },function(){ return true; }); },function(){ return false; });
+  Promise.all([getir('veri/deneme/smmm-ders-havuz.json'),getir('veri/deneme/smmm-konu-kanit.json'),getir('veri/deneme/smmm-konu-dersi.json')]).then(function(r){
+    HAVUZ=r[0]; KANIT=r[1]; KD=r[2]; ciz(); uye.then(function(g){ GIRIS=g; ciz(); }); });
+})();
+</script>
+<script data-goatcounter="https://mevzuatradar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="menu.js" defer></script>
+<link rel="stylesheet" href="komut.css">
+<script src="komut.js" defer></script>
+<link rel="stylesheet" href="stil-acik.css">
+</body>
+</html>

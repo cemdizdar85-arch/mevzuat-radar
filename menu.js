@@ -646,7 +646,7 @@ function kur(){
   (function(){
     var yol=(location.pathname.split('/').pop()||'index.html').toLowerCase();
     /* 23.11 Cem "Amazon/YouTube gibi" (denetim C20): sinav-gibi.html eklendi ("Deneme"ye basınca menü kayboluyordu) */
-    var SAYFALAR=['','index.html','sorular.html','yanlislarim.html','ogrenci.html','fiyat.html','ucretsiz-dene.html','sinav-gibi.html'];
+    var SAYFALAR=['','index.html','sorular.html','yanlislarim.html','ogrenci.html','fiyat.html','ucretsiz-dene.html','sinav-gibi.html','konular.html','konu.html'];   /* 18.12: konu listesi ve konu sayfası da alt çubukta */
     if(SAYFALAR.indexOf(yol)<0) return;
     /* 23.11 (denetim C20): ziyaretçi ile üye AYRI sekme görür (YouTube/Amazon kalıbı).
        Ziyaretçi: "Deneme" tam ekran kilide, "Yanlışlar" boş sayfaya düşüyordu → Örnek sorular + Fiyatlar + Giriş.

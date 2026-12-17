@@ -1,0 +1,3960 @@
+{
+ "uretici": "arac/konu-dersi-esle.js",
+ "not": "Yeterlilik: sitedeki konu → sesli konu dersleri (yalnız kuşkusuz olanlar). Ders metni YOK; ders verisi ve ses paket kapılı (konu_dersi_getir, cizim-ses-paket).",
+ "olcum": {
+  "konu_dersi": 301,
+  "yayina_uygun": 291,
+  "kuskulu": 10,
+  "site_konusu": 268,
+  "dersli_konu": 254
+ },
+ "dersler": {
+  "Finansal Muhasebe": {
+   "Amortisman": [
+    {
+     "id": "konu/fm-amortisman",
+     "ad": "Amortisman",
+     "dk": 5,
+     "basliklar": [
+      "amortisman nedir",
+      "kayıt ve bölüm payı",
+      "eşit tutarlar",
+      "yıl içinde alınan varlık",
+      "binek otomobil"
+     ]
+    },
+    {
+     "id": "konu/fm-tms16-amortisman",
+     "ad": "TMS 16'ya göre amortisman",
+     "dk": 6,
+     "basliklar": [
+      "amortismana tabi tutar ve kalıntı değer",
+      "yararlı ömür",
+      "yöntemler",
+      "üretim miktarı yöntemi",
+      "başlama ve yıl içinde alınan varlık",
+      "arsa ve bina"
+     ]
+    }
+   ],
+   "KDV kayıtları ve mahsubu": [
+    {
+     "id": "konu/fm-kdv",
+     "ad": "KDV kayıtları ve mahsubu",
+     "dk": 5,
+     "basliklar": [
+      "KDV ve iki hesabı",
+      "KDV dahil tutar",
+      "ay sonu mahsubu",
+      "devreden KDV",
+      "geçen aydan devreden",
+      "iade ve iskonto",
+      "iki özel durum"
+     ]
+    }
+   ],
+   "Ticari mal alış ve satış kayıtları": [
+    {
+     "id": "konu/fm-ticari-mal",
+     "ad": "Ticari mal alış ve satışı",
+     "dk": 5,
+     "basliklar": [
+      "mal alışı",
+      "ödemenin birkaç araçla yapılması",
+      "alış nakliyesi",
+      "mal satışı",
+      "satılan malın maliyeti",
+      "satış nakliyesi"
+     ]
+    }
+   ],
+   "Gelecek dönemlere ait gelir-giderler ve tahakkuklar": [
+    {
+     "id": "konu/fm-gelecek-donem",
+     "ad": "Gelecek dönem gelir-giderleri ve tahakkuklar",
+     "dk": 6,
+     "basliklar": [
+      "dönemsellik",
+      "peşin ödenen gider",
+      "gidere yazılmış ödeme",
+      "peşin tahsil edilen gelir",
+      "gelir tahakkuku"
+     ]
+    }
+   ],
+   "Bilanço ve gelir tablosu düzenleme": [
+    {
+     "id": "konu/fm-bilanco-gelir",
+     "ad": "Bilanço ve gelir tablosu",
+     "dk": 5,
+     "basliklar": [
+      "bilanço nedir",
+      "bir yıl çizgisi",
+      "gruplar ve eksi kalemler",
+      "gelir tablosu",
+      "faaliyet kârından dönem kârına",
+      "vergi ve iki tablonun bağı"
+     ]
+    }
+   ],
+   "Menkul kıymet işlemleri ve değerlemesi": [
+    {
+     "id": "konu/fm-menkul",
+     "ad": "Menkul kıymet işlemleri",
+     "dk": 4,
+     "basliklar": [
+      "hisse senedi alışı",
+      "hisse senedi satışı",
+      "değer düşüklüğü karşılığı",
+      "karşılık ayrılmış hissenin satışı",
+      "hazine bonosu ve faizi",
+      "temettü"
+     ]
+    }
+   ],
+   "Dönem kârı vergi karşılığı ve peşin ödenen vergiler": [
+    {
+     "id": "konu/fm-vergi-karsiligi",
+     "ad": "Vergi karşılığı ve peşin ödenen vergiler",
+     "dk": 5,
+     "basliklar": [
+      "karşılık kaydı",
+      "tutar nasıl bulunur",
+      "net kâr ve net zarar",
+      "peşin ödenen vergi",
+      "karşılık yoksa",
+      "beyan ve ödeme"
+     ]
+    }
+   ],
+   "Çek ve senet işlemleri": [
+    {
+     "id": "konu/fm-cek-senet",
+     "ad": "Çek ve senet işlemleri",
+     "dk": 5,
+     "basliklar": [
+      "alınan çek",
+      "verilen çek",
+      "senet",
+      "senedi kırdırma",
+      "senedin yenilenmesi",
+      "protesto",
+      "ileri tarihli çek"
+     ]
+    }
+   ],
+   "Alış ve satış iadeleri, iskontoları": [
+    {
+     "id": "konu/fm-iade-iskonto",
+     "ad": "İade ve iskonto",
+     "dk": 5,
+     "basliklar": [
+      "satış iadesi",
+      "para avans kalırsa",
+      "geri gelen malın maliyeti",
+      "satış iskontosu",
+      "alış iadesi",
+      "alış iskontosu"
+     ]
+    }
+   ],
+   "Banka kredileri ve faiz tahakkuku": [
+    {
+     "id": "konu/fm-banka-kredileri",
+     "ad": "Banka kredileri",
+     "dk": 5,
+     "basliklar": [
+      "kredi kullanımı",
+      "işlemiş faiz",
+      "faizi hesaplamak",
+      "yansıtma",
+      "aktarma"
+     ]
+    }
+   ],
+   "Şüpheli ve değersiz alacaklar": [
+    {
+     "id": "konu/fm-supheli",
+     "ad": "Şüpheli ve değersiz alacaklar",
+     "dk": 5,
+     "basliklar": [
+      "şüpheli alacak nedir",
+      "protesto gideri",
+      "karşılık ayırma",
+      "şüpheli alacağın tahsili",
+      "değersiz hâle gelme",
+      "silinmiş alacağın tahsili"
+     ]
+    }
+   ],
+   "Döviz işlemleri ve kur değerlemesi": [
+    {
+     "id": "konu/fm-doviz",
+     "ad": "Döviz işlemleri ve kur değerlemesi",
+     "dk": 5,
+     "basliklar": [
+      "döviz alımı",
+      "lira alacağın dövizle tahsili",
+      "lira borcun dövizle ödenmesi",
+      "dönem sonu değerlemesi",
+      "dövizli alacak ve borç",
+      "sayım farkı ile değerleme"
+     ]
+    }
+   ],
+   "Sayım ve tesellüm farkları": [
+    {
+     "id": "konu/fm-sayim",
+     "ad": "Sayım ve tesellüm farkları",
+     "dk": 5,
+     "basliklar": [
+      "farkı bulmak",
+      "bekleme hesapları",
+      "araştırma sürerken",
+      "neden bulununca",
+      "neden bulunamazsa ya da araştırılmayacaksa",
+      "normal fire"
+     ]
+    }
+   ],
+   "Ücret tahakkuku ve bordro": [
+    {
+     "id": "konu/fm-ucret-tahakkuku",
+     "ad": "Ücret tahakkuku ve bordro",
+     "dk": 5,
+     "basliklar": []
+    }
+   ],
+   "Maddi duran varlıkların elden çıkarılması": [
+    {
+     "id": "konu/fm-mdv-cikarma",
+     "ad": "Maddi duran varlıkların elden çıkarılması",
+     "dk": 5,
+     "basliklar": [
+      "iki hesap birlikte kapanır",
+      "kâr ya da zarar",
+      "kâr ve zarar hesabı",
+      "tahsilat ve vergi",
+      "sigorta tazminatı",
+      "atılma ve hurda"
+     ]
+    }
+   ],
+   "Mevduat faizi ve stopajı": [
+    {
+     "id": "konu/fm-mevduat-faizi",
+     "ad": "Mevduat faizi ve stopajı",
+     "dk": 5,
+     "basliklar": [
+      "bankadaki para",
+      "faiz geliri",
+      "kesinti ve bankaya geçen tutar",
+      "faiz verilmemişse",
+      "hesaba geçti mi"
+     ]
+    },
+    {
+     "id": "konu/vergi-degerleme",
+     "ad": "Değerleme",
+     "dk": 6,
+     "basliklar": [
+      "değerleme ve emsal bedeli",
+      "emsal bedelinin üç sırası",
+      "dokuz değerleme ölçüsü",
+      "ölçülerin tanımı",
+      "hangi kıymet hangi ölçüyle değerlenir",
+      "şüpheli alacak"
+     ]
+    }
+   ],
+   "Maddi duran varlık edinimi ve sonradan yapılan harcamalar": [
+    {
+     "id": "konu/fm-mdv-edinim",
+     "ad": "Maddi duran varlık edinimi ve sonradan yapılan harcamalar",
+     "dk": 5,
+     "basliklar": [
+      "maddi duran varlık",
+      "tutar ve ödeme",
+      "arsa ile bina",
+      "binek oto",
+      "yapılmakta olan yatırım",
+      "sonradan yapılan harcama"
+     ]
+    }
+   ],
+   "Verilen ve alınan avanslar": [
+    {
+     "id": "konu/fm-avanslar",
+     "ad": "Verilen ve alınan avanslar",
+     "dk": 5,
+     "basliklar": []
+    }
+   ],
+   "Dönem sonu stok / SMM hesabı": [
+    {
+     "id": "konu/fm-donem-sonu-stok",
+     "ad": "Dönem sonu stok ve satılan malın maliyeti",
+     "dk": 5,
+     "basliklar": [
+      "aralıklı envanterde kayıt",
+      "maliyetin hesabı",
+      "alışlar net tutarla",
+      "satış iadesi ve kayıp",
+      "ilk giren ilk çıkar"
+     ]
+    }
+   ],
+   "Kira ve serbest meslek ödemelerinde stopaj": [
+    {
+     "id": "konu/fm-stopaj-kira-serbest-meslek",
+     "ad": "Kira ve serbest meslekte stopaj",
+     "dk": 5,
+     "basliklar": [
+      "kesinti nedir",
+      "brüt ve net",
+      "kesinti nereye yazılır",
+      "peşin kira",
+      "katma değer vergili ücret",
+      "kesilen verginin ödenmesi"
+     ]
+    }
+   ],
+   "İştirakler ve bağlı ortaklıklar": [
+    {
+     "id": "konu/fm-istirakler",
+     "ad": "İştirakler ve bağlı ortaklıklar",
+     "dk": 5,
+     "basliklar": [
+      "hangi hesap, nasıl kayıt",
+      "sermaye taahhüdü",
+      "pay oranı değişince",
+      "kâr payı ve tahsil"
+     ]
+    }
+   ],
+   "Senet reeskontu": [
+    {
+     "id": "konu/fm-reeskont",
+     "ad": "Senet reeskontu",
+     "dk": 6,
+     "basliklar": []
+    }
+   ],
+   "Maddi olmayan duran varlıklar ve özel maliyetler": [
+    {
+     "id": "konu/fm-modv",
+     "ad": "Maddi olmayan duran varlıklar ve özel maliyetler",
+     "dk": 5,
+     "basliklar": []
+    }
+   ],
+   "Banka mutabakatı ve kayda alınmamış işlemler": [
+    {
+     "id": "konu/fm-banka-mutabakati",
+     "ad": "Banka mutabakatı ve kayda alınmamış işlemler",
+     "dk": 5,
+     "basliklar": [
+      "banka hesabı ve mutabakat",
+      "kayda alınmamış tahsilat",
+      "mutabakatta eksiklik",
+      "bilginin kaynağı",
+      "unutulan ödeme ve kasa açığı"
+     ]
+    }
+   ],
+   "Kâr dağıtımı": [
+    {
+     "id": "konu/fm-kar-dagitimi",
+     "ad": "Kâr dağıtımı",
+     "dk": 5,
+     "basliklar": [
+      "dağıtılan kâr nereden çıkar",
+      "önce geçmiş yıl zararı",
+      "yedekler",
+      "ortak ve çalışan payı",
+      "kesinti ve ödeme"
+     ]
+    }
+   ],
+   "Stok değer düşüklüğü ve stok kayıpları": [
+    {
+     "id": "konu/fm-stok-deger-dusuklugu",
+     "ad": "Stok değer düşüklüğü",
+     "dk": 4,
+     "basliklar": []
+    },
+    {
+     "id": "konu/fm-tms2-stoklar",
+     "ad": "TMS 2 Stoklar",
+     "dk": 6,
+     "basliklar": [
+      "net gerçekleşebilir değer",
+      "maliyet ile düşük olanı",
+      "indirgeme gider yazılır",
+      "kalem bazında indirgeme",
+      "indirgemenin iptali",
+      "vadeli alım"
+     ]
+    }
+   ],
+   "Sermaye artırımı ve azaltımı": [
+    {
+     "id": "konu/fm-sermaye-artirimi",
+     "ad": "Sermaye artırımı ve azaltımı",
+     "dk": 5,
+     "basliklar": []
+    }
+   ],
+   "Açılış kaydı": [
+    {
+     "id": "konu/fm-acilis-kaydi",
+     "ad": "Açılış kaydı",
+     "dk": 5,
+     "basliklar": [
+      "açılış kaydı",
+      "eksi kalemler",
+      "kârın ve zararın devri",
+      "kalemden hesaba",
+      "yalnız büyük defter"
+     ]
+    }
+   ],
+   "Kapanış kayıtları": [
+    {
+     "id": "konu/fm-kapanis-kayitlari",
+     "ad": "Kapanış kayıtları",
+     "dk": 5,
+     "basliklar": [
+      "gelirlerin devri",
+      "giderlerin devri",
+      "dönemin kârı ya da zararı",
+      "net kâr ya da zarar hesabına devir",
+      "bilançoya devir",
+      "bilanço hesaplarının kapanış kaydı"
+     ]
+    }
+   ],
+   "Yenileme fonu": [
+    {
+     "id": "konu/fm-yenileme-fonu",
+     "ad": "Yenileme fonu",
+     "dk": 5,
+     "basliklar": [
+      "yenileme sözü",
+      "kâr fona alınır",
+      "zarar fona girmez",
+      "fon amortismanı karşılar",
+      "fon amortismandan büyükse",
+      "süre dolarsa"
+     ]
+    }
+   ],
+   "Maliyet hesapları ve yansıtma (7/A–7/B)": [
+    {
+     "id": "konu/fm-maliyet-yansitma",
+     "ad": "Maliyet hesapları ve yansıtma",
+     "dk": 5,
+     "basliklar": [
+      "fonksiyon hesapları",
+      "bölüme göre pay",
+      "dönem sonu yansıtma",
+      "altı yüz altmış mı, altı yüz altmış bir mi",
+      "kapatma"
+     ]
+    }
+   ],
+   "Çıkarılmış bono ve tahviller": [
+    {
+     "id": "konu/fm-cikarilmis-bono-tahvil",
+     "ad": "Çıkarılmış bono ve tahviller",
+     "dk": 5,
+     "basliklar": [
+      "bono mu, tahvil mi",
+      "iskontolu ihraç",
+      "banka masrafı",
+      "dönem sonu faizi",
+      "satış bedeli verilmeyen bono"
+     ]
+    }
+   ],
+   "Şirket kuruluşu ve sermaye taahhüdü": [
+    {
+     "id": "konu/fm-sirket",
+     "ad": "Şirket kuruluşu ve sermaye taahhüdü",
+     "dk": 5,
+     "basliklar": [
+      "taahhüt kaydı",
+      "kuruluşta getirme",
+      "fazla değer",
+      "kalanın ödenmesi",
+      "kuruluş gideri"
+     ]
+    }
+   ],
+   "Depozito ve teminatlar": [
+    {
+     "id": "konu/fm-depozito-teminat",
+     "ad": "Depozito ve teminatlar",
+     "dk": 5,
+     "basliklar": [
+      "verilen depozito",
+      "geri alma ve geri alınamama",
+      "alınan depozito",
+      "geri verme ve kesinti",
+      "bir yıldan uzun süreli depozito"
+     ]
+    }
+   ],
+   "Malzeme ve diğer stoklar": [
+    {
+     "id": "konu/fm-malzeme-diger-stoklar",
+     "ad": "Malzeme ve diğer stoklar",
+     "dk": 5,
+     "basliklar": [
+      "malzeme mi, ticari mal mı",
+      "alım ve nakliye",
+      "tüketilen tutar",
+      "tüketim kaydı"
+     ]
+    },
+    {
+     "id": "konu/vergi-degerleme",
+     "ad": "Değerleme",
+     "dk": 6,
+     "basliklar": [
+      "değerleme ve emsal bedeli",
+      "emsal bedelinin üç sırası",
+      "dokuz değerleme ölçüsü",
+      "ölçülerin tanımı",
+      "hangi kıymet hangi ölçüyle değerlenir",
+      "şüpheli alacak"
+     ]
+    }
+   ],
+   "Kıdem tazminatı": [
+    {
+     "id": "konu/hukuk-kidem",
+     "ad": "Kıdem tazminatı",
+     "dk": 5,
+     "basliklar": [
+      "kıdem tazminatı nedir",
+      "üç koşul",
+      "hangi sona ermede ödenir",
+      "ne kadar ödenir",
+      "ihbar ve kötüniyet tazminatı",
+      "zamanaşımı"
+     ]
+    },
+    {
+     "id": "konu/fm-ucret-tahakkuku",
+     "ad": "Ücret tahakkuku ve bordro",
+     "dk": 5,
+     "basliklar": []
+    }
+   ],
+   "Ortaklarla cari işlemler": [
+    {
+     "id": "konu/fm-ortaklarla-cari",
+     "ad": "Ortaklarla cari işlemler",
+     "dk": 5,
+     "basliklar": [
+      "ortak ayrı kişidir",
+      "ortaktan alacak doğması",
+      "borçlu ortak öderse",
+      "borcu olmayan ortak öderse",
+      "ortağa ödeme ve fazla çekiş",
+      "bir yıldan uzun süreler"
+     ]
+    }
+   ],
+   "Finansal kiralama": [
+    {
+     "id": "konu/fm-finansal-kiralama",
+     "ad": "Finansal kiralama",
+     "dk": 6,
+     "basliklar": [
+      "finansal kiralama nedir",
+      "varlığın tutarı ve hesabı",
+      "edinim kaydı",
+      "taksit ödemesi",
+      "katma değer vergisi",
+      "dönem sonunda aktarma"
+     ]
+    }
+   ],
+   "Vadesi geçmiş ve ertelenmiş vergi/SGK borçları": [
+    {
+     "id": "konu/fm-vadesi-gecmis-ertelenmis-borclar",
+     "ad": "Vadesi geçmiş ve ertelenmiş borçlar",
+     "dk": 5,
+     "basliklar": [
+      "vadesinde ödenmeyen borç",
+      "bir yıl içinde biten taksit",
+      "taksidin ödenmesi",
+      "bir yılı aşan taksit",
+      "erteleme faizi"
+     ]
+    }
+   ],
+   "Üretim maliyeti ve mamul hesapları": [
+    {
+     "id": "konu/fm-uretim-maliyeti",
+     "ad": "Üretim maliyeti ve mamul hesapları",
+     "dk": 5,
+     "basliklar": [
+      "hammadde",
+      "üretime verme",
+      "üretim maliyeti",
+      "mamul stoğuna alma",
+      "satılan mamulün maliyeti",
+      "gelir tablosundaki satır"
+     ]
+    }
+   ],
+   "Stok maliyet yöntemleri (FIFO vb.)": [
+    {
+     "id": "konu/maliyet-stok-cikis",
+     "ad": "Stok çıkış yöntemleri",
+     "dk": 5,
+     "basliklar": [
+      "stok tablosu ve birim maliyet",
+      "ilk giren ilk çıkar",
+      "son giren ilk çıkar",
+      "basit ortalama",
+      "hareketli ortalama",
+      "yöntemleri karşılaştırmak"
+     ]
+    }
+   ],
+   "Tekdüzen hesap planı ve bilanço sınıflaması": [
+    {
+     "id": "konu/fm-avanslar",
+     "ad": "Verilen ve alınan avanslar",
+     "dk": 5,
+     "basliklar": []
+    },
+    {
+     "id": "konu/fm-bilanco-gelir",
+     "ad": "Bilanço ve gelir tablosu",
+     "dk": 5,
+     "basliklar": [
+      "bilanço nedir",
+      "bir yıl çizgisi",
+      "gruplar ve eksi kalemler",
+      "gelir tablosu",
+      "faaliyet kârından dönem kârına",
+      "vergi ve iki tablonun bağı"
+     ]
+    }
+   ],
+   "Yeniden değerleme (TMS 16)": [
+    {
+     "id": "konu/fm-yeniden-degerleme",
+     "ad": "Yeniden değerleme",
+     "dk": 5,
+     "basliklar": [
+      "iki model ve sınıf",
+      "kayıtta iki fark",
+      "net artış özkaynağa",
+      "değer azalışı",
+      "geçmiş yıl kârlarına aktarım"
+     ]
+    }
+   ],
+   "Hesap denetimi ve düzeltme kayıtları": [
+    {
+     "id": "konu/denetim-duzeltme",
+     "ad": "Hesap denetimi ve düzeltme kayıtları",
+     "dk": 5,
+     "basliklar": [
+      "düzeltme kaydı nedir",
+      "peşin kiranın bu yıla düşen kısmı",
+      "on iki ayı aşan kira",
+      "yıl içinde alınan varlığın amortismanı",
+      "arsa ile bina",
+      "değersiz alacak"
+     ]
+    },
+    {
+     "id": "konu/fm-amortisman",
+     "ad": "Amortisman",
+     "dk": 5,
+     "basliklar": [
+      "amortisman nedir",
+      "kayıt ve bölüm payı",
+      "eşit tutarlar",
+      "yıl içinde alınan varlık",
+      "binek otomobil"
+     ]
+    }
+   ],
+   "GVK › Menkul sermaye iradı": [
+    {
+     "id": "konu/vergi-menkul-sermaye",
+     "ad": "Menkul sermaye iradı",
+     "dk": 6,
+     "basliklar": []
+    },
+    {
+     "id": "konu/fm-kar-dagitimi",
+     "ad": "Kâr dağıtımı",
+     "dk": 5,
+     "basliklar": [
+      "dağıtılan kâr nereden çıkar",
+      "önce geçmiş yıl zararı",
+      "yedekler",
+      "ortak ve çalışan payı",
+      "kesinti ve ödeme"
+     ]
+    }
+   ]
+  },
+  "Finansal Tablolar ve Analizi": {
+   "Faaliyet (devir hızı) oranları": [
+    {
+     "id": "konu/fta-faaliyet",
+     "ad": "Faaliyet (devir hızı) oranları",
+     "dk": 6,
+     "basliklar": [
+      "devir hızı nedir",
+      "stok devir hızı",
+      "alacak devir hızı",
+      "ticari borç devir hızı",
+      "varlık devir hızı",
+      "ortalama ve gün sayısı",
+      "hedef süreden tutar"
+     ]
+    }
+   ],
+   "Likidite oranları": [
+    {
+     "id": "konu/fta-likidite",
+     "ad": "Likidite oranları",
+     "dk": 5,
+     "basliklar": [
+      "cari oran",
+      "asit-test, öbür adıyla likidite oranı",
+      "nakit oran",
+      "hangi günün tutarı alınır",
+      "orandan tutar bulma",
+      "yorum ölçütleri"
+     ]
+    }
+   ],
+   "Mali yapı oranları": [
+    {
+     "id": "konu/fta-mali-yapi",
+     "ad": "Mali yapı oranları",
+     "dk": 5,
+     "basliklar": [
+      "kaldıraç oranı",
+      "öz kaynak oranı",
+      "devamlı sermaye oranı",
+      "oranlardan geriye gitmek",
+      "faiz karşılama oranı",
+      "finansman oranı",
+      "yorum"
+     ]
+    }
+   ],
+   "Kârlılık oranları": [
+    {
+     "id": "konu/fta-karlilik",
+     "ad": "Kârlılık oranları",
+     "dk": 5,
+     "basliklar": [
+      "beş kâr satırı",
+      "satışların kârlılığı",
+      "faaliyet ve net kârlılık",
+      "varlıkların kârlılığı",
+      "öz kaynak kârlılığı",
+      "ara dönem"
+     ]
+    }
+   ],
+   "Dikey analiz": [
+    {
+     "id": "konu/fta-dikey-analiz",
+     "ad": "Dikey analiz",
+     "dk": 6,
+     "basliklar": []
+    }
+   ],
+   "Trend analizi": [
+    {
+     "id": "konu/fta-trend",
+     "ad": "Trend analizi",
+     "dk": 5,
+     "basliklar": [
+      "eğilim yüzdesi",
+      "endeks, değişim değil",
+      "baz yıl",
+      "her satır kendi bazına",
+      "eksi tutar",
+      "yorum"
+     ]
+    }
+   ],
+   "Yatay analiz (karşılaştırmalı tablolar)": [
+    {
+     "id": "konu/fta-yatay-analiz",
+     "ad": "Yatay analiz",
+     "dk": 5,
+     "basliklar": [
+      "fark tutarı",
+      "değişim yüzdesi",
+      "değişim yüzdesi endeks değildir",
+      "hangi iki dönem, hangisi bölen",
+      "her kalem kendi satırında",
+      "azalan ve değişmeyen kalem"
+     ]
+    }
+   ],
+   "İşletme sermayesi": [
+    {
+     "id": "konu/fta-isletme-sermayesi",
+     "ad": "İşletme sermayesi",
+     "dk": 5,
+     "basliklar": [
+      "net işletme sermayesi",
+      "eksi sonuç",
+      "brüt işletme sermayesi",
+      "hangi tarihin tutarı",
+      "yıllar içindeki yön"
+     ]
+    }
+   ],
+   "Nakit akış tablosu": [
+    {
+     "id": "konu/fta-nakit-akis-tablosu",
+     "ad": "Nakit akış tablosu",
+     "dk": 6,
+     "basliklar": [
+      "dönem sonu nakit",
+      "satışlardan elde edilen nakit",
+      "maliyetlerden nakit çıkışı",
+      "faaliyet giderleri",
+      "ara dönem",
+      "serbest nakit akışları"
+     ]
+    }
+   ],
+   "Bilanço ve gelir tablosunun düzenlenmesi": [
+    {
+     "id": "konu/fta-bilanco-duzenleme",
+     "ad": "Bilanço ve gelir tablosunun düzenlenmesi",
+     "dk": 6,
+     "basliklar": [
+      "iki tablo",
+      "aktif, dönen ve duran",
+      "pasif, vade ve öz kaynak",
+      "toplamlar ve eksik kalem",
+      "gelir tablosu",
+      "iki tablonun bağı"
+     ]
+    },
+    {
+     "id": "konu/fm-ticari-mal",
+     "ad": "Ticari mal alış ve satışı",
+     "dk": 5,
+     "basliklar": [
+      "mal alışı",
+      "ödemenin birkaç araçla yapılması",
+      "alış nakliyesi",
+      "mal satışı",
+      "satılan malın maliyeti",
+      "satış nakliyesi"
+     ]
+    }
+   ],
+   "Faaliyet döngüsü ve nakit döngüsü": [
+    {
+     "id": "konu/fta-nakit-dongusu",
+     "ad": "Faaliyet döngüsü ve nakit döngüsü",
+     "dk": 5,
+     "basliklar": [
+      "üç süre ve döngü",
+      "süreler gün olarak verilirse",
+      "dört ad, tek hesap",
+      "süreler tablodan bulunursa",
+      "ters işaret ve yuvarlama",
+      "yorumda yalnız yön"
+     ]
+    }
+   ],
+   "Piyasa değeri oranları": [
+    {
+     "id": "konu/fta-piyasa-degeri",
+     "ad": "Piyasa değeri oranları",
+     "dk": 5,
+     "basliklar": [
+      "hisse sayısı",
+      "hisse başına kâr",
+      "temettü ve alıkonan kâr",
+      "defter değeri",
+      "piyasa değeri bölü defter değeri",
+      "fiyat bölü kazanç"
+     ]
+    }
+   ],
+   "TMS 1 Finansal tabloların sunuluşu": [
+    {
+     "id": "konu/fta-tms1",
+     "ad": "Finansal tabloların sunuluşu",
+     "dk": 5,
+     "basliklar": [
+      "finansal tabloların amacı",
+      "tam set",
+      "kâr veya zarar ve diğer kapsamlı gelir",
+      "toplam kapsamlı gelir"
+     ]
+    }
+   ],
+   "Satışların maliyeti tablosu": [
+    {
+     "id": "konu/maliyet-satislarin-maliyeti",
+     "ad": "Satışların maliyeti tablosu",
+     "dk": 5,
+     "basliklar": [
+      "tablo nedir",
+      "kullanılan hammadde",
+      "üç gider",
+      "üretilen mamul maliyeti",
+      "satılan mamul maliyeti",
+      "birim maliyet",
+      "gelir tablosu"
+     ]
+    },
+    {
+     "id": "konu/fm-ticari-mal",
+     "ad": "Ticari mal alış ve satışı",
+     "dk": 5,
+     "basliklar": [
+      "mal alışı",
+      "ödemenin birkaç araçla yapılması",
+      "alış nakliyesi",
+      "mal satışı",
+      "satılan malın maliyeti",
+      "satış nakliyesi"
+     ]
+    }
+   ],
+   "Temel muhasebe kavramları": [
+    {
+     "id": "konu/fta-temel-kavramlar",
+     "ad": "Temel kavramlar ve küçük konular",
+     "dk": 6,
+     "basliklar": [
+      "on iki temel kavram",
+      "dönemsellik ve tahakkuk esası",
+      "reel artış oranı",
+      "üretilen mamul maliyeti",
+      "satılan mamul, ticari mal ve toplam",
+      "hatalı kaydın oranlara etkisi"
+     ]
+    }
+   ],
+   "Enflasyon ve reel değişim": [
+    {
+     "id": "konu/fta-temel-kavramlar",
+     "ad": "Temel kavramlar ve küçük konular",
+     "dk": 6,
+     "basliklar": [
+      "on iki temel kavram",
+      "dönemsellik ve tahakkuk esası",
+      "reel artış oranı",
+      "üretilen mamul maliyeti",
+      "satılan mamul, ticari mal ve toplam",
+      "hatalı kaydın oranlara etkisi"
+     ]
+    }
+   ],
+   "Serbest nakit akışları": [
+    {
+     "id": "konu/fta-nakit-akis-tablosu",
+     "ad": "Nakit akış tablosu",
+     "dk": 6,
+     "basliklar": [
+      "dönem sonu nakit",
+      "satışlardan elde edilen nakit",
+      "maliyetlerden nakit çıkışı",
+      "faaliyet giderleri",
+      "ara dönem",
+      "serbest nakit akışları"
+     ]
+    }
+   ],
+   "İflas tahmini (Altman Z-skoru)": [
+    {
+     "id": "konu/fta-iflas-tahmini",
+     "ad": "İflas tahmini",
+     "dk": 6,
+     "basliklar": [
+      "formül ve bileşenler",
+      "negatif bileşen",
+      "Z-puanı",
+      "alan",
+      "kullanılmayan veri ve iki yıl"
+     ]
+    }
+   ],
+   "Satılan ticari mal maliyeti ve brüt satış kârı": [
+    {
+     "id": "konu/fta-bilanco-duzenleme",
+     "ad": "Bilanço ve gelir tablosunun düzenlenmesi",
+     "dk": 6,
+     "basliklar": [
+      "iki tablo",
+      "aktif, dönen ve duran",
+      "pasif, vade ve öz kaynak",
+      "toplamlar ve eksik kalem",
+      "gelir tablosu",
+      "iki tablonun bağı"
+     ]
+    }
+   ]
+  },
+  "Maliyet Muhasebesi": {
+   "Safha (evre) maliyet sistemi": [
+    {
+     "id": "konu/maliyet-safha",
+     "ad": "Safha (evre) maliyet sistemi",
+     "dk": 5,
+     "basliklar": []
+    }
+   ],
+   "Genel üretim giderlerinin mamullere yüklenmesi": [
+    {
+     "id": "konu/maliyet-gug-yukleme",
+     "ad": "Genel üretim giderlerinin mamullere yüklenmesi",
+     "dk": 5,
+     "basliklar": [
+      "genel üretim gideri nedir",
+      "yükleme katsayısı",
+      "partiye yükleme",
+      "toplam ve birim maliyet",
+      "tek toplam, tek anahtar",
+      "fazla ve eksik yükleme"
+     ]
+    }
+   ],
+   "Üretilen ve satılan mamul maliyeti (satışların maliyeti tablosu)": [
+    {
+     "id": "konu/maliyet-satislarin-maliyeti",
+     "ad": "Satışların maliyeti tablosu",
+     "dk": 5,
+     "basliklar": [
+      "tablo nedir",
+      "kullanılan hammadde",
+      "üç gider",
+      "üretilen mamul maliyeti",
+      "satılan mamul maliyeti",
+      "birim maliyet",
+      "gelir tablosu"
+     ]
+    }
+   ],
+   "Ortak (birleşik) mamul maliyeti": [
+    {
+     "id": "konu/maliyet-ortak-mamul",
+     "ad": "Ortak mamul maliyeti",
+     "dk": 5,
+     "basliklar": [
+      "ortak ürün ve yan ürün nedir",
+      "miktar ve katsayıyla dağıtım",
+      "satış değeri yöntemi",
+      "net satış değeri yöntemi",
+      "yan ürün maliyeti"
+     ]
+    }
+   ],
+   "Sipariş (parti) maliyet sistemi": [
+    {
+     "id": "konu/maliyet-siparis",
+     "ad": "Sipariş (parti) maliyet sistemi",
+     "dk": 5,
+     "basliklar": [
+      "her siparişin ayrı kâğıdı",
+      "hammadde ve işçilik",
+      "ortak giderden pay",
+      "toplam ve birim maliyet",
+      "ölçüt değişirse",
+      "birden çok sipariş"
+     ]
+    }
+   ],
+   "Gider dağıtımı (birinci ve ikinci dağıtım)": [
+    {
+     "id": "konu/maliyet-gider-dagitimi",
+     "ad": "Gider dağıtımı",
+     "dk": 5,
+     "basliklar": [
+      "gider yeri nedir",
+      "birinci dağıtım",
+      "ikinci dağıtım neden yapılır",
+      "yararlanma oranı",
+      "kademeli yöntem",
+      "matematiksel yöntem"
+     ]
+    }
+   ],
+   "Üretim kayıpları ve fire": [
+    {
+     "id": "konu/maliyet-fire",
+     "ad": "Üretim kayıpları ve fire",
+     "dk": 7,
+     "basliklar": []
+    }
+   ],
+   "Maliyet unsurları ve gider sınıflandırması": [
+    {
+     "id": "konu/maliyet-gider",
+     "ad": "Maliyet unsurları ve gider sınıflandırması",
+     "dk": 5,
+     "basliklar": [
+      "maliyetin üç unsuru",
+      "genel üretim gideri hangisi",
+      "birim başına genel üretim gideri",
+      "ilk maliyet ve dönüşüm maliyeti",
+      "maliyete girmeyen giderler",
+      "gider çeşitleri"
+     ]
+    }
+   ],
+   "7/A maliyet kayıtları (yevmiye)": [
+    {
+     "id": "konu/maliyet-7a",
+     "ad": "7/A maliyet kayıtları",
+     "dk": 5,
+     "basliklar": [
+      "gider kaydı ve malzeme sevki",
+      "yansıtma",
+      "tamamlanan üretim",
+      "satış ve satılan mamul maliyeti",
+      "kapatma"
+     ]
+    }
+   ],
+   "Tekdüzen hesap planı 7 grubu ve MSUGT esasları": [
+    {
+     "id": "konu/maliyet-msugt",
+     "ad": "Tekdüzen 7 grubu: maliyet hesapları",
+     "dk": 5,
+     "basliklar": [
+      "iki seçenek",
+      "yedi A grupları",
+      "eş zamanlı kayıt",
+      "gider, yansıtma, fark",
+      "yansıtma ve kapanış",
+      "yetmiş sekiz grubu"
+     ]
+    }
+   ],
+   "Yan ürün maliyeti": [
+    {
+     "id": "konu/maliyet-ortak-mamul",
+     "ad": "Ortak mamul maliyeti",
+     "dk": 5,
+     "basliklar": [
+      "ortak ürün ve yan ürün nedir",
+      "miktar ve katsayıyla dağıtım",
+      "satış değeri yöntemi",
+      "net satış değeri yöntemi",
+      "yan ürün maliyeti"
+     ]
+    }
+   ],
+   "Standart maliyet ve sapmalar": [
+    {
+     "id": "konu/maliyet-standart",
+     "ad": "Standart maliyet ve sapmalar",
+     "dk": 5,
+     "basliklar": [
+      "standart maliyet ve sapma",
+      "malzeme miktar sapması",
+      "malzeme fiyat sapması",
+      "işçilik süre ve ücret sapması",
+      "olumlu mu, olumsuz mu",
+      "genel üretim gideri sapmaları",
+      "sistemin özellikleri"
+     ]
+    },
+    {
+     "id": "konu/maliyet-7a",
+     "ad": "7/A maliyet kayıtları",
+     "dk": 5,
+     "basliklar": [
+      "gider kaydı ve malzeme sevki",
+      "yansıtma",
+      "tamamlanan üretim",
+      "satış ve satılan mamul maliyeti",
+      "kapatma"
+     ]
+    }
+   ],
+   "Hizmet işletmelerinde maliyet (740-741-622)": [
+    {
+     "id": "konu/maliyet-hizmet",
+     "ad": "Hizmet işletmelerinde maliyet",
+     "dk": 4,
+     "basliklar": [
+      "hizmet gideri hangi hesaba yazılır",
+      "yansıtma kaydı",
+      "kapatma kaydı",
+      "ne kadar yansıtılır",
+      "kâr nasıl bulunur"
+     ]
+    }
+   ],
+   "Direkt ilk madde ve malzeme (stok çıkış yöntemleri)": [
+    {
+     "id": "konu/maliyet-stok-cikis",
+     "ad": "Stok çıkış yöntemleri",
+     "dk": 5,
+     "basliklar": [
+      "stok tablosu ve birim maliyet",
+      "ilk giren ilk çıkar",
+      "son giren ilk çıkar",
+      "basit ortalama",
+      "hareketli ortalama",
+      "yöntemleri karşılaştırmak"
+     ]
+    }
+   ],
+   "Maliyet-hacim-kâr (başabaş) analizi": [
+    {
+     "id": "konu/maliyet-hacim-kar",
+     "ad": "Maliyet-hacim-kâr analizi",
+     "dk": 5,
+     "basliklar": [
+      "sabit ve değişken gider",
+      "varsayımlar",
+      "katkı payı",
+      "kâr ya da zarar",
+      "başabaş miktarı",
+      "başabaş tutarı"
+     ]
+    }
+   ]
+  },
+  "Muhasebe Denetimi": {
+   "Denetçi seçimi, denetim sözleşmesi ve denetimin ön şartları": [
+    {
+     "id": "konu/denetim-denetci-secimi",
+     "ad": "Denetçi seçimi, sözleşme, ön şartlar",
+     "dk": 5,
+     "basliklar": [
+      "denetçiyi kim seçer",
+      "sözleşme ne zaman yapılır",
+      "sözleşmede neler bulunur",
+      "görevden alma ve fesih",
+      "denetimin ön şartları",
+      "yönetimin üç sorumluluğu"
+     ]
+    }
+   ],
+   "Bağımsız denetçi, sorumlu denetçi ve denetim ekibi": [
+    {
+     "id": "konu/denetim-denetci-ekip",
+     "ad": "Bağımsız denetçi, sorumlu denetçi ve denetim ekibi",
+     "dk": 5,
+     "basliklar": [
+      "bağımsız denetçi kimdir",
+      "sorumlu denetçi kimdir",
+      "denetim ekibi",
+      "ekipteki yardımcılar",
+      "unvanlar",
+      "sorumlu denetçinin şartları"
+     ]
+    }
+   ],
+   "Denetim riski": [
+    {
+     "id": "konu/denetim-riski",
+     "ad": "Denetim riski",
+     "dk": 5,
+     "basliklar": [
+      "denetim riski nedir",
+      "iki öğe",
+      "yapısal risk",
+      "kontrol riski",
+      "tespit edememe riski",
+      "ters ilişki",
+      "risk nasıl değerlendirilir"
+     ]
+    }
+   ],
+   "İç kontrol sistemi": [
+    {
+     "id": "konu/denetim-ickontrol",
+     "ad": "İç kontrol sistemi",
+     "dk": 5,
+     "basliklar": [
+      "iç kontrol sistemi nedir",
+      "beş bileşeni",
+      "iç kontrolün amaçları",
+      "denetçi iç kontrolü nasıl tanır",
+      "iç kontrol eksikliği",
+      "eksikliklerin bildirimi"
+     ]
+    }
+   ],
+   "Denetimin tanımı, amacı, unsurları ve güvence düzeyi": [
+    {
+     "id": "konu/denetim-tanim-amac",
+     "ad": "Denetimin tanımı, amacı, unsurları ve güvence düzeyi",
+     "dk": 5,
+     "basliklar": [
+      "denetim nedir",
+      "amacı",
+      "kapsam ve beş unsur",
+      "güvence makul mü, sınırlı mı",
+      "makul güvence neden mutlak değil"
+     ]
+    }
+   ],
+   "Hile ve hata": [
+    {
+     "id": "konu/denetim-hile",
+     "ad": "Hile ve hata",
+     "dk": 5,
+     "basliklar": [
+      "hata mı hile mi",
+      "hilenin üç unsuru",
+      "hileli finansal raporlama",
+      "varlıkların kötüye kullanılması",
+      "sorumluluk ve tespit güçlüğü",
+      "hile bulununca kime bildirilir"
+     ]
+    }
+   ],
+   "Kalite yönetimi ve kalite kontrol": [
+    {
+     "id": "konu/denetim-kalite",
+     "ad": "Kalite yönetimi ve kalite kontrol",
+     "dk": 5,
+     "basliklar": [
+      "kalite yönetim sistemi nedir",
+      "sekiz unsur",
+      "nihai sorumluluk",
+      "izleme ve yıllık değerlendirme",
+      "kalitenin gözden geçirilmesi",
+      "hangi denetimler gözden geçirilir"
+     ]
+    }
+   ],
+   "Denetim raporu ve görüş türleri": [
+    {
+     "id": "konu/denetim-rapor-gorus",
+     "ad": "Denetim raporu ve görüş türleri",
+     "dk": 5,
+     "basliklar": [
+      "denetim raporu nedir",
+      "olumlu görüş",
+      "sınırlı olumlu görüş",
+      "olumsuz görüş",
+      "görüş bildirmekten kaçınma",
+      "düzeltilmeyen yanlışlık",
+      "raporun bölümleri"
+     ]
+    }
+   ],
+   "Bağımsızlık": [
+    {
+     "id": "konu/denetim-bagimsizlik",
+     "ad": "Bağımsızlık",
+     "dk": 5,
+     "basliklar": [
+      "bağımsızlık nedir",
+      "karar mekanizmasına katılmamak",
+      "bağımsızlığı zedeleyen hâller",
+      "zedelenince ne yapılır",
+      "verilemeyecek hizmetler ve izinli tanıtım"
+     ]
+    }
+   ],
+   "Denetim kanıtı": [
+    {
+     "id": "konu/denetim-kaniti",
+     "ad": "Denetim kanıtı",
+     "dk": 5,
+     "basliklar": [
+      "kanıt nedir",
+      "yeterlilik ve uygunluk",
+      "miktar, risk ve kalite",
+      "güvenilirlik",
+      "kanıt sayısını etkileyen unsurlar"
+     ]
+    }
+   ],
+   "İç denetim": [
+    {
+     "id": "konu/denetim-ic-denetim",
+     "ad": "İç denetim",
+     "dk": 5,
+     "basliklar": [
+      "iç denetim nedir",
+      "etkililik ve etkinlik",
+      "iç denetçi ve dış denetçi",
+      "iç kontrolle farkı",
+      "dış denetçi iç denetimden nasıl yararlanır"
+     ]
+    }
+   ],
+   "Hesap denetimi ve düzeltme kayıtları": [
+    {
+     "id": "konu/denetim-duzeltme",
+     "ad": "Hesap denetimi ve düzeltme kayıtları",
+     "dk": 5,
+     "basliklar": [
+      "düzeltme kaydı nedir",
+      "peşin kiranın bu yıla düşen kısmı",
+      "on iki ayı aşan kira",
+      "yıl içinde alınan varlığın amortismanı",
+      "arsa ile bina",
+      "değersiz alacak"
+     ]
+    },
+    {
+     "id": "konu/denetim-tamamlanmasi",
+     "ad": "Denetimin tamamlanması",
+     "dk": 4,
+     "basliklar": [
+      "tamamlama ne zaman başlar, kaç aşamadır",
+      "tamamlama çalışmaları, altı iş",
+      "sonuçların değerlenmesi",
+      "yanlışlıkların bildirilmesi ve düzeltilmesi",
+      "düzeltilmeyen yanlışlıklar"
+     ]
+    }
+   ],
+   "Denetim kıstası": [
+    {
+     "id": "konu/denetim-kistas",
+     "ad": "Denetim kıstası",
+     "dk": 5,
+     "basliklar": [
+      "kıstas nedir",
+      "finansal tabloların kıstası",
+      "kıstas ile denetim standardı",
+      "faaliyet raporu ve risk sistemi",
+      "başka mevzuattaki denetim",
+      "isteğe bağlı denetim"
+     ]
+    },
+    {
+     "id": "konu/denetim-denetci-secimi",
+     "ad": "Denetçi seçimi, sözleşme, ön şartlar",
+     "dk": 5,
+     "basliklar": [
+      "denetçiyi kim seçer",
+      "sözleşme ne zaman yapılır",
+      "sözleşmede neler bulunur",
+      "görevden alma ve fesih",
+      "denetimin ön şartları",
+      "yönetimin üç sorumluluğu"
+     ]
+    }
+   ],
+   "Genel kabul görmüş denetim standartları": [
+    {
+     "id": "konu/denetim-gkgds",
+     "ad": "Genel kabul görmüş denetim standartları",
+     "dk": 5,
+     "basliklar": [
+      "nedir, kaç grup",
+      "genel standartlar",
+      "çalışma alanı standartları",
+      "raporlama standartları",
+      "değişmezlik ve tutarlılık"
+     ]
+    }
+   ],
+   "Denetim ve denetçi türleri": [
+    {
+     "id": "konu/denetim-denetci-turleri",
+     "ad": "Denetim ve denetçi türleri",
+     "dk": 5,
+     "basliklar": [
+      "amaca göre üç tür",
+      "finansal tablo denetimi",
+      "uygunluk denetimi",
+      "faaliyet denetimi",
+      "farkları ve kim yapar",
+      "denetçi ve kamu denetçisi",
+      "Sayıştay denetimi"
+     ]
+    }
+   ],
+   "Etik kurallar": [
+    {
+     "id": "konu/denetim-etik",
+     "ad": "Etik kurallar",
+     "dk": 5,
+     "basliklar": [
+      "etik kurallar nedir",
+      "mevzuat daha sıkıysa",
+      "beş temel ilke",
+      "dürüstlük ve tarafsızlık",
+      "öbür üç ilkenin içeriği"
+     ]
+    }
+   ],
+   "Önemlilik": [
+    {
+     "id": "konu/denetim-onemlilik",
+     "ad": "Önemlilik",
+     "dk": 4,
+     "basliklar": [
+      "önemli yanlışlık nedir",
+      "büyüklük, nitelik, muhakeme",
+      "nerede kullanılır",
+      "genel önemlilik",
+      "performans önemliliği",
+      "denetim riskiyle ilişkisi"
+     ]
+    }
+   ],
+   "Mesleki şüphecilik ve mesleki muhakeme": [
+    {
+     "id": "konu/denetim-supheci-muhakeme",
+     "ad": "Mesleki şüphecilik ve mesleki muhakeme",
+     "dk": 5,
+     "basliklar": [
+      "şüphecilik nedir",
+      "neden ve ne zaman",
+      "durumlar ve riskler",
+      "belgeler ve yönetim",
+      "muhakeme nedir",
+      "nerede kullanılır",
+      "iyi muhakeme ve sınırı"
+     ]
+    },
+    {
+     "id": "konu/denetim-kalite",
+     "ad": "Kalite yönetimi ve kalite kontrol",
+     "dk": 5,
+     "basliklar": [
+      "kalite yönetim sistemi nedir",
+      "sekiz unsur",
+      "nihai sorumluluk",
+      "izleme ve yıllık değerlendirme",
+      "kalitenin gözden geçirilmesi",
+      "hangi denetimler gözden geçirilir"
+     ]
+    }
+   ],
+   "Denetim faaliyetine ilişkin kısıtlamalar ve denetim dışı hizmetler": [
+    {
+     "id": "konu/denetim-kisitlamalar-dis-hizmet",
+     "ad": "Kısıtlamalar ve denetim dışı hizmetler",
+     "dk": 4,
+     "basliklar": [
+      "üstlenilemeyecek altı denetim",
+      "bağımsızlık mı, tarafsızlık mı",
+      "denetçiye iki ek kısıt",
+      "verilemeyecek hizmetler",
+      "Türk Ticaret Kanunu ve Etik Kurallar"
+     ]
+    }
+   ],
+   "Denetim kuruluşu, yetkilendirme ve resmi sicil": [
+    {
+     "id": "konu/denetim-yetkilendirme",
+     "ad": "Denetim kuruluşu, yetkilendirme ve resmi sicil",
+     "dk": 5,
+     "basliklar": [
+      "yetki ne zaman başlar",
+      "denetim kuruluşu ve kilit yönetici",
+      "kuruluşun şartları",
+      "başvuru, tescil ve belge",
+      "kendi adına denetim",
+      "resmi sicil"
+     ]
+    }
+   ],
+   "Uygulamalı mesleki eğitim": [
+    {
+     "id": "konu/denetim-uygulamali-mesleki-egitim",
+     "ad": "Uygulamalı mesleki eğitim",
+     "dk": 4,
+     "basliklar": [
+      "nedir, ne kadar sürer, nerede alınır",
+      "sayılan süreler ve on beş yıl",
+      "mesleki tecrübe nasıl ölçülür",
+      "denetçi yardımcısı ve denetçi",
+      "başlama ve düzenleme"
+     ]
+    },
+    {
+     "id": "konu/denetim-yetkilendirme",
+     "ad": "Denetim kuruluşu, yetkilendirme ve resmi sicil",
+     "dk": 5,
+     "basliklar": [
+      "yetki ne zaman başlar",
+      "denetim kuruluşu ve kilit yönetici",
+      "kuruluşun şartları",
+      "başvuru, tescil ve belge",
+      "kendi adına denetim",
+      "resmi sicil"
+     ]
+    }
+   ],
+   "Çalışma kağıtları ve denetim dosyası": [
+    {
+     "id": "konu/denetim-calisma-kagitlari",
+     "ad": "Çalışma kağıtları ve denetim dosyası",
+     "dk": 5,
+     "basliklar": [
+      "çalışma kâğıdı nedir",
+      "neden hazırlanır",
+      "devamlı ve cari dosya",
+      "denetim mizanı",
+      "nihai dosyada birleştirme",
+      "saklama"
+     ]
+    }
+   ],
+   "Kamu yararını ilgilendiren kuruluşlar (KAYİK)": [
+    {
+     "id": "konu/denetim-kayik",
+     "ad": "Kamu yararını ilgilendiren kuruluşlar",
+     "dk": 4,
+     "basliklar": [
+      "KAYİK nedir",
+      "liste açıktır",
+      "KAYİK'i kim denetler",
+      "Etik Kurallar'da KAYİK"
+     ]
+    }
+   ],
+   "KGK gözetimi, inceleme ve yaptırımlar": [
+    {
+     "id": "konu/denetim-kgk",
+     "ad": "KGK gözetimi, inceleme ve yaptırımlar",
+     "dk": 5,
+     "basliklar": [
+      "Kurum neyi inceler",
+      "ne sıklıkla inceler",
+      "incelemeyi kim yürütür, belge verilmezse ne olur",
+      "beş yaptırım ve para cezası",
+      "hangi aykırılık hangi yaptırımı gerektirir"
+     ]
+    }
+   ],
+   "Şeffaflık raporu": [
+    {
+     "id": "konu/denetim-seffaflik",
+     "ad": "Şeffaflık raporu",
+     "dk": 5,
+     "basliklar": [
+      "kim, ne zaman, nereye verir",
+      "kim imzalar",
+      "kuruluşun yapısına dair bilgiler",
+      "kalite, eğitim, bağımsızlık",
+      "liste, gelir, ücret",
+      "saklama ve yaptırım"
+     ]
+    }
+   ],
+   "Denetim süreci ve aşamaları": [
+    {
+     "id": "konu/denetim-surec",
+     "ad": "Denetim süreci ve aşamaları",
+     "dk": 4,
+     "basliklar": [
+      "süreç nerede başlar, nerede biter",
+      "dört aşama ve adları",
+      "başta yapılan ön çalışmalar",
+      "planlama yinelenir",
+      "tamamlama ve raporlama"
+     ]
+    }
+   ],
+   "Denetim planlaması ve denetim stratejisi": [
+    {
+     "id": "konu/denetim-planlama",
+     "ad": "Denetim planlaması ve stratejisi",
+     "dk": 4,
+     "basliklar": [
+      "planlama nedir",
+      "strateji ne belirler",
+      "stratejide dikkate alınanlar",
+      "denetim planı",
+      "strateji ile planın farkı",
+      "kim yapar, nasıl belgelenir"
+     ]
+    }
+   ],
+   "Analitik prosedürler": [
+    {
+     "id": "konu/denetim-analitik",
+     "ad": "Analitik prosedürler",
+     "dk": 5,
+     "basliklar": [
+      "analitik prosedür nedir",
+      "neyle karşılaştırılır",
+      "üç kullanım alanı",
+      "doğrulamada dört iş",
+      "denetimin sonunda genel sonuç",
+      "sapma bulunursa ne yapılır"
+     ]
+    }
+   ],
+   "Dış teyit (doğrulama)": [
+    {
+     "id": "konu/denetim-dis-teyit",
+     "ad": "Dış teyit",
+     "dk": 5,
+     "basliklar": [
+      "dış teyit nedir",
+      "üç uygulama şekli",
+      "süreç denetçinin elinde",
+      "yanıt gelince ve gelmeyince",
+      "olumsuz teyidin sınırı"
+     ]
+    }
+   ],
+   "Kanıt toplama teknikleri": [
+    {
+     "id": "konu/denetim-kanit-teknik",
+     "ad": "Kanıt toplama teknikleri",
+     "dk": 5,
+     "basliklar": [
+      "yedi teknik",
+      "tetkik",
+      "gözlem",
+      "yeniden hesaplama ve yeniden uygulama",
+      "sorgulama",
+      "tekniklerin birlikte ve farklı amaçlarla kullanılması"
+     ]
+    }
+   ],
+   "İlk denetimler ve açılış bakiyeleri": [
+    {
+     "id": "konu/denetim-ilk-denetim",
+     "ad": "İlk denetim ve açılış bakiyeleri",
+     "dk": 5,
+     "basliklar": [
+      "ilk denetim ve açılış bakiyesi nedir",
+      "amaç",
+      "prosedürler",
+      "yanlışlık ve önceki görüş",
+      "görüşe etkisi",
+      "başlamadan önce"
+     ]
+    }
+   ],
+   "Stok sayımına katılım": [
+    {
+     "id": "konu/denetim-stok-sayimi",
+     "ad": "Stok sayımına katılım",
+     "dk": 5,
+     "basliklar": [
+      "neden stoklar özel",
+      "katılımın dört işi",
+      "planlama ve test sayımı",
+      "farklı tarihte sayım ve beklenmedik engel",
+      "katılım mümkün değilse",
+      "stok başkasının deposundaysa"
+     ]
+    }
+   ],
+   "Rotasyon": [
+    {
+     "id": "konu/denetim-rotasyon",
+     "ad": "Rotasyon",
+     "dk": 5,
+     "basliklar": [
+      "rotasyon nedir, niçin yapılır",
+      "Yönetmelikte süre",
+      "sürelerin hesabı",
+      "Türk Ticaret Kanunu",
+      "Etik Kurallar",
+      "Etik Kurallar'a göre ara verme"
+     ]
+    }
+   ],
+   "Bilanço tarihinden sonraki olaylar": [
+    {
+     "id": "konu/denetim-bilanco-sonrasi",
+     "ad": "Bilanço tarihinden sonraki olaylar",
+     "dk": 4,
+     "basliklar": [
+      "nedir",
+      "dört tarih, üç dönem",
+      "birinci dönemde denetçi araştırır",
+      "ikinci dönem, rapordan yayıma",
+      "üçüncü dönem, yayımdan sonra"
+     ]
+    }
+   ]
+  },
+  "Vergi Mevzuatı ve Uygulaması": {
+   "GVK › Yıllık beyan ve gelir vergisi hesabı": [
+    {
+     "id": "konu/vergi-yillik-beyan",
+     "ad": "Yıllık beyan ve gelir vergisi hesabı",
+     "dk": 5,
+     "basliklar": []
+    },
+    {
+     "id": "konu/vergi-gvk-mukellefiyet",
+     "ad": "Mükellefiyet türleri ve yerleşme",
+     "dk": 5,
+     "basliklar": [
+      "iki mükellefiyet türü",
+      "Türkiye'de yerleşme",
+      "yerleşmiş sayılmayan yabancılar",
+      "tam mükellef neyi öder",
+      "dar mükellef neyi öder",
+      "soruda tür nasıl anlaşılır"
+     ]
+    }
+   ],
+   "GVK › Gayrimenkul sermaye iradı": [
+    {
+     "id": "konu/vergi-gmsi",
+     "ad": "Gayrimenkul sermaye iradı",
+     "dk": 6,
+     "basliklar": [
+      "kira geliri nedir",
+      "götürü gider ve safi irat",
+      "mesken istisnası",
+      "vergisi kesilmiş kira",
+      "dar mükellef"
+     ]
+    }
+   ],
+   "GVK › Menkul sermaye iradı": [
+    {
+     "id": "konu/vergi-menkul-sermaye",
+     "ad": "Menkul sermaye iradı",
+     "dk": 6,
+     "basliklar": []
+    }
+   ],
+   "GVK › Ücret gelirleri": [
+    {
+     "id": "konu/vergi-ucret",
+     "ad": "Ücret gelirleri",
+     "dk": 5,
+     "basliklar": [
+      "vergiden istisna ücretler",
+      "ücret sayılan ödemeler",
+      "ücret nedir",
+      "vergi nasıl kesilir"
+     ]
+    }
+   ],
+   "VUK › Defter ve belge düzeni": [
+    {
+     "id": "konu/vergi-defter-belge",
+     "ad": "Defter ve belge düzeni",
+     "dk": 6,
+     "basliklar": [
+      "bilanço esasının üç defteri",
+      "bilanço ve öz sermaye",
+      "saklama süresi",
+      "fatura",
+      "kayıt zamanı ve tasdik",
+      "çiftçiden alımda belge"
+     ]
+    }
+   ],
+   "GVK › Ticari kazanç": [
+    {
+     "id": "konu/vergi-ticari-kazanc",
+     "ad": "Ticari kazanç",
+     "dk": 6,
+     "basliklar": [
+      "beyanda ticari kazanç satırı",
+      "kanunun ayrıca saydığı kazançlar",
+      "kaldırılan yurt dışı götürü gider",
+      "kazanç nasıl ölçülür"
+     ]
+    }
+   ],
+   "KVK › Kurumlar vergisi matrahı (KKEG, istisnalar)": [
+    {
+     "id": "konu/vergi-kvk-matrah",
+     "ad": "Kurumlar vergisi matrahı",
+     "dk": 6,
+     "basliklar": [
+      "matrah nasıl bulunur",
+      "istisna işin gideri ve zararı",
+      "iştirak ve serbest bölge kazancı",
+      "geçmiş yıl zararı",
+      "binek otomobil gideri",
+      "oran"
+     ]
+    }
+   ],
+   "VUK › Değerleme": [
+    {
+     "id": "konu/vergi-degerleme",
+     "ad": "Değerleme",
+     "dk": 6,
+     "basliklar": [
+      "değerleme ve emsal bedeli",
+      "emsal bedelinin üç sırası",
+      "dokuz değerleme ölçüsü",
+      "ölçülerin tanımı",
+      "hangi kıymet hangi ölçüyle değerlenir",
+      "şüpheli alacak"
+     ]
+    }
+   ],
+   "VUK › Vergi cezaları": [
+    {
+     "id": "konu/vergi-cezalar",
+     "ad": "Vergi cezaları",
+     "dk": 6,
+     "basliklar": [
+      "vergi ziyaı nedir",
+      "sahte ve yanıltıcı belge",
+      "kaçakçılık suçu sayılan fiiller",
+      "tekerrür",
+      "usulsüzlüğün iki derecesi",
+      "cezanın ödenme zamanı",
+      "ceza kesmede zamanaşımı"
+     ]
+    }
+   ],
+   "KDV › Matrah ve özel matrah": [
+    {
+     "id": "konu/vergi-kdv-matrah",
+     "ad": "KDV matrahı ve özel matrah",
+     "dk": 6,
+     "basliklar": [
+      "ithalatta matrah",
+      "matraha dahil olanlar",
+      "vade farkı ve kur farkı",
+      "özel matrah şekilleri",
+      "matraha dahil olmayanlar",
+      "emsal bedel"
+     ]
+    }
+   ],
+   "GVK › Beyannamede indirimler (GVK 89)": [
+    {
+     "id": "konu/vergi-beyanname-indirim",
+     "ad": "Beyannamede indirimler",
+     "dk": 6,
+     "basliklar": [
+      "sigorta primi",
+      "sınırın tabanı",
+      "sigortada iki sınır",
+      "bağışlar",
+      "eğitim ve sağlık",
+      "katkı payı"
+     ]
+    }
+   ],
+   "GVK › Serbest meslek kazancı": [
+    {
+     "id": "konu/vergi-serbest-meslek",
+     "ad": "Serbest meslek kazancı",
+     "dk": 6,
+     "basliklar": [
+      "telif istisnası",
+      "kesinti ve son vergi",
+      "istisnanın sınırı",
+      "kazanç nasıl bulunur",
+      "serbest meslek kazancı nedir",
+      "sınır aşılırsa"
+     ]
+    }
+   ],
+   "VUK › Vergilendirme süreci (tarh, tebliğ, tahakkuk, tahsil)": [
+    {
+     "id": "konu/vergi-vergilendirme",
+     "ad": "Vergilendirme süreci",
+     "dk": 6,
+     "basliklar": [
+      "dört aşama",
+      "aşamaların sırası",
+      "ikmalen, re'sen ve idarece tarh",
+      "hangi belgeyle tebliğ edilir",
+      "tebliğ usulleri",
+      "ödeme zamanı"
+     ]
+    }
+   ],
+   "GVK › Beyanname çeşitleri ve beyan zamanı": [
+    {
+     "id": "konu/vergi-beyanname-cesitleri",
+     "ad": "Beyanname çeşitleri",
+     "dk": 5,
+     "basliklar": [
+      "kaç beyanname türü var",
+      "hangisi neyi bildirir",
+      "yıllık beyanname ne zaman verilir",
+      "muhtasar ne zaman verilir",
+      "münferit ne zaman, nereye verilir",
+      "vergi ne zaman ödenir"
+     ]
+    }
+   ],
+   "GVK › Mükellefiyet türleri ve yerleşme": [
+    {
+     "id": "konu/vergi-gvk-mukellefiyet",
+     "ad": "Mükellefiyet türleri ve yerleşme",
+     "dk": 5,
+     "basliklar": [
+      "iki mükellefiyet türü",
+      "Türkiye'de yerleşme",
+      "yerleşmiş sayılmayan yabancılar",
+      "tam mükellef neyi öder",
+      "dar mükellef neyi öder",
+      "soruda tür nasıl anlaşılır"
+     ]
+    }
+   ],
+   "ÖTV › Mükellef ve vergiyi doğuran olay": [
+    {
+     "id": "konu/vergi-otv-mukellef-vdo",
+     "ad": "ÖTV mükellefi ve vergiyi doğuran olay",
+     "dk": 6,
+     "basliklar": [
+      "zincirde beyannameyi kim verir",
+      "araç ticareti yapanlar",
+      "ilk iktisabın beş olayı",
+      "mükellef kimdir",
+      "beyanname ne zaman verilir",
+      "öbür listeler ve vergiyi doğuran olay"
+     ]
+    }
+   ],
+   "KDV › Konu ve vergiyi doğuran olay": [
+    {
+     "id": "konu/vergi-kdv-konu-vdo",
+     "ad": "KDV'nin konusu ve vergiyi doğuran olay",
+     "dk": 5,
+     "basliklar": [
+      "hizmet nedir",
+      "teslim ve teslim sayılan haller",
+      "işlem Türkiye'de mi yapıldı",
+      "KDV'nin konusu",
+      "vergiyi doğuran olay"
+     ]
+    }
+   ],
+   "KDV › İndirim": [
+    {
+     "id": "konu/vergi-kdv-indirim",
+     "ad": "KDV'de indirim",
+     "dk": 6,
+     "basliklar": [
+      "indirim nedir, ödenecek KDV nasıl bulunur",
+      "devreden KDV",
+      "binek otomobil",
+      "indirilemeyen öbür KDV'ler",
+      "belge şartı ve süre"
+     ]
+    }
+   ],
+   "VUK › Mükellef ve vergi sorumlusu": [
+    {
+     "id": "konu/vergi-vuk-mukellef",
+     "ad": "Mükellef ve vergi sorumlusu",
+     "dk": 6,
+     "basliklar": [
+      "mükellef kimdir",
+      "vergi sorumlusu kimdir",
+      "ehliyet ve sözleşme",
+      "kanuni temsilci",
+      "sicilden silinen şirket",
+      "vergi kesenler",
+      "mirasçılar"
+     ]
+    }
+   ],
+   "KVK › Örtülü sermaye": [
+    {
+     "id": "konu/vergi-ortulu-sermaye",
+     "ad": "Örtülü sermaye",
+     "dk": 6,
+     "basliklar": [
+      "örtülü sermaye nedir",
+      "ölçü, dönem başındaki öz sermaye",
+      "hangi borç nasıl sayılır",
+      "tutar nasıl bulunur",
+      "faiz gider yazılamaz"
+     ]
+    }
+   ],
+   "KDV › İhraç kaydıyla teslim ve iade": [
+    {
+     "id": "konu/vergi-kdv-ihrac-kaydiyla",
+     "ad": "İhraç kaydıyla teslim",
+     "dk": 6,
+     "basliklar": [
+      "ihraç kaydıyla teslim nedir",
+      "tecil ve iade hesabı",
+      "iade ne zaman yapılır",
+      "süre ve terkin",
+      "ek süre",
+      "mal süresinde ihraç edilmezse ne olur"
+     ]
+    }
+   ],
+   "VUK › Zamanaşımı": [
+    {
+     "id": "konu/vergi-vuk-zamanasimi",
+     "ad": "Vergide zamanaşımı",
+     "dk": 5,
+     "basliklar": [
+      "zamanaşımı nedir",
+      "beş yıl ne zaman başlar",
+      "takdir komisyonu süreyi durdurur",
+      "iki özel hâl",
+      "ceza kesmede zamanaşımı"
+     ]
+    },
+    {
+     "id": "konu/vergi-vuk-sureler",
+     "ad": "Süreler, mühlet ve mücbir sebep",
+     "dk": 5,
+     "basliklar": [
+      "zor durumda mühlet",
+      "mühletin üç şartı",
+      "ölümde üç ay",
+      "mücbir sebepler",
+      "mücbir sebebin sonucu ve toplu ilan",
+      "süreler ve hesabı"
+     ]
+    }
+   ],
+   "VUK › Pişmanlık ve ıslah": [
+    {
+     "id": "konu/vergi-vuk-pismanlik",
+     "ad": "Pişmanlık ve ıslah",
+     "dk": 6,
+     "basliklar": [
+      "pişmanlık nedir, kim yararlanır",
+      "dilekçeden önceki şartlar",
+      "on beş günlük şartlar",
+      "emlak vergisi",
+      "izaha davet ve ön tespit engeli",
+      "hangi ceza kalkar"
+     ]
+    }
+   ],
+   "VUK › Hesap hataları ve düzeltme": [
+    {
+     "id": "konu/vergi-hata-duzeltme",
+     "ad": "Hesap hataları ve düzeltme",
+     "dk": 6,
+     "basliklar": [
+      "hesap hataları",
+      "vergilendirme hataları",
+      "hata nasıl ortaya çıkar",
+      "kim, nasıl düzeltir",
+      "şikâyet",
+      "düzeltmede zamanaşımı"
+     ]
+    }
+   ],
+   "KVK › Kurum mükellefleri ve mükellefiyet türleri": [
+    {
+     "id": "konu/vergi-kvk-mukellefiyet",
+     "ad": "Kurumlar vergisinde mükellefiyet",
+     "dk": 6,
+     "basliklar": [
+      "kim kurumlar vergisi öder",
+      "tam mükellef mi, dar mükellef mi",
+      "dar mükellefin Türkiye kazancı",
+      "dar mükellef nasıl beyan eder",
+      "terk edilen işten sonradan gelen para"
+     ]
+    },
+    {
+     "id": "konu/vergi-kvk-matrah",
+     "ad": "Kurumlar vergisi matrahı",
+     "dk": 6,
+     "basliklar": [
+      "matrah nasıl bulunur",
+      "istisna işin gideri ve zararı",
+      "iştirak ve serbest bölge kazancı",
+      "geçmiş yıl zararı",
+      "binek otomobil gideri",
+      "oran"
+     ]
+    }
+   ],
+   "6183 › Ödeme zamanı, ödeme emri ve takip": [
+    {
+     "id": "konu/vergi-6183-odeme-emri",
+     "ad": "Ödeme zamanı, ödeme emri ve takip",
+     "dk": 6,
+     "basliklar": [
+      "ödeme emrine itiraz süresi",
+      "ödeme zamanı ve vade",
+      "gecikme zammı",
+      "ödeme emri ve cebren tahsil",
+      "mal bildirimi ve hapisle tazyik"
+     ]
+    }
+   ],
+   "KDV › İstisnalar": [
+    {
+     "id": "konu/vergi-kdv-istisnalar",
+     "ad": "KDV istisnaları",
+     "dk": 5,
+     "basliklar": [
+      "istisna nedir",
+      "ihracat teslimi için iki şart",
+      "beyan dönemi ve satırı",
+      "tam istisna",
+      "serbest bölgeye verilen hizmetler",
+      "öbür istisnalar ve piyango"
+     ]
+    }
+   ],
+   "GVK › Zarar mahsubu (GVK 88)": [
+    {
+     "id": "konu/vergi-zarar-mahsubu",
+     "ad": "Zarar mahsubu",
+     "dk": 6,
+     "basliklar": [
+      "zarar önce aynı yıl düşülür",
+      "kalan zarar beş yıl taşınır",
+      "zarar hangi gelirden düşülür",
+      "hesapta zararın yeri",
+      "ne zarar sayılır",
+      "yurt dışı zarar"
+     ]
+    }
+   ],
+   "VUK › İzaha davet": [
+    {
+     "id": "konu/vergi-izaha-davet",
+     "ad": "İzaha davet",
+     "dk": 5,
+     "basliklar": [
+      "izaha davet nedir",
+      "otuz gün ve yüzde yirmi",
+      "konuları kim belirler",
+      "pişmanlık engeli",
+      "kaçakçılık ve sahte belge"
+     ]
+    }
+   ],
+   "6183 › Teminat ve kefalet": [
+    {
+     "id": "konu/vergi-6183-teminat",
+     "ad": "Teminat ve kefalet",
+     "dk": 6,
+     "basliklar": [
+      "teminat olarak kabul edilen beş değer",
+      "şahsi kefalet",
+      "teminat ne zaman istenir",
+      "değer kaybı ve değiştirme",
+      "paraya çevirme ve kefilin takibi"
+     ]
+    },
+    {
+     "id": "konu/vergi-6183-tecil",
+     "ad": "Tecil",
+     "dk": 6,
+     "basliklar": [
+      "tecil nedir, şartları neler",
+      "süre ve faiz",
+      "teminat ne zaman aranmaz",
+      "talep reddedilirse, yetki kimde",
+      "tecil bozulursa"
+     ]
+    }
+   ],
+   "ÖTV › İstisnalar": [
+    {
+     "id": "konu/vergi-otv-istisnalar",
+     "ad": "Özel tüketim vergisi istisnaları",
+     "dk": 6,
+     "basliklar": [
+      "ihracat istisnası",
+      "yurt dışındaki müşteri",
+      "ihracat sayılmayan teslimler",
+      "gümrüksüz mağaza ve iade"
+     ]
+    }
+   ],
+   "6183 › Tahsil zamanaşımı": [
+    {
+     "id": "konu/6183-tahsil-zamanasimi",
+     "ad": "Tahsil zamanaşımı",
+     "dk": 6,
+     "basliklar": [
+      "süre ve başlangıç",
+      "zamanaşımını kesen on bir hâl",
+      "kesilmeden sonra süre nasıl işler",
+      "zamanaşımının işlemediği hâller"
+     ]
+    }
+   ],
+   "GVK › Geçici vergi": [
+    {
+     "id": "konu/vergi-gecici-vergi",
+     "ad": "Geçici vergi",
+     "dk": 6,
+     "basliklar": [
+      "geçici vergiyi kim öder",
+      "dönemler",
+      "matrah ve matraha girmeyen kazançlar",
+      "oran",
+      "geçici vergiden ne düşülür",
+      "eksik beyan"
+     ]
+    }
+   ],
+   "Damga vergisi": [
+    {
+     "id": "konu/vergi-damga-vergisi",
+     "ad": "Damga vergisi",
+     "dk": 6,
+     "basliklar": [
+      "hangi kâğıt vergiye tabidir",
+      "nispi ve maktu vergi",
+      "nüsha kuralı",
+      "bir kâğıtta birden çok akit",
+      "şerhler de vergiye tabidir",
+      "vergiyi kim öder"
+     ]
+    }
+   ],
+   "6183 › Tecil": [
+    {
+     "id": "konu/vergi-6183-tecil",
+     "ad": "Tecil",
+     "dk": 6,
+     "basliklar": [
+      "tecil nedir, şartları neler",
+      "süre ve faiz",
+      "teminat ne zaman aranmaz",
+      "talep reddedilirse, yetki kimde",
+      "tecil bozulursa"
+     ]
+    }
+   ],
+   "6183 › Kanuni temsilci ve ortakların sorumluluğu": [
+    {
+     "id": "konu/vergi-6183-kanuni-temsilci",
+     "ad": "Kanuni temsilci ve ortakların sorumluluğu",
+     "dk": 6,
+     "basliklar": [
+      "limited şirket ortağı",
+      "tahsil edilemeyen alacak",
+      "pay devri ve farklı pay sahipleri",
+      "kanuni temsilci",
+      "tasfiye ve rücu",
+      "iptal edilen fıkralar"
+     ]
+    }
+   ]
+  },
+  "Hukuk": {
+   "Borçlar › Zamanaşımı": [
+    {
+     "id": "konu/hukuk-zamanasimi",
+     "ad": "Zamanaşımı",
+     "dk": 6,
+     "basliklar": []
+    }
+   ],
+   "İş Hukuku › İş sözleşmesinin feshi": [
+    {
+     "id": "konu/hukuk-is-feshi",
+     "ad": "İş sözleşmesinin feshi",
+     "dk": 5,
+     "basliklar": [
+      "fesih ve bildirim süreleri",
+      "işçinin derhal feshi",
+      "işverenin derhal feshi",
+      "fesih usulü",
+      "toplu işçi çıkarma"
+     ]
+    }
+   ],
+   "TTK › Ticari işletme": [
+    {
+     "id": "konu/hukuk-ticari-isletme",
+     "ad": "Ticari işletme",
+     "dk": 5,
+     "basliklar": [
+      "ticari işletme nedir",
+      "dört unsuru",
+      "esnafla sınır",
+      "bütün hâlinde devir",
+      "devre ne girer",
+      "şekil, tescil, ilan"
+     ]
+    }
+   ],
+   "Borçlar › Borç ilişkisi: unsurlar, kaynaklar ve borç türleri": [
+    {
+     "id": "konu/hukuk-borc-iliskisi",
+     "ad": "Borç ilişkisi",
+     "dk": 5,
+     "basliklar": [
+      "borç ilişkisi ve üç unsuru",
+      "borcun kaynakları",
+      "eksik borç",
+      "müteselsil borçluluk",
+      "bölünemeyen, çeşit ve seçimlik borç"
+     ]
+    }
+   ],
+   "İş Hukuku › Yıllık ücretli izin ve diğer izinler": [
+    {
+     "id": "konu/hukuk-is-izin",
+     "ad": "Yıllık ücretli izin ve diğer izinler",
+     "dk": 5,
+     "basliklar": [
+      "izne hak kazanma",
+      "izin süreleri",
+      "iznin kullanılması",
+      "yeni iş arama izni",
+      "analık ve süt izni",
+      "mazeret izni"
+     ]
+    }
+   ],
+   "TTK › Ticari davalar ve zorunlu arabuluculuk": [
+    {
+     "id": "konu/hukuk-ticari-davalar",
+     "ad": "Ticari davalar ve zorunlu arabuluculuk",
+     "dk": 5,
+     "basliklar": [
+      "ticari dava nedir",
+      "hangi mahkeme bakar",
+      "hangi davalarda önce arabulucuya gidilir",
+      "arabulucunun süresi",
+      "arabulucuya gitmeden açılan dava"
+     ]
+    }
+   ],
+   "TTK › Tacir sıfatı ve tacir olmanın hükümleri": [
+    {
+     "id": "konu/hukuk-tacir",
+     "ad": "Tacir sıfatı",
+     "dk": 5,
+     "basliklar": [
+      "tacir kimdir",
+      "fiilen başlamadan tacir sayılma",
+      "tacir gibi sorumlu olma",
+      "küçüğün işletmesi",
+      "tacir olmanın genel hükümleri",
+      "özel hükümler"
+     ]
+    }
+   ],
+   "TTK › Ticaret sicili": [
+    {
+     "id": "konu/hukuk-ticaret-sicili",
+     "ad": "Ticaret sicili",
+     "dk": 4,
+     "basliklar": [
+      "sicil nedir, kim tutar",
+      "tacirin kendi tescili",
+      "genel tescil süresi",
+      "sicil işlemleri ve itiraz",
+      "kurucu etki"
+     ]
+    }
+   ],
+   "Hukuka Giriş › Hukukun kaynakları ve uygulanması": [
+    {
+     "id": "konu/hukuk-kaynaklar",
+     "ad": "Hukukun kaynakları ve uygulanması",
+     "dk": 5,
+     "basliklar": [
+      "hâkimin sırası",
+      "örf ve âdet",
+      "kaynakların sınıflaması",
+      "hiyerarşi",
+      "kararname ve yönetmelik",
+      "kanun hükmünde kararname ve tüzük"
+     ]
+    }
+   ],
+   "SGK › Bildirim yükümlülükleri (işe giriş, işten ayrılış, işyeri bildirgesi)": [
+    {
+     "id": "konu/hukuk-sgk-bildirim",
+     "ad": "Bildirim yükümlülükleri",
+     "dk": 5,
+     "basliklar": [
+      "işe giriş bildirgesi",
+      "işe girişin istisnaları",
+      "işten ayrılış bildirgesi",
+      "işyeri bildirgesi",
+      "şirket kuruluşu, nakil ve miras"
+     ]
+    }
+   ],
+   "İş Hukuku › İş sözleşmesi türleri": [
+    {
+     "id": "konu/hukuk-is-turler",
+     "ad": "İş sözleşmesi türleri",
+     "dk": 4,
+     "basliklar": [
+      "şekil serbestisi",
+      "süreye göre türler",
+      "çalışma süresine göre türler",
+      "deneme süresi",
+      "takım sözleşmesi",
+      "yazılı yapılması gereken sözleşmeler; sınavda en çok bu soruldu"
+     ]
+    }
+   ],
+   "TTK › Tacir yardımcıları": [
+    {
+     "id": "konu/hukuk-tacir-yardimcilari",
+     "ad": "Tacir yardımcıları",
+     "dk": 5,
+     "basliklar": [
+      "bağımlı ve bağımsız yardımcılar",
+      "ticari temsilci",
+      "ticari vekil",
+      "acente",
+      "acentenin genel olarak borçları"
+     ]
+    }
+   ],
+   "TTK › Şahıs şirketleri (kollektif ve komandit)": [
+    {
+     "id": "konu/hukuk-sahis-sirketleri",
+     "ad": "Şahıs şirketleri",
+     "dk": 5,
+     "basliklar": [
+      "kollektif şirket nedir",
+      "kuruluş ve tescil",
+      "ortakların sorumluluğu",
+      "komandit şirket nedir",
+      "komandit sözleşmesi ve temsili",
+      "komandit şirkete dönüşme"
+     ]
+    }
+   ],
+   "SGK › Kısa vadeli sigorta kolları": [
+    {
+     "id": "konu/hukuk-sgk-kisa-vadeli",
+     "ad": "Kısa vadeli sigorta kolları",
+     "dk": 5,
+     "basliklar": [
+      "hangi kollar",
+      "iş kazası nedir",
+      "bildirim",
+      "sağlanan haklar",
+      "ödenek ve gelir hesabı"
+     ]
+    }
+   ],
+   "Borçlar › Haksız fiil ve kusursuz sorumluluk": [
+    {
+     "id": "konu/hukuk-haksiz-fiil",
+     "ad": "Haksız fiil ve kusursuz sorumluluk",
+     "dk": 5,
+     "basliklar": [
+      "haksız fiil nedir",
+      "unsurları",
+      "ispat ve kusur",
+      "hukuka aykırılığı kaldıran hâller",
+      "kusursuz sorumluluk hâlleri",
+      "kim nasıl kurtulur"
+     ]
+    }
+   ],
+   "İdari Yargı › Yürütmenin durdurulması ve tahsilatın durması": [
+    {
+     "id": "konu/hukuk-yurutmenin-durdurulmasi",
+     "ad": "Yürütmenin durdurulması",
+     "dk": 5,
+     "basliklar": [
+      "dava açmak işlemi durdurmaz",
+      "iki şart birlikte",
+      "teminat ve itiraz",
+      "vergi davasında tahsil durur",
+      "tahsilin durmadığı hâller",
+      "iade davasında teminat"
+     ]
+    }
+   ],
+   "İdari Yargı › Kararların sonuçları ve yerine getirilmesi": [
+    {
+     "id": "konu/hukuk-yurutmenin-durdurulmasi",
+     "ad": "Yürütmenin durdurulması",
+     "dk": 5,
+     "basliklar": [
+      "dava açmak işlemi durdurmaz",
+      "iki şart birlikte",
+      "teminat ve itiraz",
+      "vergi davasında tahsil durur",
+      "tahsilin durmadığı hâller",
+      "iade davasında teminat"
+     ]
+    }
+   ],
+   "TTK › Ticaret şirketleri: türler ve genel hükümler": [
+    {
+     "id": "konu/hukuk-ticaret-sirketleri",
+     "ad": "Ticaret şirketleri",
+     "dk": 5,
+     "basliklar": [
+      "kanunun saydığı beş şirket",
+      "şahıs şirketi ve sermaye şirketi",
+      "tüzel kişilik ve uygulanacak hükümler",
+      "sermaye olarak ne konur",
+      "sermaye koyma borcu"
+     ]
+    },
+    {
+     "id": "konu/hukuk-birlesme-bolunme",
+     "ad": "Birleşme, bölünme ve tür değiştirme",
+     "dk": 5,
+     "basliklar": [
+      "üç işlem nedir",
+      "kim kimi devralabilir",
+      "birleşme nasıl yapılır",
+      "birleşmede alacaklılar",
+      "bölünme",
+      "tür değiştirme"
+     ]
+    }
+   ],
+   "Borçlar › Sözleşmenin geçersizliği (kesin hükümsüzlük, aşırı yararlanma)": [
+    {
+     "id": "konu/hukuk-gecersizlik",
+     "ad": "Sözleşmenin geçersizliği",
+     "dk": 5,
+     "basliklar": [
+      "kanun maddesindeki beş hâl",
+      "sonucun adı ve niteliği",
+      "kısmi hükümsüzlük",
+      "aşırı yararlanmanın koşulları",
+      "iki hak ve süreler"
+     ]
+    }
+   ],
+   "İş Hukuku › Çalışma süreleri, fazla çalışma ve telafi çalışması": [
+    {
+     "id": "konu/hukuk-calisma-sureleri",
+     "ad": "Çalışma süreleri, fazla çalışma ve telafi çalışması",
+     "dk": 5,
+     "basliklar": [
+      "haftalık çalışma süresi",
+      "denkleştirme",
+      "fazla çalışma",
+      "fazla çalışmanın karşılığı",
+      "sınırlar",
+      "telafi çalışması"
+     ]
+    }
+   ],
+   "TTK › Anonim şirket": [
+    {
+     "id": "konu/hukuk-anonim-sirket",
+     "ad": "Anonim şirket",
+     "dk": 5,
+     "basliklar": [
+      "anonim şirket nedir",
+      "yönetim kurulunun yapısı",
+      "görev süresi",
+      "yönetim ve temsil",
+      "genel kurul ve zorunlu organlar",
+      "kuruluş"
+     ]
+    }
+   ],
+   "TTK › Ticari işler ve ticari iş karinesi": [
+    {
+     "id": "konu/hukuk-ticari-isler",
+     "ad": "Ticari işler ve ticari iş karinesi",
+     "dk": 5,
+     "basliklar": [
+      "ticari iş nedir",
+      "ticari iş karinesi",
+      "gerçek kişi tacirin iki istisnası",
+      "bir taraf için ticari olan sözleşme",
+      "kanundaki yeri",
+      "teselsül karinesi"
+     ]
+    }
+   ],
+   "Borçlar › Kira sözleşmesi": [
+    {
+     "id": "konu/hukuk-kira",
+     "ad": "Kira sözleşmesi",
+     "dk": 5,
+     "basliklar": [
+      "kira nedir",
+      "belirli süreli sözleşme nasıl uzar",
+      "belirsiz süreli sözleşme nasıl biter",
+      "kira bedeli nasıl değişir",
+      "yeniden kiralama yasağı"
+     ]
+    }
+   ],
+   "SGK › Uzun vadeli sigorta kolları": [
+    {
+     "id": "konu/hukuk-sgk-uzun",
+     "ad": "Uzun vadeli sigorta kolları",
+     "dk": 5,
+     "basliklar": [
+      "üç uzun vadeli kol",
+      "malûl kimdir",
+      "malûllük aylığının şartları",
+      "yaşlılık aylığı",
+      "ölüm sigortasının dört hakkı",
+      "ölüm aylığının şartı ve payları"
+     ]
+    }
+   ],
+   "TTK › Kıymetli evrak ve kambiyo senetleri (genel hükümler)": [
+    {
+     "id": "konu/hukuk-kiymetli-evrak",
+     "ad": "Kıymetli evrak ve kambiyo senetleri",
+     "dk": 5,
+     "basliklar": [
+      "kıymetli evrak nedir",
+      "senet nasıl devredilir",
+      "kambiyo senetleri",
+      "ortak özellikler",
+      "senet kaybolursa ne olur",
+      "elektronik imza yasağı"
+     ]
+    }
+   ],
+   "İş Hukuku › İş sözleşmesinin tanımı ve unsurları": [
+    {
+     "id": "konu/hukuk-is-tanim",
+     "ad": "İş sözleşmesinin tanımı",
+     "dk": 5,
+     "basliklar": [
+      "İş Kanununa göre tanım",
+      "Borçlar Kanununa göre tanım",
+      "unsurlar",
+      "ayırt edici unsur",
+      "sözleşmenin kurulması ve geçersizlik"
+     ]
+    }
+   ],
+   "İş Hukuku › İşçi ve işverenin borçları": [
+    {
+     "id": "konu/hukuk-isci-isveren",
+     "ad": "İşçi ve işverenin borçları",
+     "dk": 5,
+     "basliklar": [
+      "işçinin üç temel borcu",
+      "işçinin öbür borçları",
+      "işverenin borçları",
+      "eşit davranma",
+      "çalışma ve hizmet belgesi"
+     ]
+    },
+    {
+     "id": "konu/hukuk-ucret",
+     "ad": "Ücret",
+     "dk": 5,
+     "basliklar": [
+      "ücret nedir, nasıl ödenir",
+      "ücret ödenmezse ne olur",
+      "ücret nasıl korunur",
+      "asgari ücret ve yarım ücret",
+      "hafta tatili ve genel tatil",
+      "tatil ücretinin hesabı"
+     ]
+    }
+   ],
+   "İş Hukuku › İşyeri bildirimi ve çalışma hayatının denetimi": [
+    {
+     "id": "konu/hukuk-isyeri-bildirimi",
+     "ad": "İşyeri bildirimi ve denetim",
+     "dk": 5,
+     "basliklar": [
+      "bildirimi kim yapar",
+      "neyi bildirir",
+      "ne zaman ve nereye",
+      "denetimi kim yapar",
+      "müfettiş ve tutanak"
+     ]
+    }
+   ],
+   "Borçlar › Özel borç ilişkileri (diğer tipik sözleşmeler)": [
+    {
+     "id": "konu/hukuk-ozel-borc",
+     "ad": "Özel borç ilişkileri",
+     "dk": 5,
+     "basliklar": [
+      "tipik sözleşme ve yedi grup",
+      "satış",
+      "taksitle satışta peşinat",
+      "takas ve erken ödeme",
+      "ödünç ve faiz",
+      "kefalet"
+     ]
+    }
+   ],
+   "İdari Yargı › Görev ve yetki (merci tayini)": [
+    {
+     "id": "konu/hukuk-gorev-yetki",
+     "ad": "Görev ve yetki (merci tayini)",
+     "dk": 5,
+     "basliklar": [
+      "görev, yetki ve genel kural",
+      "özel yetki kuralları",
+      "vergi davalarında yetki",
+      "yanlış mahkemeye açılan dava",
+      "görev ve yetki uyuşmazlığı",
+      "merci tayini"
+     ]
+    }
+   ],
+   "TTK › Ticaret hukukunun kaynakları ve ticari örf-âdet": [
+    {
+     "id": "konu/hukuk-ttk-kaynaklar",
+     "ad": "Ticaret hukukunun kaynakları",
+     "dk": 5,
+     "basliklar": [
+      "ticaret kanunu hangi kanunun parçası",
+      "ticari işte hangi kural önce gelir",
+      "teamül",
+      "hangi yerin örfü uygulanır",
+      "tacir olmayana örf"
+     ]
+    }
+   ],
+   "Borçlar › Sözleşme serbestisi ve sözleşmenin kurulması": [
+    {
+     "id": "konu/hukuk-sozlesme-kurulmasi",
+     "ad": "Sözleşmenin kurulması",
+     "dk": 5,
+     "basliklar": [
+      "sözleşme nasıl kurulur",
+      "sözleşme özgürlüğü",
+      "şekil",
+      "öneri ne zaman bağlar",
+      "neler öneri sayılır",
+      "hüküm doğurma anı"
+     ]
+    }
+   ],
+   "İş Hukuku › İş Kanununun kapsamı ve temel kavramlar": [
+    {
+     "id": "konu/hukuk-is-kapsam",
+     "ad": "İş Kanununun kapsamı",
+     "dk": 5,
+     "basliklar": [
+      "Kanun kime uygulanır",
+      "işçi, işveren ve işyeri",
+      "Kanunun uygulanmadığı dokuz iş",
+      "yine de Kanuna tabi işler",
+      "yönetmelikleri kim çıkarır"
+     ]
+    }
+   ],
+   "TTK › Çek": [
+    {
+     "id": "konu/hukuk-cek",
+     "ad": "Çek",
+     "dk": 4,
+     "basliklar": [
+      "çek nedir",
+      "zorunlu unsurlar",
+      "ibraz süresi",
+      "karşılıksız çek",
+      "karşılıksız çekin cezası"
+     ]
+    }
+   ],
+   "Borçlar › Borcun sona ermesi": [
+    {
+     "id": "konu/hukuk-sona-erme",
+     "ad": "Borcun sona ermesi",
+     "dk": 5,
+     "basliklar": [
+      "yedi sona erme hâli",
+      "ifa ve bağlı haklar",
+      "ibra",
+      "yenileme ve birleşme",
+      "ifa imkânsızlığı",
+      "takas"
+     ]
+    }
+   ],
+   "İş Hukuku › Kıdem tazminatı ve fesih tazminatları": [
+    {
+     "id": "konu/hukuk-kidem",
+     "ad": "Kıdem tazminatı",
+     "dk": 5,
+     "basliklar": [
+      "kıdem tazminatı nedir",
+      "üç koşul",
+      "hangi sona ermede ödenir",
+      "ne kadar ödenir",
+      "ihbar ve kötüniyet tazminatı",
+      "zamanaşımı"
+     ]
+    }
+   ],
+   "SGK › Sigortalılık (kapsam ve başlangıç)": [
+    {
+     "id": "konu/hukuk-sigortalilik",
+     "ad": "Sigortalılık",
+     "dk": 5,
+     "basliklar": [
+      "üç grup",
+      "dört a hükümleri kime uygulanır",
+      "sigortalı sayılmayanlar",
+      "sigortalılık ne zaman başlar",
+      "ne zaman sona erer",
+      "iki grup çakışırsa"
+     ]
+    }
+   ],
+   "Borçlar › İrade sakatlıkları": [
+    {
+     "id": "konu/hukuk-irade",
+     "ad": "İrade sakatlıkları",
+     "dk": 5,
+     "basliklar": [
+      "esaslı yanılma",
+      "basit hesap yanlışlığı",
+      "saikte ve iletmede yanılma",
+      "aldatma",
+      "korkutma",
+      "bir yıllık süre ve onama"
+     ]
+    }
+   ],
+   "Borçlar › Temsil": [
+    {
+     "id": "konu/hukuk-temsil",
+     "ad": "Temsil",
+     "dk": 5,
+     "basliklar": [
+      "temsil nedir",
+      "yetki ne zaman sona erer",
+      "bitişi bilmeyen temsilci",
+      "yetkiyi geri alma",
+      "yetkisiz temsil"
+     ]
+    }
+   ],
+   "İş Hukuku › Asıl işveren–alt işveren ilişkisi": [
+    {
+     "id": "konu/hukuk-alt-isveren",
+     "ad": "Asıl işveren–alt işveren ilişkisi",
+     "dk": 5,
+     "basliklar": [
+      "asıl işveren ve alt işveren kimdir",
+      "hangi iş verilebilir",
+      "beş kurulma şartı",
+      "birlikte sorumluluk",
+      "sözleşme ve tescil",
+      "muvazaa"
+     ]
+    }
+   ],
+   "TTK › Ticaret unvanı": [
+    {
+     "id": "konu/hukuk-unvan",
+     "ad": "Ticaret unvanı",
+     "dk": 5,
+     "basliklar": [
+      "unvan nedir",
+      "gerçek kişi ve kollektif şirket",
+      "komandit şirket",
+      "anonim, limited ve kooperatif",
+      "ekler",
+      "korunma ve yaptırım"
+     ]
+    }
+   ],
+   "TTK › Haksız rekabet": [
+    {
+     "id": "konu/hukuk-haksiz-rekabet",
+     "ad": "Haksız rekabet",
+     "dk": 5,
+     "basliklar": [
+      "haksız rekabet nedir",
+      "altı grup",
+      "reklam ve satış yöntemleri",
+      "öteki gruplar",
+      "kim hangi davayı açar",
+      "süre ve ceza"
+     ]
+    }
+   ],
+   "Borçlar › Genel işlem koşulları": [
+    {
+     "id": "konu/hukuk-gik",
+     "ad": "Genel işlem koşulları",
+     "dk": 4,
+     "basliklar": [
+      "genel işlem koşulları nedir",
+      "sözleşmeye girme şartı",
+      "niteliğe yabancı koşul",
+      "yazılmamış sayılmanın etkisi",
+      "yorum ve değiştirme yasağı"
+     ]
+    }
+   ],
+   "Borçlar › Borcun ifası ve temerrüt": [
+    {
+     "id": "konu/hukuk-ifa-temerrut",
+     "ad": "Borcun ifası ve temerrüt",
+     "dk": 5,
+     "basliklar": [
+      "borç ne zaman istenebilir",
+      "borçlunun temerrüdü",
+      "ihtar gerekmeyen hâller",
+      "temerrüdün sonuçları",
+      "ifa nerede yapılır"
+     ]
+    }
+   ],
+   "TTK › Taşıma işleri": [
+    {
+     "id": "konu/hukuk-tasima",
+     "ad": "Taşıma işleri",
+     "dk": 4,
+     "basliklar": [
+      "taşıyıcı kimdir",
+      "zamanaşımı",
+      "kasıt ya da pervasızlıkta üç yıl",
+      "taşıyıcı neyden sorumludur",
+      "tazminat sınırları",
+      "bildirim süreleri"
+     ]
+    }
+   ],
+   "Medeni Hukuk › Kişiler hukuku (hak ve fiil ehliyeti)": [
+    {
+     "id": "konu/hukuk-kisiler",
+     "ad": "Hak ve fiil ehliyeti",
+     "dk": 5,
+     "basliklar": [
+      "hak ehliyeti",
+      "fiil ehliyeti ve koşulları",
+      "ayırt etme gücü ve küçükler",
+      "kısıtlama ve yasal danışman",
+      "sınav komisyonunun dört grubu"
+     ]
+    }
+   ],
+   "SGK › Genel sağlık sigortası": [
+    {
+     "id": "konu/hukuk-sgk-kisa-vadeli",
+     "ad": "Kısa vadeli sigorta kolları",
+     "dk": 5,
+     "basliklar": [
+      "hangi kollar",
+      "iş kazası nedir",
+      "bildirim",
+      "sağlanan haklar",
+      "ödenek ve gelir hesabı"
+     ]
+    }
+   ]
+  },
+  "Meslek Hukuku": {
+   "Disiplin cezaları ve gerektiren haller": [
+    {
+     "id": "konu/meslek-disiplin",
+     "ad": "Disiplin cezaları",
+     "dk": 5,
+     "basliklar": [
+      "meslekten çıkarma halleri",
+      "beş ceza türü",
+      "geçici alıkoyma ve süresi",
+      "uyarma halleri",
+      "kınama halleri",
+      "tekrar edince ceza nasıl ağırlaşır"
+     ]
+    }
+   ],
+   "Mesleki sözleşme (zorunluluk, asgari içerik, fesih)": [
+    {
+     "id": "konu/meslek-sozlesme",
+     "ad": "Mesleki sözleşme",
+     "dk": 5,
+     "basliklar": [
+      "hangi işte sözleşme zorunlu",
+      "sözleşmeye en az ne yazılır",
+      "fesih ve haklı gerekçeler",
+      "fesihten sonra defter ve belgelerin teslimi",
+      "yazılı biçim ve odaya bildirim"
+     ]
+    }
+   ],
+   "Yasak işler ve meslekle bağdaşan/bağdaşmayan haller": [
+    {
+     "id": "konu/meslek-yasak-isler",
+     "ad": "Yasak ve bağdaşan işler",
+     "dk": 6,
+     "basliklar": [
+      "üç ana yasak",
+      "bağdaşan işler",
+      "ticari faaliyet yasağı",
+      "bağdaşmayan haller",
+      "yeminli mali müşavirin yakınlık yasağı"
+     ]
+    }
+   ],
+   "Reklam yasağı ve reklam yoluyla haksız rekabet": [
+    {
+     "id": "konu/meslek-reklam",
+     "ad": "Reklam yasağı",
+     "dk": 6,
+     "basliklar": [
+      "reklam yoluyla haksız rekabet",
+      "açıklama, seminer ve kitap",
+      "tabela",
+      "medya",
+      "ana yasak ve unvan"
+     ]
+    }
+   ],
+   "Temel etik ilkeler": [
+    {
+     "id": "konu/meslek-etik-ilkeler",
+     "ad": "Temel etik ilkeler",
+     "dk": 6,
+     "basliklar": [
+      "beş ilke ve kimleri bağladığı",
+      "dürüstlük",
+      "tarafsızlık",
+      "meslekî yeterlilik ve özen",
+      "gizlilik",
+      "meslekî davranış"
+     ]
+    }
+   ],
+   "Disiplin usulü (soruşturma, tedbir, itiraz)": [
+    {
+     "id": "konu/meslek-disiplin-usulu",
+     "ad": "Disiplin usulü",
+     "dk": 5,
+     "basliklar": [
+      "itiraz",
+      "hangi cezalar duyurulur",
+      "soruşturma ne üzerine başlar",
+      "ceza davasının etkisi",
+      "tedbir"
+     ]
+    }
+   ],
+   "Meslek mensubu olmanın genel ve özel şartları": [
+    {
+     "id": "konu/meslek-olma-sartlari",
+     "ad": "Meslek mensubu olma şartları",
+     "dk": 6,
+     "basliklar": [
+      "altı genel şart",
+      "mahkûmiyet şartı",
+      "serbest muhasebeci mali müşavirin özel şartları",
+      "sınav şartının ayrığı",
+      "yeminli mali müşavirin özel şartları",
+      "genel mi, özel mi"
+     ]
+    }
+   ],
+   "Odaların kuruluşu, amaçları ve organları": [
+    {
+     "id": "konu/meslek-odalar",
+     "ad": "Meslek odaları",
+     "dk": 6,
+     "basliklar": [
+      "oda nedir, organları neler",
+      "gelirleri",
+      "oda nerede kurulur",
+      "Genel Kurul",
+      "Yönetim Kurulu",
+      "Disiplin ve Denetleme Kurulu",
+      "odanın amaçları"
+     ]
+    }
+   ],
+   "Etik ilkelere yönelik tehditler": [
+    {
+     "id": "konu/meslek-etik-tehditler",
+     "ad": "Etik ilkelere yönelik tehditler",
+     "dk": 5,
+     "basliklar": [
+      "tehdit nedir ve beş sınıfı",
+      "beş türün tanımı",
+      "kişisel çıkarın yedi örneği",
+      "hediye",
+      "liste tam değildir"
+     ]
+    }
+   ],
+   "Tehditlere karşı önlemler": [
+    {
+     "id": "konu/meslek-etik-onlemler",
+     "ad": "Tehditlere karşı önlemler",
+     "dk": 6,
+     "basliklar": [
+      "mevzuat ile oluşturulabilecek altı örnek",
+      "iki büyük grup",
+      "önlem ne zaman alınır, alınamazsa ne olur",
+      "iş çevresinden sağlanacak önlemler",
+      "önlem yetmezse ne olur"
+     ]
+    }
+   ],
+   "Meslek mensubunun vergi ve ceza hukuku sorumluluğu": [
+    {
+     "id": "konu/meslek-ymm-tasdik",
+     "ad": "Yeminli mali müşavirlik ve tasdik",
+     "dk": 5,
+     "basliklar": [
+      "yeminli mali müşavirin yetkileri",
+      "tasdik nedir",
+      "tasdik raporu",
+      "sorumluluk",
+      "yemin ve mühür"
+     ]
+    }
+   ],
+   "Haksız rekabet halleri (ücret ve mesleki ilişkiler)": [
+    {
+     "id": "konu/meslek-haksiz-rekabet",
+     "ad": "Haksız rekabet halleri ve mücadele",
+     "dk": 6,
+     "basliklar": [
+      "haksız rekabet nedir",
+      "ücret listesi",
+      "ilişkiler listesi",
+      "bir hal hangi listede",
+      "zarar gören ne yapar",
+      "oda kurulunun görevleri"
+     ]
+    }
+   ],
+   "Odaların gelirleri": [
+    {
+     "id": "konu/meslek-odalar",
+     "ad": "Meslek odaları",
+     "dk": 6,
+     "basliklar": [
+      "oda nedir, organları neler",
+      "gelirleri",
+      "oda nerede kurulur",
+      "Genel Kurul",
+      "Yönetim Kurulu",
+      "Disiplin ve Denetleme Kurulu",
+      "odanın amaçları"
+     ]
+    }
+   ],
+   "Mesleğin konusu": [
+    {
+     "id": "konu/meslek-konusu",
+     "ad": "Mesleğin konusu ve unvanların korunması",
+     "dk": 6,
+     "basliklar": [
+      "mesleğin konusu, üç bent",
+      "serbest muhasebeci mali müşavir kimdir",
+      "unvanların korunması",
+      "cezası",
+      "yeminli mali müşavirin konusu",
+      "unvanlar ve TÜRMOB"
+     ]
+    }
+   ],
+   "TÜRMOB organları, görevleri ve gelirleri": [
+    {
+     "id": "konu/meslek-turmob",
+     "ad": "TÜRMOB organları, görevleri ve gelirleri",
+     "dk": 6,
+     "basliklar": [
+      "Birlik nedir, organları neler",
+      "görevleri",
+      "gelirleri",
+      "Genel Kurul",
+      "Yönetim Kurulu",
+      "Disiplin ve Denetleme Kurulu",
+      "Bakanlık denetimi"
+     ]
+    }
+   ],
+   "Çalışanlar listesinden ve meslek kütüğünden silinme": [
+    {
+     "id": "konu/meslek-silinme",
+     "ad": "Çalışanlar listesinden ve kütükten silinme",
+     "dk": 6,
+     "basliklar": [
+      "listeden silinmenin beş hâli",
+      "şirketlerin kaydı",
+      "kütükten silinmenin beş hâli",
+      "silme kararından sonra",
+      "ruhsat iptali ve iade"
+     ]
+    }
+   ],
+   "Meslek mensubunun ücreti (Ücret Esasları Yönetmeliği)": [
+    {
+     "id": "konu/meslek-ucret",
+     "ad": "Meslek mensubunun ücreti",
+     "dk": 6,
+     "basliklar": [
+      "ücret nedir ve en az ücret",
+      "ücret sözleşmesi",
+      "iş yarıda kalırsa ücret",
+      "tarife nasıl hazırlanır",
+      "yeni tarife gecikirse"
+     ]
+    }
+   ],
+   "Staj": [
+    {
+     "id": "konu/meslek-staj-sinav",
+     "ad": "Staj, meslek sınavı ve sürekli eğitim",
+     "dk": 6,
+     "basliklar": [
+      "staj bitince eski müşteri",
+      "eğitim kredisi",
+      "stajdan sayılan eğitimler",
+      "sınavda başarı",
+      "sınav hakkı",
+      "stajın amacı ve tamamlanması"
+     ]
+    }
+   ],
+   "Defter ve belgelerin saklanması ve iadesi": [
+    {
+     "id": "konu/meslek-defter-saklama",
+     "ad": "Defter ve belgelerin saklanması ve iadesi",
+     "dk": 5,
+     "basliklar": [
+      "emanet defteri saklamak",
+      "iş bitince geri vermek",
+      "yazılı bildirimde bir ay",
+      "alınmayan defter",
+      "kendi dosyası ve on yıl",
+      "vergi kanunundaki beş yıl"
+     ]
+    }
+   ],
+   "Meslek sırrı": [
+    {
+     "id": "konu/meslek-sirri",
+     "ad": "Meslek sırrı",
+     "dk": 5,
+     "basliklar": [
+      "yasak ve muhbirlik",
+      "kimler kapsanır",
+      "üç istisna",
+      "Kanun'daki yaptırım",
+      "Yönetmelik ne ekler"
+     ]
+    }
+   ],
+   "Sürekli mesleki geliştirme eğitimi": [
+    {
+     "id": "konu/meslek-staj-sinav",
+     "ad": "Staj, meslek sınavı ve sürekli eğitim",
+     "dk": 6,
+     "basliklar": [
+      "staj bitince eski müşteri",
+      "eğitim kredisi",
+      "stajdan sayılan eğitimler",
+      "sınavda başarı",
+      "sınav hakkı",
+      "stajın amacı ve tamamlanması"
+     ]
+    }
+   ],
+   "Haksız rekabetle mücadele (kurul ve davalar)": [
+    {
+     "id": "konu/meslek-haksiz-rekabet",
+     "ad": "Haksız rekabet halleri ve mücadele",
+     "dk": 6,
+     "basliklar": [
+      "haksız rekabet nedir",
+      "ücret listesi",
+      "ilişkiler listesi",
+      "bir hal hangi listede",
+      "zarar gören ne yapar",
+      "oda kurulunun görevleri"
+     ]
+    }
+   ],
+   "Meslek sınavları (Sınav Yönetmeliği)": [
+    {
+     "id": "konu/meslek-staj-sinav",
+     "ad": "Staj, meslek sınavı ve sürekli eğitim",
+     "dk": 6,
+     "basliklar": [
+      "staj bitince eski müşteri",
+      "eğitim kredisi",
+      "stajdan sayılan eğitimler",
+      "sınavda başarı",
+      "sınav hakkı",
+      "stajın amacı ve tamamlanması"
+     ]
+    }
+   ],
+   "İşyeri (büro) açma ve bildirim": [
+    {
+     "id": "konu/meslek-etik-kurulu-isyeri",
+     "ad": "Etik Kurulu ve işyeri açma",
+     "dk": 5,
+     "basliklar": [
+      "işyeri açma ve bildirim",
+      "Etik Kurulunun dört görevi",
+      "Etik Kurulu nasıl kurulur",
+      "büro nasıl olmalı"
+     ]
+    }
+   ],
+   "Etik Kurulu": [
+    {
+     "id": "konu/meslek-etik-kurulu-isyeri",
+     "ad": "Etik Kurulu ve işyeri açma",
+     "dk": 5,
+     "basliklar": [
+      "işyeri açma ve bildirim",
+      "Etik Kurulunun dört görevi",
+      "Etik Kurulu nasıl kurulur",
+      "büro nasıl olmalı"
+     ]
+    }
+   ],
+   "Oda ve Birlik organlarının denetimi": [
+    {
+     "id": "konu/meslek-turmob",
+     "ad": "TÜRMOB organları, görevleri ve gelirleri",
+     "dk": 6,
+     "basliklar": [
+      "Birlik nedir, organları neler",
+      "görevleri",
+      "gelirleri",
+      "Genel Kurul",
+      "Yönetim Kurulu",
+      "Disiplin ve Denetleme Kurulu",
+      "Bakanlık denetimi"
+     ]
+    }
+   ],
+   "Etik kurallar": [
+    {
+     "id": "konu/denetim-etik",
+     "ad": "Etik kurallar",
+     "dk": 5,
+     "basliklar": [
+      "etik kurallar nedir",
+      "mevzuat daha sıkıysa",
+      "beş temel ilke",
+      "dürüstlük ve tarafsızlık",
+      "öbür üç ilkenin içeriği"
+     ]
+    },
+    {
+     "id": "konu/meslek-etik-ilkeler",
+     "ad": "Temel etik ilkeler",
+     "dk": 6,
+     "basliklar": [
+      "beş ilke ve kimleri bağladığı",
+      "dürüstlük",
+      "tarafsızlık",
+      "meslekî yeterlilik ve özen",
+      "gizlilik",
+      "meslekî davranış"
+     ]
+    }
+   ],
+   "Reklam yasağı ve haksız rekabet": [
+    {
+     "id": "konu/meslek-reklam",
+     "ad": "Reklam yasağı",
+     "dk": 6,
+     "basliklar": [
+      "reklam yoluyla haksız rekabet",
+      "açıklama, seminer ve kitap",
+      "tabela",
+      "medya",
+      "ana yasak ve unvan"
+     ]
+    }
+   ]
+  },
+  "Sermaye Piyasası Mevzuatı": {
+   "Yatırım ortaklıkları": [
+    {
+     "id": "konu/spk-yatirim-ortakliklari",
+     "ad": "Yatırım ortaklıkları",
+     "dk": 5,
+     "basliklar": [
+      "yatırım ortaklığı nedir",
+      "üç unvan",
+      "kuruluş izninin yedi şartı",
+      "iki tuzak hüküm",
+      "değişken sermayeli yatırım ortaklığı"
+     ]
+    }
+   ],
+   "Sermaye piyasası suçları (genel) ve yargılama usulü": [
+    {
+     "id": "konu/spk-suclar",
+     "ad": "Sermaye piyasası suçları",
+     "dk": 6,
+     "basliklar": [
+      "bilgi suistimali",
+      "piyasa dolandırıcılığı",
+      "suç başlıkları",
+      "denetim ve defter suçları",
+      "soruşturma ve mahkeme"
+     ]
+    }
+   ],
+   "SPK denetimi ve idari tedbirler": [
+    {
+     "id": "konu/spk-denetim-tedbir",
+     "ad": "SPK denetimi ve idari tedbirler",
+     "dk": 5,
+     "basliklar": [
+      "şüpheli işlem ve ilan",
+      "şirkette ve kurumda aykırılık",
+      "mali durum bozulursa",
+      "idari para cezası",
+      "cezanın uygulanması"
+     ]
+    }
+   ],
+   "Yatırım kuruluşları ve yatırım hizmetleri": [
+    {
+     "id": "konu/spk-yatirim-kuruluslari",
+     "ad": "Yatırım kuruluşları",
+     "dk": 5,
+     "basliklar": [
+      "yatırım kuruluşu ve yetki belgesi",
+      "yatırım hizmetleri ve bankalar",
+      "Tebliğe göre yetki grupları",
+      "yerindelik testi"
+     ]
+    }
+   ],
+   "Sermaye piyasasının temel kavramları ve unsurları": [
+    {
+     "id": "konu/spk-temel-kavramlar",
+     "ad": "Sermaye piyasasının temel kavramları",
+     "dk": 6,
+     "basliklar": [
+      "para piyasası ve sermaye piyasası",
+      "sermaye piyasasının unsurları",
+      "sermaye piyasası kurumları",
+      "piyasa türleri",
+      "finansal piyasaların beş fonksiyonu",
+      "Kanunun amacı"
+     ]
+    }
+   ],
+   "Halka arz ve satış yöntemleri": [
+    {
+     "id": "konu/spk-halka-arz",
+     "ad": "Halka arz ve satış yöntemleri",
+     "dk": 6,
+     "basliklar": [
+      "halka arz ve halka arz eden",
+      "üç yöntem",
+      "talep toplamanın türleri",
+      "halka arz edilmeksizin satış",
+      "bedelin ödenmesi",
+      "payların halka arzı",
+      "ön talep ve ek pay"
+     ]
+    }
+   ],
+   "Halka açık ortaklık statüsü": [
+    {
+     "id": "konu/spk-halka-acik-statu",
+     "ad": "Halka açık ortaklık statüsü",
+     "dk": 5,
+     "basliklar": [
+      "statü nasıl kazanılır",
+      "beş yüz kuralı ve iki istisna",
+      "iki yıl içinde borsaya başvuru",
+      "kooperatif ölçütü",
+      "genel kurul kararıyla çıkma"
+     ]
+    }
+   ],
+   "Piyasa bozucu eylemler, bilgi suistimali ve piyasa dolandırıcılığı": [
+    {
+     "id": "konu/spk-denetim-tedbir",
+     "ad": "SPK denetimi ve idari tedbirler",
+     "dk": 5,
+     "basliklar": [
+      "şüpheli işlem ve ilan",
+      "şirkette ve kurumda aykırılık",
+      "mali durum bozulursa",
+      "idari para cezası",
+      "cezanın uygulanması"
+     ]
+    },
+    {
+     "id": "konu/spk-suclar",
+     "ad": "Sermaye piyasası suçları",
+     "dk": 6,
+     "basliklar": [
+      "bilgi suistimali",
+      "piyasa dolandırıcılığı",
+      "suç başlıkları",
+      "denetim ve defter suçları",
+      "soruşturma ve mahkeme"
+     ]
+    }
+   ],
+   "Borçlanma araçları, teminatlı menkul kıymetler ve BASK": [
+    {
+     "id": "konu/spk-borclanma",
+     "ad": "Borçlanma araçları",
+     "dk": 5,
+     "basliklar": [
+      "teminat yöneticisi",
+      "borçlanma aracı sahipleri kurulu",
+      "borçlanma aracı türleri ve vadeleri",
+      "ipotek ve varlık teminatlı menkul kıymet"
+     ]
+    }
+   ],
+   "Kaydileştirme, merkezi takas ve saklama kuruluşları": [
+    {
+     "id": "konu/spk-kaydilestirme",
+     "ad": "Kaydileştirme, takas ve saklama",
+     "dk": 6,
+     "basliklar": [
+      "merkezî takas kuruluşu",
+      "merkezî karşı taraf",
+      "kaydileştirme",
+      "saklama hizmeti",
+      "merkezî saklama kuruluşu",
+      "veri depolama kuruluşu"
+     ]
+    }
+   ],
+   "Kayıtlı sermaye sistemi": [
+    {
+     "id": "konu/spk-kayitli-sermaye",
+     "ad": "Kayıtlı sermaye sistemi",
+     "dk": 5,
+     "basliklar": [
+      "sistem nedir, üç sermaye",
+      "yetki süresi",
+      "kimler girer, tavanı kim belirler",
+      "başlangıç sermayesi",
+      "pay çıkarma ve özel kurul",
+      "esas sözleşmeyle yetki"
+     ]
+    }
+   ],
+   "Finansal raporlama ve bağımsız denetim": [
+    {
+     "id": "konu/spk-finansal-raporlama",
+     "ad": "Finansal raporlama ve bağımsız denetim",
+     "dk": 5,
+     "basliklar": [
+      "bağımsız denetim kuruluşunun sorumluluğu",
+      "Kurula derhâl bildirim",
+      "Kurulun ek rapor isteyebileceği dört hâl",
+      "tabloyu kim hazırlar, kim sorumludur",
+      "raporu hangi kuruluş verir"
+     ]
+    }
+   ],
+   "İzahname ve kamuyu aydınlatma belgelerinden sorumluluk": [
+    {
+     "id": "konu/spk-izahname-sorumluluk",
+     "ad": "İzahnameden sorumluluk",
+     "dk": 6,
+     "basliklar": [
+      "önce ihraççı",
+      "sonra kimler, hangi şartla",
+      "rapor hazırlayanlar",
+      "öbür belgeler",
+      "kurtuluş kanıtı",
+      "tazminatın reddi",
+      "zamanaşımı"
+     ]
+    }
+   ],
+   "İzahname ve ihraç belgesi": [
+    {
+     "id": "konu/spk-izahname",
+     "ad": "İzahname ve ihraç belgesi",
+     "dk": 6,
+     "basliklar": [
+      "izahname nedir",
+      "değişiklik ve talebi geri alma",
+      "izahname ne zaman zorunlu",
+      "Kurul onayı ve süreler",
+      "izahname gerekmeyen durumlar",
+      "ihraç belgesi"
+     ]
+    }
+   ],
+   "Kâr payı ve kâr payı avansı": [
+    {
+     "id": "konu/spk-kar-payi",
+     "ad": "Kâr payı ve kâr payı avansı",
+     "dk": 6,
+     "basliklar": [
+      "kâr payı ve avans nedir",
+      "politika ve eşit dağıtım",
+      "dağıtım sırası ve dörtte bir",
+      "bedelsiz paylar ve bağış",
+      "avansın sınırı ve mahsup",
+      "sorumluluk ve iptal davası"
+     ]
+    }
+   ],
+   "Sermaye piyasası kurumları (genel)": [
+    {
+     "id": "konu/spk-temel-kavramlar",
+     "ad": "Sermaye piyasasının temel kavramları",
+     "dk": 6,
+     "basliklar": [
+      "para piyasası ve sermaye piyasası",
+      "sermaye piyasasının unsurları",
+      "sermaye piyasası kurumları",
+      "piyasa türleri",
+      "finansal piyasaların beş fonksiyonu",
+      "Kanunun amacı"
+     ]
+    }
+   ],
+   "Paylar: türleri, imtiyazlar ve pay sahipliği hakları": [
+    {
+     "id": "konu/spk-paylar",
+     "ad": "Paylar",
+     "dk": 6,
+     "basliklar": [
+      "pay ve türleri",
+      "adi pay ve imtiyaz",
+      "bedelli ve bedelsiz pay",
+      "primli ve primsiz pay",
+      "pay sahipliği hakları",
+      "halka açık ortaklıkta imtiyaz"
+     ]
+    },
+    {
+     "id": "konu/spk-hao-yonetim-genel-kurul",
+     "ad": "Halka açık ortaklık yönetimi ve genel kurul",
+     "dk": 5,
+     "basliklar": [
+      "genel kurul çağrısı",
+      "gündem ve azlık",
+      "nisap",
+      "katılım ve vekil",
+      "yönetim kurulu ve bağımsız üye"
+     ]
+    }
+   ],
+   "Borsalar ve piyasa işleticileri": [
+    {
+     "id": "konu/spk-borsalar",
+     "ad": "Borsalar ve piyasa işleticileri",
+     "dk": 6,
+     "basliklar": [
+      "borsa nedir",
+      "iki ayrı izin",
+      "kuruluşun altı şartı",
+      "ürün ihtisas borsaları",
+      "Kurulun iznine bağlı işlemler",
+      "denetim",
+      "borsaların fonksiyonları"
+     ]
+    }
+   ],
+   "Yatırımcı Tazmin Merkezi": [
+    {
+     "id": "konu/spk-ytm",
+     "ad": "Yatırımcı Tazmin Merkezi",
+     "dk": 5,
+     "basliklar": [
+      "merkez nedir",
+      "tazmin kararı ne zaman alınır",
+      "başvuru ve ödeme süreleri",
+      "merkezin gelirleri ve on yıl kuralı",
+      "kim, ne kadar alır"
+     ]
+    }
+   ],
+   "Yatırım fonları ve portföy yönetim şirketleri": [
+    {
+     "id": "konu/spk-yatirim-fonlari-pys",
+     "ad": "Yatırım fonları ve portföy yönetim şirketleri",
+     "dk": 6,
+     "basliklar": [
+      "yatırım fonu nedir",
+      "portföy yönetim şirketi",
+      "kuruluş izni ve yönetim",
+      "tapu ve sicil",
+      "fon malı ayrıdır",
+      "portföy saklama",
+      "şemsiye fon türleri"
+     ]
+    }
+   ],
+   "Kira sertifikası ve varlık kiralama şirketleri": [
+    {
+     "id": "konu/spk-kira-sertifikasi",
+     "ad": "Kira sertifikası",
+     "dk": 5,
+     "basliklar": [
+      "kira sertifikası nedir",
+      "varlık kiralama şirketi",
+      "faaliyet sınırı",
+      "portföyün korunması",
+      "ödeme güçlüğünde öncelik",
+      "iki ayrık"
+     ]
+    }
+   ],
+   "Örtülü kazanç aktarımı ve ilişkili taraf işlemleri": [
+    {
+     "id": "konu/spk-ortulu-kazanc",
+     "ad": "Örtülü kazanç aktarımı",
+     "dk": 5,
+     "basliklar": [
+      "kim yasaklı, kime karşı",
+      "yapma yoluyla aktarım",
+      "yapmama yoluyla aktarım",
+      "belgeleme ve saklama süresi",
+      "tespit ve iade",
+      "ilişkili tarafla işlemde onay"
+     ]
+    }
+   ],
+   "Kripto varlıklar ve kripto varlık hizmet sağlayıcıları": [
+    {
+     "id": "konu/spk-kripto",
+     "ad": "Kripto varlıklar",
+     "dk": 6,
+     "basliklar": [
+      "kripto varlık nedir",
+      "hizmet sağlayıcı kimdir",
+      "ortaklarda aranan şartlar",
+      "yönetim kurulu üyeleri",
+      "Tebliğin eklediği şartlar",
+      "mali durum bozulursa Kurul ne yapar"
+     ]
+    }
+   ],
+   "Kamuyu aydınlatma ve özel durumlar": [
+    {
+     "id": "konu/spk-kamuyu-aydinlatma",
+     "ad": "Kamuyu aydınlatma ve özel durumlar",
+     "dk": 6,
+     "basliklar": [
+      "kamuyu aydınlatma yükümlülüğü",
+      "Kamuyu Aydınlatma Platformu",
+      "içsel ve sürekli bilgi",
+      "erteleme ve şartları",
+      "erteleme nasıl biter",
+      "payları borsada işlem görmeyen halka açık ortaklık"
+     ]
+    }
+   ],
+   "Gayrimenkul sertifikası": [
+    {
+     "id": "konu/spk-gayrimenkul-sertifikasi",
+     "ad": "Gayrimenkul sertifikası",
+     "dk": 5,
+     "basliklar": [
+      "gayrimenkul sertifikası nedir",
+      "neyi temsil eder",
+      "ihraç için iki şart",
+      "ihraç tutarı ve satış",
+      "itfa"
+     ]
+    }
+   ],
+   "Önemli nitelikteki işlemler ve ayrılma hakkı": [
+    {
+     "id": "konu/spk-onemli-nitelikte",
+     "ad": "Önemli nitelikteki işlemler ve ayrılma hakkı",
+     "dk": 5,
+     "basliklar": [
+      "önemli nitelikte işlem nedir",
+      "ayrılma hakkı",
+      "hak ne zaman doğmaz",
+      "muafiyet",
+      "mal varlığı devri ve yüzde yetmiş beş"
+     ]
+    }
+   ],
+   "Birleşme ve bölünme": [
+    {
+     "id": "konu/spk-birlesme-bolunme",
+     "ad": "Birleşme ve bölünme",
+     "dk": 6,
+     "basliklar": [
+      "bölünmenin üç türü",
+      "birleşmenin iki türü",
+      "eski yöntemle sermaye hesabı",
+      "bugün değişim oranı"
+     ]
+    },
+    {
+     "id": "konu/hukuk-birlesme-bolunme",
+     "ad": "Birleşme, bölünme ve tür değiştirme",
+     "dk": 5,
+     "basliklar": [
+      "üç işlem nedir",
+      "kim kimi devralabilir",
+      "birleşme nasıl yapılır",
+      "birleşmede alacaklılar",
+      "bölünme",
+      "tür değiştirme"
+     ]
+    }
+   ],
+   "Türev araçlar": [
+    {
+     "id": "konu/spk-turev-araclar",
+     "ad": "Türev araçlar",
+     "dk": 5,
+     "basliklar": [
+      "türev araç nedir",
+      "dört özelliği",
+      "Kanundaki türler",
+      "vadeli işlem sözleşmesi",
+      "kaldıraçlı işlem"
+     ]
+    }
+   ],
+   "Türkiye Sermaye Piyasaları Birliği": [
+    {
+     "id": "konu/spk-tspb",
+     "ad": "Türkiye Sermaye Piyasaları Birliği",
+     "dk": 6,
+     "basliklar": [
+      "Birlik nedir, görevleri neler",
+      "Kanun listesi, Statü listesi",
+      "kim, ne zamana kadar üye olur",
+      "organlar ve Statü",
+      "denetim, itiraz, disiplin"
+     ]
+    }
+   ],
+   "Kitle fonlaması": [
+    {
+     "id": "konu/spk-kitle-fonlamasi",
+     "ad": "Kitle fonlaması",
+     "dk": 5,
+     "basliklar": [
+      "platform ve Kurul izni",
+      "kitle fonlaması neye tabi değildir",
+      "yatırımcıyı koruyan iki kural",
+      "paya dayalı ve borçlanmaya dayalı iki tür",
+      "yatırımcı sınırı"
+     ]
+    }
+   ]
+  }
+ }
+}
