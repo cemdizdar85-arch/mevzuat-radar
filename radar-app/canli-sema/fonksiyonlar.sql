@@ -49,6 +49,22 @@ AS $function$
 $function$
 ;
 
+-- _konu_dersi_erisim(text)
+CREATE OR REPLACE FUNCTION public._konu_dersi_erisim(p_id text)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select auth.uid() is not null and exists (
+    select 1
+    from public.konu_dersi k
+    cross join lateral (select distinct s.sinav, s.ders from public.paket_soru s where s.sayfa = any(k.sayfalar)) x
+    where k.id = p_id and public.paket_erisim_var(x.sinav, x.ders)
+  );
+$function$
+;
+
 -- _ozel_kod_gecerli(text,text)
 CREATE OR REPLACE FUNCTION public._ozel_kod_gecerli(p_kod text, p_paket text)
  RETURNS integer
@@ -1133,9 +1149,12 @@ CREATE OR REPLACE FUNCTION public.cizim_ses_erisim(p_id text)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select auth.uid() is not null and exists (
-    select 1 from public.paket_soru s
-    where s.id = p_id and public.paket_erisim_var(s.sinav, s.ders)
+  select auth.uid() is not null and (
+    exists (
+      select 1 from public.paket_soru s
+      where s.id = p_id and public.paket_erisim_var(s.sinav, s.ders)
+    )
+    or (p_id like 'konu/%' and public._konu_dersi_erisim(p_id))
   );
 $function$
 ;
@@ -2112,6 +2131,17 @@ begin
   end if;
   return true;
 end
+$function$
+;
+
+-- konu_dersi_getir(text)
+CREATE OR REPLACE FUNCTION public.konu_dersi_getir(p_id text)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select k.veri from public.konu_dersi k where k.id = p_id and public._konu_dersi_erisim(p_id);
 $function$
 ;
 

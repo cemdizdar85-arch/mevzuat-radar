@@ -2,6 +2,7 @@ ad	argumanlar	tur	anon	uye	donus	tanim
 _anlik_teklif_secenekler	p_sinav text	SD	f	f	jsonb	depoda
 _kaynak_artir	p_gun date, p_etiket text, p_olay text	SD	f	f	boolean	depoda
 _kaynak_hesap_etiketi	p_meta jsonb	inv	f	f	text	depoda
+_konu_dersi_erisim	p_id text	SD	f	f	boolean	depoda
 _ozel_kod_gecerli	p_kod text, p_paket text	SD	f	f	integer	depoda
 _paket_kapsar	p_var text, p_var_ders text[], p_yeni text, p_yeni_ders text[]	inv	t	t	boolean	depoda
 _paket_sinavi	p text	inv	t	t	text	depoda
@@ -76,6 +77,7 @@ kasa_tavan_bildir	p_sayfa text, p_pencere text	SD	f	t	void	depoda
 kasa_uye_olcum	p_saat integer	SD	f	f	record	depoda
 kaynak_say	p_etiket text, p_olay text	SD	t	t	boolean	depoda
 kaynak_uye	p_etiket text	SD	f	t	boolean	depoda
+konu_dersi_getir	p_id text	SD	f	t	jsonb	depoda
 kurucu_sayac		SD	t	t	record	depoda
 madde_ara	sorgu text, adet integer	inv	t	t	dokumanlar	depoda
 madde_ara_deneme	sorgu text, adet integer	inv	t	t	dokumanlar	depoda
