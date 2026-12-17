@@ -1,66 +1,74 @@
 {
-  "olcum": "2026-12-16T09:28:37.065Z",
-  "gun": "2026-12-16",
+  "olcum": "2026-12-17T01:45:21.303Z",
+  "gun": "2026-12-17",
   "sinavlar": {
     "sgs": {
       "ad": "SMMM Staja Giriş (SGS)",
-      "sira": 9,
+      "sira": 0,
       "toplam": 10,
-      "id": "sgs-t2-fmuh-zor/kp-01",
+      "id": "sgs-t2-fmuh-cokzor/kp-01",
       "ders": "Finansal Muhasebe",
-      "konu": "tms 40 yatırım amaçlı gayrimenkul",
-      "donem": 8,
-      "teori": false,
+      "konu": "muhasebe bilgi sistemi",
+      "donem": 10,
+      "teori": true,
       "rakamSik": false,
-      "soru": "İşletme, kira geliri elde etmek amacıyla kendi imkanlarıyla inşa ettirdiği ve gerçeğe uygun değer yöntemiyle izlenen yatırım amaçlı gayrimenkulünü 2026'da tamamlamıştır. İnşaat sürecinde arsa bedeli 850.000 TL, inşaat harcamaları 620.000 TL olup 258 Yapılmakta Olan Yatırımlar hesabındadır. Tamamlanma tarihindeki gerçeğe uygun değeri 1.610.000 TL'dir. Buna göre yapılacak kayıt aşağıdakilerden hangisidir?",
+      "soru": "İşletmenin muhasebe departmanı 2026 yılı Aralık ayında şu işlemleri gerçekleştirmiştir: Yevmiyede 153 Ticari Mallar hesabına kaydedilmesi gereken 18.000 TL'lik mal alışı sehven 255 Demirbaşlar hesabına borç kaydedilmiş, karşılığında 100 Kasa hesabı doğru tutarla alacaklandırılmıştır; ayrıca dönem sonu envanter ve değerleme işlemleri tamamlanmıştır. Bu bilgilere göre aşağıdakilerden hangisi her zaman doğrudur?",
       "siklar": {
-        "A": "649 DİĞER OLAĞAN GELİR VE KARLAR hesabı 140.000 TL alacak kaydedilir.",
-        "B": "659 DİĞER OLAĞAN GİDER VE ZARARLAR hesabı 140.000 TL borç kaydedilir.",
-        "C": "258 YAPILMAKTA OLAN YATIRIMLAR hesabı 140.000 TL borç kaydedilir.",
-        "D": "649 DİĞER OLAĞAN GELİR VE KARLAR hesabı 990.000 TL alacak kaydedilir.",
-        "E": "Fark gerçekleşmemiş kâr sayıldığından hiçbir hesaba kaydedilmez, yalnız dipnotlarda açıklanır."
+        "A": "Genel geçici mizan, hatalı kayda rağmen borç ve alacak toplamları eşit çıkacağı için bu hata söz konusu mizanda tespit edilemez.",
+        "B": "Kesin mizan, envanter işlemlerinden önce düzenlenen mizandır ve mali tablolar doğrudan bu mizandan çıkarılır.",
+        "C": "Yanlış hesaba yapılan kayıt, borç ve alacak toplamlarını eşitsiz hale getireceğinden ilk düzenlenecek mizanda ortaya çıkar.",
+        "D": "Mali tablolar genel geçici mizandan düzenlenir, çünkü bu mizan dönem sonu envanter işlemlerini de kapsar.",
+        "E": "Kapanış mizanı düzenlenmeden önce hazırlanan kesin mizanda hesap kalanları sıfırlanmış olarak görünür."
       },
       "dogru": "A",
       "tuzak": {
         "C": {
-          "ad": "Hesap Seçimi Tuzağı",
-          "metin": "farkın, gayrimenkulün transfer edildiği 258 hesabına yazılacağını sanırsın. Doğrusu: 258 hesap yalnız defter değeriyle kapatılır, fark ayrı olarak gelir hesabına kaydedilir."
+          "ad": "Mizan Sınırı Tuzağı",
+          "metin": "öğrenci mizanı bir hata denetim aracı sanır, her yanlış kaydın mizanda görüneceğini düşünür. Doğrusu: mizan yalnız iki tarafın toplam eşitliğini gösterir; doğru tutarla ama yanlış hesaba yapılan kayıt eşitliği bozmadığı…"
         },
         "E": {
-          "ad": "Kapsam Tuzağı",
-          "metin": "ihtiyatlılık düşüncesiyle gerçekleşmemiş kârın hiç kaydedilmeyeceğini sanırsın. Doğrusu: TMS 40 p.65 farkın muhasebeleştirilmemesine değil, doğrudan kâr/zarara yansıtılmasına hükmeder."
+          "ad": "Mizan Türü Karıştırma Tuzağı",
+          "metin": "öğrenci kesin mizan ile kapanış mizanını aynı aşama sanır, kalanların ne zaman sıfırlandığını yanlış yerleştirir. Doğrusu: kesin mizanda hesap kalanları hâlâ vardır, kalanların sıfırlanması ancak hesaplar kapatıldıktan …"
         },
         "D": {
-          "ad": "Tutar Tuzağı",
-          "metin": "arsa bedelini defter değerine katmayı unutup 1.610.000-620.000=990.000 hesaplarsın. Doğrusu: defter değeri arsa ve inşaat harcamalarının toplamıdır, 850.000+620.000=1.470.000 alınmalıdır."
+          "ad": "Kapsam-Sıra Karışımı Tuzağı",
+          "metin": "öğrenci genel geçici mizanın da envanter kayıtlarını içerdiğini sanarak iki farklı kuralı (mizan türü sırası ve mali tablo kaynağı) birlikte yanlış kurar. Doğrusu: genel geçici mizan envanterden önceki durumu gösterir, …"
         },
         "B": {
-          "ad": "Taraf Tuzağı",
-          "metin": "farkın kâr olduğunu göremeyip zarar sanarak gider hesabına borç yazarsın. Doğrusu: gerçeğe uygun değer defter değerinden büyük olduğundan fark kârdır, gelir hesabına alacak kaydedilir."
+          "ad": "Sıra Tuzağı",
+          "metin": "öğrenci genel geçici mizan ile kesin mizanın zamanlamasını karıştırır, envanterden önce/sonra ayrımını ters kurar. Doğrusu: kesin mizan envanter ve dönem sonu kayıtlarından SONRA düzenlenir, genel geçici mizan ise envan…"
         }
       },
-      "hap": "Kendi inşa edilen ve gerçeğe uygun değerle izlenen yatırım amaçlı gayrimenkul tamamlandığında, tamamlanma tarihindeki gerçeğe uygun değer ile önceki defter değeri arasındaki fark kâr veya zarar olarak finansal tablolara yansıtılır.",
+      "hap": "Mizan yalnız borç toplamı = alacak toplamı eşitliğini denetler; yanlış hesaba doğru tutarla yapılan kayıt bu eşitliği bozmadığı için hiçbir mizan türünde görünmez.",
       "satirlar": [
         [
-          "Toplam defter değeri (arsa + inşaat harcamaları)",
-          "1.470.000"
+          "A) Genel geçici mizan, hatalı kayda rağmen borç ve alacak t…",
+          "p.mizan sınırı"
         ],
         [
-          "Değerleme farkı (1.610.000 - 1.470.000)",
-          "140.000"
+          "B) Kesin mizan, envanter işlemlerinden önce düzenlenen miza…",
+          "p.mizan türleri"
         ],
         [
-          "649 Diğer Olağan Gelir ve Kârlar hesabına alacak kaydedilecek tutar",
-          "140.000"
+          "C) Yanlış hesaba yapılan kayıt, borç ve alacak toplamlarını…",
+          "p.mizan sınırı"
+        ],
+        [
+          "D) Mali tablolar genel geçici mizandan düzenlenir, çünkü bu…",
+          "p.mizan türleri"
+        ],
+        [
+          "E) Kapanış mizanı düzenlenmeden önce hazırlanan kesin mizan…",
+          "p.mizan türleri"
         ]
       ],
-      "dayanak": "TMS 40 p.65",
-      "baglanti": "kaydir/vitrin/sgs.html?vitrin=1&tema=acik#s=9",
+      "dayanak": "Muhasebe süreci ve mizan türleri - ders kitabı bilgisi (mizan sınırı ve genel geçici/kesin mizan ayrımı)",
+      "baglanti": "kaydir/vitrin/sgs.html?vitrin=1&tema=acik#s=0",
       "havuz": {
         "adet": 10,
         "ilk_gun": "2026-10-04",
         "bitis": "2026-10-14",
-        "kalan_gun": -63,
+        "kalan_gun": -64,
         "durum": "DONGU",
         "mail_gunu": false
       },
@@ -73,63 +81,71 @@
     },
     "smmm": {
       "ad": "SMMM Yeterlilik",
-      "sira": 7,
+      "sira": 8,
       "toplam": 9,
-      "id": "smmm-w7-2-fmuh-kolay/kp-01",
-      "ders": "Finansal Muhasebe",
-      "konu": "bilanço düzenleme",
-      "donem": 30,
+      "id": "smmm-4k-a-yfta-kolay-r6/kp-01",
+      "ders": "Finansal Tablolar ve Analizi",
+      "konu": "stok devir hızı",
+      "donem": 13,
       "teori": false,
       "rakamSik": true,
-      "soru": "İşletmenin 2026 yılı bilançosunun düzenlenmesinde, toplam anapara bakiyesi 640.000 ₺ olan uzun vadeli banka kredisinden, bilanço tarihinden itibaren bir yıl içinde ödenecek 185.000 ₺'lik taksit tutarı ile buna ilişkin tahakkuk etmiş ancak henüz ödenmemiş 12.500 ₺ faiz bulunmaktadır. Bu tutarların 303 Uzun Vadeli Kredilerin Anapara Taksitleri ve Faizleri hesabına aktarılacak toplamı kaç ₺'dir?",
+      "soru": "İşletmenin 2026 yılı satılan malın maliyeti 405.000 ₺, net satışları 495.000 ₺'dir. Dönem başı stok tutarı 30.000 ₺, dönem sonu stok tutarı 60.000 ₺'dir. Buna göre stok devir hızı kaçtır? (Devir hızlarında ilgili formüllerde ortalama değeri kullanınız.)",
       "siklar": {
-        "A": "12.500",
-        "B": "185.000",
-        "C": "197.500",
-        "D": "640.000",
-        "E": "652.500"
+        "A": "4,5",
+        "B": "6,75",
+        "C": "9",
+        "D": "11",
+        "E": "13,5"
       },
       "dogru": "C",
       "tuzak": {
         "D": {
-          "ad": "Tümünü Aktarma Tuzağı",
-          "metin": "Öğrenci kredinin vade ayrımı yapmadan tamamını kısa vadeli hesaba taşır. Doğrusu: Sadece bir yıl içinde ödenecek 185.000 ₺'lik kısım ile faizi 303 hesabına aktarılır, kalan uzun vadeli olarak izlenir."
+          "ad": "Pay Karıştırma Tuzağı",
+          "metin": "pay (bölünen) olarak satılan malın maliyeti yerine net satışlar kullanılırsa 495.000/45.000=11 çıkar. Doğrusu: pay her zaman satılan malın maliyetidir, satış hasılatı kâr marjı içerdiğinden kullanılmaz; payda ortalama s…"
         },
         "E": {
-          "ad": "Toplam Anaparaya Faiz Ekleme Tuzağı",
-          "metin": "Öğrenci kredinin tüm anaparasını kısa vadeye alır ve üstüne faizi ekler. Doğrusu: 303 hesabına aktarılacak tutar sadece bir yıl içinde ödenecek 185.000 ₺ ile faizin toplamı olan 197.500 ₺'dir."
+          "ad": "Dönem Başı Stok Tuzağı",
+          "metin": "Payda olarak yalnız dönem başı stok kullanılırsa 405.000/30.000=13,5 çıkar. Doğrusu: tek bir dönem ucundaki değer değil, ortalama stok esas alınmalıdır."
         },
         "A": {
-          "ad": "Yalnızca Faiz Tuzağı",
-          "metin": "Öğrenci sadece tahakkuk eden faizi 303 hesabına aktarır, anapara taksitini unutur. Doğrusu: 303 hesabı hem taksiti hem faizi kapsar, tutar 185.000+12.500=197.500 olmalıdır."
+          "ad": "Toplam Stok Tuzağı",
+          "metin": "Dönem başı ve dönem sonu stok toplanıp doğrudan paydaya yazılırsa 405.000/90.000=4,5 çıkar. Doğrusu: payda iki değerin toplamı değil ortalamasıdır."
         },
         "B": {
-          "ad": "Yalnızca Anapara Tuzağı",
-          "metin": "Öğrenci taksit tutarını doğru bulur ama tahakkuk eden faizi 303 hesabına eklemeyi unutur. Doğrusu: 303 hesabı anapara taksiti ile faizin toplamını kapsar, 197.500 olmalıdır."
+          "ad": "Dönem Sonu Stok Tuzağı",
+          "metin": "Payda olarak yalnız dönem sonu stok kullanılırsa 405.000/60.000=6,75 çıkar. Doğrusu: kök ortalama değeri istediği için payda ortalama stok (45.000) olmalıdır; kök söylemeseydi, iki dönem verisinde komisyon dönem sonu st…"
         }
       },
-      "hap": "Uzun vadeli kredinin bilanço tarihinden itibaren bir yıl içinde ödenecek anapara taksiti, buna ait tahakkuk etmiş ödenmemiş faiziyle birlikte 303 Uzun Vadeli Kredilerin Anapara Taksitleri ve Faizleri hesabına aktarılır.",
+      "hap": "Stok devir hızının payı satılan malın maliyetidir, satış hasılatı kullanılmaz; bu soruda kök ortalama istediği için payda ortalama stoktur (kök söylemeseydi, iki dönem verisinde komisyon dönem sonu stoğu da kabul etmiştir, K15).",
       "satirlar": [
         [
-          "Bir yıl içinde ödenecek anapara taksiti",
-          "185.000"
+          "Dönem Başı Stok",
+          "30.000"
         ],
         [
-          "Tahakkuk eden ödenmemiş faiz",
-          "12.500"
+          "Dönem Sonu Stok",
+          "60.000"
         ],
         [
-          "303 UZUN VADELİ KREDİLERİN ANAPARA TAKSİTLERİ VE FAİZLERİ hesabı aktarılacak toplam",
-          "197.500"
+          "Ortalama Stok",
+          "45.000"
+        ],
+        [
+          "Satılan Malın Maliyeti",
+          "405.000"
+        ],
+        [
+          "Stok Devir Hızı",
+          "9"
         ]
       ],
-      "dayanak": "MSUGT Sıra No:1 Tekdüzen Hesap Planı - 303 Uzun Vadeli Kredilerin Anapara Taksitleri ve Faizleri",
-      "baglanti": "kaydir/vitrin/smmm.html?vitrin=1&tema=acik#s=7",
+      "dayanak": "Mali Analiz Teorisi - Stok Devir Hızı formülü (SMM/Ortalama Stok), mevzuat maddesi yok",
+      "baglanti": "kaydir/vitrin/smmm.html?vitrin=1&tema=acik#s=8",
       "havuz": {
         "adet": 9,
         "ilk_gun": "2026-10-11",
         "bitis": "2026-10-20",
-        "kalan_gun": -57,
+        "kalan_gun": -58,
         "durum": "DONGU",
         "mail_gunu": false
       },
