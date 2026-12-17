@@ -90,7 +90,7 @@
   var sinavYazi = function (x) { return x.donem ? x.donem + ' sınavda soruldu' : 'sınavda sorulmadı'; };
 
   function ciz() {
-    if (!GIRIS || !HAVUZ || secili() !== 'yeterlilik') { kok.hidden = true; return; }
+    if (!GIRIS || !HAVUZ || secili() !== 'yeterlilik') { kok.hidden = true; document.body.classList.remove('uye-pano-acik'); return; }
     var L = konular();
     var cevapli = L.filter(function (x) { return x.b && +x.b.cevap; });
     /* 1. sıradaki adım — konular.html "Nöbetçi diyor ki" ile aynı ağırlık: sınav sayısı × eksiklik */
@@ -132,7 +132,7 @@
     if (!cevapli.length) h += '<p class="up-not">Henüz soru çözmedin. İlk soruyu çözünce konu konu durumun burada belirir.</p>';
     else h += '<p class="up-not">Durum: hesabındaki bütün cevaplar, telefon ve bilgisayar birlikte. Güçlü ≥ %70 · Orta %55–69 · Zayıf %55 altı; bir konu en az 5 cevaptan sonra renk alır.</p>';
     $('upIc').innerHTML = h;
-    kok.hidden = false;
+    kok.hidden = false; document.body.classList.add('uye-pano-acik');   /* 18.12: üyede şerit + büyük karşılama gizlenir (index.html stili) */
   }
 
   function basla() { veri().then(ciz); }

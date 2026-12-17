@@ -41,9 +41,12 @@ for (const d of dersSira) {
   }).sort((p, q) => q.don - p.don || q.soru - p.soru || srt(q.son) - srt(p.son)).slice(0, ADET);
 }
 const tarih = ok.olcum.split('-').reverse().join('.');
+/* 18.12: konu sitedeki konu listesinde varsa konu sayfasına, yoksa dersin konu listesine (konu.html bulunamayan konuyu açmaz) */
+const HAVUZK = JSON.parse(fs.readFileSync(path.join(KOK, 'veri', 'deneme', 'smmm-ders-havuz.json'), 'utf8')).dersler;
+const konuBag = (d, k) => { const kod = dersSayfa[d].replace(/^.*\/|\.html$/g, ''), h = HAVUZK[d]; return h && (h.konular || []).includes(k) ? 'konu.html?ders=' + encodeURIComponent(kod) + '&amp;konu=' + encodeURIComponent(k) : 'konular.html?ders=' + encodeURIComponent(kod); };
 const bolum = dersSira.map(d => `  <h2 id="${esc(dersSayfa[d].replace(/^.*\/|\.html$/g, ''))}">${esc(d)}</h2>
   <ol class="ek-liste">
-${dersTop[d].map((x, i) => `<li class="ek-satir"><span class="ek-no">${i + 1}</span><div class="ek-govde"><h3 class="ek-ad">${esc(gorunen(x.konu))}</h3><p class="ek-alt">sorulduğu dönem: <b>${x.don} / ${DONEM}</b> · en son <b>${esc(x.son)}</b></p><details class="ek-kanit"><summary>Kanıt: hangi sınav, kaçıncı soru</summary><p>${esc(x.kanit.map(z => z.donem + ' s.' + z.soru).join(' · '))}</p></details></div><span class="ek-cubuk" aria-hidden="true"><i style="width:${Math.round(100 * x.don / DONEM)}%"></i></span></li>`).join('\n')}
+${dersTop[d].map((x, i) => `<li class="ek-satir"><span class="ek-no">${i + 1}</span><div class="ek-govde"><h3 class="ek-ad"><a href="${konuBag(d, x.konu)}">${esc(gorunen(x.konu))}</a></h3><p class="ek-alt">sorulduğu dönem: <b>${x.don} / ${DONEM}</b> · en son <b>${esc(x.son)}</b></p><details class="ek-kanit"><summary>Kanıt: hangi sınav, kaçıncı soru</summary><p>${esc(x.kanit.map(z => z.donem + ' s.' + z.soru).join(' · '))}</p></details></div><span class="ek-cubuk" aria-hidden="true"><i style="width:${Math.round(100 * x.don / DONEM)}%"></i></span></li>`).join('\n')}
   </ol>
   <p class="ders-git"><a href="${esc(dersSayfa[d])}">${esc(d)} sorularını çöz →</a></p>`).join('\n');
 const ilk = dersSira.map(d => ({ d, x: dersTop[d][0] })).filter(z => z.x).sort((p, q) => q.x.don - p.x.don)[0];
@@ -87,6 +90,7 @@ h2{font-size:19px;margin:30px 0 12px}
 .ek-satir{display:grid;grid-template-columns:34px 1fr 120px;gap:12px;align-items:center;background:var(--kagit);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .ek-no{font-weight:800;font-size:18px;color:var(--amber);text-align:center}
 .ek-ad{margin:0;font-size:16px;line-height:1.3}
+.ek-ad a{color:inherit;text-decoration:none}.ek-ad a:hover{text-decoration:underline}   /* 18.12: konu adı konu sayfasına (dersi + soruları) */
 .ek-alt{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .ek-kanit{margin-top:4px;font-size:12.5px;color:var(--muted)}
 .ek-kanit summary{cursor:pointer;color:var(--link)}

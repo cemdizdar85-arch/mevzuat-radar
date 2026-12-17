@@ -292,6 +292,7 @@
 <link rel="stylesheet" href="stil-acik.css"><!-- 07.10 baş kopyası: ilk çizim açık tema + yazı boyutları (sondaki bağ kalır, sırası değişmez) -->
 <style id="mobil14">/* 23.11 Cem "Amazon gibi" (denetim B12): telefonda en küçük yazı 14 px - ölçülen 14 px altı öğeler */
 @media (max-width:600px){html body .og-guven,html body .og-guven a,html body .og-guven span,html body .og-et,html body .og-oturum-not,html body .og-oturum-not b,html body .og-marka-et,html body #ogSifremi,html body .og-link,html body .og-alt-link,html body .sg-dugme{font-size:14px!important}}</style>
+<style>.op-panobag{display:block;padding:14px 16px;border:1.5px solid var(--amber-dolgu);border-radius:14px;background:var(--kagit);color:var(--ink);text-decoration:none;font-size:15px;margin:0 0 14px}</style>
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe atla</a>
@@ -1451,6 +1452,9 @@
      (Cem 23.11 "soru sayısı yazmasın"); yalnız yüzde ve son çalışma. Sıra: en son çalışılan önce (Netflix "izlemeye devam et"). */
   function rafCiz(satir, s){
     var kap=$('opRaf'); if(!kap) return;
+    /* 18.12 TEKRAR TEMİZLİĞİ (Cem "Evet, yap"): Yeterlilik raflarının aynısı ana sayfadaki üye panosunda (uye-pano.js: sıradaki adım,
+       devam şeridi, ders çubukları, konu rafları) → burada tek satır bağ. SGS/KGK rafları aynen (onlarda pano yok). */
+    if(s==='yeterlilik'){ kap.innerHTML='<a class="op-panobag" href="index.html?sinav=yeterlilik">📊 Konu konu durumun, eksiklerin ve sıradaki adımın ana sayfada · <b>Panoya git →</b></a>'; return; }
     var ETK={ sgs:'STAJA GİRİŞ', yeterlilik:'YETERLİLİK', kgk:'KGK' }[s]||'';
     var REN=['#1d3a5f,#0f1b2d','#7a4b12,#3b2507','#1e5b4a,#0c2a22','#5a2a52,#2a1026','#2f4b7a,#14223b','#6a5a17,#2f2706','#5b3a1e,#26160a','#24526b,#0e2430'];
     /* 24.11 ders kapakları (index.html ders rafıyla aynı liste ve eşleme) */

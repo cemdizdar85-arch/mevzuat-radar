@@ -221,7 +221,7 @@ var GRUPLAR_GIZLI=[
   ["kurulus.html","🏢","Şirket Kuruluşu Rehberi","Şahıs mı, limited mi, anonim mi?"],
   ["tesvik-sihirbazi.html","🧲","Yatırım Teşvik Sihirbazı","9903: bölgen, desteklerin, 2026 fırsatları"],
   ["genc.html","🎓","Genç Müşavir","2026 sınav takvimi, geri sayımlı"],
-  ["deneme.html","📝","Deneme Sınavı","Her şıkkın gerekçesi + kaynak kuralı"],
+  ["sinav-gibi.html","📝","Sınav gibi deneme","Süreli, bitince ders ders karne"],
   ["canli-deneme.html","📡","Sınav Provası","Aynı anda, herkese aynı set; katılan üyeler arasında yüzdelik sıralaman"],
   ["tuzak.html","🎯","Günün Tuzağı","Her gün bir soru — cevabı ve kanun maddesi açık"],
   ["karsilastirma.html","⚖️","Hangisi sana lazım?","Kurs, kitap, ücretsiz banka ve biz — dürüst tablo"],
@@ -247,7 +247,7 @@ var GRUPLAR=[
  {ad:"🎓 SMMM sınavları", araclar:[
   ["sorular.html","📚","Soru Çöz","Staja Giriş ve Yeterlilik — sınavını seç, ders ders çöz"],
   ["kaydir/vitrin/ornek-sgs.html","🎯","5 Örnek Soru","Ücretsiz, üye olmadan; her cevabın nedeni açılır"],   /* 27.10 Cem ("bütün 30 soru bağlantılarını 5 örnek soruya çevir") */
-  ["deneme.html","📝","Deneme Sınavı","Her şıkkın gerekçesi + kaynak kuralı"],
+  ["sinav-gibi.html","📝","Sınav gibi deneme","Süreli, bitince ders ders karne"],
   /* 08.10 Cem "canlı deneme kaldır": canli-deneme satırı çıktı (sayfa GİZLİ, GIZLI regex aynen) */
   /* 02.10 gizli (sayfa boş). Geri almak: bu satırı aç + GIZLI regex + komut.js + sitemap: ["tuzak.html","🎯","Günün Tuzağı","Her gün bir soru — cevabı ve kanun maddesi açık"], */
   /* 07.10 Cem ("ulaşamasın bunlara"): genc · donem-plani · songun · karsilastirma GİZLİ; sayfalar silinmedi. */
@@ -613,7 +613,7 @@ function yeniUst(){
   document.head.appendChild(st);
   if(ad==='satin-al.html'||document.getElementById('ttCipler')) return;
   var K=KOK||'';
-  var CIP=[['sorular.html#sgs','Staja Giriş 2027'],['sorular.html#smmm','Yeterlilik 2027'],['en-cok-cikan-konular-sgs.html','🎯 En çok çıkan'],
+  var CIP=[['sorular.html#sgs','Staja Giriş 2027'],['sorular.html#smmm','Yeterlilik 2027'],[(function(){ var v=''; try{ v=localStorage.getItem('tt_sinav')||''; }catch(e){} return v==='yeterlilik'?'en-cok-cikan-konular-yeterlilik.html':'en-cok-cikan-konular-sgs.html'; })(),'🎯 En çok çıkan']   /* 18.12 tekrar denetimi: Yeterlilik seçen SGS listesine gidiyordu */,
            ['sinav-gibi.html','⏱️ Sınav gibi deneme'],['yanlislarim.html','🔁 Yanlışlarım'],['sinav-nobeti.html','📰 Sınav duyuruları'],['fiyat.html','Fiyatlar']];
   if(!uye) CIP.splice(4,1);   /* ziyaretçide Yanlışlarım boş sayfa (alt menüyle aynı karar) */
   var h=(location.hash||'').toLowerCase();

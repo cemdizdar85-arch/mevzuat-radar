@@ -514,6 +514,20 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
 <div class="uye-hos" id="uyeHos" hidden><div class="ic"><span id="uyeHosMetin"></span><a class="btn btn-ana" id="uyeHosBtn" href="ogrenci.html">Devam et →</a><button type="button" class="uye-hos-x" id="uyeHosX" aria-label="Kapat">✕</button></div></div>
 <!-- 18.12 ÜYE PANOSU (Cem "üye olanın gördüğü ekran bu olmalı" + "amazon, youtube, netflix örnek alsak" → "Evet, kur"): yalnız girişli
      üyede, Yeterlilik seçiliyken; içerik uye-pano.js. Ziyaretçide gizli kalır, sayfanın geri kalanı aynen. -->
+<!-- 18.12 TEKRAR TEMİZLİĞİ (Cem "tekrarlayanları sil, öğrenci gözüyle; youtube amazon netflix gibi" → liste A–D → "Evet, yap").
+     Bölümler SİLİNMEDİ, gizlendi: id'lerine bağlı betikler (dugmeCiz, ksCiz, paket-kartlari.js, son20) bozulmasın.
+     A1 ikinci "Sınavını seç" (üstteki seçim yeter) · A2 "Ne arıyorsun?" 6 kutu = üst menü · A3 "Nasıl çalışır" kartlarındaki bağlar
+     A4 alttaki ikinci "5 örnek soru çöz" + paket kartları (yerine tek kutu, fiyat.html) · A5 ortadaki "en çok çıkan" bölümü (üst şerit kalır)
+     B üyede (pano açıkken) hoş geldin şeridi + büyük karşılama gizli; sınav seçimi kalır. -->
+<style>
+.secim-bolum,#araBas,.kisayol .kisa,#dene30,#sikSerit,#nasil .ozellik a{display:none!important}
+.paketler [data-pk-kartlar]{display:none}
+.pk-tek{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--kagit);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.pk-tek p{margin:0;font-size:15px;color:var(--muted)}
+.pk-tek p b{color:var(--ink)}
+body.uye-pano-acik #uyeHos{display:none!important}
+body.uye-pano-acik .kah .maskot,body.uye-pano-acik .kah .kah-ust,body.uye-pano-acik #kahBas,body.uye-pano-acik .kah .kah-alt,body.uye-pano-acik #kahAlt,body.uye-pano-acik #kahLinkler,body.uye-pano-acik .kah .kah-linkler,body.uye-pano-acik #durum,body.uye-pano-acik #kahFiyat,body.uye-pano-acik #kahSoz{display:none!important}
+</style>
 <section class="up" id="uyePano" aria-label="Senin çalışman" hidden><div class="up-ic" id="upIc"></div></section>
 <style>
 .up{padding:18px 0 6px}
@@ -722,6 +736,7 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
     <div class="paket-bas"><p class="secim-bas" id="paketBas">Paketler</p><a href="fiyat.html">Bütün paketler ve ayrıntılar →</a></div>
     <!-- 28.10 Cem ("tüm fiyatlar ilk sayfadaki gibi olsun"): kartlar paket-kartlari.js'ten (fiyat.html ile ortak; içerik ve rakam tek yerde) -->
     <div class="pk-kartlar" data-pk-kartlar></div>
+    <div class="pk-tek"><p><b>Tek dersten tüm derslere</b> paketler · kartla ya da havaleyle · iade koşulları fiyat sayfasında</p><a class="btn btn-ana" href="fiyat.html">Paketleri ve fiyatları gör →</a></div>
   </div>
 </section>
 
@@ -876,7 +891,7 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
 <script src="paket-kartlari.js?v=16"></script>
 <script src="gkt.js?v=20261101g5"></script>
 <script src="uye-durumu.js?v=20261123a"></script>
-<script src="uye-pano.js?v=2" defer></script>
+<script src="uye-pano.js?v=3" defer></script>
 <script src="son20-kart.js?v=20261116b"></script>
 <script src="uygulama-indir.js?v=20261028m"></script>
 <script>
@@ -1051,7 +1066,7 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
     try{ var yetK=(secili==='yeterlilik');
       $('ksFiyat').href=S.fiyat||'fiyat.html'; $('ksDers').href='sorular.html#'+OZET_ANAHTAR[secili];
       $('ksKonu').href=yetK?'en-cok-cikan-konular-yeterlilik.html':'en-cok-cikan-konular-sgs.html';
-      $('ksDeneme').href=yetK?'deneme.html?sinav=SMMM':'sinav-gibi.html';
+      $('ksDeneme').href=yetK?'sinav-gibi.html?tur=ders&sinav=smmm':'sinav-gibi.html';
       $('kahGiris').hidden=!!UYE.oturum; }catch(e){}
     /* 18.10 kayan duyuru: seçili sınavın sekmesine götürür; ✕ bu oturumda kapatır */
     /* 24.11 Cem "Amazon gibi" (denetim D26): ✕ yalnız o oturumu hatırlıyordu, her yeni ziyarette geri geliyordu. Artık cihazda
@@ -1137,7 +1152,7 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
     try{ var yetSec=(secili==='yeterlilik');
       $('ozDenemeP').textContent = yetSec ? 'Sınavdaki soru sayısı ve süreyle ders ders deneme: seçtiğin dersten 20 soru, 45 dakika, yanlış 0,25 götürür, baraj 50.'
                                           : '130 soru, 165 dakika, resmî ders dağılımı. Çözerken cevap görünmez; bitince ders ders karne.';
-      $('ozDenemeA').setAttribute('href', yetSec ? 'deneme.html?sinav=SMMM' : 'sinav-gibi.html'); $('ozDenemeA').textContent = yetSec ? 'Provayı gör →' : 'Denemeleri gör →';
+      $('ozDenemeA').setAttribute('href', yetSec ? 'sinav-gibi.html?tur=ders&sinav=smmm' : 'sinav-gibi.html'); $('ozDenemeA').textContent = yetSec ? 'Provayı gör →' : 'Denemeleri gör →';
       $('ozDeneme').classList.remove('oz-bekle');   /* 07.10: seçili sınavın metni yazıldı */
       sikCiz(yetSec);
     }catch(e){}

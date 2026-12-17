@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="tr">
 <head>
+<script>/* 18.12 tekrar temizliği: Yeterlilik'te bu sayfanın işi konular.html'de (ders ders konu + sınavda kaç kez + çöz) → oraya. SGS aynen. */
+(function(){ try{ var q=new URLSearchParams(location.search); if((q.get('sinav')||'').toLowerCase()==='yeterlilik'){ var d=q.get('ders'); location.replace('konular.html'+(d?'?ders='+encodeURIComponent(d):'')); } }catch(e){} })();</script>
 <meta charset="utf-8">
 <script src="tema-bas.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
