@@ -37,6 +37,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
 .hoca[hidden],.sirala button[hidden]{display:none}
 .hoca .hoca-et{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--amber)}
 .hoca p{margin:4px 0 0;font-size:15.5px}
+.hoca-dug{display:flex;gap:8px;flex-wrap:wrap}
 .kbtn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap;border:1.5px solid var(--line2);color:var(--ink);background:var(--kagit)}
 .kbtn.ana{background:var(--amber-dolgu);border-color:var(--amber-dolgu);color:var(--amber-uzeri)}
 .ozet{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;font-size:14px}
@@ -45,34 +46,40 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
 .sirala{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted)}
 .sirala button{font:inherit;font-weight:600;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--kagit);color:var(--ink);cursor:pointer}
 .sirala button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.liste{display:flex;flex-direction:column;gap:10px}
-.konu{background:var(--kagit);border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:grid;grid-template-columns:34px 1fr auto;gap:4px 12px;align-items:center}
-.konu .no{font-weight:800;font-size:15px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
-.konu .ad{font-weight:700;font-size:16px;line-height:1.3}
-.konu .ad a{color:var(--ink);text-decoration:none}
-.konu .ad a:hover{text-decoration:underline}
-.konu .dg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.kbtn.calis{border-color:var(--amber-dolgu);color:var(--ink)}
-.konu .sinav{font-size:13.5px;color:var(--muted);margin-top:2px}
+.liste{display:flex;flex-direction:column;gap:4px}
+.konu{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:start;padding:8px;border-radius:14px}
+.konu:hover{background:var(--panel)}
+.konu .kapak{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--panel2)}
+.konu .kapak img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+/* resim üstündeki etiketler okunsun: ana sayfa ders rafıyla (.kp-ort) aynı karartma */
+.konu .kapak .ort{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent 60%)}
+.konu .kapak .no{position:absolute;left:7px;top:7px;font-weight:800;font-size:13px;padding:1px 7px;border-radius:6px;background:var(--kagit);color:var(--ink);font-variant-numeric:tabular-nums}
+.konu .kapak .sure{position:absolute;right:7px;bottom:9px;font-size:12px;font-weight:800;padding:1px 7px;border-radius:6px;background:var(--amber-dolgu);color:var(--amber-uzeri)}
+.konu .kapak .cizgi{position:absolute;left:0;right:0;bottom:0;height:4px;background:color-mix(in srgb,var(--kagit) 40%,transparent)}
+.konu .kapak .cizgi i{display:block;height:100%;background:var(--red)}
+.konu .govde{min-width:0;padding-top:2px}
+.konu .ad{display:block;font-weight:800;font-size:17px;line-height:1.3;color:var(--ink);text-decoration:none}
+.konu .ad:hover{text-decoration:underline}
+.konu .sinav{font-size:13.5px;color:var(--muted);margin-top:3px}
 .konu .sinav b{color:var(--ink)}
-.konu .durum{grid-column:2/4;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;margin-top:4px}
-.cubuk{flex:1 1 160px;max-width:300px;height:9px;border-radius:99px;background:var(--line);overflow:hidden}
-.cubuk i{display:block;height:100%;border-radius:99px}
-.et{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
-.et.z{color:var(--red);border-color:var(--red)} .et.o{color:var(--amber);border-color:var(--amber-dolgu)} .et.g{color:var(--green);border-color:var(--green)} .et.b{color:var(--muted)}
-.konu details{grid-column:2/4;font-size:13px;color:var(--muted)}
+.konu .durum{font-size:13.5px;color:var(--muted);margin-top:2px}
+.konu .durum b.z{color:var(--red)} .konu .durum b.o{color:var(--amber)} .konu .durum b.g{color:var(--green)} .konu .durum b.b{color:var(--ink)}
+.konu .alt{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.kbtn.kucuk{padding:7px 13px;font-size:14px}
+.konu details{font-size:13px;color:var(--muted)}
 .konu summary{cursor:pointer;font-weight:600;color:var(--link);list-style:none;display:inline-block;padding:4px 0}
 .konu summary::-webkit-details-marker{display:none}
+.konu details[open]{flex-basis:100%}
 .konu .donemler{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
 .konu .donemler span{padding:2px 7px;border:1px solid var(--line);border-radius:6px;font-variant-numeric:tabular-nums}
-.konu.z{border-left:4px solid var(--red)}
+.konu.z .kapak{outline:3px solid var(--red);outline-offset:-3px}
 .not{color:var(--muted);font-size:13px;margin-top:18px;line-height:1.5}
 .bos{color:var(--muted);padding:18px 0}
 @media(max-width:560px){
-  .konu{grid-template-columns:26px 1fr;padding:12px 12px}
-  .konu .dg{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr}
-  .konu .dg .kbtn{text-align:center;white-space:normal}
-  .konu .durum,.konu details{grid-column:1/3}
+  .konu{grid-template-columns:132px 1fr;gap:10px;padding:6px 0}
+  .konu .ad{font-size:15px}
+  .konu .sinav,.konu .durum{font-size:12.5px}
+  .konu details{display:none}   /* telefonda satır kısa kalsın; sınav listesi konu sayfasında */
   .hoca .kbtn{width:100%;text-align:center}
 }
 .secim[hidden]{display:none}
@@ -145,6 +152,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
     try{ var ac=$('kDersler').querySelector('[aria-current]'); if(ac) ac.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){}
     document.title=D.ad+' · konu konu çöz | Tetikte';
     $('kBas').textContent=D.ad; if($('kTop')) $('kTop').textContent=D.ad+' · konular';   /* menu.js üst satırı kendi menüsüyle değiştirebiliyor */
+    var KRES=(function(k){ var E={'finansal-tablolar':'mali-tablolar-analizi','muhasebe-denetimi':'denetim',vergi:'vergi-hukuku'}; return 'gorsel/ders/'+(E[k]||k)+'.webp'; })(D.kod);   /* ana sayfa ders rafıyla aynı kapak */
     var H=HAVUZ.dersler[D.ad], KN=(KANIT.dersler&&KANIT.dersler[D.ad])||{};
     var say={}; (H.sorular||[]).forEach(function(s){ say[s[1]]=(say[s[1]]||0)+1; });
     var BEN={}; ((OZET&&OZET.konular)||[]).forEach(function(x){ if(x.sinav==='smmm'&&nrm(x.ders)===nrm(D.ad)) BEN[nrm(x.konu)]=x; });
@@ -163,7 +171,10 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
     var sinavYazi=function(x){ return x.donem?pencereBas+'\'dan bu yana Yeterlilik\'te <b>'+x.donem+' sınavda</b> soruldu · en son '+esc(x.son):pencereBas+'\'dan bu yana sınavda sorulmadı'; };
     if(hoca){
       var neden=hoca.du[0]==='z'?'Doğru oranın <b>%'+hoca.oran+'</b>; bu konu '+sinavYazi(hoca)+'.':hoca.du[0]==='o'?'Doğru oranın <b>%'+hoca.oran+'</b>, güçlü sayılmak için %70 gerek; bu konu '+sinavYazi(hoca)+'.':'Bu konudan henüz soru çözmedin; '+sinavYazi(hoca)+'.';
-      $('kHoca').innerHTML='<div><span class="hoca-et">Nöbetçi diyor ki: şimdi bunu çöz</span><p><b>'+esc(buyuk(hoca.ad))+'</b>. '+neden+'</p></div><a class="kbtn ana" data-konu="'+esc(hoca.ad)+'" href="'+esc(adres(hoca))+'">Bu konuyu çöz →</a>';
+      $('kHoca').innerHTML='<div><span class="hoca-et">Nöbetçi diyor ki: sıradaki konun</span><p><b>'+esc(buyuk(hoca.ad))+'</b>. '+neden+'</p></div>'+(function(){ var kd=(KD&&KD.dersler&&KD.dersler[D.ad]&&KD.dersler[D.ad][hoca.ad])||[], dk=kd.reduce(function(t,y){ return t+(+y.dk||0); },0);
+        /* 18.12: Nöbetçi önce okutur, sonra çözdürür (konu dersi varsa) */
+        return '<div class="hoca-dug">'+(kd.length?'<a class="kbtn ana" href="konu.html?ders='+esc(D.kod)+'&konu='+encodeURIComponent(hoca.ad)+'">▶ Önce konuyu oku · '+dk+' dk</a>':'')
+          +'<a class="kbtn'+(kd.length?'':' ana')+'" data-konu="'+esc(hoca.ad)+'" href="'+esc(adres(hoca))+'">'+(kd.length?'Sonra soru çöz →':'Bu konuyu çöz →')+'</a></div>'; })();
       $('kHoca').hidden=false;
     } else $('kHoca').hidden=true;
     if(GIRIS){ var c={z:0,o:0,g:0,b:0}; L.forEach(function(x){ c[x.b&&+x.b.cevap?x.du[0]:'b']++; });
@@ -176,13 +187,17 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
     document.querySelectorAll('#kSirala button').forEach(function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-s')===SIRA)); b.hidden=!GIRIS&&b.getAttribute('data-s')!=='sinav'; });
     $('kListe').innerHTML=!sirali.length?'<p class="bos">'+(SIRA==='baslamadi'?'Bu dersin bütün konularına en az bir kez dokundun.':'Bu derste konu yok.')+'</p>'
       :sirali.map(function(x,j){
+        /* 18.12 Cem ("alt alta güzel yap, amazon youtube netflix bunu böyle yapmaz"): YouTube oynatma listesi satırı — solda kapak
+           (dersin kapak resmi, sıra no, süre etiketi, altta gördüğün payı kadar kırmızı çizgi), sağda başlık, sınav sayısı, durumun, Çöz.
+           Kapağa / başlığa basınca konu sayfası (dersi + soruları); Çöz önceki gibi kaç soru penceresini açar. */
         var bVar=x.b&&+x.b.cevap, dk=bVar?x.du[0]:'b';
-        var drm=!GIRIS?'':'<div class="durum">'+(bVar?'<span class="cubuk" title="Doğru oranı"><i style="width:'+Math.max(3,x.oran)+'%;background:'+RENK[x.du[0]]+'"></i></span><span><b>%'+x.oran+'</b> doğru · '+(+x.b.cevap)+' cevap · konunun %'+x.gor+'\'ini gördün</span>':'<span class="cubuk"><i style="width:0"></i></span><span>Henüz soru çözmedin</span>')
-          +' <span class="et '+dk+'">'+(bVar?x.du[1]:'Başlamadın')+'</span></div>';
-        var kan=x.donem?'<details><summary>Hangi sınavlarda? ›</summary><div class="donemler">'+x.sira.map(function(d){ return '<span>'+esc(d)+' · S'+esc(x.dm[d].join(', S'))+'</span>'; }).join('')+'</div></details>':'';
         var kh='konu.html?ders='+esc(D.kod)+'&konu='+encodeURIComponent(x.ad), kd=(KD&&KD.dersler&&KD.dersler[D.ad]&&KD.dersler[D.ad][x.ad])||[], kdk=kd.reduce(function(t,y){ return t+(+y.dk||0); },0);
-        return '<div class="konu'+(GIRIS&&dk==='z'?' z':'')+'"><span class="no">'+(j+1)+'</span><div><div class="ad"><a href="'+kh+'">'+esc(buyuk(x.ad))+'</a></div><div class="sinav">'+sinavYazi(x)+'</div></div>'
-          +'<div class="dg">'+(kd.length?'<a class="kbtn calis" href="'+kh+'">▶ Çalış · '+kdk+' dk</a>':'')+'<a class="kbtn'+(x===hoca?' ana':'')+' git" data-konu="'+esc(x.ad)+'" href="'+esc(adres(x))+'">'+(bVar?'Devam et →':'Çöz →')+'</a></div>'+drm+kan+'</div>'; }).join('');
+        var drm=!GIRIS?'':'<div class="durum">'+(bVar?'<b class="'+dk+'">%'+x.oran+' doğru</b> · '+x.du[1]+' · '+(+x.b.cevap)+' cevap':'<span>Henüz soru çözmedin</span>')+'</div>';
+        var kan=x.donem?'<details><summary>Hangi sınavlarda?</summary><div class="donemler">'+x.sira.map(function(d){ return '<span>'+esc(d)+' · S'+esc(x.dm[d].join(', S'))+'</span>'; }).join('')+'</div></details>':'';
+        return '<div class="konu'+(GIRIS&&dk==='z'?' z':'')+'"><a class="kapak" href="'+kh+'" aria-hidden="true" tabindex="-1">'+(KRES?'<img src="'+KRES+'" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="ort"></span>':'')
+          +'<span class="no">#'+(j+1)+'</span>'+(kd.length?'<span class="sure">▶ '+kdk+' dk</span>':'')+(GIRIS&&x.gor?'<span class="cizgi"><i style="width:'+x.gor+'%"></i></span>':'')+'</a>'
+          +'<div class="govde"><a class="ad" href="'+kh+'">'+esc(buyuk(x.ad))+'</a><div class="sinav">'+(x.donem?'<b>'+x.donem+' sınavda</b> soruldu · en son '+esc(x.son):'sınavda sorulmadı')+'</div>'+drm
+          +'<div class="alt"><a class="kbtn kucuk'+(x===hoca?' ana':'')+'" data-konu="'+esc(x.ad)+'" href="'+esc(adres(x))+'">'+(bVar?'Devam et →':'Soru çöz →')+'</a>'+kan+'</div></div></div>'; }).join('');
     $('kNot').textContent='Sınav sayısı: '+String(KANIT.pencere||'').replace('-','–')+' arasındaki Yeterlilik sınavlarının soruları tek tek okunarak sayıldı (her konunun altında dönem ve soru no). '
       +(GIRIS?'Durum: hesabındaki bütün cevaplar, telefon ve bilgisayar birlikte. Güçlü: doğru ≥ %70 · Orta: %55–69 · Zayıf: %55 altı (konuda en az 5 cevap). Çöz düğmesi yalnız o konunun sorularını açar, önce çözmediklerin gelir.':'Çöz düğmesi yalnız o konunun sorularını açar.');
   }
