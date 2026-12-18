@@ -1,9 +1,9 @@
 # AMBAR ENVANTERİ — TEK DOĞRU SAYFA
 
-> Üretim: **17.12.2026 15:02** (makine; elle düzenlenmez — motor/ambar-envanteri.ps1, günlük görevle tazelenir)
+> Üretim: **18.12.2026 14:54** (makine; elle düzenlenmez — motor/ambar-envanteri.ps1, günlük görevle tazelenir)
 > **KURAL:** "Eksik var mı?" sorusunun cevabı YALNIZ bu sayfadan verilir. "Var" üç sorudur: VAR MI (canlı sayım) · TAM MI (bütünlük kapısı) · GÜNCEL Mİ (sürüm kapısı). ÖLÇÜLMEDİ hücresi "yok" sayılmaz — dürüstçe ölçülmemiştir.
 
-**ÖZET:** 51979 parça · 2830 tekil kaynak | Bütünlük ölçülen: 2830 (delikli: 412; son ölçüm: 17.12.2026) | Sürüm ölçülen: 50 (sorunlu: 1; son ölçüm: 17.12.2026 15:01)
+**ÖZET:** 51979 parça · 2830 tekil kaynak | Bütünlük ölçülen: 2830 (delikli: 412; son ölçüm: 18.12.2026) | Sürüm ölçülen: 50 (sorunlu: 1; son ölçüm: 18.12.2026 14:52)
 
 ## ÇIKMIŞ SINAV ARŞİVİ DÖKÜMÜ (üç sınav kuralı)
 
