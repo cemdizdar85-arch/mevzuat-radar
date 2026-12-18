@@ -672,6 +672,7 @@ function kur(){
       +'body.tt-alt-menu{padding-bottom:calc(64px + env(safe-area-inset-bottom))}body.tt-alt-menu #mrxFab{display:none!important}'
       /* 03.10 canlı tarama: telefonda üst şeritteki ☰ ekrandan taşıp kesiliyordu, "Ücretsiz başla" iki satıra kırılıyordu.
          Alt menü gezinmeyi taşıdığı için bu sayfalarda ☰ gizlenir, üst düğme tek satır kalır. */
+      +'html.tt-yu body.tt-alt-menu .navlinks a.nl-hesap{display:none!important}'   /* 19.12 Cem (3 giriş yeri): telefonda hesap/giriş alt menüde; üstteki 👤 tekrarıydı */
       +'body.tt-alt-menu .mobbtn{display:none!important}body.tt-alt-menu #nav a.btn{white-space:nowrap}}';
     document.head.appendChild(st2);
     /* 03.10 canlı tarama: <nav> idi; index.html'in genel "nav{position:fixed;top:0…}" kuralı bunu da yakalıyordu ->

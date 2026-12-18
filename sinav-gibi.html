@@ -195,6 +195,8 @@
   /* 11.10 DERS DENEMESİ (Cem "tek dersi alan kişiyi nasıl sınayacağız"): ?tur=ders&sinav=smmm → veri/deneme/smmm-ders-*.json
      (aynı basıcı). Gerçek 2026 düzeni: her ders ayrı sınav, 20 soru / 45 dk. Paketinde olmayan dersin seti kilitli görünür
      (kapı dersleri bildirir; asıl kilit kasada). ?ders=<ad> o dersin setlerine götürür. */
+  /* 19.12 Cem: adres verilmeden açılınca hep Staja Giriş açılıyordu; cihazın son seçtiği sınav Yeterlilik ise Yeterlilik ders denemesine geçer (uye-durumu.js tt_sinav) */
+  try{ if(!/[?&](tur|sinav)=/.test(location.search)&&localStorage.getItem('tt_sinav')==='yeterlilik'){ location.replace('sinav-gibi.html?tur=ders&sinav=smmm'+location.hash); return; } }catch(e){}
   var Q=new URLSearchParams(location.search), TUR=/^(sik|ders)$/.test(Q.get('tur')||'')?Q.get('tur'):'';
   var SINAV=(TUR==='ders'||(TUR&&/^(smmm|yeterlilik)$/i.test(Q.get('sinav')||'')))?'smmm':'sgs', DIZIN=null, SET=null, DURUM=null, AKTIF=0, SAYAC=null;
   var PAKET_DERS;   /* undefined = henüz bilinmiyor · null = tüm dersler · [] = ders listesi */

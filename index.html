@@ -202,6 +202,7 @@ html body .kah-soz a{font-size:14px;font-weight:600;color:var(--muted)!important
 html body .kah-ust a{font-size:14px;font-weight:600;color:var(--muted)!important;text-decoration:underline;text-underline-offset:3px}
 .kah-linkler{display:flex;flex-wrap:wrap;gap:0 16px;margin:8px 0 0;max-width:400px}
 html body .kah-linkler .kah-link{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:700;font-size:15px;color:var(--ink)!important;text-decoration:underline;text-underline-offset:4px}
+.kah-linkler[hidden]{display:none!important}
 .kah-linkler .kah-link[hidden]{display:none!important}
 .durum{font-size:14.5px;color:var(--dim);margin-top:8px;max-width:460px}
 @media(max-width:900px){
@@ -675,7 +676,8 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
            14.10: tek büyük düğme; öteki iki yol yazı bağlantısı -->
       <!-- 17.10 Cem ("30 soru çözdürmeyelim, kimse 30 soru çözmüyor, 5 örnek soru çözsünler"): 30 soruluk ölçüm bağlantısı kalktı -->
       <!-- 17.10 Duolingo "Zaten hesabım var" küçük bağlantı; oturumu açık olana gizli (dugmeCiz) -->
-      <p class="kah-linkler"><a class="kah-link" id="kahGiris" href="ogrenci.html">Zaten hesabım var · Giriş yap</a></p>
+      <!-- 19.12 Cem ("giriş için 3 ayrı yer"): kahramandaki "Zaten hesabım var" kalktı; giriş üst şeritte (bilgisayar) ve alt menüde (telefon) -->
+      <p class="kah-linkler" hidden><a class="kah-link" id="kahGiris" href="ogrenci.html">Zaten hesabım var · Giriş yap</a></p>
       <p class="durum" id="durum">Ücretsiz, üye olmadan · Her cevaptan sonra doğrusunu ve dayandığı maddeyi görürsün.</p>
       <!-- 28.10 Cem: telefonda kahramanın altında cihazın mağaza rozeti (iPhone → App Store, Android → Google Play; resmî rozetler,
            uygulama-indir.js [data-uyg]); bilgisayarda bu satır gizli, rozetler sayfa dibindeki bantta. -->
@@ -943,7 +945,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
 <!-- 07.10: sürüm numarası tarayıcı önbelleğini kırar (Cem eski oynatıcıyı görüyordu, max-age 600). nobetci-oynatici.js her değiştiğinde ?v= artırılır. -->
 <script src="nobetci-oynatici.js?v=20261007k"></script>
 <script src="fiyat-motoru.js?v=20261124a"></script>
-<script src="paket-kartlari.js?v=16"></script>
+<script src="paket-kartlari.js?v=17"></script>
 <script src="gkt.js?v=20261101g5"></script>
 <script src="uye-durumu.js?v=20261123a"></script>
 <script src="uye-pano.js?v=11" defer></script>
