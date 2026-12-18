@@ -1,5 +1,5 @@
 {
-  "olcum": "2026-12-03T16:01:14",
+  "olcum": "2026-12-18T18:16:17",
   "aciklama": "motor/mevzuat-yut.ps1 BAG KAPISI: ad degisimi soru bagini (kalip_parti kaynak_adlar; SMMM/SGS/KGK) koparacagi icin YAZILMAYAN kaynaklar ve ayni kosuda bag tasinan kaynaklar (son kosu).",
   "duran": [
     {
@@ -37,6 +37,15 @@
       "bagli_ad": 4,
       "kayit": 4,
       "eslesmeyen": 0
+    },
+    {
+      "slug": "spk",
+      "ad": "Sermaye Piyasası K. (6362 s.K.)",
+      "neden": "10 kopan ada 167 soru kaydi bagli (BAG_TASI yok)",
+      "kopan": 10,
+      "bagli_ad": 10,
+      "kayit": 167,
+      "eslesmeyen": 10
     }
   ],
   "tasinan": []
