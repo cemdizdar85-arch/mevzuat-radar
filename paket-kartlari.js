@@ -16,11 +16,11 @@
   + '<article class="pk-kart" data-paket="yeterlilik-1"><p class="pk-sinav">SMMM Yeterlilik</p><h3>Seçtiğin dersler</h3>'
   + '<div class="pk-ders" role="group" aria-label="Kaç ders seçiyorsun?"><button type="button" data-n="1" aria-pressed="true">1 ders</button><button type="button" data-n="2" aria-pressed="false">2 ders</button><button type="button" data-n="3" aria-pressed="false">3 ders</button><button type="button" data-n="4" aria-pressed="false">4 ders</button></div>'
   + '<p class="pk-fiyat" data-fiyat>—</p><p class="pk-alt" data-dahil></p><p class="pk-alt pk-taksit" data-taksit hidden></p>'
-  + '<ul><li>Yalnız kaldığın sınav dersleri</li><li>Seçtiğin her derste 10 ders denemesi (20 soru · 45 dk)</li></ul>'   /* 02.11 Cem: söz kalktı · 19.12 Cem "düzelt": Son 20 Gün satıştan kalktı; pakette ders başına 10 deneme var (veri/deneme/smmm-ders-dizin.json 80 set, kilit yalnız derse göre) */
+  + '<ul><li>Yalnız kaldığın sınav dersleri</li><li>Sorularda Nöbetçi&#39;nin sesli, tahtada çizerek çözümü</li></ul>'   /* 02.11 Cem: söz kalktı · 19.12 Cem ("onları kaldırdık, soruları siteye ekledik, ses anlatım hepsini yaptık"): deneme maddesi kalktı. Ölçüm 19.12: ses kovasında 2.913 Yeterlilik sorusunun çözüm sesi var; konu dersi sesi 0 (konu_dersi tablosu boş) → konu anlatımı yazılmadı, yüklenince eklenir */
   + '<a class="pk-al" href="satin-al.html?paket=yeterlilik-1">Satın al</a><p class="pk-sonra" data-sonra></p><p class="pk-guven">🔒 iyzico ile güvenli ödeme · e-arşiv fatura · <a href="teslimat-iade.html">iade koşulları</a></p></article>'
   + '<article class="pk-kart pk-one" data-paket="yeterlilik-tum"><p class="pk-sinav">SMMM Yeterlilik</p><h3>Tüm dersler</h3>'
   + '<p class="pk-fiyat" data-fiyat>—</p><p class="pk-alt" data-dahil></p><p class="pk-alt pk-taksit" data-taksit hidden></p>'
-  + '<ul><li>Sınırsız soru: sekiz dersin tamamı</li><li>80 ders denemesi: her derste 10 (20 soru · 45 dk)</li></ul>'
+  + '<ul><li>Sınırsız soru: sekiz dersin tamamı</li><li>Sorularda Nöbetçi&#39;nin sesli, tahtada çizerek çözümü</li></ul>'
   + '<a class="pk-al" href="satin-al.html?paket=yeterlilik-tum">Satın al</a><p class="pk-sonra" data-sonra></p><p class="pk-guven">🔒 iyzico ile güvenli ödeme · e-arşiv fatura · <a href="teslimat-iade.html">iade koşulları</a></p></article>'
   + '<article class="pk-kart" data-paket="son20-yet"><p class="pk-sinav">SMMM Yeterlilik · Son 20 Gün</p><h3>Sadece Denemeler</h3>'
   + '<p class="pk-fiyat" data-fiyat>—</p><p class="pk-alt" data-dahil></p>'
