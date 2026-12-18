@@ -3,8 +3,7 @@
    Yalnız GİRİŞLİ üyede ve seçili sınav Yeterlilik iken, ana sayfanın en üstünde:
      1. Sıradaki adımın (Netflix büyük öneri): sınavda çok çıkan + senin zayıf / hiç başlamadığın konu → ▶ önce oku · ✏️ sonra 10 soru
      2. Kaldığın yerden devam (Netflix şeridi): en son çalıştığın konular, YouTube çizgisi = konunun gördüğün payı
-     3. Ders ders durumun (Amazon sade çubuk): doğru oranı + gördüğün soru payı → konu listesi
-     4. Konu rafları: eksik olduğun · hiç başlamadığın sık konular · güçlü olduğun
+     3. Ders ders, konu konu (18.12): her ders tek sıra — dersin çubuğu + altında o dersin konuları, yapılacak sırayla
    Ölçütler konular.html ile AYNI (Güçlü ≥%70 · Orta %55–69 · Zayıf <%55, konuda en az 5 cevap) — iki sayfa aynı konuya farklı ad vermesin.
    Veri: uye_calisma_ozetim() (hesaptaki bütün cevaplar) + veri/deneme/smmm-ders-havuz.json · smmm-konu-kanit.json · smmm-konu-dersi.json.
    🚫 YOK: "bu konuda zorlananlar şunda da zorlanıyor" (Amazon) — üyeler arası toplu sayım sunucuda yok; uydurma oran yazılmaz.
@@ -109,26 +108,27 @@
     /* 2. kaldığın yerden devam: en son cevap verdiğin konular */
     var devam = cevapli.filter(function (x) { return x.b.son; }).sort(function (a, b) { return String(b.b.son).localeCompare(String(a.b.son)); }).slice(0, 10);
     h += raf('Kaldığın yerden devam', '', devam, function (x) { return oranYazi(x) + ' · konunun %' + x.gor + '\'ini gördün'; });
-    /* 3. ders ders durumun */
+    /* 3. 18.12 Cem "ders ders, sonra konu konu ayrı yerde olmasın": HER DERS TEK SIRA — üstte dersin çubuğu, altında O DERSİN konuları.
+       Konu sırası = yapman gereken sıra: zayıf → orta → az çözdün → hiç başlamadın (sınavda çok çıkan önce) → güçlü en sonda.
+       Eski ayrı raflar (eksik / hiç başlamadığın / güçlü) kaldırıldı: aynı konu iki yerde görünmesin. */
     var DS = {}; ((OZET && OZET.dersler) || []).forEach(function (x) { if (x.sinav === 'smmm') DS[nrm(x.ders)] = x; });
+    var W = { z: 0, o: 1, a: 2, b: 3, g: 4 };
+    var sinavSira = function (a, b) { return (b.donem - a.donem) || ((a.oran == null ? 101 : a.oran) - (b.oran == null ? 101 : b.oran)); };
+    var konuAlt = function (x) { return x.du === 'b' ? '<span class="up-et2 up-eb">Başlamadın</span> · ' + sinavYazi(x) : '<span class="up-et2 up-e' + x.du + '">' + ETK[x.du] + (x.oran != null ? ' %' + x.oran : '') + '</span> · ' + sinavYazi(x); };
     var dsat = Object.keys(HAVUZ.dersler).map(function (dAd) {
       var H = HAVUZ.dersler[dAd], kod = String(H.sayfa || '').split('/').pop().replace(/\.html$/, ''), x = DS[nrm(dAd)], top = (H.sorular || []).length;
       var oran = x && +x.cevap ? Math.round(100 * x.dogru / x.cevap) : null, gor = x && top ? Math.min(100, Math.round(100 * (+x.cozulen || 0) / top)) : 0;
       if (x && +x.cozulen > 0 && gor < 1) gor = 1;
-      var du = durum(x), kl = L.filter(function (k) { return k.ders === dAd; }), zz = kl.filter(function (k) { return k.du === 'z'; }).length;
-      return '<a class="up-d" href="konular.html?ders=' + esc(kod) + '"><span class="up-dad">' + esc(dAd) + '</span>'
-        + '<span class="up-cubuk" title="Doğru oranı"><i class="up-' + (oran == null ? 'b' : du) + '" style="width:' + (oran == null ? 0 : Math.max(3, oran)) + '%"></i></span>'
-        + '<span class="up-dsay">' + (oran == null ? 'Başlamadın' : '<b>%' + oran + '</b> doğru · soruların %' + gor + '\'ini gördün' + (zz ? ' · <span class="up-z">' + zz + ' zayıf konu</span>' : '')) + '</span></a>';
+      var du = durum(x), kl = L.filter(function (k) { return k.ders === dAd; });
+      var say = function (d) { return kl.filter(function (k) { return k.du === d; }).length; }, zz = say('z'), gg = say('g');
+      var sirali = kl.slice().sort(function (a, b) { return (W[a.du] - W[b.du]) || sinavSira(a, b); }).slice(0, 12);
+      return '<section class="up-ders"><a class="up-dbas" href="konular.html?ders=' + esc(kod) + '"><span class="up-dad">' + esc(dAd) + '</span>'
+        + '<span class="up-dtum">' + kl.length + ' konunun hepsi →</span>'
+        + '<span class="up-cubuk" title="Doğru oranı">' + (oran == null ? '' : '<i class="up-' + du + '" style="width:' + Math.max(3, oran) + '%"></i>') + '</span>'
+        + '<span class="up-dsay">' + (oran == null ? 'Bu dersten henüz soru çözmedin' : '<b>%' + oran + '</b> doğru · soruların %' + gor + '\'ini gördün' + (zz ? ' · <span class="up-z">' + zz + ' zayıf konu</span>' : '') + (gg ? ' · <span class="up-g">' + gg + ' güçlü konu</span>' : '')) + '</span></a>'
+        + '<div class="up-serit">' + sirali.map(function (k) { return kart(k, konuAlt(k)); }).join('') + '</div></section>';
     }).join('');
-    h += '<section class="up-raf"><div class="up-rbas"><h3>Ders ders durumun</h3></div><p class="up-acik">Çubuk doğru oranın. Derse bas, konu konu gör.</p><div class="up-dler">' + dsat + '</div></section>';
-    /* 4. konu rafları */
-    var sinavSira = function (a, b) { return (b.donem - a.donem) || ((a.oran == null ? 101 : a.oran) - (b.oran == null ? 101 : b.oran)); };
-    var eksik = L.filter(function (x) { return x.du === 'z' || x.du === 'o'; }).sort(function (a, b) { var w = { z: 0, o: 1 }; return (w[a.du] - w[b.du]) || sinavSira(a, b); }).slice(0, 12);
-    var basla = L.filter(function (x) { return x.du === 'b' && x.donem > 0; }).sort(sinavSira).slice(0, 12);
-    var guclu = L.filter(function (x) { return x.du === 'g'; }).sort(sinavSira).slice(0, 12);
-    h += raf('Eksik olduğun konular', 'Doğru oranın %70\'in altında. Önce sınavda çok çıkanlar.', eksik, function (x) { return oranYazi(x) + ' · ' + sinavYazi(x); });
-    h += raf('Hiç başlamadığın sık konular', 'Sınavda çok çıkıyor, sen henüz soru çözmedin.', basla, function (x) { return sinavYazi(x) + ' · en son ' + esc(x.son); });
-    h += raf('Güçlü olduğun konular', 'Doğru oranın %70 ve üstü (en az 5 cevap).', guclu, function (x) { return oranYazi(x); });
+    h += '<section class="up-raf"><div class="up-rbas"><h3>Ders ders, konu konu durumun</h3></div><p class="up-acik">Her dersin altında konuları: önce zayıf olduğun ve sınavda çok çıkanlar, güçlü olduğun en sonda. Konuya bas: dersini oku, sorularını çöz.</p>' + dsat + '</section>';
     if (!cevapli.length) h += '<p class="up-not">Henüz soru çözmedin. İlk soruyu çözünce konu konu durumun burada belirir.</p>';
     else h += '<p class="up-not">Durum: hesabındaki bütün cevaplar, telefon ve bilgisayar birlikte. Güçlü ≥ %70 · Orta %55–69 · Zayıf %55 altı; bir konu en az 5 cevaptan sonra renk alır.</p>';
     $('upIc').innerHTML = h;
