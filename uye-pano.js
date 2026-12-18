@@ -88,7 +88,7 @@
   var oranYazi = function (x) { return x.oran == null ? 'Henüz soru çözmedin' : '<b class="up-' + x.du + '">%' + x.oran + '</b> doğru · ' + ETK[x.du]; };
   var sinavYazi = function (x) { return x.donem ? x.donem + ' sınavda soruldu' : 'sınavda sorulmadı'; };
 
-  var TUM = [], HOCA = null, SEC = null;
+  var TUM = [], HOCA = null, SEC = null, h0 = '';
   /* 18.12 Cem "üçünü yap": seçili konuya (1) bu konudaki yanlışların (2) tekrar zamanı (3) 5 soruluk süreli konu sınavı.
      (1)(2) kaynak: kc_kutu — ders sayfalarının yanlış kutusu {id,konu,ders,due} (1→3→7→21 gün). ilerleme-web.js ders sayfası açılınca
      hesapla eşitler; ana sayfa yalnız BU TARAYICIDAKİ kopyayı okur. 🚫 GÖRMEZ: başka cihazda yapılıp bu tarayıcıda hiç ders sayfası
@@ -113,17 +113,45 @@
     var q = nrm(x.ad), d = nrm(x.ders);
     return L.filter(function (k) { return k && nrm(k.konu) === q && (!k.ders || nrm(k.ders) === d); }).sort(function (a, b) { return (+a.t || 0) - (+b.t || 0); }).slice(-10);
   }
+  /* 18.12 Cem "üçünü yap" (Khan Academy ustalık · UWorld süre · Magoosh günlük plan):
+     USTALIK (hesap özetinden; eşikler konular.html renkleriyle aynı aile): 0 Başlamadın · 1 Tanıştın (≥1 cevap) ·
+       2 Öğrendin (≥5 cevap ve ≥%55) · 3 Ustalaştın (≥10 cevap, ≥%70, konunun sorularının ≥%50'si görülmüş). */
+  function ustalik(x) {
+    var b = x.b, c = b ? +b.cevap || 0 : 0, o = x.oran || 0;
+    var sev = !c ? 0 : (c >= 10 && o >= 70 && x.gor >= 50) ? 3 : (c >= 5 && o >= 55) ? 2 : 1, ger = [];
+    if (sev === 0) ger.push('ilk sorunu çöz');
+    if (sev === 1) { if (c < 5) ger.push((5 - c) + ' cevap daha'); if (o < 55) ger.push('%55 doğru'); }
+    if (sev === 2) { if (c < 10) ger.push((10 - c) + ' cevap daha'); if (o < 70) ger.push('%70 doğru'); if (x.gor < 50) ger.push('soruların yarısını gör'); }
+    return { sev: sev, ger: ger };
+  }
+  var USTA = ['Başlamadın', 'Tanıştın', 'Öğrendin', 'Ustalaştın'];
+  /* SÜRE: kc_kayit yalnız cevap anını (t) tutar → aynı oturumda art arda iki cevap arası (≤5 dk) = o soruya harcanan süre
+     (soruyu okuma + açıklamaya bakma DAHİL). Yeterlilik'te 20 soru 45 dk → soru başına 2 dk 15 sn. Yalnız bu tarayıcı. */
+  function sure(x) {
+    var L = []; try { L = JSON.parse(localStorage.getItem('kc_kayit') || '[]') || []; } catch (e) {}
+    L = L.filter(function (k) { return k && +k.t; }).sort(function (a, b) { return a.t - b.t; });
+    var q = nrm(x.ad), top = 0, n = 0;
+    for (var i = 1; i < L.length; i++) { var f = L[i].t - L[i - 1].t; if (nrm(L[i].konu) === q && f > 3000 && f <= 300000) { top += f; n++; } }
+    return n >= 3 ? Math.round(top / n / 1000) : null;
+  }
+  var dkSn = function (sn) { var d = Math.floor(sn / 60), k = sn % 60; return (d ? d + ' dk ' : '') + (k ? k + ' sn' : (d ? '' : '0 sn')); };
   function karne(x) {
     var yil = {}, y0 = 2016, y1 = 2026, i; for (i = y0; i <= y1; i++) yil[i] = 0;
     (x.sira || []).forEach(function (d) { var y = parseInt(String(d), 10); if (yil[y] != null) yil[y]++; });
     var enc = Math.max.apply(null, Object.keys(yil).map(function (k) { return yil[k]; }).concat([1]));
     var son3 = yil[y1] + yil[y1 - 1] + yil[y1 - 2];
-    var h = '<div class="up-karne"><div class="up-kb">Sınavda yıl yıl</div><div class="up-yil" role="img" aria-label="Yıl yıl kaç sınavda soruldu">';
+    var u = ustalik(x);
+    var h = '<div class="up-karne"><div class="up-kb">Ustalık</div><div class="up-usta" role="img" aria-label="Ustalık: ' + USTA[u.sev] + '">'
+      + [1, 2, 3].map(function (i) { return '<span class="' + (u.sev >= i ? 'dolu' : '') + '">' + USTA[i] + '</span>'; }).join('') + '</div>'
+      + '<p class="up-kn">' + (u.sev === 3 ? '🏆 Bu konuda ustalaştın.' : 'Sıradaki basamak <b>' + USTA[u.sev + 1] + '</b>: ' + u.ger.join(' · ') + '.') + '</p>'
+      + '<div class="up-kb">Sınavda yıl yıl</div><div class="up-yil" role="img" aria-label="Yıl yıl kaç sınavda soruldu">';
     for (i = y0; i <= y1; i++) h += '<span title="' + i + ': ' + yil[i] + ' sınavda"><i style="height:' + (yil[i] ? Math.round(18 + 82 * yil[i] / enc) : 4) + '%"' + (yil[i] ? '' : ' class="bos"') + '></i><small>' + String(i).slice(2) + '</small></span>';
     h += '</div><p class="up-kn">' + (son3 ? 'Son 3 yılda <b>' + son3 + ' sınavda</b> soruldu.' : 'Son 3 yılda sorulmadı.') + '</p>';
     if (x.b && +x.b.cevap) h += '<div class="up-kb">Senin durumun</div><p class="up-kn"><b class="up-buyuk up-' + x.du + '">%' + x.oran + '</b> doğru · ' + ETK[x.du] + '</p>'
       + '<span class="up-cubuk"><i class="up-' + x.du + '" style="width:' + Math.max(3, x.gor) + '%"></i></span><p class="up-kn">Konunun <b>' + x.soru + '</b> sorusunun <b>%' + x.gor + '</b>\'ini gördün.</p>';
     else h += '<div class="up-kb">Senin durumun</div><p class="up-kn">Bu konuda henüz soru çözmedin. İlk 5 sorudan sonra burada doğru oranın çıkar.</p>';
+    var ss = sure(x);
+    if (ss) h += '<div class="up-kb">Soru başına süren</div><p class="up-kn"><b class="' + (ss > 135 ? 'up-z' : 'up-g') + '">' + dkSn(ss) + '</b> · sınavda soru başına <b>2 dk 15 sn</b> düşer' + (ss > 135 ? '. Hızlanman gerek.' : '.') + '</p>';
     var sc = sonCevaplar(x);
     if (sc.length) h += '<div class="up-kb">Son ' + sc.length + ' cevabın</div><div class="up-son">' + sc.map(function (c) { return c.dogru ? '<b class="d" title="doğru">✓</b>' : '<b class="y" title="yanlış">✗</b>'; }).join('') + '</div>';
     var kk = kutuKonu(x);
@@ -155,6 +183,9 @@
     return h;
   }
   kok.addEventListener('click', function (e) {
+    var pk = e.target.closest && e.target.closest('[data-pk]');
+    if (pk) { var pd = pk.getAttribute('data-sd'), pa = pk.getAttribute('data-pk'); SEC = TUM.filter(function (x) { return x.ders === pd && x.ad === pa; })[0] || SEC;
+      $('upSec').innerHTML = secici(); $('upSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     var d = e.target.closest && e.target.closest('[data-sd]'), k = e.target.closest && e.target.closest('[data-sk]');
     if (!d && !k) return;
     if (d) { var ad = d.getAttribute('data-sd'), y = TUM.filter(function (x) { return x.ders === ad; });
@@ -163,6 +194,26 @@
     $('upSec').innerHTML = secici();
     var s1 = $('upSec').querySelector('.up-kcip.sec'); if (s1 && s1.scrollIntoView) s1.scrollIntoView({ block: 'nearest', inline: 'center' });
   });
+
+  /* GÜNLÜK PLAN (Magoosh/Kaplan kalıbı): sıradaki Yeterlilik sınavına kalan gün + "bugün şu konular".
+     Kaynak: TÜRMOB 2027 Yılı Sınav Takvimi (resmî PDF, 18.12.2026 okundu): SMMM 1. dönem 20 Mart 2027 · 2. dönem 24 Temmuz 2027 ·
+     3. dönem 13 Kasım 2027. Takvim "güncel gelişmelere göre yenilenebilir" diyor → değişirse BURASI ve veri/sinav-takvimi.json birlikte.
+     Kalan iş = sınavda sorulmuş ve henüz Ustalaşmadığın konular; günlük konu = kalan iş / kalan gün (en az 1, en çok 4).
+     Bugünün konuları = Nöbetçi puanıyla (sınav sayısı × eksiklik) en öndekiler — sıradaki adımla aynı sıra. */
+  var SINAVLAR = [['2027-03-20', '20 Mart 2027', '2027/1'], ['2027-07-24', '24 Temmuz 2027', '2027/2'], ['2027-11-13', '13 Kasım 2027', '2027/3']];
+  function plan(L, puan) {
+    var bugun = new Date(); bugun.setHours(0, 0, 0, 0);
+    var s = SINAVLAR.filter(function (z) { return new Date(z[0] + 'T00:00:00') >= bugun; })[0]; if (!s) return '';
+    var gun = Math.round((new Date(s[0] + 'T00:00:00') - bugun) / 864e5);
+    var kalan = L.filter(function (x) { return x.donem > 0 && ustalik(x).sev < 3; });
+    var gunluk = Math.max(1, Math.min(4, Math.ceil(kalan.length / Math.max(1, gun))));
+    var bugunL = kalan.filter(function (x) { return puan(x) > 0; }).sort(function (a, b) { return puan(b) - puan(a); }).slice(0, gunluk);
+    var usta = L.filter(function (x) { return x.donem > 0; }).length - kalan.length;
+    return '<section class="up-plan" aria-label="Günlük plan"><div class="up-pgun"><b>' + gun + '</b><span>gün</span></div><div class="up-pic">'
+      + '<div class="up-pbas">Yeterlilik ' + s[2] + ' · ' + s[1] + '</div>'
+      + '<p>Sınavda sorulmuş <b>' + (kalan.length + usta) + '</b> konunun <b>' + usta + '</b>\'inde ustalaştın. Yetişmek için her gün <b>' + gunluk + ' konu</b>.</p>'
+      + '<div class="up-pl">' + bugunL.map(function (x, i) { return '<button type="button" class="up-pk" data-sd="' + esc(x.ders) + '" data-pk="' + esc(x.ad) + '"><small>Bugün ' + (i + 1) + '</small>' + esc(buyuk(x.ad)) + '<em>' + esc(x.ders) + ' · ' + USTA[ustalik(x).sev] + '</em></button>'; }).join('') + '</div></div></section>';
+  }
 
   function ciz() {
     if (!GIRIS || !HAVUZ || secili() !== 'yeterlilik') { kok.hidden = true; document.body.classList.remove('uye-pano-acik'); return; }
@@ -176,7 +227,8 @@
        seçili konunun kartı: ▶ konu anlatımı · ✏️ 10 soru · 🎯 sınavda nasıl soruldu. Açılışta seçili konu = Nöbetçi'nin sıradaki adımı. */
     TUM = L; HOCA = hoca;
     if (!SEC || !L.some(function (x) { return x.ders === SEC.ders && x.ad === SEC.ad; })) SEC = hoca || L[0];
-    var h = '<section class="up-sec" id="upSec" aria-label="Ders ve konu seç">' + secici() + '</section>';
+    h0 = plan(L, puan);
+    var h = h0 + '<section class="up-sec" id="upSec" aria-label="Ders ve konu seç">' + secici() + '</section>';
     /* 2. kaldığın yerden devam: en son cevap verdiğin konular */
     var devam = cevapli.filter(function (x) { return x.b.son; }).sort(function (a, b) { return String(b.b.son).localeCompare(String(a.b.son)); }).slice(0, 10);
     h += raf('Kaldığın yerden devam', '', devam, function (x) { return oranYazi(x) + ' · konunun %' + x.gor + '\'ini gördün'; });
