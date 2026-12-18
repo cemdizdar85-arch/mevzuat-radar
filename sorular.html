@@ -450,7 +450,7 @@
     if(s.kod==='smmm') sikKart='';
     var alanlar=acik?'<nav class="sc-alanlar" aria-label="'+esc(s.ad)+' alanları"><a href="#sc-dersler">Dersler</a>'+(sikSinav&&s.kod!=='smmm'?'<a href="en-cok-cikan-sorular.html?sinav='+sikSinav+'">🎯 En çok çıkanlar</a>':'')
       +(dn?'<a href="sinav-gibi.html">Deneme</a>':s.kod==='smmm'?'<a href="sinav-gibi.html?tur=ders&amp;sinav=smmm">Deneme</a>':'')
-      +(s.kod==='smmm'&&PAKET[s.kod]?'<a href="sinav-gibi.html?tur=ders&amp;sinav=smmm#kisa">⚡ Kısa sınav</a>':'')+'<a href="yanlislarim.html">Yanlışlarım</a><a href="ogrenci.html">Hesabım</a></nav>':'';
+      +(s.kod==='smmm'&&PAKET[s.kod]?'<a href="sinav-gibi.html?tur=ders&amp;sinav=smmm#kisa">⚡ Kısa sınav</a>':'')+(PAKET[s.kod]?'<a href="yanlislarim.html">Yanlışlarım</a><a href="ogrenci.html">Hesabım</a>':'')+'</nav>'   /* 19.12: paketi olmayana Yanlışlarım/Hesabım kısayolu yok (Netflix girişsize Listem göstermez) */:'';
     var kars=karsilamaKart(s, acik);   /* ders seçimli pakette karşılama devam + deneme kartının yerine geçer */
     /* 18.10 Cem ("sınava gir değil soru çöz diyelim, içinde sınav olsun; ders ders ve toplu sınavı aynı yerde görsün"):
        rakip kalıbı (konu konu çalış + tam deneme yan yana): solda dersler, sağda sabit DENEME PANELİ (setler tek bakışta).

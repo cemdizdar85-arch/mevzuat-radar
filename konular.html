@@ -43,6 +43,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
 .ozet{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;font-size:14px}
 .cip{padding:4px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line)}
 .cip.z{border-color:var(--red);color:var(--red)} .cip.o{border-color:var(--amber-dolgu)} .cip.g{border-color:var(--green);color:var(--green)}
+.sirala[hidden]{display:none}
 .sirala{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted)}
 .sirala button{font:inherit;font-weight:600;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--kagit);color:var(--ink);cursor:pointer}
 .sirala button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
@@ -184,7 +185,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
     if(SIRA==='zayif'){ var w={z:0,o:1,b:2,g:3}; sirali.sort(function(a,b){ var ab=a.b&&+a.b.cevap>=5?a.du[0]:'b', bb=b.b&&+b.b.cevap>=5?b.du[0]:'b'; return (w[ab]-w[bb])||((a.oran==null?101:a.oran)-(b.oran==null?101:b.oran))||(b.donem-a.donem); }); }
     else if(SIRA==='baslamadi'){ sirali=sirali.filter(function(x){ return !(x.b&&+x.b.cevap); }).sort(function(a,b){ return (b.donem-a.donem)||(a.i-b.i); }); }
     else sirali.sort(function(a,b){ return (b.donem-a.donem)||(a.i-b.i); });
-    document.querySelectorAll('#kSirala button').forEach(function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-s')===SIRA)); b.hidden=!GIRIS&&b.getAttribute('data-s')!=='sinav'; });
+    document.querySelectorAll('#kSirala button').forEach(function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-s')===SIRA)); b.hidden=!GIRIS&&b.getAttribute('data-s')!=='sinav'; }); document.getElementById('kSirala').hidden=!GIRIS;   /* 19.12: girişsizde tek seçenekli 'Sırala' satırı gösterilmez */
     $('kListe').innerHTML=!sirali.length?'<p class="bos">'+(SIRA==='baslamadi'?'Bu dersin bütün konularına en az bir kez dokundun.':'Bu derste konu yok.')+'</p>'
       :sirali.map(function(x,j){
         /* 18.12 Cem ("alt alta güzel yap, amazon youtube netflix bunu böyle yapmaz"): YouTube oynatma listesi satırı — solda kapak

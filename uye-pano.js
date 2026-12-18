@@ -77,7 +77,7 @@
     var rs = resim(x.kod), sc = sec !== undefined;
     return (sc ? '<button type="button" class="up-k' + (sec ? ' sec' : '') + '" aria-pressed="' + !!sec + '" data-sk="' + esc(x.ad) + '">' : '<a class="up-k" href="' + esc(konuAdr(x)) + '">')
       + '<span class="up-kapak">' + (rs ? '<img src="' + rs + '" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="up-ort"></span>' : '') + '<small>' + esc(x.ders) + '</small><b>' + esc(buyuk(x.ad)) + '</b>'
-      + (x.dk ? '<span class="up-sure">▶ ' + x.dk + ' dk</span>' : '')
+      + (x.dk ? '<span class="up-sure">' + (sc ? '🎧 ' : '▶ ') + x.dk + ' dk</span>' : '')   /* seçicide karta basmak dersi oynatmaz, karneyi açar → ▶ yok */
       + (x.gor ? '<span class="up-cizgi"><i style="width:' + x.gor + '%"></i></span>' : '') + '</span>'
       + '<span class="up-alt">' + alt + '</span>' + (sc ? '</button>' : '</a>');
   }
@@ -170,7 +170,7 @@
       return '<button type="button" role="tab" class="up-cip' + (d === x.ders ? ' sec' : '') + '" aria-selected="' + (d === x.ders) + '" data-sd="' + esc(d) + '">' + esc(d) + (DORAN[d] && DORAN[d].oran != null ? ' <small class="up-' + DORAN[d].du + '">%' + DORAN[d].oran + '</small>' : '') + '</button>'; }).join('') + '</div>';
     h += '<div class="up-dsec">' + (DBAS[x.ders] || '') + '</div>';
     var konuAlt = function (k) { return (k.du === 'b' ? '<span class="up-et2 up-eb">Başlamadın</span>' : '<span class="up-et2 up-e' + k.du + '">' + ETK[k.du] + (k.oran != null ? ' %' + k.oran : '') + '</span>') + ' · ' + sinavYazi(k); };
-    h += '<p class="up-ksira">Konular · sınavda en çok çıkan önce. Konuya bas, karnesi ve düğmeleri altta açılsın.</p><div class="up-serit up-kserit" aria-label="Konular">' + kl.map(function (k) { return kart(k, konuAlt(k), k === x); }).join('') + '</div>';
+    h += '<p class="up-ksira">Konular · sınavda en çok çıkan önce</p><div class="up-serit up-kserit" aria-label="Konular">' + kl.map(function (k) { return kart(k, konuAlt(k), k === x); }).join('') + '</div>';
     var neden = x.du === 'z' || x.du === 'o' || x.du === 'g' ? 'Doğru oranın <b class="up-' + x.du + '">%' + x.oran + '</b> · ' + ETK[x.du] + '. '
       : x.du === 'a' ? 'Bu konuda ' + (+x.b.cevap) + ' soru çözdün, renk için en az 5 gerek. ' : 'Bu konudan henüz soru çözmedin. ';
     h += '<div class="up-hero up-hero-k">' + karne(x) + '<div class="up-hero-sol">'
@@ -209,7 +209,8 @@
     var gun = Math.round((new Date(s[0] + 'T00:00:00') - bugun) / 864e5);
     var kalan = L.filter(function (x) { return x.donem > 0 && ustalik(x).sev < 3; });
     var gunluk = Math.max(1, Math.min(4, Math.ceil(kalan.length / Math.max(1, gun))));
-    var bugunL = kalan.filter(function (x) { return puan(x) > 0 && x !== KAL; }).sort(function (a, b) { return puan(b) - puan(a); }).slice(0, gunluk);
+    var gd = {}, bugunL = kalan.filter(function (x) { return puan(x) > 0 && x !== KAL; }).sort(function (a, b) { return puan(b) - puan(a); })
+      .filter(function (x) { if (gd[x.ders]) return false; gd[x.ders] = 1; return true; }).slice(0, gunluk);   /* 19.12: Bugün'ün konuları farklı derslerden (hepsi tek dersten geliyordu) */
     var usta = L.filter(function (x) { return x.donem > 0; }).length - kalan.length;
     return '<section class="up-plan" aria-label="Günlük plan"><div class="up-pgun"><b>' + gun + '</b><span>gün</span></div><div class="up-pic">'
       + '<div class="up-pbas">Yeterlilik ' + s[2] + ' · ' + s[1] + '</div>'
