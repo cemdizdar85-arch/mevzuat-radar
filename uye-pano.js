@@ -73,12 +73,13 @@
   var ETK = { g: 'Güçlü', o: 'Orta', z: 'Zayıf', a: 'Az çözdün', b: 'Başlamadın' };
 
   /* YouTube kartı: koyu kapak + konu adı + süre etiketi + altta ilerleme çizgisi; altında ders adı ve durum */
-  function kart(x, alt) {
-    var rs = resim(x.kod);
-    return '<a class="up-k" href="' + esc(konuAdr(x)) + '"><span class="up-kapak">' + (rs ? '<img src="' + rs + '" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="up-ort"></span>' : '') + '<small>' + esc(x.ders) + '</small><b>' + esc(buyuk(x.ad)) + '</b>'
+  function kart(x, alt, sec) {
+    var rs = resim(x.kod), sc = sec !== undefined;
+    return (sc ? '<button type="button" class="up-k' + (sec ? ' sec' : '') + '" aria-pressed="' + !!sec + '" data-sk="' + esc(x.ad) + '">' : '<a class="up-k" href="' + esc(konuAdr(x)) + '">')
+      + '<span class="up-kapak">' + (rs ? '<img src="' + rs + '" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="up-ort"></span>' : '') + '<small>' + esc(x.ders) + '</small><b>' + esc(buyuk(x.ad)) + '</b>'
       + (x.dk ? '<span class="up-sure">▶ ' + x.dk + ' dk</span>' : '')
       + (x.gor ? '<span class="up-cizgi"><i style="width:' + x.gor + '%"></i></span>' : '') + '</span>'
-      + '<span class="up-alt">' + alt + '</span></a>';
+      + '<span class="up-alt">' + alt + '</span>' + (sc ? '</button>' : '</a>');
   }
   function raf(bas, acik, L, altF, tumAdr) {
     if (!L.length) return '';
@@ -88,7 +89,7 @@
   var oranYazi = function (x) { return x.oran == null ? 'Henüz soru çözmedin' : '<b class="up-' + x.du + '">%' + x.oran + '</b> doğru · ' + ETK[x.du]; };
   var sinavYazi = function (x) { return x.donem ? x.donem + ' sınavda soruldu' : 'sınavda sorulmadı'; };
 
-  var TUM = [], HOCA = null, SEC = null, h0 = '';
+  var TUM = [], HOCA = null, SEC = null, h0 = '', DBAS = {}, DORAN = {}, KAL = null;
   /* 18.12 Cem "üçünü yap": seçili konuya (1) bu konudaki yanlışların (2) tekrar zamanı (3) 5 soruluk süreli konu sınavı.
      (1)(2) kaynak: kc_kutu — ders sayfalarının yanlış kutusu {id,konu,ders,due} (1→3→7→21 gün). ilerleme-web.js ders sayfası açılınca
      hesapla eşitler; ana sayfa yalnız BU TARAYICIDAKİ kopyayı okur. 🚫 GÖRMEZ: başka cihazda yapılıp bu tarayıcıda hiç ders sayfası
@@ -166,9 +167,10 @@
     var dersler = Object.keys(HAVUZ.dersler);
     var kl = TUM.filter(function (k) { return k.ders === x.ders; }).sort(function (a, b) { return (b.donem - a.donem) || a.ad.localeCompare(b.ad, 'tr'); });
     var h = '<div class="up-cipler" role="tablist" aria-label="Ders">' + dersler.map(function (d) {
-      return '<button type="button" role="tab" class="up-cip' + (d === x.ders ? ' sec' : '') + '" aria-selected="' + (d === x.ders) + '" data-sd="' + esc(d) + '">' + esc(d) + '</button>'; }).join('') + '</div>';
-    h += '<div class="up-kcipler" aria-label="Konu · sınavda en çok çıkan önce">' + kl.map(function (k) {
-      return '<button type="button" class="up-kcip' + (k === x ? ' sec' : '') + '" aria-pressed="' + (k === x) + '" data-sk="' + esc(k.ad) + '"><i class="up-nok up-n' + k.du + '" aria-hidden="true"></i>' + esc(buyuk(k.ad)) + (k.donem ? '<small>' + k.donem + '</small>' : '') + '</button>'; }).join('') + '</div>';
+      return '<button type="button" role="tab" class="up-cip' + (d === x.ders ? ' sec' : '') + '" aria-selected="' + (d === x.ders) + '" data-sd="' + esc(d) + '">' + esc(d) + (DORAN[d] && DORAN[d].oran != null ? ' <small class="up-' + DORAN[d].du + '">%' + DORAN[d].oran + '</small>' : '') + '</button>'; }).join('') + '</div>';
+    h += '<div class="up-dsec">' + (DBAS[x.ders] || '') + '</div>';
+    var konuAlt = function (k) { return (k.du === 'b' ? '<span class="up-et2 up-eb">Başlamadın</span>' : '<span class="up-et2 up-e' + k.du + '">' + ETK[k.du] + (k.oran != null ? ' %' + k.oran : '') + '</span>') + ' · ' + sinavYazi(k); };
+    h += '<p class="up-ksira">Konular · sınavda en çok çıkan önce. Konuya bas, karnesi ve düğmeleri altta açılsın.</p><div class="up-serit up-kserit" aria-label="Konular">' + kl.map(function (k) { return kart(k, konuAlt(k), k === x); }).join('') + '</div>';
     var neden = x.du === 'z' || x.du === 'o' || x.du === 'g' ? 'Doğru oranın <b class="up-' + x.du + '">%' + x.oran + '</b> · ' + ETK[x.du] + '. '
       : x.du === 'a' ? 'Bu konuda ' + (+x.b.cevap) + ' soru çözdün, renk için en az 5 gerek. ' : 'Bu konudan henüz soru çözmedin. ';
     h += '<div class="up-hero up-hero-k">' + karne(x) + '<div class="up-hero-sol">'
@@ -192,7 +194,7 @@
       SEC = (HOCA && HOCA.ders === ad) ? HOCA : y.slice().sort(function (a, b) { var w = { z: 0, o: 1, a: 2, b: 3, g: 4 }; return (w[a.du] - w[b.du]) || (b.donem - a.donem); })[0] || SEC; }
     else { var ka = k.getAttribute('data-sk'); SEC = TUM.filter(function (x) { return x.ders === SEC.ders && x.ad === ka; })[0] || SEC; }
     $('upSec').innerHTML = secici();
-    var s1 = $('upSec').querySelector('.up-kcip.sec'); if (s1 && s1.scrollIntoView) s1.scrollIntoView({ block: 'nearest', inline: 'center' });
+    var s1 = $('upSec').querySelector('.up-k.sec'); if (s1 && s1.scrollIntoView) s1.scrollIntoView({ block: 'nearest', inline: 'center' });
   });
 
   /* GÜNLÜK PLAN (Magoosh/Kaplan kalıbı): sıradaki Yeterlilik sınavına kalan gün + "bugün şu konular".
@@ -207,12 +209,12 @@
     var gun = Math.round((new Date(s[0] + 'T00:00:00') - bugun) / 864e5);
     var kalan = L.filter(function (x) { return x.donem > 0 && ustalik(x).sev < 3; });
     var gunluk = Math.max(1, Math.min(4, Math.ceil(kalan.length / Math.max(1, gun))));
-    var bugunL = kalan.filter(function (x) { return puan(x) > 0; }).sort(function (a, b) { return puan(b) - puan(a); }).slice(0, gunluk);
+    var bugunL = kalan.filter(function (x) { return puan(x) > 0 && x !== KAL; }).sort(function (a, b) { return puan(b) - puan(a); }).slice(0, gunluk);
     var usta = L.filter(function (x) { return x.donem > 0; }).length - kalan.length;
     return '<section class="up-plan" aria-label="Günlük plan"><div class="up-pgun"><b>' + gun + '</b><span>gün</span></div><div class="up-pic">'
       + '<div class="up-pbas">Yeterlilik ' + s[2] + ' · ' + s[1] + '</div>'
       + '<p>Sınavda sorulmuş <b>' + (kalan.length + usta) + '</b> konunun <b>' + usta + '</b>\'inde ustalaştın. Yetişmek için her gün <b>' + gunluk + ' konu</b>.</p>'
-      + '<div class="up-pl">' + bugunL.map(function (x, i) { return '<button type="button" class="up-pk" data-sd="' + esc(x.ders) + '" data-pk="' + esc(x.ad) + '"><small>Bugün ' + (i + 1) + '</small>' + esc(buyuk(x.ad)) + '<em>' + esc(x.ders) + ' · ' + USTA[ustalik(x).sev] + '</em></button>'; }).join('') + '</div></div></section>';
+      + '<div class="up-pl">' + (KAL ? '<button type="button" class="up-pk up-pkal" data-sd="' + esc(KAL.ders) + '" data-pk="' + esc(KAL.ad) + '"><small>▶ Kaldığın yer</small>' + esc(buyuk(KAL.ad)) + '<em>' + esc(KAL.ders) + ' · ' + USTA[ustalik(KAL).sev] + '</em></button>' : '') + bugunL.map(function (x, i) { return '<button type="button" class="up-pk" data-sd="' + esc(x.ders) + '" data-pk="' + esc(x.ad) + '"><small>Bugün ' + (i + 1) + '</small>' + esc(buyuk(x.ad)) + '<em>' + esc(x.ders) + ' · ' + USTA[ustalik(x).sev] + '</em></button>'; }).join('') + '</div></div></section>';
   }
 
   function ciz() {
@@ -226,12 +228,13 @@
        SEÇİCİ (Netflix/YouTube çip satırı) — üstte ders çipleri, altında o dersin konuları (sınavda en çok çıkan önce, renk = senin durumun),
        seçili konunun kartı: ▶ konu anlatımı · ✏️ 10 soru · 🎯 sınavda nasıl soruldu. Açılışta seçili konu = Nöbetçi'nin sıradaki adımı. */
     TUM = L; HOCA = hoca;
-    if (!SEC || !L.some(function (x) { return x.ders === SEC.ders && x.ad === SEC.ad; })) SEC = hoca || L[0];
+    SEC = (SEC && L.filter(function (x) { return x.ders === SEC.ders && x.ad === SEC.ad; })[0]) || hoca || L[0];   /* yeniden çizimde eski nesne kalmasın: seçili kart işaretli görünsün */
+    /* 18.12 Cem "kaldığın yerle ders ders aynı şey mi, tekrarlayanları incele": aynı konu 4 yerde çıkıyordu (Bugün · seçici çipi ·
+       Kaldığın yerden devam şeridi · Ders ders şeridi). TEK YER: ders çipi (oranıyla) → o dersin özeti → resimli konu kartları →
+       seçilen konunun karnesi. "Kaldığın yerden devam" şeridi yerine Bugün kutusunda tek "▶ Kaldığın yer" kartı (Netflix'te en üstteki). */
+    KAL = cevapli.filter(function (x) { return x.b.son; }).sort(function (a, b) { return String(b.b.son).localeCompare(String(a.b.son)); })[0] || null;
     h0 = plan(L, puan);
-    var h = h0 + '<section class="up-sec" id="upSec" aria-label="Ders ve konu seç">' + secici() + '</section>';
-    /* 2. kaldığın yerden devam: en son cevap verdiğin konular */
-    var devam = cevapli.filter(function (x) { return x.b.son; }).sort(function (a, b) { return String(b.b.son).localeCompare(String(a.b.son)); }).slice(0, 10);
-    h += raf('Kaldığın yerden devam', '', devam, function (x) { return oranYazi(x) + ' · konunun %' + x.gor + '\'ini gördün'; });
+    var h = '';
     /* 3. 18.12 Cem "ders ders, sonra konu konu ayrı yerde olmasın": HER DERS TEK SIRA — üstte dersin çubuğu, altında O DERSİN konuları.
        Konu sırası = yapman gereken sıra: zayıf → orta → az çözdün → hiç başlamadın (sınavda çok çıkan önce) → güçlü en sonda.
        Eski ayrı raflar (eksik / hiç başlamadığın / güçlü) kaldırıldı: aynı konu iki yerde görünmesin. */
@@ -246,13 +249,15 @@
       var du = durum(x), kl = L.filter(function (k) { return k.ders === dAd; });
       var say = function (d) { return kl.filter(function (k) { return k.du === d; }).length; }, zz = say('z'), gg = say('g');
       var sirali = kl.slice().sort(function (a, b) { return (W[a.du] - W[b.du]) || sinavSira(a, b); }).slice(0, 12);
-      return '<section class="up-ders"><a class="up-dbas" href="konular.html?ders=' + esc(kod) + '"><span class="up-dad">' + esc(dAd) + '</span>'
+      DORAN[dAd] = { oran: oran, du: du };
+      DBAS[dAd] = '<a class="up-dbas" href="konular.html?ders=' + esc(kod) + '"><span class="up-dad">' + esc(dAd) + '</span>'
         + '<span class="up-dtum">' + kl.length + ' konunun hepsi →</span>'
         + '<span class="up-cubuk" title="Doğru oranı">' + (oran == null ? '' : '<i class="up-' + du + '" style="width:' + Math.max(3, oran) + '%"></i>') + '</span>'
         + '<span class="up-dsay">' + (oran == null ? 'Bu dersten henüz soru çözmedin' : '<b>%' + oran + '</b> doğru · soruların %' + gor + '\'ini gördün' + (zz ? ' · <span class="up-z">' + zz + ' zayıf konu</span>' : '') + (gg ? ' · <span class="up-g">' + gg + ' güçlü konu</span>' : '')) + '</span></a>'
-        + '<div class="up-serit">' + sirali.map(function (k) { return kart(k, konuAlt(k)); }).join('') + '</div></section>';
+;
+      return '';
     }).join('');
-    h += '<section class="up-raf"><div class="up-rbas"><h3>Ders ders, konu konu durumun</h3></div><p class="up-acik">Her dersin altında konuları: önce zayıf olduğun ve sınavda çok çıkanlar, güçlü olduğun en sonda. Konuya bas: dersini oku, sorularını çöz.</p>' + dsat + '</section>';
+    h = h0 + '<section class="up-sec" id="upSec" aria-label="Ders ve konu seç">' + secici() + '</section>';
     if (!cevapli.length) h += '<p class="up-not">Henüz soru çözmedin. İlk soruyu çözünce konu konu durumun burada belirir.</p>';
     else h += '<p class="up-not">Durum: hesabındaki bütün cevaplar, telefon ve bilgisayar birlikte. Güçlü ≥ %70 · Orta %55–69 · Zayıf %55 altı; bir konu en az 5 cevaptan sonra renk alır.</p>';
     $('upIc').innerHTML = h;
