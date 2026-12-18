@@ -371,3 +371,13 @@
   var s = document.createElement('script'); s.src = kok + 'nobetci-sor.js'; s.defer = true; document.head.appendChild(s);
   document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('.bNobetci'); if (b && window.goatcounter && window.goatcounter.count) { try { window.goatcounter.count({ path: 'kart/nobetci-ac', title: 'Soru kartı: nobetci-ac', event: true }); } catch (x) {} } }, true);
 })();
+/* 18.12 site turu (Cem "tümden bak, kolaylaştır"): telefonda cevaptan sonra alttaki "Sonraki soru →" çubuğu açılınca sol alttaki
+   "⌂ tetikte" düğmesi (#evB) çubuğun üstüne biniyordu (ölçüldü: 375 px'te evB 52–143, çubuk 54–363, ikisi de en altta).
+   Çubuk açıkken ev düğmesi çubuğun üstüne kalkar; çubuk kapanınca eski yerine iner. Bütün kaydir sayfaları bu dosyayı yükler. */
+(function () {
+  try {
+    var st = document.createElement('style');
+    st.textContent = ':root[data-sade] body:has(.panel.acik>.sadeSonraki) #evB,:root[data-sade] body:has(.panel.acik>.sadeSonraki) #temaB{bottom:72px}';
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+})();
