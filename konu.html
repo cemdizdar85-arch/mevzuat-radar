@@ -142,6 +142,7 @@ html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-t
     $('kTumu').href='konular.html?ders='+D.kod; $('kTumu').textContent=D.ad+': bütün konular →';
     $('kSinav').innerHTML=KONU.donem?pb+'\'dan bu yana Yeterlilik\'te <b>'+KONU.donem+' sınavda</b> soruldu · en son '+esc(KONU.son):pb+'\'dan bu yana sınavda sorulmadı';
     $('kDonem').innerHTML=KONU.donem?'<details class="donem"><summary>Hangi sınavlarda? ›</summary><div class="donemler">'+KONU.sira.map(function(d){ return '<span>'+esc(d)+' · S'+esc(KONU.dm[d].join(', S'))+'</span>'; }).join('')+'</div></details>':'';
+    if(location.hash==='#sinavda'){ var dd=$('kDonem').querySelector('details'); if(dd){ dd.open=true; setTimeout(function(){ $('kDonem').scrollIntoView({block:'center'}); },50); } }   /* 18.12: panodaki '🎯 Sınavda nasıl soruldu' */
     /* soru çöz: ders sayfası ?konu= (konular.html ile aynı adres; 10 soruluk set) */
     $('kCoz').href=GIRIS===false?'kaydir/vitrin/ornek-smmm.html':D.sayfa+'?konu='+encodeURIComponent(KONU.ad)+'&adet=10';   /* 18.12: ziyaretçide ders sayfası başka konudan tek önizleme sorusu açıyordu */
     $('kCozAlt').textContent=GIRIS===false?'üye olmadan 5 örnek soru · konunun soruları pakette':'yalnız bu konunun soruları';

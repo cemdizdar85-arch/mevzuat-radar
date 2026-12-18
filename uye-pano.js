@@ -1,7 +1,7 @@
 /* 18.12 ÜYE PANOSU (Cem "üye olanın gördüğü ekran bu olmalı: çözmesi gereken sorular konu konu, hangi konular başarılı, belki
    grafikle; ders ders ve konu konu eksikler; sen bunları çöz, bu konuyu oku" + "amazon, youtube, netflix örnek alsak" → "Evet, kur").
    Yalnız GİRİŞLİ üyede ve seçili sınav Yeterlilik iken, ana sayfanın en üstünde:
-     1. Sıradaki adımın (Netflix büyük öneri): sınavda çok çıkan + senin zayıf / hiç başlamadığın konu → ▶ önce oku · ✏️ sonra 10 soru
+     1. Seçici (18.12): ders çipleri → konu çipleri → seçili konu: ▶ anlatım · ✏️ soru · 🎯 sınavda nasıl soruldu (açılışta Nöbetçi'nin sıradaki adımı)
      2. Kaldığın yerden devam (Netflix şeridi): en son çalıştığın konular, YouTube çizgisi = konunun gördüğün payı
      3. Ders ders, konu konu (18.12): her ders tek sıra — dersin çubuğu + altında o dersin konuları, yapılacak sırayla
    Ölçütler konular.html ile AYNI (Güçlü ≥%70 · Orta %55–69 · Zayıf <%55, konuda en az 5 cevap) — iki sayfa aynı konuya farklı ad vermesin.
@@ -60,7 +60,7 @@
         var b = BEN[nrm(dAd) + '|' + nrm(ad)] || null, kd = (KD && KD.dersler && KD.dersler[dAd] && KD.dersler[dAd][ad]) || [];
         var gor = b ? Math.min(100, Math.round(100 * (+b.cozulen || 0) / say[i])) : 0; if (b && +b.cozulen > 0 && gor < 1) gor = 1;
         L.push({ ders: dAd, kod: kod, sayfa: H.sayfa, ad: ad, soru: say[i], donem: sira.length, son: sira[0] || '', b: b, du: durum(b),
-          oran: b && +b.cevap ? Math.round(100 * b.dogru / b.cevap) : null, gor: gor, dk: kd.reduce(function (t, y) { return t + (+y.dk || 0); }, 0) });
+          oran: b && +b.cevap ? Math.round(100 * b.dogru / b.cevap) : null, gor: gor, dk: kd.reduce(function (t, y) { return t + (+y.dk || 0); }, 0), bas: (kd[0] && kd[0].basliklar) || [] });
       });
     });
     return L;
@@ -88,6 +88,37 @@
   var oranYazi = function (x) { return x.oran == null ? 'Henüz soru çözmedin' : '<b class="up-' + x.du + '">%' + x.oran + '</b> doğru · ' + ETK[x.du]; };
   var sinavYazi = function (x) { return x.donem ? x.donem + ' sınavda soruldu' : 'sınavda sorulmadı'; };
 
+  var TUM = [], HOCA = null, SEC = null;
+  function secici() {
+    var x = SEC; if (!x) return '';
+    var dersler = Object.keys(HAVUZ.dersler);
+    var kl = TUM.filter(function (k) { return k.ders === x.ders; }).sort(function (a, b) { return (b.donem - a.donem) || a.ad.localeCompare(b.ad, 'tr'); });
+    var h = '<div class="up-cipler" role="tablist" aria-label="Ders">' + dersler.map(function (d) {
+      return '<button type="button" role="tab" class="up-cip' + (d === x.ders ? ' sec' : '') + '" aria-selected="' + (d === x.ders) + '" data-sd="' + esc(d) + '">' + esc(d) + '</button>'; }).join('') + '</div>';
+    h += '<div class="up-kcipler" aria-label="Konu · sınavda en çok çıkan önce">' + kl.map(function (k) {
+      return '<button type="button" class="up-kcip' + (k === x ? ' sec' : '') + '" aria-pressed="' + (k === x) + '" data-sk="' + esc(k.ad) + '"><i class="up-nok up-n' + k.du + '" aria-hidden="true"></i>' + esc(buyuk(k.ad)) + (k.donem ? '<small>' + k.donem + '</small>' : '') + '</button>'; }).join('') + '</div>';
+    var neden = x.du === 'z' || x.du === 'o' || x.du === 'g' ? 'Doğru oranın <b class="up-' + x.du + '">%' + x.oran + '</b> · ' + ETK[x.du] + '. '
+      : x.du === 'a' ? 'Bu konuda ' + (+x.b.cevap) + ' soru çözdün, renk için en az 5 gerek. ' : 'Bu konudan henüz soru çözmedin. ';
+    var rs = resim(x.kod);
+    h += '<div class="up-hero">' + (rs ? '<img class="up-hero-img" src="' + rs + '" alt="" decoding="async" width="480" height="270">' : '') + '<div class="up-hero-sol">'
+      + '<span class="up-et">' + (x === HOCA ? 'Nöbetçi diyor ki: sıradaki adımın · ' : '') + esc(x.ders) + '</span><h2>' + esc(buyuk(x.ad)) + '</h2>'
+      + '<p>' + neden + (x.donem ? '🎯 2016\'dan bu yana Yeterlilik\'te <b>' + x.donem + ' sınavda</b> soruldu · en son ' + esc(x.son) + '.' : 'Sınavda henüz sorulmadı.') + '</p>'
+      + (x.bas.length ? '<p class="up-bas">Anlatımda: ' + x.bas.slice(0, 5).map(esc).join(' · ') + '</p>' : '')
+      + '<div class="up-dug">' + (x.dk ? '<a class="up-b ana" href="' + esc(konuAdr(x)) + '">▶ Konu anlatımı · ' + x.dk + ' dk</a>' : '')
+      + '<a class="up-b' + (x.dk ? '' : ' ana') + '" href="' + esc(cozAdr(x)) + '">✏️ ' + Math.min(10, x.soru) + ' soru çöz</a>'
+      + (x.donem ? '<a class="up-b" href="' + esc(konuAdr(x)) + '#sinavda">🎯 Sınavda nasıl soruldu</a>' : '') + '</div></div></div>';
+    return h;
+  }
+  kok.addEventListener('click', function (e) {
+    var d = e.target.closest && e.target.closest('[data-sd]'), k = e.target.closest && e.target.closest('[data-sk]');
+    if (!d && !k) return;
+    if (d) { var ad = d.getAttribute('data-sd'), y = TUM.filter(function (x) { return x.ders === ad; });
+      SEC = (HOCA && HOCA.ders === ad) ? HOCA : y.slice().sort(function (a, b) { var w = { z: 0, o: 1, a: 2, b: 3, g: 4 }; return (w[a.du] - w[b.du]) || (b.donem - a.donem); })[0] || SEC; }
+    else { var ka = k.getAttribute('data-sk'); SEC = TUM.filter(function (x) { return x.ders === SEC.ders && x.ad === ka; })[0] || SEC; }
+    $('upSec').innerHTML = secici();
+    var s1 = $('upSec').querySelector('.up-kcip.sec'); if (s1 && s1.scrollIntoView) s1.scrollIntoView({ block: 'nearest', inline: 'center' });
+  });
+
   function ciz() {
     if (!GIRIS || !HAVUZ || secili() !== 'yeterlilik') { kok.hidden = true; document.body.classList.remove('uye-pano-acik'); return; }
     var L = konular();
@@ -95,16 +126,12 @@
     /* 1. sıradaki adım — konular.html "Nöbetçi diyor ki" ile aynı ağırlık: sınav sayısı × eksiklik */
     var puan = function (x) { if (x.du === 'z') return x.donem * (1 - (x.oran || 0) / 100) * 1.5; if (x.du === 'b') return x.donem * 0.9; if (x.du === 'a') return x.donem * 0.7; if (x.du === 'o') return x.donem * 0.5; return 0; };
     var hoca = L.filter(function (x) { return x.donem > 0 && puan(x) > 0; }).sort(function (a, b) { return puan(b) - puan(a); })[0];
-    var h = '';
-    if (hoca) {
-      var neden = hoca.du === 'z' || hoca.du === 'o' ? 'Doğru oranın <b>%' + hoca.oran + '</b>' + (hoca.du === 'o' ? ', güçlü sayılmak için %70 gerek' : '') + '. '
-        : hoca.du === 'a' ? 'Bu konuda yalnız ' + (+hoca.b.cevap) + ' soru çözdün. ' : 'Bu konudan henüz soru çözmedin. ';
-      var hr = resim(hoca.kod);
-      h += '<div class="up-hero">' + (hr ? '<img class="up-hero-img" src="' + hr + '" alt="" decoding="async" width="480" height="270">' : '') + '<div class="up-hero-sol"><span class="up-et">Sıradaki adımın · ' + esc(hoca.ders) + '</span><h2>' + esc(buyuk(hoca.ad)) + '</h2>'
-        + '<p>' + neden + '2016\'dan bu yana Yeterlilik\'te <b>' + hoca.donem + ' sınavda</b> soruldu · en son ' + esc(hoca.son) + '.</p>'
-        + '<div class="up-dug">' + (hoca.dk ? '<a class="up-b ana" href="' + esc(konuAdr(hoca)) + '">▶ Önce konuyu oku · ' + hoca.dk + ' dk</a>' : '')
-        + '<a class="up-b' + (hoca.dk ? '' : ' ana') + '" href="' + esc(cozAdr(hoca)) + '">✏️ ' + (hoca.dk ? 'Sonra ' : '') + '10 soru çöz</a></div></div></div>';
-    }
+    /* 1. 18.12 Cem "yukarıdan niye seçtirmiyoruz: hangi ders, hangi konu, konu anlatımı mı soru çözümü mü, yanında sınavda en çok çıkan":
+       SEÇİCİ (Netflix/YouTube çip satırı) — üstte ders çipleri, altında o dersin konuları (sınavda en çok çıkan önce, renk = senin durumun),
+       seçili konunun kartı: ▶ konu anlatımı · ✏️ 10 soru · 🎯 sınavda nasıl soruldu. Açılışta seçili konu = Nöbetçi'nin sıradaki adımı. */
+    TUM = L; HOCA = hoca;
+    if (!SEC || !L.some(function (x) { return x.ders === SEC.ders && x.ad === SEC.ad; })) SEC = hoca || L[0];
+    var h = '<section class="up-sec" id="upSec" aria-label="Ders ve konu seç">' + secici() + '</section>';
     /* 2. kaldığın yerden devam: en son cevap verdiğin konular */
     var devam = cevapli.filter(function (x) { return x.b.son; }).sort(function (a, b) { return String(b.b.son).localeCompare(String(a.b.son)); }).slice(0, 10);
     h += raf('Kaldığın yerden devam', '', devam, function (x) { return oranYazi(x) + ' · konunun %' + x.gor + '\'ini gördün'; });
