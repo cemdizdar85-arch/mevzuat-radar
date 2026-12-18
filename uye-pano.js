@@ -89,6 +89,21 @@
   var sinavYazi = function (x) { return x.donem ? x.donem + ' sınavda soruldu' : 'sınavda sorulmadı'; };
 
   var TUM = [], HOCA = null, SEC = null;
+  /* 18.12 Cem "üçünü yap": seçili konuya (1) bu konudaki yanlışların (2) tekrar zamanı (3) 5 soruluk süreli konu sınavı.
+     (1)(2) kaynak: kc_kutu — ders sayfalarının yanlış kutusu {id,konu,ders,due} (1→3→7→21 gün). ilerleme-web.js ders sayfası açılınca
+     hesapla eşitler; ana sayfa yalnız BU TARAYICIDAKİ kopyayı okur. 🚫 GÖRMEZ: başka cihazda yapılıp bu tarayıcıda hiç ders sayfası
+     açılmamışsa o yanlışlar (o zaman yalnız hesap özetindeki "N yanlış cevap" yazar, düğme çıkmaz).
+     (1)(3) sinav-gibi.html'in kendi kipleri: ?tur=ders&sinav=smmm&ders=&konu=&adet=5 (süreli, karne) · &yanlis=1 (kutudaki o konu soruları). */
+  function kutuKonu(x) {
+    var L = []; try { L = JSON.parse(localStorage.getItem('kc_kutu') || '[]') || []; } catch (e) {}
+    var q = nrm(x.ad), d = nrm(x.ders);
+    return L.filter(function (k) { return k && nrm(k.konu) === q && (!k.ders || nrm(k.ders) === d); });
+  }
+  function tekrarYazi(due) {
+    var g = Math.ceil((due - Date.now()) / 864e5);
+    return g <= 0 ? '<b class="up-z">tekrar zamanı geldi</b>' : g === 1 ? 'sıradaki tekrar <b>yarın</b>' : 'sıradaki tekrar <b>' + g + ' gün sonra</b>';
+  }
+  var sgAdr = function (x, ek) { return 'sinav-gibi.html?tur=ders&sinav=smmm&ders=' + encodeURIComponent(x.ders) + '&konu=' + encodeURIComponent(x.ad) + ek; };
   function secici() {
     var x = SEC; if (!x) return '';
     var dersler = Object.keys(HAVUZ.dersler);
@@ -103,9 +118,15 @@
     h += '<div class="up-hero">' + (rs ? '<img class="up-hero-img" src="' + rs + '" alt="" decoding="async" width="480" height="270">' : '') + '<div class="up-hero-sol">'
       + '<span class="up-et">' + (x === HOCA ? 'Nöbetçi diyor ki: sıradaki adımın · ' : '') + esc(x.ders) + '</span><h2>' + esc(buyuk(x.ad)) + '</h2>'
       + '<p>' + neden + (x.donem ? '🎯 2016\'dan bu yana Yeterlilik\'te <b>' + x.donem + ' sınavda</b> soruldu · en son ' + esc(x.son) + '.' : 'Sınavda henüz sorulmadı.') + '</p>'
+      + (function () { var kk = kutuKonu(x), yc = x.b ? Math.max(0, (+x.b.cevap || 0) - (+x.b.dogru || 0)) : 0;
+          if (kk.length) { var en = Math.min.apply(null, kk.map(function (k) { return +k.due || 0; }));
+            return '<p class="up-kutu">🔁 Bu konuda yanlış kutunda <b>' + kk.length + ' soru</b> var · ' + tekrarYazi(en) + '.</p>'; }
+          return yc ? '<p class="up-kutu">Bu konuda hesabında <b>' + yc + ' yanlış cevap</b> var.</p>' : ''; })()
       + (x.bas.length ? '<p class="up-bas">Anlatımda: ' + x.bas.slice(0, 5).map(esc).join(' · ') + '</p>' : '')
       + '<div class="up-dug">' + (x.dk ? '<a class="up-b ana" href="' + esc(konuAdr(x)) + '">▶ Konu anlatımı · ' + x.dk + ' dk</a>' : '')
       + '<a class="up-b' + (x.dk ? '' : ' ana') + '" href="' + esc(cozAdr(x)) + '">✏️ ' + Math.min(10, x.soru) + ' soru çöz</a>'
+      + (kutuKonu(x).length ? '<a class="up-b" href="' + esc(sgAdr(x, '&yanlis=1')) + '">🔁 Yanlışlarını tekrar çöz (' + kutuKonu(x).length + ')</a>' : '')
+      + (x.soru >= 5 ? '<a class="up-b" href="' + esc(sgAdr(x, '&adet=5')) + '">⏱️ 5 soruluk konu sınavı · 5 dk</a>' : '')
       + (x.donem ? '<a class="up-b" href="' + esc(konuAdr(x)) + '#sinavda">🎯 Sınavda nasıl soruldu</a>' : '') + '</div></div></div>';
     return h;
   }

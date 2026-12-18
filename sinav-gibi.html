@@ -770,7 +770,11 @@
     if(qKonu&&Q.get('ders')){ var qDers=Q.get('ders'), qAdet=Math.max(1,Math.min(20,+Q.get('adet')||10));
       /* yenilemede aynı set ikinci kez kurulmasın: konu parametresi adresten düşer (ders kalır) */
       try{ history.replaceState(null,'',location.pathname+'?tur=ders&sinav=smmm&ders='+encodeURIComponent(qDers)); }catch(e){}
-      havuzAl().then(function(){ ozelBaslat({ders:qDers, konu:qKonu, adet:qAdet, baslik:qDers+' · '+qKonu}); }); }
+      /* 18.12 üye panosu "🔁 Yanlışlarını tekrar çöz": &yanlis=1 → bu tarayıcının yanlış kutusundaki (kc_kutu) o konu soruları; kutu boşsa konu seti */
+      var qYan=Q.get('yanlis')==='1', kn=function(t){ return String(t||'').toLocaleLowerCase('tr-TR').replace(/\s+/g,' ').trim(); }, kIds=[];
+      if(qYan){ try{ kIds=(JSON.parse(localStorage.getItem('kc_kutu')||'[]')||[]).filter(function(k){ return k&&kn(k.konu)===kn(qKonu)&&(!k.ders||kn(k.ders)===kn(qDers)); }).map(function(k){ return k.id; }); }catch(e){} }
+      havuzAl().then(function(){ var hv=havuzDers(qDers), var_={}; if(hv) hv.h.sorular.forEach(function(r){ var_[String(r[0])]=1; }); kIds=kIds.filter(function(id){ return var_[String(id)]; });   /* havuzda olmayan kimlik düşer; hiçbiri kalmazsa konu seti */
+        if(kIds.length) ozelBaslat({ders:qDers, ids:kIds, baslik:qDers+' · '+qKonu+' · yanlışlarını yeniden çöz'}); else ozelBaslat({ders:qDers, konu:qKonu, adet:qAdet, baslik:qDers+' · '+qKonu}); }); }
     var m=location.hash.match(/set=(\d+)/); if(qKonu&&Q.get('ders')){} else if(m) setAc(+m[1]);
     /* ilk ders zaten en üstte (paketindeki ders öne alınır) → yalnız aşağıdaki bir derse kaydırılır, giriş metni gizlenmesin */
     else if(Q.get('ders')){ var h=$('sgSetler').querySelector('.sg-set-ders[data-ders="'+trk(Q.get('ders')).replace(/"/g,'')+'"]')||$('sgSetler').querySelector('.sg-set[data-sikders][data-ders="'+trk(Q.get('ders')).replace(/"/g,'')+'"]');   /* 18.10 SGS sık konu ders düğmesi */
