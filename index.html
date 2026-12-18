@@ -586,6 +586,22 @@ body.uye-pano-acik .kah .maskot,body.uye-pano-acik .kah .kah-ust,body.uye-pano-a
 .up-nok{width:10px;height:10px;border-radius:50%;flex:0 0 10px;background:var(--line2)}
 .up-ng{background:var(--green)}.up-no{background:var(--amber-dolgu)}.up-nz{background:var(--red)}
 .up-bas{font-size:14px!important}
+.up-hero-k{grid-template-columns:1fr minmax(0,340px)}
+.up-karne{grid-column:2;grid-row:1;align-self:stretch;border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.up-kb{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.up-kn{margin:0!important;font-size:14px!important;color:var(--ink)!important}
+.up-buyuk{font-size:22px}
+.up-yil{display:flex;align-items:flex-end;gap:4px;height:74px;padding-top:4px}
+.up-yil span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.up-yil i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--amber-dolgu)}
+.up-yil i.bos{background:var(--line)}
+.up-yil small{font-size:10.5px;color:var(--muted);margin-top:2px}
+.up-son{display:flex;gap:4px;flex-wrap:wrap}
+.up-son b{width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.up-son b.d{background:var(--green)}.up-son b.y{background:var(--red)}
+.up-kutuk{display:block;margin-top:6px;padding:9px 11px;border-radius:10px;border:2px solid var(--red);background:var(--kagit);color:var(--ink);text-decoration:none;font-size:14px}
+.up-kutuk span{display:block;font-weight:800;color:var(--red);margin-top:2px}
+@media (max-width:600px){.up-hero-k{grid-template-columns:1fr}.up-hero-k .up-karne{grid-column:1;grid-row:2}.up-hero-k .up-hero-sol{grid-row:1}}
 .up-kutu{font-size:14.5px!important;margin:-6px 0 12px!important}
 .up-sec .up-hero{margin-top:4px}
 @media (max-width:600px){.up-sec .up-hero-img{display:none}.up-sec .up-hero-sol{grid-row:1}}
@@ -910,7 +926,7 @@ body.uye-pano-acik .kah .maskot,body.uye-pano-acik .kah .kah-ust,body.uye-pano-a
 <script src="paket-kartlari.js?v=16"></script>
 <script src="gkt.js?v=20261101g5"></script>
 <script src="uye-durumu.js?v=20261123a"></script>
-<script src="uye-pano.js?v=6" defer></script>
+<script src="uye-pano.js?v=7" defer></script>
 <script src="son20-kart.js?v=20261116b"></script>
 <script src="uygulama-indir.js?v=20261028m"></script>
 <script>

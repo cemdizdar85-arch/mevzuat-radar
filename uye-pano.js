@@ -60,7 +60,7 @@
         var b = BEN[nrm(dAd) + '|' + nrm(ad)] || null, kd = (KD && KD.dersler && KD.dersler[dAd] && KD.dersler[dAd][ad]) || [];
         var gor = b ? Math.min(100, Math.round(100 * (+b.cozulen || 0) / say[i])) : 0; if (b && +b.cozulen > 0 && gor < 1) gor = 1;
         L.push({ ders: dAd, kod: kod, sayfa: H.sayfa, ad: ad, soru: say[i], donem: sira.length, son: sira[0] || '', b: b, du: durum(b),
-          oran: b && +b.cevap ? Math.round(100 * b.dogru / b.cevap) : null, gor: gor, dk: kd.reduce(function (t, y) { return t + (+y.dk || 0); }, 0), bas: (kd[0] && kd[0].basliklar) || [] });
+          oran: b && +b.cevap ? Math.round(100 * b.dogru / b.cevap) : null, gor: gor, dk: kd.reduce(function (t, y) { return t + (+y.dk || 0); }, 0), bas: (kd[0] && kd[0].basliklar) || [], sira: sira });
       });
     });
     return L;
@@ -103,6 +103,35 @@
     var g = Math.ceil((due - Date.now()) / 864e5);
     return g <= 0 ? '<b class="up-z">tekrar zamanı geldi</b>' : g === 1 ? 'sıradaki tekrar <b>yarın</b>' : 'sıradaki tekrar <b>' + g + ' gün sonra</b>';
   }
+  /* 18.12 Cem "burda ne koyabiliriz ki dikkat çekelim, bu konu hakkında yanlışlarım olabilir": sağdaki ders resminin yerine KONU KARNESİ.
+     (1) Sınavda yıl yıl: kanıt dosyasındaki dönemlerden yıl başına kaç sınavda soruldu (sütun) — "31'in N'i" YAZILMAZ (kural), yalnız yıllar.
+     (2) Senin durumun: hesap özetinden doğru oranı + konunun soru havuzunun gördüğün payı.
+     (3) Son cevapların: bu tarayıcının kc_kayit kaydından o konunun son 10 cevabı ✓/✗ (yalnız bu cihaz; hesap özeti sayı verir, sıra vermez).
+     (4) Yanlış kutun: kc_kutu'daki o konu soruları + en yakın tekrar günü. */
+  function sonCevaplar(x) {
+    var L = []; try { L = JSON.parse(localStorage.getItem('kc_kayit') || '[]') || []; } catch (e) {}
+    var q = nrm(x.ad), d = nrm(x.ders);
+    return L.filter(function (k) { return k && nrm(k.konu) === q && (!k.ders || nrm(k.ders) === d); }).sort(function (a, b) { return (+a.t || 0) - (+b.t || 0); }).slice(-10);
+  }
+  function karne(x) {
+    var yil = {}, y0 = 2016, y1 = 2026, i; for (i = y0; i <= y1; i++) yil[i] = 0;
+    (x.sira || []).forEach(function (d) { var y = parseInt(String(d), 10); if (yil[y] != null) yil[y]++; });
+    var enc = Math.max.apply(null, Object.keys(yil).map(function (k) { return yil[k]; }).concat([1]));
+    var son3 = yil[y1] + yil[y1 - 1] + yil[y1 - 2];
+    var h = '<div class="up-karne"><div class="up-kb">Sınavda yıl yıl</div><div class="up-yil" role="img" aria-label="Yıl yıl kaç sınavda soruldu">';
+    for (i = y0; i <= y1; i++) h += '<span title="' + i + ': ' + yil[i] + ' sınavda"><i style="height:' + (yil[i] ? Math.round(18 + 82 * yil[i] / enc) : 4) + '%"' + (yil[i] ? '' : ' class="bos"') + '></i><small>' + String(i).slice(2) + '</small></span>';
+    h += '</div><p class="up-kn">' + (son3 ? 'Son 3 yılda <b>' + son3 + ' sınavda</b> soruldu.' : 'Son 3 yılda sorulmadı.') + '</p>';
+    if (x.b && +x.b.cevap) h += '<div class="up-kb">Senin durumun</div><p class="up-kn"><b class="up-buyuk up-' + x.du + '">%' + x.oran + '</b> doğru · ' + ETK[x.du] + '</p>'
+      + '<span class="up-cubuk"><i class="up-' + x.du + '" style="width:' + Math.max(3, x.gor) + '%"></i></span><p class="up-kn">Konunun <b>' + x.soru + '</b> sorusunun <b>%' + x.gor + '</b>\'ini gördün.</p>';
+    else h += '<div class="up-kb">Senin durumun</div><p class="up-kn">Bu konuda henüz soru çözmedin. İlk 5 sorudan sonra burada doğru oranın çıkar.</p>';
+    var sc = sonCevaplar(x);
+    if (sc.length) h += '<div class="up-kb">Son ' + sc.length + ' cevabın</div><div class="up-son">' + sc.map(function (c) { return c.dogru ? '<b class="d" title="doğru">✓</b>' : '<b class="y" title="yanlış">✗</b>'; }).join('') + '</div>';
+    var kk = kutuKonu(x);
+    if (kk.length) { var en = Math.min.apply(null, kk.map(function (k) { return +k.due || 0; }));
+      h += '<a class="up-kutuk" href="' + esc(sgAdr(x, '&yanlis=1')) + '">🔁 Yanlış kutunda <b>' + kk.length + ' soru</b> · ' + tekrarYazi(en) + ' <span>Tekrar çöz →</span></a>'; }
+    else if (x.b && +x.b.cevap > +x.b.dogru) h += '<p class="up-kn">Bu konuda hesabında <b>' + (x.b.cevap - x.b.dogru) + ' yanlış cevap</b> var.</p>';
+    return h + '</div>';
+  }
   var sgAdr = function (x, ek) { return 'sinav-gibi.html?tur=ders&sinav=smmm&ders=' + encodeURIComponent(x.ders) + '&konu=' + encodeURIComponent(x.ad) + ek; };
   function secici() {
     var x = SEC; if (!x) return '';
@@ -114,14 +143,9 @@
       return '<button type="button" class="up-kcip' + (k === x ? ' sec' : '') + '" aria-pressed="' + (k === x) + '" data-sk="' + esc(k.ad) + '"><i class="up-nok up-n' + k.du + '" aria-hidden="true"></i>' + esc(buyuk(k.ad)) + (k.donem ? '<small>' + k.donem + '</small>' : '') + '</button>'; }).join('') + '</div>';
     var neden = x.du === 'z' || x.du === 'o' || x.du === 'g' ? 'Doğru oranın <b class="up-' + x.du + '">%' + x.oran + '</b> · ' + ETK[x.du] + '. '
       : x.du === 'a' ? 'Bu konuda ' + (+x.b.cevap) + ' soru çözdün, renk için en az 5 gerek. ' : 'Bu konudan henüz soru çözmedin. ';
-    var rs = resim(x.kod);
-    h += '<div class="up-hero">' + (rs ? '<img class="up-hero-img" src="' + rs + '" alt="" decoding="async" width="480" height="270">' : '') + '<div class="up-hero-sol">'
+    h += '<div class="up-hero up-hero-k">' + karne(x) + '<div class="up-hero-sol">'
       + '<span class="up-et">' + (x === HOCA ? 'Nöbetçi diyor ki: sıradaki adımın · ' : '') + esc(x.ders) + '</span><h2>' + esc(buyuk(x.ad)) + '</h2>'
       + '<p>' + neden + (x.donem ? '🎯 2016\'dan bu yana Yeterlilik\'te <b>' + x.donem + ' sınavda</b> soruldu · en son ' + esc(x.son) + '.' : 'Sınavda henüz sorulmadı.') + '</p>'
-      + (function () { var kk = kutuKonu(x), yc = x.b ? Math.max(0, (+x.b.cevap || 0) - (+x.b.dogru || 0)) : 0;
-          if (kk.length) { var en = Math.min.apply(null, kk.map(function (k) { return +k.due || 0; }));
-            return '<p class="up-kutu">🔁 Bu konuda yanlış kutunda <b>' + kk.length + ' soru</b> var · ' + tekrarYazi(en) + '.</p>'; }
-          return yc ? '<p class="up-kutu">Bu konuda hesabında <b>' + yc + ' yanlış cevap</b> var.</p>' : ''; })()
       + (x.bas.length ? '<p class="up-bas">Anlatımda: ' + x.bas.slice(0, 5).map(esc).join(' · ') + '</p>' : '')
       + '<div class="up-dug">' + (x.dk ? '<a class="up-b ana" href="' + esc(konuAdr(x)) + '">▶ Konu anlatımı · ' + x.dk + ' dk</a>' : '')
       + '<a class="up-b' + (x.dk ? '' : ' ana') + '" href="' + esc(cozAdr(x)) + '">✏️ ' + Math.min(10, x.soru) + ' soru çöz</a>'
