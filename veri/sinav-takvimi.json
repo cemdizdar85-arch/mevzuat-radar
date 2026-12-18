@@ -1,32 +1,152 @@
 {
-  "kaynak": "TÜRMOB 2026 Yılı Sınav Takvimi (resmî PDF)",
-  "kaynakUrl": "https://www.tesmer.org.tr/wp-content/uploads/2024/12/TURMOB_2026_sinav_takvimi.pdf",
-  "sonTeyit": "22.07.2026",
-  "pdfHash": "433fe1fa8cf6048d",
-  "not": "Robot (takvim.yml) PDF hash'ini her gün yoklar, değişirse mail atar. Tarihler ELLE teyitle güncellenir — otomatik yazılmaz (yanlış sınav tarihi basma riski sıfır tutulur). DİKKAT: tarih değişirse HEM genc.html tabloları HEM buradaki 'sinavlar' birlikte güncellenir; nokta-kontrol iki kaynağın tutarlılığını her koşuda denetler.",
+  "kaynak": "TÜRMOB 2027 Yılı Sınav Takvimi (resmî PDF; 2026 satırları TÜRMOB 2026 takviminden, geçmiş dönem)",
+  "kaynakUrl": "https://www.asmmmo.org.tr/storage/media/originals/e60bc374-0acc-498f-a794-918d14b1a212.pdf",
+  "sonTeyit": "18.12.2026",
+  "pdfHash": "32db70adfd87310f",
+  "not": "Robot (takvim.yml) PDF hash'ini her gün yoklar, değişirse mail atar. Tarihler ELLE teyitle güncellenir — otomatik yazılmaz (yanlış sınav tarihi basma riski sıfır tutulur). DİKKAT: tarih değişirse HEM genc.html tabloları HEM buradaki 'sinavlar' birlikte güncellenir; nokta-kontrol iki kaynağın tutarlılığını her koşuda denetler. 18.12.2026: 2027 dönemleri eklendi (PDF elle okundu). PDF TÜRMOB sitesinde değil Ankara SMMM Odası sitesinde bulundu; TESMER kendi kopyasını yayımlarsa kaynakUrl oraya çevrilir.",
   "sinavlar": {
     "SGS": {
       "ad": "Staja Giriş (SGS)",
       "donemler": [
-        { "donem": 1, "tarih": "2026-04-18", "tarihYazi": "18 Nisan 2026", "basvuru": "2 – 20 Şubat 2026" },
-        { "donem": 2, "tarih": "2026-07-18", "tarihYazi": "18 Temmuz 2026", "basvuru": "18 Mayıs – 5 Haziran 2026" },
-        { "donem": 3, "tarih": "2026-11-21", "tarihYazi": "21 Kasım 2026", "basvuru": "21 Eylül – 9 Ekim 2026" }
+        {
+          "donem": 1,
+          "tarih": "2026-04-18",
+          "tarihYazi": "18 Nisan 2026",
+          "basvuru": "2 – 20 Şubat 2026"
+        },
+        {
+          "donem": 2,
+          "tarih": "2026-07-18",
+          "tarihYazi": "18 Temmuz 2026",
+          "basvuru": "18 Mayıs – 5 Haziran 2026"
+        },
+        {
+          "donem": 3,
+          "tarih": "2026-11-21",
+          "tarihYazi": "21 Kasım 2026",
+          "basvuru": "21 Eylül – 9 Ekim 2026"
+        },
+        {
+          "donem": 1,
+          "yil": 2027,
+          "tarih": "2027-04-03",
+          "tarihYazi": "3 Nisan 2027",
+          "basvuru": "18 Ocak – 3 Şubat 2027"
+        },
+        {
+          "donem": 2,
+          "yil": 2027,
+          "tarih": "2027-07-17",
+          "tarihYazi": "17 Temmuz 2027",
+          "basvuru": "17 Mayıs – 2 Haziran 2027"
+        },
+        {
+          "donem": 3,
+          "yil": 2027,
+          "tarih": "2027-11-06",
+          "tarihYazi": "6 Kasım 2027",
+          "basvuru": "6 – 22 Eylül 2027"
+        }
       ]
     },
     "SMMM": {
       "ad": "SMMM Yeterlilik (Bitirme)",
       "donemler": [
-        { "donem": 1, "tarih": "2026-04-25", "tarihYazi": "25 Nisan 2026", "dosyaBasvuru": "19 Ocak – 6 Şubat", "tekrarBasvuru": "30 Ocak – 20 Şubat" },
-        { "donem": 2, "tarih": "2026-07-25", "tarihYazi": "25 Temmuz 2026", "dosyaBasvuru": "13 Nisan – 8 Mayıs", "tekrarBasvuru": "12 – 19 Haziran" },
-        { "donem": 3, "tarih": "2026-11-28", "tarihYazi": "28 Kasım 2026", "dosyaBasvuru": "17 Ağustos – 11 Eylül", "tekrarBasvuru": "16 – 23 Ekim" }
+        {
+          "donem": 1,
+          "tarih": "2026-04-25",
+          "tarihYazi": "25 Nisan 2026",
+          "dosyaBasvuru": "19 Ocak – 6 Şubat",
+          "tekrarBasvuru": "30 Ocak – 20 Şubat"
+        },
+        {
+          "donem": 2,
+          "tarih": "2026-07-25",
+          "tarihYazi": "25 Temmuz 2026",
+          "dosyaBasvuru": "13 Nisan – 8 Mayıs",
+          "tekrarBasvuru": "12 – 19 Haziran"
+        },
+        {
+          "donem": 3,
+          "tarih": "2026-11-28",
+          "tarihYazi": "28 Kasım 2026",
+          "dosyaBasvuru": "17 Ağustos – 11 Eylül",
+          "tekrarBasvuru": "16 – 23 Ekim"
+        },
+        {
+          "donem": 1,
+          "yil": 2027,
+          "tarih": "2027-03-20",
+          "tarihYazi": "20 Mart 2027",
+          "dosyaBasvuru": "4 – 20 Ocak",
+          "tekrarBasvuru": "25 Ocak – 10 Şubat"
+        },
+        {
+          "donem": 2,
+          "yil": 2027,
+          "tarih": "2027-07-24",
+          "tarihYazi": "24 Temmuz 2027",
+          "dosyaBasvuru": "10 – 26 Mayıs",
+          "tekrarBasvuru": "31 Mayıs – 16 Haziran"
+        },
+        {
+          "donem": 3,
+          "yil": 2027,
+          "tarih": "2027-11-13",
+          "tarihYazi": "13 Kasım 2027",
+          "dosyaBasvuru": "30 Ağustos – 15 Eylül",
+          "tekrarBasvuru": "20 Eylül – 6 Ekim"
+        }
       ]
     },
     "YMM": {
       "ad": "YMM Sınavı",
       "donemler": [
-        { "donem": 1, "tarih": "2026-05-02", "tarihYazi": "2 – 11 Mayıs 2026", "dosyaBasvuru": "26 Ocak – 27 Şubat", "tekrarBasvuru": "23 Şubat – 13 Mart" },
-        { "donem": 2, "tarih": "2026-09-19", "tarihYazi": "19 – 28 Eylül 2026", "dosyaBasvuru": "1 Haziran – 3 Temmuz", "tekrarBasvuru": "13 – 31 Temmuz" },
-        { "donem": 3, "tarih": "2026-12-12", "tarihYazi": "12 – 21 Aralık 2026", "dosyaBasvuru": "7 Eylül – 2 Ekim", "tekrarBasvuru": "16 Kasım – 4 Aralık" }
+        {
+          "donem": 1,
+          "tarih": "2026-05-02",
+          "tarihYazi": "2 – 11 Mayıs 2026",
+          "dosyaBasvuru": "26 Ocak – 27 Şubat",
+          "tekrarBasvuru": "23 Şubat – 13 Mart"
+        },
+        {
+          "donem": 2,
+          "tarih": "2026-09-19",
+          "tarihYazi": "19 – 28 Eylül 2026",
+          "dosyaBasvuru": "1 Haziran – 3 Temmuz",
+          "tekrarBasvuru": "13 – 31 Temmuz"
+        },
+        {
+          "donem": 3,
+          "tarih": "2026-12-12",
+          "tarihYazi": "12 – 21 Aralık 2026",
+          "dosyaBasvuru": "7 Eylül – 2 Ekim",
+          "tekrarBasvuru": "16 Kasım – 4 Aralık"
+        },
+        {
+          "donem": 1,
+          "yil": 2027,
+          "tarih": "2027-04-10",
+          "tarihYazi": "10 – 19 Nisan 2027",
+          "dosyaBasvuru": "18 Ocak – 10 Şubat",
+          "tekrarBasvuru": "1 – 17 Mart"
+        },
+        {
+          "donem": 2,
+          "yil": 2027,
+          "tarih": "2027-08-07",
+          "tarihYazi": "7 – 16 Ağustos 2027",
+          "dosyaBasvuru": "17 Mayıs – 9 Haziran",
+          "tekrarBasvuru": "28 Haziran – 14 Temmuz"
+        },
+        {
+          "donem": 3,
+          "yil": 2027,
+          "tarih": "2027-11-27",
+          "tarihYazi": "27 Kasım – 6 Aralık 2027",
+          "dosyaBasvuru": "30 Ağustos – 22 Eylül",
+          "tekrarBasvuru": "18 Ekim – 3 Kasım"
+        }
       ]
     }
   }
