@@ -508,7 +508,7 @@
         <div class="op-s20 og-gizli" id="opS20"></div>
         <span class="og-paket-et" id="ogSimdiBas">Şimdi bunu yap</span>
         <p id="ogSimdiMetin" style="margin:6px 0 0;font-size:15px"></p>
-        <div class="og-btnler op-tek"><a class="og-btn ana" id="ogSimdiBtn" href="#">Başla</a><a class="og-link op-baska" href="sorular.html">Başka ders ya da deneme seç</a></div>
+        <div class="og-btnler op-tek"><a class="og-btn ana" id="ogSimdiBtn" href="#">Başla</a><a class="og-link op-baska" href="sorular.html">Başka ders seç</a></div>
         <!-- 18.10 karşılama satırı (son açılan ders / "Paketin hazır"); 28.10'dan beri ayrı bant değil, kartın içinde ince satır -->
         <p class="op-hos og-gizli" id="opHos"><span id="opHosMetin"></span> <a class="og-link" id="opHosBtn" href="#">Devam et →</a></p>
         <div id="ogGorev" class="og-gizli" style="margin:14px 0 0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;flex-wrap:wrap"><span><span class="og-gizli" id="ogSeri" style="color:var(--amber);font-weight:800;margin-right:8px"></span><span id="ogGorevYazi"></span></span><span id="ogGorevSay"></span></div><div style="height:8px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden"><div id="ogGorevCubuk" style="height:100%;width:0;background:var(--amber-dolgu);border-radius:99px"></div></div></div>
@@ -1545,7 +1545,7 @@
       dTile='<div class="op-k"><b>'+opOnd(+son.veri.puan||0)+'</b><span>son ders denemesi · '+esc(son.veri.ders)+'</span>'+(once?opFark((+son.veri.puan||0)-(+once.veri.puan||0),' puan öncekine göre'):'<em>baraj 50</em>')+'</div>'; }
     else if(son){ var onc=deneme[deneme.length-2], tp=(+son.veri.dogru||0)+(+son.veri.yanlis||0)+(+son.veri.bos||0);
       dTile='<div class="op-k"><b>'+opSayi(son.veri.dogru)+' doğru</b><span>son deneme ('+opSayi(tp)+' soru)</span>'+(onc?opFark((+son.veri.dogru||0)-(+onc.veri.dogru||0),' doğru öncekine göre'):'')+'</div>'; }
-    k.push(dTile);
+    /* 19.12 Cem: denemeler kalktı → "son deneme" kutusu çizilmez */
     var sv=seviye[seviye.length-1];
     if(sv&&!kgk){ var svo=seviye.length>1?seviye[seviye.length-2]:null;
       k.push('<div class="op-k"><b>%'+esc(sv.veri.gecme)+'</b><span>geçme ihtimali (seviye testi)</span>'+(svo?opFark(sv.veri.gecme-svo.veri.gecme,' puan'):'<em>'+esc(opTarih(sv.veri.tarih||sv.olusturma))+' ölçümü</em>')+'</div>'); }
@@ -1684,7 +1684,7 @@
     };
     if(window.ttCalisma&&ttCalisma.dizin) ttCalisma.dizin().then(cizDers,function(){ cizDers(null); }); else cizDers(null);
     /* ---- denemelerim ---- */
-    $('opDenBas').textContent=yet?'Ders denemelerim':'Denemelerim';
+    $('opDenBas').textContent=yet?'Ders denemelerim':'Denemelerim'; try{ $('opDenBas').closest('.op-blok').style.display='none'; }catch(e){}   /* 19.12 Cem: denemeler kalktı */
     $('opDenGit').href=yet?'sinav-gibi.html?tur=ders&sinav=smmm':'sinav-gibi.html'; $('opDenGit').classList.toggle('og-gizli',kgk);
     var son6=deneme.slice(-6).reverse();
     if(kgk){ $('opDenemeler').innerHTML='<p class="og-alt" style="margin:0">Bağımsız Denetçilik\'te deneme seti henüz yok; ilerlemen derslerdeki cevaplarından ölçülür.</p>'; }
