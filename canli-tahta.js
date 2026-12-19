@@ -824,11 +824,14 @@
   }
   function yanlisEkle(ders, hiz, yan) {   // seçilen yanlış şık bölümünü coz ile kapx arasına koyar (ders ve hiz kopyalanır, asılları değişmez)
     var sira = BOLUMLER.slice(); if (!yan) return { ders: ders, hiz: hiz, sira: sira };
-    sira = [yan.b];   // 15.12 Cem: "bu kadar uzun anlatmayalım, o niye yanlış yapmış diye anlatalım; konunun anlatımı tümü sitede diyelim"
+    // 15.12 Cem: "o niye yanlış yapmış diye anlatalım" → önce seçilen şıkkın bölümü. 20.12 Cem "evet çözüm çalsın": ardından çözüm (coz) kendiliğinden.
     var h2 = {}; Object.keys(hiz).forEach(function (k) { h2[k] = hiz[k]; }); h2[yan.b] = yan.hiz;
+    sira = [yan.b, 'coz'].filter(function (b) { return h2[b]; });
     var ek = ders.yanlis[yan.h].cizim.map(function (c) { var o = {}; for (var k in c) o[k] = c[k]; o.bolum = yan.b; return o; });
     if (ek[0].tur !== 'temizle') ek.unshift({ tur: 'temizle', bolum: yan.b, ifade: ek[0].ifade, sahne: 'Senin seçimin: ' + yan.h });
-    var cz = ek;   // konu (oku/coz/kapx) çizimi bu kısa derste yok; sonda "Konunun tamamı" düğmesi açar
+    var czc = (ders.cizim || []).filter(function (c) { return c.bolum === 'coz'; });   // 20.12: çözüm yeni sahnede açılır (eski çizimli derste temizle yoksa eklenir)
+    if (czc.length && czc[0].tur !== 'temizle') czc.unshift({ tur: 'temizle', bolum: 'coz', ifade: czc[0].ifade, sahne: 'Çözüm' });
+    var cz = ek.concat(czc);   // oku/kapx bu kısa derste yok; sonda "Konunun tamamı" düğmesi baştan açar
     var d2 = {}; for (var k2 in ders) d2[k2] = ders[k2]; d2.cizim = cz;
     return { ders: d2, hiz: h2, sira: sira };
   }
