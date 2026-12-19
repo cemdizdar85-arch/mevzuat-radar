@@ -1048,13 +1048,13 @@
         var p = r.p, yan = r.yan;
         var panel = k.querySelector('.panel'); if (!panel || panel.querySelector('.ctCagri')) return;
         stilKoy();
-        var vsn = yan ? yan.sn : p.sn, vsu = Math.floor(vsn / 60) + ':' + ('0' + Math.round(vsn % 60)).slice(-2);
+        var vsn = yan ? yan.sn + (p.hiz && p.hiz.coz ? hizalamaKur(p.hiz.coz).son : 0) : p.sn, vsu   /* 20.12: yanlış şıktan sonra çözüm de çalar → süre şık + çözüm */ = Math.floor(vsn / 60) + ':' + ('0' + Math.round(vsn % 60)).slice(-2);
         var vbas = yan ? (s.siklar && s.siklar[yan.h] != null ? esc(yan.h) + ') ' + esc(s.siklar[yan.h]) + ' nereden geldi?' : esc(yan.h) + ' şıkkı') : esc(s.konu || 'Çözüm');
         var cg = el('div', 'ctCagri', '<button type="button" class="ctAc ctVid" aria-label="' + (yan ? 'Nöbetçi anlatsın: ' + esc(yan.h) + ' şıkkını neden seçtin, ' : 'Nöbetçi soruyu çözsün, ') + vsu + '">' +
           '<span class="ctVOn" aria-hidden="true"><i>' + vbas + '</i><span class="ctVOy">▶</span><span class="ctVSu">' + vsu + '</span></span>' +
           '<span class="ctVYa"><span class="ctVEt">NÖBETÇİ ANLATIYOR · SESLİ TAHTA</span>' +
           '<span class="ctVAd">' + (yan ? esc(yan.h) + ' şıkkını neden seçtin?' : 'Bu soruyu tahtada çözelim') + '</span>' +
-          '<span class="ctVAl">' + (yan ? 'Hatanı tahtaya çizerek gösterir · sonunda konunun tamamı' : 'Kalemle çizerek, adım adım') + '</span></span></button>' +
+          '<span class="ctVAl">' + (yan ? 'Önce hatanı gösterir, sonra soruyu adım adım çözer' : 'Kalemle çizerek, adım adım') + '</span></span></button>' +
           '<button type="button" class="ctSz ctSzK"><span aria-hidden="true">🔇</span><span>Sessiz izle <small>· yavaş başlar (0,5×)</small></span></button>');
         // doğru/yanlış sonucunun hemen altına (sonuç önce okunur), yoksa panelin başına
         var yer = panel.querySelector(':scope>.geri') || panel.querySelector(':scope>.tutamac');   // panel flex + order: aynı order ile hemen arkasına

@@ -185,7 +185,7 @@ html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-t
   function tahtaYukle(){
     if(window.__canliTahta&&window.__canliTahta.uyeAc) return Promise.resolve();
     if(tahtaP) return tahtaP; window.__ctUye=true;
-    tahtaP=new Promise(function(ok,no){ var s=document.createElement('script'); s.src='canli-tahta.js?v=25'; s.onload=ok; s.onerror=function(){ tahtaP=null; no(); }; document.head.appendChild(s); });
+    tahtaP=new Promise(function(ok,no){ var s=document.createElement('script'); s.src='canli-tahta.js?v=26'; s.onload=ok; s.onerror=function(){ tahtaP=null; no(); }; document.head.appendChild(s); });
     return tahtaP;
   }
   function dersAc(j){
