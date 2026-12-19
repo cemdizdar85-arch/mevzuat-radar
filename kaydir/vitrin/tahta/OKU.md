@@ -14,5 +14,3 @@ Bir soruya ders bağlamak için bu klasöre:
 `<ad>` yalnız harf, rakam, `-`, `_`, `.` içerir. Hizalamada bulunamayan `ifade` konsola yazılır: `window.__canliTahta.eksik`.
 
 - 10.12 ÖLÇÜLDÜ: ElevenLabs hizalama dosyası sesin kendisini de taşıyor (audio_base64, ders başına 1-2 MB) ve canlıda 12 sn indi. Yayına yalnız `{"alignment":{characters, character_start_times_seconds, character_end_times_seconds}}` konur (ders başına ~30-50 KB).
-
-- 19.12 Cem ("üye olmayanın gördüğü 5 SGS deneme sorusunu 10 soruluk denemenin derslerine çevir"): `ornek-sgs.html` 5 sorusu Borçlar pilotunun 5 dersi oldu (`sgs-*`). **SES YOK** (Cem onayından sonra): her bölümün mp3'ü metin uzunluğunda SESSİZ dosya, hizalama metinden (67 ms/harf). Ses basılınca yalnız `<ad>__<bölüm>.mp3` + `-hizalama.json` değişir. Kaynak: `_yerel-veri-kasasi/site-kart-kiyas/sgs/soru-dersi-1812/` (`vitrin-yap.js`). Önceki sayfa: `C:\TETIKTE-YEDEK\sgs-ornek-once-1912\`.
