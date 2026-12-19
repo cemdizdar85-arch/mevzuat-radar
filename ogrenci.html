@@ -1823,6 +1823,11 @@
       var r=await sb.auth.signInWithPassword({email:ep,password:sf,options:{captchaToken:await captchaJeton()}});
       if(r.error){ try{ localStorage.setItem('tt_giris_fren',JSON.stringify({n:(fr.n||0)+1,t:Date.now()})); }catch(x){} hataYaz('ogHata',trHata(r.error)); denemeYolu($('ogHata'),r.error); return; }
       try{ localStorage.removeItem('tt_giris_fren'); }catch(x){}
+      /* 19.12 Cem ("Evet, pano açılsın"): Yeterlilik paketi açık üye girişten sonra ders/konu panosuna (ana sayfa). Ödeme/sonra dönüşü aynen. */
+      try{ if(!/[?&](sonra|odeme)=/.test(location.search)&&window.TetikteUye&&TetikteUye.durumHesapla){
+        var pu=await sb.from('paket_uyeler').select('paket,bitis,dersler').eq('user_id',r.data.user.id);
+        var dd=!pu.error&&TetikteUye.durumHesapla(pu.data,r.data.user.email);
+        if(dd&&dd.sinavlar&&dd.sinavlar.yeterlilik&&dd.sinavlar.yeterlilik.durum==='aktif'&&!(localStorage.getItem('tt_sinav')==='sgs'&&dd.sinavlar.sgs&&dd.sinavlar.sgs.durum==='aktif')){ localStorage.setItem('tt_sinav','yeterlilik'); localStorage.setItem('tt_uye_son',JSON.stringify({sinavlar:dd.sinavlar,zaman:Date.now()})); location.replace('index.html'); return; } } }catch(x){}
       panel(r.data.user);
     } finally { mesgul(b,false,'Giriş yap'); }
   });

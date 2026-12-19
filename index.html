@@ -17,7 +17,11 @@ location.replace('ogrenci.html'+a+'#error='+encodeURIComponent(e)+'&error_code='
      Hesabım paneline gitsin; logo da üyede Hesabım'a götürsün"): Duolingo/UWorld düzeni - vitrin yalnız ziyaretçiye. Ölçüt menu.js ile aynı
      (cihazda Supabase oturum anahtarı). İSTİSNA: günün sorusuna gelen (#ekran), sınav seçerek gelen (?sinav=), ana sayfayı isteyen (?ana=1).
      Bayat anahtarda Hesabım giriş formunu gösterir (ogrenci.html ana sayfaya geri atmaz - döngü yok, 17.10 okundu). -->
-<script>try{ if(!/[?&](ana|sinav)=/.test(location.search) && !/^#ekran/.test(location.hash) && Object.keys(localStorage).some(function(k){ return k.indexOf('-auth-token')>-1; })) location.replace('ogrenci.html'); }catch(e){}</script>
+<script>try{ if(!/[?&](ana|sinav)=/.test(location.search) && !/^#ekran/.test(location.hash) && Object.keys(localStorage).some(function(k){ return k.indexOf('-auth-token')>-1; })){
+  /* 19.12 Cem ("Evet, pano açılsın"): Yeterlilik paketi açık üye ana sayfada KALIR → ders/konu panosu (uye-pano.js, yalnız Yeterlilik).
+     Paket bilgisi uye-durumu.js önbelleğinden (tt_uye_son). Yalnız SGS'li / önbelleği olmayan üye eskisi gibi Hesabım'a. */
+  var yetAcik=false; try{ var o=JSON.parse(localStorage.getItem('tt_uye_son')||'null'); yetAcik=!!(o&&o.sinavlar&&o.sinavlar.yeterlilik&&o.sinavlar.yeterlilik.durum==='aktif'); if(yetAcik&&localStorage.getItem('tt_sinav')==='sgs'&&o.sinavlar.sgs&&o.sinavlar.sgs.durum==='aktif') yetAcik=false; /* iki paketli üye SGS seçtiyse eskisi gibi Hesabım */ }catch(x){}
+  if(yetAcik) localStorage.setItem('tt_sinav','yeterlilik'); else location.replace('ogrenci.html'); } }catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6816072026">   <!-- 28.10: iPhone Safari akıllı bandı (App Store, Apple çizer) -->
 <meta name="color-scheme" content="light">
