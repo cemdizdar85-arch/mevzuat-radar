@@ -320,7 +320,7 @@
           var p = String(x.paket == null ? '' : x.paket).trim().toLowerCase();
           return (!x.bitis || x.bitis >= bugun) && (p === 'yeterlilik' || p.indexOf('yeterlilik-') === 0 || p === 'smmm');
         });
-        if (yetVar) { location.replace(KOK + 'sinav-gibi.html?tur=ders&sinav=smmm'); return; }
+        if (yetVar) { location.replace(KOK + 'sorular.html#smmm'); return; }   /* 19.12 Cem: denemeler kalktı */
       }
       perde('paket');
     } catch (e) { clearTimeout(zaman); perde('hata'); }

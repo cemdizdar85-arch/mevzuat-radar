@@ -1117,7 +1117,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
       hs.innerHTML=ykK?'<b>Yönetim kurulu kararı:</b> 1 Kasım 23:59\'a kadar paket alana deneme barajı, görev şartı yok. <a href="kampanya-son-20-gun.html#karar">Ayrıntı</a>':(yetB?'Şart: Son 20 Gün\'de girdiğin her dersin 5 denemesinin en az 3\'ünde %60 ve üstü doğru yap. <a href="kampanya-son-20-gun.html#yeterlilik">Şartlar</a>':hs.getAttribute('data-ilk'));
       hs.hidden=!(soz||yetB); }catch(e){}
     try{ kahFiyatCiz(secili, d.durum==='aktif'); pkSuz(secili); }catch(e){}
-    ['sikSerit','ozDeneme','ksKonu','ksDeneme'].forEach(function(id){ var e=$(id); if(e) e.hidden=kgkSec||(secili==='yeterlilik'&&(id==='ozDeneme'||id==='ksDeneme')); });   /* 19.12 Cem: Yeterlilik ders denemeleri kalktı (soruları sitede); Staja Giriş 130 soruluk deneme AYNEN */
+    ['sikSerit','ozDeneme','ksKonu','ksDeneme'].forEach(function(id){ var e=$(id); if(e) e.hidden=kgkSec||id==='ozDeneme'||id==='ksDeneme'; });   /* 19.12 Cem: Yeterlilik ders denemeleri kalktı (soruları sitede); Staja Giriş 130 soruluk deneme AYNEN */
     try{ $('dene30').hidden=kgkSec||d.durum==='aktif'; $('dene5').href=ornek; }catch(e){}
     /* 17.10 kısayollar seçili sınavın sayfalarına; "Zaten hesabım var" oturumu açık olana gösterilmez */
     try{ var yetK=(secili==='yeterlilik');

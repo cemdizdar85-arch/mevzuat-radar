@@ -496,7 +496,7 @@
       function yaz(){ var b=g.querySelector('[aria-pressed="true"]'), s=b?b.getAttribute('data-sinav'):'sgs';
         a.href=s==='yeterlilik'?'son-20-gun.html?sinav=yeterlilik':'son-20-gun.html';
         a.hidden=s==='kgk'||Date.now()>=Date.parse(s==='yeterlilik'?'2026-11-29T00:00:00+03:00':'2026-11-22T00:00:00+03:00');   /* 19.12: Yeterlilik Son 20 Gün de kapandı (sınav 28.11) */
-        var dn=document.getElementById('opYolDeneme'); if(dn) dn.hidden=s!=='sgs'; }   /* 19.12 Cem: Yeterlilik ders denemeleri kalktı; deneme kısa yolu yalnız Staja Giriş */   /* 24.11 Cem: SGS Son 20 Gün kapandı, kısa yol kalkar */
+        var dn=document.getElementById('opYolDeneme'); if(dn) dn.hidden=true; }   /* 19.12 Cem: Yeterlilik ders denemeleri kalktı; deneme kısa yolu yalnız Staja Giriş */   /* 24.11 Cem: SGS Son 20 Gün kapandı, kısa yol kalkar */
       g.addEventListener('click',function(){ setTimeout(yaz,0); }); window.addEventListener('load',yaz); yaz(); })();
     </script>
     <!-- 03.10 (Cem, V2 madde 6-7): girişten sonra ilk görünen "şimdi ne yapmalıyım" - tek öneri (calisma-ozet.js oneri())
@@ -692,7 +692,7 @@
 <script src="uye-durumu.js?v=20261123a"></script>
 <script src="uygulama-indir.js?v=20261028m"></script>
 <script src="sifre-goster.js"></script>
-<script src="calisma-ozet.js?v=20261216a"></script>
+<script src="calisma-ozet.js?v=20261219"></script>
 <script src="son20-kart.js?v=20261107a"></script>
 <!-- 07.10: yanlış kutusu hesaba bağlı (ücretsiz üye dahil); değişince 'tetikte-kutu' olayıyla kartlar yeniden çizilir -->
 <script src="kutu-esitle.js"></script>
@@ -1369,7 +1369,7 @@
     /* 02.10: ölçüm yoksa üç "–" kartı + boş grafik + boş deneme kutusu yerine TEK kart */
     var ilerlemeVar=seviye.length>0||deneme.length>0;
     $('ogBos').classList.toggle('og-gizli',ilerlemeVar); $('ogDolu').classList.toggle('og-gizli',!ilerlemeVar);
-    $('ogDenemeBolum').classList.toggle('og-gizli',!deneme.length||yet);   /* 19.12 Cem: Yeterlilik ders denemeleri kalktı */
+    $('ogDenemeBolum').classList.toggle('og-gizli',true);   /* 19.12 Cem: Yeterlilik ders denemeleri kalktı */
     $('ogBosKutu').classList.add('og-gizli');
     if(!ilerlemeVar && kutu.length){ $('ogBosKutu').classList.remove('og-gizli'); $('ogBosKutu').textContent='Yanlış kutunda '+kutu.length+' soru var'+(vadeli?'; bugün '+vadeli+' tanesini tekrar etme sırası.':'.'); }
     /* geri sayım: takvimde SGS 'SGS', Yeterlilik 'SMMM' (veri/sinav-takvimi.json). 13.10 KGK: anahtar 'KGK' — takvimde yoksa

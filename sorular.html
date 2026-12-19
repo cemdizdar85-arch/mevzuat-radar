@@ -356,6 +356,7 @@
      (tek ya da birkaç ders) en üstte: aldığı dersler · sınava kalan gün · sitedeki soru · gördüğü / bekleyen (ders-ilerleme.js,
      deneme sayfasıyla aynı sayım) · ilk adım. Tüm dersleri alanda çizilmez (orada devamKart kalır). */
   var KARS_HESAP=false;
+  var DENEME_KALKTI=true;   /* 19.12 Cem: denemeler kalktı (soruları normal bankada) */
   function karsilamaKart(s, acik){
     var p=PAKET[s.kod]; if(!acik||s.kod!=='smmm'||!p||!p.dersler||!p.dersler.length) return '';
     var DI=window.ttDersIlerleme, g=DI?DI.gorulen():{}, ss=sonrakiSinav(s.kod), ilk=p.dersler[0];
@@ -372,9 +373,9 @@
     var cal=p.dersler.map(bul).filter(function(d){ return d&&d.sayfa; }), calH=(cal.filter(function(d){ return d.sayfa===son; })[0]||cal[0]);
     return '<div class="sc-karsila"><span class="sc-deneme-et">Hoş geldin'+(ss?' · sınava '+ss.gun+' gün':'')+'</span>'
       +'<b>Aldığın ders'+(p.dersler.length>1?'ler':'')+'</b><ul>'+satir+'</ul>'
-      +'<p>'+(denemeVar?'Sıradaki adım: <b>sana özel deneme</b>. Hiç görmediğin sorular gelir; bitince Nöbetçi seni zayıf konuna götürür.'
-        :'İlk iş: <b>20 soruluk ders denemesi</b> (45 dakika, sınavdaki süre). Nerede olduğunu görürsün; bitince Nöbetçi seni zayıf konuna götürür.')+'</p>'
-      +'<div class="sc-karsila-dug"><a class="sc-deneme-git" href="sinav-gibi.html?tur=ders&amp;sinav=smmm&amp;ders='+encodeURIComponent(ilk)+'">'+(denemeVar?'Sana özel denemeye git →':'Ders denemesine başla →')+'</a>'
+      +(DENEME_KALKTI?'<p>Konu konu çalış: önce konunun sesli dersini dinle, sonra o konunun sorularını çöz.</p>':'<p>'+(denemeVar?'Sıradaki adım: <b>sana özel deneme</b>. Hiç görmediğin sorular gelir; bitince Nöbetçi seni zayıf konuna götürür.'
+        :'İlk iş: <b>20 soruluk ders denemesi</b> (45 dakika, sınavdaki süre). Nerede olduğunu görürsün; bitince Nöbetçi seni zayıf konuna götürür.')+'</p>')
+      +'<div class="sc-karsila-dug">'+(DENEME_KALKTI?'':'<a class="sc-deneme-git" href="sinav-gibi.html?tur=ders&amp;sinav=smmm&amp;ders='+encodeURIComponent(ilk)+'">'+(denemeVar?'Sana özel denemeye git →':'Ders denemesine başla →')+'</a>')
       +(calH?'<a class="sc-devam sc-karsila-ikinci" href="'+esc(calH.sayfa)+'" data-ders="'+esc(calH.sayfa)+'">'+(calH.sayfa===son?'Kaldığın yerden soru çöz':'Soru çöz: '+esc(calH.ad))+' →</a>':'')+'</div></div>';
   }
   /* üyede başlık ve sınav kartları: tek paketliyse kartlar gizlenir (sınavı zaten belli), iki paketliyse kalır */
@@ -409,7 +410,7 @@
     sira.sort(function(a,b){ var ia=BOLUM_SIRA.indexOf(a), ib=BOLUM_SIRA.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib); });
     /* 13.09 Cem "sınav gibi her dersten soru çıkacak bir şey": hazır set dizini varsa derslerin ÜSTÜNDE büyük kart */
     var dn=DENEME[s.kod];
-    var denemeKart=(acik&&dn)?'<a class="sc-deneme" href="sinav-gibi.html"><span><span class="sc-deneme-et">Sınav gibi çöz</span>'
+    var denemeKart=DENEME_KALKTI?'':(acik&&dn)?'<a class="sc-deneme" href="sinav-gibi.html"><span><span class="sc-deneme-et">Sınav gibi çöz</span>'
       +'<b>'+dn.toplam_soru+' soru · '+dn.sure_dk+' dakika · gerçek ders dağılımı</b>'
       +'<span class="sc-deneme-alt">Çözerken cevap görünmez; bitince ders ders karne ve her yanlışın Nöbetçi anlatımı. '+dn.set_sayisi+' set, aynı soru iki kez gelmez.</span></span>'
       +'<span class="sc-deneme-git">'+(PAKET[s.kod]?'Başla →':'🔒 Pakete dahil →')+'</span></a>'
@@ -449,13 +450,13 @@
        çıkanlar çipi + kartı); ders kartları zaten konu listesine açılıyor → yalnız ders kartları. SGS aynen (konu katmanı yok). */
     if(s.kod==='smmm') sikKart='';
     var alanlar=acik?'<nav class="sc-alanlar" aria-label="'+esc(s.ad)+' alanları"><a href="#sc-dersler">Dersler</a>'+(sikSinav&&s.kod!=='smmm'?'<a href="en-cok-cikan-sorular.html?sinav='+sikSinav+'">🎯 En çok çıkanlar</a>':'')
-      +(dn?'<a href="sinav-gibi.html">Deneme</a>':s.kod==='smmm'?'<a href="sinav-gibi.html?tur=ders&amp;sinav=smmm">Deneme</a>':'')
+      +(DENEME_KALKTI?'':dn?'<a href="sinav-gibi.html">Deneme</a>':s.kod==='smmm'?'<a href="sinav-gibi.html?tur=ders&amp;sinav=smmm">Deneme</a>':'')
       +(s.kod==='smmm'&&PAKET[s.kod]?'<a href="sinav-gibi.html?tur=ders&amp;sinav=smmm#kisa">⚡ Kısa sınav</a>':'')+(PAKET[s.kod]?'<a href="yanlislarim.html">Yanlışlarım</a><a href="ogrenci.html">Hesabım</a>':'')+'</nav>'   /* 19.12: paketi olmayana Yanlışlarım/Hesabım kısayolu yok (Netflix girişsize Listem göstermez) */:'';
     var kars=karsilamaKart(s, acik);   /* ders seçimli pakette karşılama devam + deneme kartının yerine geçer */
     /* 18.10 Cem ("sınava gir değil soru çöz diyelim, içinde sınav olsun; ders ders ve toplu sınavı aynı yerde görsün"):
        rakip kalıbı (konu konu çalış + tam deneme yan yana): solda dersler, sağda sabit DENEME PANELİ (setler tek bakışta).
        Panel varsa eski tek deneme kartı çizilmez. Telefonda panel derslerin üstünde. */
-    var panel=(acik?s20Panel(s):'')+denemePanel(s, acik);
+    var panel=(acik?s20Panel(s):'')+(DENEME_KALKTI?'':denemePanel(s, acik));
     if(s20) alanlar=alanlar.replace(/<a href="sinav-gibi\.html[^"]*">Deneme<\/a>/,'<a href="#sc-deneme">Deneme</a>');   /* Deneme = bu sayfadaki bölüm; başında Son 20 Gün */
     var h=(s20Ana?s20+(kars||devamKart(s, acik, true)):(kars||devamKart(s, acik))+s20)+alanlar+seviyeKart+sikKart+(panel?'':(kars?'':denemeKart))
       +(panel?'<div class="sc-iki"><aside class="sc-sag">'+panel+'</aside><div class="sc-sol">':'')

@@ -119,7 +119,7 @@
     .sg h1{font-size:27px}
   }
 </style>
-<script src="paket-kapisi.js?v=20261217a"></script>
+<script src="paket-kapisi.js?v=20261219"></script>
 <script src="ders-ilerleme.js?v=20261011b"></script>
 <script src="icerik-koruma.js"></script><!-- 09.10 kopya/yazdırma kilidi + telif şeridi (paketli içerik) -->
 <!-- 07.10: yanlış kutusu hesaba (üye girişliyse; paket-kapisi.js'in istemcisini kullanır) -->
@@ -196,7 +196,10 @@
      (aynı basıcı). Gerçek 2026 düzeni: her ders ayrı sınav, 20 soru / 45 dk. Paketinde olmayan dersin seti kilitli görünür
      (kapı dersleri bildirir; asıl kilit kasada). ?ders=<ad> o dersin setlerine götürür. */
   /* 19.12 Cem: adres verilmeden açılınca hep Staja Giriş açılıyordu; cihazın son seçtiği sınav Yeterlilik ise Yeterlilik ders denemesine geçer (uye-durumu.js tt_sinav) */
-  try{ if(!/[?&](tur|sinav)=/.test(location.search)&&localStorage.getItem('tt_sinav')==='yeterlilik'){ location.replace('sinav-gibi.html?tur=ders&sinav=smmm'+location.hash); return; } }catch(e){}
+  /* 19.12 Cem: SGS 130 soruluk deneme ve Yeterlilik ders denemeleri KALKTI (1.300 SGS deneme sorusunun hepsi normal bankada, sayfalı).
+     Eski bağlantıyla gelen soru bankasına gider. Kalan kipler AYNEN: konu sınavı (&konu=), yanlış kutusu (&yanlis=1), kısa sınav (#kisa), sık çıkanlar (tur=sik). */
+  try{ var q=location.search; if(!/[?&]konu=/.test(q)&&!/[?&]yanlis=1/.test(q)&&!/[?&]tur=sik/.test(q)&&location.hash!=='#kisa'){
+    var yt=/[?&]sinav=smmm/.test(q)||localStorage.getItem('tt_sinav')==='yeterlilik'; location.replace('sorular.html#'+(yt?'smmm':'sgs')); return; } }catch(e){}
   var Q=new URLSearchParams(location.search), TUR=/^(sik|ders)$/.test(Q.get('tur')||'')?Q.get('tur'):'';
   var SINAV=(TUR==='ders'||(TUR&&/^(smmm|yeterlilik)$/i.test(Q.get('sinav')||'')))?'smmm':'sgs', DIZIN=null, SET=null, DURUM=null, AKTIF=0, SAYAC=null;
   var PAKET_DERS;   /* undefined = henüz bilinmiyor · null = tüm dersler · [] = ders listesi */

@@ -247,7 +247,6 @@ var GRUPLAR=[
  {ad:"🎓 SMMM sınavları", araclar:[
   ["sorular.html","📚","Soru Çöz","Staja Giriş ve Yeterlilik — sınavını seç, ders ders çöz"],
   ["kaydir/vitrin/ornek-sgs.html","🎯","5 Örnek Soru","Ücretsiz, üye olmadan; her cevabın nedeni açılır"],   /* 27.10 Cem ("bütün 30 soru bağlantılarını 5 örnek soruya çevir") */
-  ["sinav-gibi.html","📝","Sınav gibi deneme","Süreli, bitince ders ders karne"],
   /* 08.10 Cem "canlı deneme kaldır": canli-deneme satırı çıktı (sayfa GİZLİ, GIZLI regex aynen) */
   /* 02.10 gizli (sayfa boş). Geri almak: bu satırı aç + GIZLI regex + komut.js + sitemap: ["tuzak.html","🎯","Günün Tuzağı","Her gün bir soru — cevabı ve kanun maddesi açık"], */
   /* 07.10 Cem ("ulaşamasın bunlara"): genc · donem-plani · songun · karsilastirma GİZLİ; sayfalar silinmedi. */
@@ -637,7 +636,7 @@ function yeniUst(){
   var CIP=[['sorular.html#sgs','Staja Giriş 2027'],['sorular.html#smmm','Yeterlilik 2027'],[(function(){ var v=''; try{ v=localStorage.getItem('tt_sinav')||''; }catch(e){} return v==='yeterlilik'?'en-cok-cikan-konular-yeterlilik.html':'en-cok-cikan-konular-sgs.html'; })(),'🎯 En çok çıkan']   /* 18.12 tekrar denetimi: Yeterlilik seçen SGS listesine gidiyordu */,
            ['sinav-gibi.html','⏱️ Sınav gibi deneme'],['yanlislarim.html','🔁 Yanlışlarım'],['sinav-nobeti.html','📰 Sınav duyuruları'],['fiyat.html','Fiyatlar']];
   if(!uye) CIP.splice(4,1);
-  try{ if(localStorage.getItem('tt_sinav')==='yeterlilik') CIP=CIP.filter(function(c){ return c[0]!=='sinav-gibi.html'; }); }catch(e){}   /* 19.12 Cem: Yeterlilik ders denemeleri kalktı */   /* ziyaretçide Yanlışlarım boş sayfa (alt menüyle aynı karar) */
+  CIP=CIP.filter(function(c){ return c[0]!=='sinav-gibi.html'; });   /* 19.12 Cem: denemeler kalktı (soruları normal bankada) */   /* ziyaretçide Yanlışlarım boş sayfa (alt menüyle aynı karar) */
   var h=(location.hash||'').toLowerCase();
   var c=document.createElement('nav'); c.id='ttCipler'; c.className='tt-cipler'; c.setAttribute('aria-label','Bölümler');
   c.innerHTML='<div class="ic">'+CIP.map(function(x){
@@ -681,7 +680,7 @@ function kur(){
             kisi:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', oynat:'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM10 8.5v7l6-3.5z',
             etiket:'M3 12V4h8l10 10-8 8zM7.5 7.5h.01' };
     var OGELER=uyeAlt
-      ? [['ogrenci.html','Hesabım',I.kisi],['sorular.html','Soru çöz',I.sinav],['yanlislarim.html','Yanlışlar',I.yanlis],(ornekYol.indexOf('smmm')>-1?['konular.html','Konular',I.oynat]:['sinav-gibi.html','Deneme',I.saat])]   /* 19.12 Cem: Yeterlilik'te Deneme yerine Konular */
+      ? [['ogrenci.html','Hesabım',I.kisi],['sorular.html','Soru çöz',I.sinav],['yanlislarim.html','Yanlışlar',I.yanlis],['konular.html','Konular',I.oynat]]   /* 19.12 Cem: denemeler kalktı; Deneme yerine Konular */
       : [['index.html','Ana sayfa',I.ev],['sorular.html','Sınavlar',I.sinav],[ornekYol,'Örnek sorular',I.oynat],['fiyat.html','Fiyatlar',I.etiket],['ogrenci.html','Giriş yap',I.kisi]];
     var aktif=yol===''?'index.html':yol;
     var st2=document.createElement('style');

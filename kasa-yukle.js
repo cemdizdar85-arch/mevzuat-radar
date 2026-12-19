@@ -266,7 +266,7 @@
     try {
       var an = 'kasa_hepsi_' + location.pathname; if (sessionStorage.getItem(an)) return; sessionStorage.setItem(an, '1');
       var yol = location.pathname, yet = /\/smmm\//.test(yol), sgs = /\/sgs\//.test(yol);
-      var den = yet ? '../../sinav-gibi.html?tur=ders&sinav=smmm&ders=' + encodeURIComponent(ders || '') : sgs ? '../../sinav-gibi.html' : '';
+      var den = '';   /* 19.12 Cem: denemeler kalktı (soruları normal bankada) */
       var u = document.createElement('div'); u.className = 'tekrarUyari'; u.style.bottom = 'auto'; u.style.top = '64px';
       u.innerHTML = '<span class="tuMetin">🏁 <b>Bu dersin bütün sorularını gördün.</b> Şimdi yanlışlarını kapat' + (den ? ' ya da kendini denemeyle sına' : '') + ': '
         + '<a href="../../yanlislarim.html">Yanlışlarım →</a>' + (den ? ' · <a href="' + den + '">' + (yet ? 'Ders denemesi →' : 'Sınav gibi deneme →') + '</a>' : '')

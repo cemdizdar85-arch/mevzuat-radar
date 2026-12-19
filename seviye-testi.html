@@ -1009,7 +1009,7 @@ try{ if(window.TetikteUye&&TetikteUye.SINAVLAR.kgk&&TetikteUye.SINAVLAR.kgk.icer
     /* 14.09: ders sayfaları ve "sınav gibi" pakete dahil (paket-kapisi.js). Paketsiz ziyaretçiyi kilide değil
        teklife yönlendir; paketi olan için "sınav gibi" yolu açık kalır. */
     var yollar='<a class="sv-btn" href="ogrenci.html" style="text-decoration:none">Sonucunu kaydet, gelişimini gör →</a>'
-      +'<a class="sv-btn" href="sinav-gibi.html" style="text-decoration:none">Paketin varsa: sınav gibi çöz (130 soru)</a>';
+      +''   /* 19.12 Cem: denemeler kalktı (soruları normal bankada) */;
     /* 13.09 öğrenci kapısı: üye olmayanın sonucu yalnız bu cihazda - hesap açınca ogrenci.html kendisi aktarır */
     $('svYollar').innerHTML=yollar;
     $('svYanlislar').innerHTML=y.length?y.map(function(c){ return '<div class="sv-yanlis">'+esc(c.ders)+' · '+(c.secim?'yanlış':'bilmiyorum')+' · doğrusu '+esc(c.dogruHarf)+(c.dogruMetin?') '+esc(c.dogruMetin.length>90?c.dogruMetin.slice(0,87)+'…':c.dogruMetin):'')+' &nbsp; <a href="'+esc(c.sayfa)+'#s='+c.sira+'" target="_blank" rel="noopener">Nöbetçi anlatsın (pakette) →</a><div class="sv-not" style="margin:4px 0 0">'+esc(c.soru.length>160?c.soru.slice(0,157)+'…':c.soru)+'</div></div>'; }).join(''):'<p class="sv-alt">Hepsini bildin.</p>'; try{ nobetciCiz(); }catch(e){} try{ cizimTadim(); }catch(e){}

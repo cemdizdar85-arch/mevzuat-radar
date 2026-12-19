@@ -31,7 +31,6 @@
       ['5 örnek soru çöz', 'kaydir/vitrin/ornek-sgs.html', 'ornek soru ucretsiz seviye test olcum'],   /* 27.10 Cem ("bütün 30 soru bağlantılarını 5 örnek soruya çevir") */
       /* 24.11 Cem ("iki kere arattıran şeyleri düzelt"): menüde olup aramada çıkmayan sayfalar eklendi; 'Deneme' artık
          sınav gibi deneme sayfasına gider (paket kapısı üyeyi kendi sınavının denemesine götürür). */
-      ['Sınav gibi deneme', 'sinav-gibi.html', 'deneme sinavi sureli test karne sinav gibi'],
       ['Yanlışlarım', 'yanlislarim.html', 'yanlis yanlislarim hata tekrar kutu yanlis kutusu'],
       ['Konu konu çöz', 'konular.html', 'konu konular konu listesi'],
       ['En çok çıkan konular', 'en-cok-cikan-sorular.html', 'cikmis cikmis sorular en cok cikan sik sorulan gecmis sinav'],

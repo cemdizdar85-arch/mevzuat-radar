@@ -294,7 +294,7 @@
         var z = o.zorKonu[0], zb = dersBul(d, z.ders, kod);
         sonuc = { baslik:'Şimdi bunu yap', metin:(z.ders ? z.ders + ' / ' : '') + z.konu + ': son ' + z.soru + ' cevabının ' + z.dogru + ' tanesi doğru. Bu dersten 10 soru çöz, yaklaşık 15 dakika.',
                   dugme:'Başla', adres: zb ? zb.sayfa : 'sorular.html' };
-      } else if(ev && ev.kod === 'hiz' && !yet && !(bag.sonDeneme && o.an - bag.sonDeneme < 7 * GUN)){
+      } else if(false /* 19.12 Cem: denemeler kalktı */ && ev && ev.kod === 'hiz' && !yet && !(bag.sonDeneme && o.an - bag.sonDeneme < 7 * GUN)){
         /* sinav-gibi.html yalnız SGS'dir */
         sonuc = { baslik:'Bu hafta deneme zamanı', metin:'Sınava ' + bag.gun + ' gün kaldı ve son 7 günde bitirdiğin bir deneme yok. 130 soruluk sınav gibi denemeyi gerçek süreyle çöz.',
                   dugme:'Denemeye başla', adres:'sinav-gibi.html' };
