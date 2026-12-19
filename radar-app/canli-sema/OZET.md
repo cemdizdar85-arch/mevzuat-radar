@@ -3,7 +3,7 @@
 > Robot yazar (`.github/workflows/canli-sema.yml`); elle düzenlenmez. Tanımlar `fonksiyonlar.sql`, yetkiler `yetki.tsv`.
 > Güvenlik kapısı: `arac/rpc-yetki-kapisi.js` + izin listesi `radar-app/acik-rpc.txt`.
 
-- public fonksiyon: **198** · SECURITY DEFINER: 174 · anon çalıştırabilir: 57 · üye çalıştırabilir: 133
+- public fonksiyon: **199** · SECURITY DEFINER: 175 · anon çalıştırabilir: 57 · üye çalıştırabilir: 134
 - depoda tanımı OLMAYAN (panelden kurulmuş / göçü kayıp): **3**
 
 | fonksiyon | tür | anon | üye |

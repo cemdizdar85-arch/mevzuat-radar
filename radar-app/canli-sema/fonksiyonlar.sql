@@ -4341,6 +4341,28 @@ AS $function$
 $function$
 ;
 
+-- uye_cevaplarim()
+CREATE OR REPLACE FUNCTION public.uye_cevaplarim()
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'i', t.soru_id, 's', t.sinav, 'd', t.ders, 'k', t.konu, 'o', t.dogru,
+           't', (extract(epoch from t.zaman) * 1000)::bigint) order by t.zaman), '[]'::jsonb)
+  from (
+    select a.soru_id, a.dogru, a.zaman, s.sinav, s.ders,
+           nullif(trim(coalesce(s.konu, s.veri->>'konu')), '') as konu
+    from public.kasa_cevap a
+    left join public.paket_soru s on s.id = a.soru_id
+    where a.user_id = auth.uid()
+    order by a.zaman desc
+    limit 3000
+  ) t;
+$function$
+;
+
 -- uye_cozdugum_sorular()
 CREATE OR REPLACE FUNCTION public.uye_cozdugum_sorular()
  RETURNS jsonb

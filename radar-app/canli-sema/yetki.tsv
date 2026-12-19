@@ -156,6 +156,7 @@ tr_fold	t text	inv	t	t	text	depoda
 uyari_teyit	p_token uuid	SD	t	t	jsonb	depoda
 uyari_teyit_durum	p_token uuid	SD	t	t	jsonb	depoda
 uye_calisma_ozetim		SD	f	t	jsonb	depoda
+uye_cevaplarim		SD	f	t	jsonb	depoda
 uye_cozdugum_sorular		SD	f	t	jsonb	depoda
 uye_sayim		SD	f	f	jsonb	depoda
 yeni_uye_paket_bagla		SD	t	t	trigger	depoda
