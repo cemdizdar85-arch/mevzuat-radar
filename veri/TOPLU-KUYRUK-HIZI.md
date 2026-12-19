@@ -1,15 +1,15 @@
 # TOPLU KUYRUK HIZI — gönderildiği saate göre bekleme
 
-> Türetilmiştir (`arac/toplu-kuyruk-hizi.ps1`), elle düzenlenmez. Ölçüm: 2026-12-18 13:11 · son 7 gün · biten parti 332 · bedel 0
+> Türetilmiştir (`arac/toplu-kuyruk-hizi.ps1`), elle düzenlenmez. Ölçüm: 2026-12-19 00:48 · son 7 gün · biten parti 339 · bedel 0
 > Kaynak: Anthropic toplu parti kaydı (created_at → ended_at). Saat = partinin gönderildiği **TR** saati.
 > 🚫 Parti büyüklüğünü ayırmaz; yalnız bizim hesabımızın partilerine bakar.
 
 | TR saat | parti | istek | medyan dk | %90 dk | en uzun dk |
 |---:|---:|---:|---:|---:|---:|
-| 00:00 | 9 | 180 | 1 | 2 | 2 |
-| 01:00 | 10 | 164 | 2 | 2 | 2 |
-| 02:00 | 7 | 121 | 2 | 2 | 2 |
-| 03:00 | 6 | 120 | 1 | 2 | 4 |
+| 00:00 | 10 | 200 | 1 | 2 | 2 |
+| 01:00 | 11 | 184 | 2 | 2 | 2 |
+| 02:00 | 9 | 161 | 1 | 2 | 2 |
+| 03:00 | 8 | 160 | 1 | 2 | 4 |
 | 04:00 | 8 | 160 | 2 | 2 | 6 |
 | 05:00 | 8 | 160 | 1 | 2 | 2 |
 | 06:00 | 8 | 160 | 1 | 2 | 2 |
@@ -22,17 +22,17 @@
 | 13:00 | 8 | 141 | 1 | 2 | 2 |
 | 14:00 | 9 | 161 | 2 | 2 | 2 |
 | 15:00 | 9 | 161 | 1 | 2 | 2 |
-| 16:00 | 11 | 182 | 2 | 2 | 7 |
-| 17:00 | 48 | 219 | 2 | 2 | 3 |
-| 18:00 | 36 | 112 | 2 | 3 | 4 |
-| 19:00 | 37 | 189 | 2 | 4 | 5 |
-| 20:00 | 30 | 284 | 2 | 2 | 3 |
-| 21:00 | 12 | 240 | 2 | 2 | 3 |
-| 22:00 | 12 | 221 | 2 | 2 | 7 |
-| 23:00 | 13 | 250 | 2 | 2 | 3 |
+| 16:00 | 10 | 162 | 2 | 2 | 7 |
+| 17:00 | 47 | 218 | 2 | 2 | 3 |
+| 18:00 | 38 | 152 | 2 | 3 | 4 |
+| 19:00 | 39 | 229 | 2 | 4 | 5 |
+| 20:00 | 29 | 264 | 2 | 2 | 3 |
+| 21:00 | 12 | 240 | 2 | 2 | 7 |
+| 22:00 | 13 | 241 | 2 | 2 | 7 |
+| 23:00 | 12 | 230 | 2 | 2 | 3 |
 
-**Son 24 saat:** biten parti 40 · medyan 2 dk · %90 2 dk · **şu an bekleyen 0 parti, en eskisi 0 dk** (liste sınırı: son 60 sayfa)
+**Son 24 saat:** biten parti 38 · medyan 2 dk · %90 2 dk · **şu an bekleyen 0 parti, en eskisi 0 dk** (liste sınırı: son 60 sayfa)
 **Kuyruk durumu: NORMAL**
-**Genel:** medyan 2 dk · %90 2 dk · parti 332
+**Genel:** medyan 2 dk · %90 2 dk · parti 339
 
 Kural koymak için: bir saat diliminin medyanı ötekilerden **belirgin ve birkaç gün üst üste** düşükse o saat "tercih" olur. Tek gecelik veri kural değildir.
