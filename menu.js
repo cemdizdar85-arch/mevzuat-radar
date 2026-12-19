@@ -554,6 +554,27 @@ function ustSeritKur(){
   return true;
 }
 
+/* 19.12 Cem (5 numara, "yapalım"): telefonda üstteki "Bize hemen ulaş" bandı ekranın üstünü yiyordu (Netflix/Amazon üstte iletişim bandı tutmaz).
+   Telefonda (≤759 px) bant gizlenir, yerine sağ altta küçük yuvarlak WhatsApp düğmesi (alt menünün üstünde). Bilgisayarda bant AYNEN.
+   Sınav gibi deneme ve satın alma ekranında düğme yok (dikkat dağıtmasın). Oynatıcı katmanı (z 2147483000) düğmenin üstünde kalır. */
+function ttWpDugme(){
+  if(document.getElementById('ttWp')||/sinav-gibi\.html|satin-al\.html/.test(location.pathname)) return;
+  var st=document.createElement('style');
+  st.textContent='#ttWp{display:none}'
+    +'@media(max-width:759px){html body #ttUlas,html body #ulasBant{display:none!important}'
+    +'#ttWp{display:flex;position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:55;width:48px;height:48px;border-radius:50%;'
+    +'align-items:center;justify-content:center;background:var(--ink);color:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.22);text-decoration:none}'
+    +'#ttWp::after{content:"";position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:var(--amber-dolgu);border:2px solid var(--ink)}'
+    +'#ttWp svg{width:24px;height:24px}}'
+    +'@media print{#ttWp{display:none!important}}';
+  document.head.appendChild(st);
+  var a=document.createElement('a'); a.id='ttWp'; a.target='_blank'; a.rel='noopener';
+  a.href='https://wa.me/905323448058?text=Merhaba%2C%20Tetikte%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.';
+  a.setAttribute('aria-label','WhatsApp ile yaz: 0532 344 80 58');
+  a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg>';
+  document.body.appendChild(a);
+}
+
 /* 28.10 Cem ("bunu en yukarıya koymayalım mı, küçük şeklini"): üstteki "Bize hemen ulaş" bandında uygulama bağlantıları, YAZI hâlinde
    (resmî rozet 40 px'ten küçük gösterilemez — Apple kuralı; rozetler sayfa dibinde). Bant iki yerden gelir: menu.js #ttUlas ve
    index.html kendi #ulasBant'ı → ikisine de buradan eklenir. Telefonda (≤620 px) gizli: orada ana sayfa rozeti + iPhone akıllı bandı var. */
@@ -615,7 +636,8 @@ function yeniUst(){
   var K=KOK||'';
   var CIP=[['sorular.html#sgs','Staja Giriş 2027'],['sorular.html#smmm','Yeterlilik 2027'],[(function(){ var v=''; try{ v=localStorage.getItem('tt_sinav')||''; }catch(e){} return v==='yeterlilik'?'en-cok-cikan-konular-yeterlilik.html':'en-cok-cikan-konular-sgs.html'; })(),'🎯 En çok çıkan']   /* 18.12 tekrar denetimi: Yeterlilik seçen SGS listesine gidiyordu */,
            ['sinav-gibi.html','⏱️ Sınav gibi deneme'],['yanlislarim.html','🔁 Yanlışlarım'],['sinav-nobeti.html','📰 Sınav duyuruları'],['fiyat.html','Fiyatlar']];
-  if(!uye) CIP.splice(4,1);   /* ziyaretçide Yanlışlarım boş sayfa (alt menüyle aynı karar) */
+  if(!uye) CIP.splice(4,1);
+  try{ if(localStorage.getItem('tt_sinav')==='yeterlilik') CIP=CIP.filter(function(c){ return c[0]!=='sinav-gibi.html'; }); }catch(e){}   /* 19.12 Cem: Yeterlilik ders denemeleri kalktı */   /* ziyaretçide Yanlışlarım boş sayfa (alt menüyle aynı karar) */
   var h=(location.hash||'').toLowerCase();
   var c=document.createElement('nav'); c.id='ttCipler'; c.className='tt-cipler'; c.setAttribute('aria-label','Bölümler');
   c.innerHTML='<div class="ic">'+CIP.map(function(x){
@@ -631,6 +653,7 @@ function kur(){
   var ortakSerit=false; try{ ortakSerit=ustSeritKur(); }catch(e){}
   try{ yeniUst(); }catch(e){}
   try{ ttUlasUygulama(); }catch(e){}
+  try{ ttWpDugme(); }catch(e){}
   /* 07.10: tema-bas.js eski .top iz satırını bu ana dek gizliyordu (görünüp kaybolmasın) - şerit kuruldu ya da kurulmayacak, aç */
   document.documentElement.classList.remove('tt-ust-bekle');
   if(!ortakSerit){ try{ geriKur(); }catch(e){} }
@@ -658,7 +681,7 @@ function kur(){
             kisi:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', oynat:'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM10 8.5v7l6-3.5z',
             etiket:'M3 12V4h8l10 10-8 8zM7.5 7.5h.01' };
     var OGELER=uyeAlt
-      ? [['ogrenci.html','Hesabım',I.kisi],['sorular.html','Soru çöz',I.sinav],['yanlislarim.html','Yanlışlar',I.yanlis],['sinav-gibi.html','Deneme',I.saat]]
+      ? [['ogrenci.html','Hesabım',I.kisi],['sorular.html','Soru çöz',I.sinav],['yanlislarim.html','Yanlışlar',I.yanlis],(ornekYol.indexOf('smmm')>-1?['konular.html','Konular',I.oynat]:['sinav-gibi.html','Deneme',I.saat])]   /* 19.12 Cem: Yeterlilik'te Deneme yerine Konular */
       : [['index.html','Ana sayfa',I.ev],['sorular.html','Sınavlar',I.sinav],[ornekYol,'Örnek sorular',I.oynat],['fiyat.html','Fiyatlar',I.etiket],['ogrenci.html','Giriş yap',I.kisi]];
     var aktif=yol===''?'index.html':yol;
     var st2=document.createElement('style');
