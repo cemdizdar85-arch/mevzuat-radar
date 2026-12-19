@@ -17,6 +17,51 @@
   function oku(k, v){ try{ var x = JSON.parse(localStorage.getItem(k) || 'null'); return x == null ? v : x; }catch(e){ return v; } }
   function kucuk(s){ return String(s || '').toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim(); }
 
+  /* 19.12 TEK KAYNAK (Cem "Evet, birleştir"): aynı hesap için pano "Amortisman başlamadın", Hesabım "13 soruda 1 doğru",
+     Yanlışlarım "65 çözülen" diyordu (pano hesaptan, öbürleri bu tarayıcının kc_kayit günlüğünden sayıyordu).
+     Artık girişli üyede ÜÇ EKRAN DA hesaptaki cevap günlüğünden sayar: uye_cevaplarim() (kasa_cevap, son 3.000 cevap) →
+     localStorage tt_hesap_cevap {u: kullanıcı kimliği, t, l}. Önbellek yalnız AYNI kullanıcının oturumu açıkken kullanılır.
+     Ziyaretçi / oturumsuz / hesap okunamadı (fonksiyon yok, ağ) → eskisi gibi kc_kayit.
+     Paketsiz ve hesapta hiç cevabı olmayan üye de kc_kayit'te kalır (ücretsiz örnek cevapları hesaba yazılmaz).
+     🚫 GÖRMEZ: ücretsiz örnek cevapları · 11.10 öncesi cevaplar · son 3.000'den eskisi · ilk açılışta önbellek yoksa
+     hesap gelene dek (≈1 sn) cihaz günlüğü görünür, gelince 'tetikte-kutu' olayıyla yeniden çizilir. */
+  var HC = 'tt_hesap_cevap';
+  function oturumKimlik(){
+    try{ var ks = Object.keys(localStorage);
+      for(var i = 0; i < ks.length; i++){ if(ks[i].indexOf('-auth-token') > -1){ var o = JSON.parse(localStorage.getItem(ks[i]) || 'null'); if(o && o.user && o.user.id) return o.user.id; } } }catch(e){}
+    return null;
+  }
+  function paketVar(){ try{ var o = JSON.parse(localStorage.getItem('tt_uye_son') || 'null'), s = o && o.sinavlar; return !!s && Object.keys(s).some(function(k){ return s[k] && s[k].durum === 'aktif'; }); }catch(e){ return false; } }
+  function hesapKayit(){
+    var u = oturumKimlik(); if(!u) return null;
+    var c = oku(HC, null); if(!c || c.u !== u || !Array.isArray(c.l)) return null;
+    if(!c.l.length && !paketVar()) return null;
+    return c.l.map(function(x){ return { id:x.i, ders:x.d || '', konu:x.k || '', dogru:!!x.o, t:+x.t || 0, hesap:1 }; });
+  }
+  function kayitOku(){ var h = hesapKayit(); if(h) return h; var k = oku('kc_kayit', []); return Array.isArray(k) ? k : []; }
+  var __tazele = null;
+  function hesapTazele(){
+    if(__tazele) return __tazele;
+    var u = oturumKimlik(); if(!u) return (__tazele = Promise.resolve(false));
+    __tazele = new Promise(function(tamam){
+      var dene = 0;
+      (function bekle(){
+        var sb = window.__pkSb;
+        if(!sb){ if(++dene > 40) return tamam(false); return setTimeout(bekle, 250); }
+        sb.rpc('uye_cevaplarim').then(function(r){
+          if(!r || r.error || !Array.isArray(r.data)) return tamam(false);
+          var eski = localStorage.getItem(HC), yeni = JSON.stringify({ u:u, t:Date.now(), l:r.data });
+          var degisti = !eski || (function(){ try{ var e = JSON.parse(eski); return e.u !== u || JSON.stringify(e.l) !== JSON.stringify(r.data); }catch(x){ return true; } })();
+          try{ localStorage.setItem(HC, yeni); }catch(e){}
+          if(degisti){ try{ document.dispatchEvent(new CustomEvent('tetikte-kutu')); }catch(e){} }
+          tamam(true);
+        }, function(){ tamam(false); });
+      })();
+    });
+    return __tazele;
+  }
+  if(oturumKimlik()) setTimeout(hesapTazele, 0);
+
   var __dizin = null;
   function dizin(){
     if(!__dizin){
@@ -73,7 +118,7 @@
      ('sgs'|'yeterlilik'|'kgk') cevap ve kutu soru kimliğinin önekiyle (sgs-/smmm-/kgk-) o sınava indirilir. Seri hep TÜM sınavlardan
      (hangi sınava çalışılsa çalışılmış gün). sinav verilmezse eskisi gibi hepsi (yanlislarim.html). */
   function ozet(sinav){
-    var kayit = oku('kc_kayit', []), kutu = oku('kc_kutu', []), ileri = parseInt(localStorage.getItem('kc_ileri') || '0') || 0;
+    var kayit = kayitOku(), kutu = oku('kc_kutu', []), ileri = parseInt(localStorage.getItem('kc_ileri') || '0') || 0;   /* 19.12 tek kaynak */
     if(!Array.isArray(kayit)) kayit = []; if(!Array.isArray(kutu)) kutu = [];
     var tumKayit = kayit, onek = sinav === 'yeterlilik' ? 'smmm-' : sinav === 'kgk' ? 'kgk-' : sinav === 'sgs' ? 'sgs-' : null;
     if(onek){ var bu = function(x){ return x && String(x.id || '').indexOf(onek) === 0; }; kayit = kayit.filter(bu); kutu = kutu.filter(bu); }
@@ -108,8 +153,10 @@
     });
     var sv = oku('sv_sonuclar', []); if(!Array.isArray(sv)) sv = [];
     var svYet = oku('sv_sonuclar_yet', []); if(!Array.isArray(svYet)) svYet = [];
+    var tekil = {}; kayit.forEach(function(x){ if(x && x.id) tekil[x.id] = 1; });
     return {
-      cozulen: kayit.length, dogru: dogru, yanlis: kayit.length - dogru,
+      /* 19.12: çözülen = farklı soru (Hesabım ve pano gibi); doğru % ve yanlış = cevaplar üzerinden */
+      cozulen: Object.keys(tekil).length, cevap: kayit.length, hesap: !!(kayit[0] && kayit[0].hesap), dogru: dogru, yanlis: kayit.length - dogru,
       dogruYuzde: kayit.length ? Math.round(100 * dogru / kayit.length) : null,
       kutuToplam: kutu.length, vadeli: vadeli.length,
       kutuDers: Object.keys(kutuDers).map(function(k){ return kutuDers[k]; }).sort(function(a, b){ return b.bugun - a.bugun || b.toplam - a.toplam; }),
@@ -163,11 +210,12 @@
     return __yetVeri;
   }
   function dokunulmamis(sinav, cb){
-    var kayit = oku('kc_kayit', []); if(!Array.isArray(kayit)) kayit = [];
+    var hk = hesapKayit();   /* 19.12 tek kaynak: hesap günlüğü varsa YALNIZ o (cihaz günlüğü üstüne yazmaz) */
+    var kayit = hk || oku('kc_kayit', []); if(!Array.isArray(kayit)) kayit = [];
     /* 18.10 (Cem "1.2.3" madde 1): üyenin sunucudaki BÜTÜN cevapları (uye_cozdugum_sorular → window.TT_HESAP_COZ, ogrenci.html
        koyar) bu cihazın kc_kayit'ine eklenir; telefonda çözülen konu bilgisayarda da "dokundun" sayılır. Kimlik biçimi aynı.
        hesap=true sonuçta: liste hesaptaki cevaplara göre. 🚫 GÖRMEZ: ücretsiz örnek cevapları (sunucuya yazılmıyor; yalnız kc_kayit). */
-    var hesapEk = Array.isArray(window.TT_HESAP_COZ) ? window.TT_HESAP_COZ : null;
+    var hesapEk = hk ? null : Array.isArray(window.TT_HESAP_COZ) ? window.TT_HESAP_COZ : null;
     /* 28.10 KONU HEDEFİ (Cem "SmartPath gibi yapalım"): soru başına SON cevabın doğruluğu. Önce hesap (uye_cozdugum_sorular 'o',
        2026-10-28 SQL'inden sonra dolu; öncesinde null = bilinmiyor), sonra bu cihaz (kc_kayit.dogru) üstüne yazar. Tekil soru sayılır. */
     var cvp = {};
@@ -175,7 +223,7 @@
     kayit.forEach(function(x){ if(x && x.id) cvp[x.id] = !!x.dogru; });
     var konuSay = function(r2, id){ r2.coz = (r2.coz || 0) + 1; if(cvp[id] !== null){ r2.olc = (r2.olc || 0) + 1; if(cvp[id]) r2.dog = (r2.dog || 0) + 1; } };
     if(hesapEk) kayit = kayit.concat(hesapEk.map(function(x){ return { id:x.i, ders:x.d }; }));
-    var bitir = function(x){ try{ if(x) x.hesap = !!hesapEk; cb(x); }catch(e){} };
+    var bitir = function(x){ try{ if(x) x.hesap = !!(hesapEk || hk); cb(x); }catch(e){} };
     /* 13.10 KGK (site kolu, KGK açılış hazırlığı): KGK'da seviye testi, deneme seti ve okunmuş konu bağı YOK → DERS düzeyi.
        Ders = kasadaki 'ders' alanı (paket_soru.ders; 13.10 ölçüldü: 7 sayfada 7 ad, dizindeki adlarla birebir). Sıra: dizindeki
        modül sırası (sınav ilanı). 🚫 GÖRMEZ: dizinde 'acik' olmayan KGK (anahtar kapalıyken null döner) · sayfasız modül
@@ -273,7 +321,7 @@
       var kgkDers = function(){
         var s = d && d.sinavlar ? d.sinavlar.filter(function(x){ return x.kod === 'kgk'; })[0] : null;
         if(!s || s.durum !== 'acik') return null;
-        var dersler = (s.dersler || []).filter(function(x){ return x.sayfa; }), say = {}, dog = {}, ky = oku('kc_kayit', []);
+        var dersler = (s.dersler || []).filter(function(x){ return x.sayfa; }), say = {}, dog = {}, ky = kayitOku();
         if(!Array.isArray(ky)) ky = [];
         ky.forEach(function(x){ if(!x) return; var k = kucuk(x.ders); say[k] = (say[k] || 0) + 1; if(x.dogru) dog[k] = (dog[k] || 0) + 1; });
         var yeni = dersler.filter(function(x){ return !say[kucuk(x.ad)]; })[0];
@@ -335,5 +383,5 @@
     return gun + ' gün sonra';
   }
 
-  window.ttCalisma = { ozet:ozet, oneri:oneri, dizin:dizin, dersBul:dersBul, tarihYazi:tarihYazi, evre:evre, dokunulmamis:dokunulmamis };
+  window.ttCalisma = { kayit:kayitOku, hesapTazele:hesapTazele, ozet:ozet, oneri:oneri, dizin:dizin, dersBul:dersBul, tarihYazi:tarihYazi, evre:evre, dokunulmamis:dokunulmamis };
 })();

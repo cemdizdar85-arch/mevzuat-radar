@@ -110,7 +110,7 @@
      (3) Son cevapların: bu tarayıcının kc_kayit kaydından o konunun son 10 cevabı ✓/✗ (yalnız bu cihaz; hesap özeti sayı verir, sıra vermez).
      (4) Yanlış kutun: kc_kutu'daki o konu soruları + en yakın tekrar günü. */
   function sonCevaplar(x) {
-    var L = []; try { L = JSON.parse(localStorage.getItem('kc_kayit') || '[]') || []; } catch (e) {}
+    var L = []; try { L = (window.ttCalisma && ttCalisma.kayit) ? ttCalisma.kayit() : (JSON.parse(localStorage.getItem('kc_kayit') || '[]') || []); } catch (e) {}   /* 19.12 tek kaynak */
     var q = nrm(x.ad), d = nrm(x.ders);
     return L.filter(function (k) { return k && nrm(k.konu) === q && (!k.ders || nrm(k.ders) === d); }).sort(function (a, b) { return (+a.t || 0) - (+b.t || 0); }).slice(-10);
   }
@@ -129,7 +129,7 @@
   /* SÜRE: kc_kayit yalnız cevap anını (t) tutar → aynı oturumda art arda iki cevap arası (≤5 dk) = o soruya harcanan süre
      (soruyu okuma + açıklamaya bakma DAHİL). Yeterlilik'te 20 soru 45 dk → soru başına 2 dk 15 sn. Yalnız bu tarayıcı. */
   function sure(x) {
-    var L = []; try { L = JSON.parse(localStorage.getItem('kc_kayit') || '[]') || []; } catch (e) {}
+    var L = []; try { L = (window.ttCalisma && ttCalisma.kayit) ? ttCalisma.kayit() : (JSON.parse(localStorage.getItem('kc_kayit') || '[]') || []); } catch (e) {}   /* 19.12 tek kaynak */
     L = L.filter(function (k) { return k && +k.t; }).sort(function (a, b) { return a.t - b.t; });
     var q = nrm(x.ad), top = 0, n = 0;
     for (var i = 1; i < L.length; i++) { var f = L[i].t - L[i - 1].t; if (nrm(L[i].konu) === q && f > 3000 && f <= 300000) { top += f; n++; } }
