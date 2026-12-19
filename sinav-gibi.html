@@ -614,6 +614,7 @@
     if(zk) DURUM.ozet.zayif=zk;
     yaz();
     hesabaYaz();
+    cevaplariHesabaYaz();
     hesabaGonder();   /* 11.10: bitmiş deneme başka cihazda da "Bitti" görünsün */
     kutuyaYaz();
     sonucCiz();
@@ -630,6 +631,17 @@
           puan:Math.round(pn*100)/100, tarih:DURUM.bitis, zayif:oz.zayif||null}};
       sb.auth.getSession().then(function(s){ if(!s||!s.data||!s.data.session) return;
         sb.from('ogrenci_sonuc').upsert([satir],{onConflict:'user_id,tur,anahtar',ignoreDuplicates:true}).then(function(){},function(){}); },function(){});
+    }catch(e){}
+  }
+  /* 19.12 Cem ("Evet, yazılsın"): sınavda işaretlenen her cevap, ders sayfasındaki gibi hesaba (kasa_cevap_yaz) gider →
+     pano, Hesabım ve Yanlışlarım bu cevapları da sayar. Doğru/yanlışı sunucu hesaplar; boş bırakılan yazılmaz. Bir kez yazılır
+     (DURUM.hesapCevap). Girişsiz / ağ hatası: sessiz. 🚫 GÖRMEZ: sayfası boş gelen soru (sunucu bilinmeyen soruyu yazmaz). */
+  function cevaplariHesabaYaz(){
+    try{
+      var sb=window.__pkSb; if(!sb||!sb.rpc||!DURUM||DURUM.hesapCevap) return;
+      DURUM.hesapCevap=true; yaz();
+      SET.sorular.forEach(function(q){ var c=DURUM.cevap[q.id]; if(!c||!q.sayfa) return;
+        sb.rpc('kasa_cevap_yaz',{p_sayfa:String(q.sayfa).replace(/^\.?\//,''),p_id:q.id,p_secim:c}).then(function(){},function(){}); });
     }catch(e){}
   }
   /* Yanlışlar Kaydır-Çöz'ün yanlış kutusuna (kc_kutu) - aynı biçim: 16.12'den beri ertesi gün ders sayfasında geri gelir */
