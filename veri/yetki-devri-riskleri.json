@@ -1,5 +1,5 @@
 {
-  "tarih": "19.12.2026 17:25",
+  "tarih": "19.12.2026 18:10",
   "aciklama": "Yetki-devri denetimi: KIRMIZI = sayisal iddia, yetki-devri kalibi tasiyan bir kanuna atifla ayni baglamda. Her aday ELLE okunur - kapi karar vermez. Iki yasanmis vaka bu siniftandi: 5746 esik 50->15 (2016/9093), 5510 tavan 7,5->9 kat (7566).",
   "ambar_dosya": 924,
   "riskli_madde": 1321,
@@ -13,7 +13,7 @@
       "sayfa": "elci.html",
       "satir": 258,
       "iddia": "2.588 TL",
-      "kanun": "400",
+      "kanun": "588",
       "metin": "Staja Giriş (SGS) 400 TL 2.988 → 2.588 TL"
     },
     {
@@ -64,7 +64,7 @@
       "sayfa": "alacak-radari.html",
       "satir": 418,
       "iddia": "7 gün",
-      "kanun": "302",
+      "kanun": "299",
       "metin": "return {not:'Konkordato süreci, alacak kaydı süresi ilan türüne göre değişir (m.288 itiraz 7 gün / m.299 kayıt 15 gün), ilan metnini oku.', hap:'Alacaklı olarak oyunu kullan (m.302"
     },
     {
@@ -99,14 +99,14 @@
       "sayfa": "arge-kapi-hesabi.html",
       "satir": 300,
       "iddia": "40 katı",
-      "kanun": "4691",
+      "kanun": "5746",
       "metin": "+'· Ücret teşviklerinde brüt asgari ücretin 40 katı/ay sınırı uygulandı (5746 m.3/2, 4691 geç. m.2). '"
     },
     {
       "sayfa": "bilgi.html",
       "satir": 281,
       "iddia": "%99,4",
-      "kanun": "4691",
+      "kanun": "5746",
       "metin": "Kaynak: 5746 s. Ar-Ge Kanunu m.2-4 + 4691 s. Teknokent Kanunu geç. m.2, güncel konsolide metinler 13.08.2026'da ambara birebir yutuldu (kapsama %99,4 / %99,6), kart bu metinlerden "
     },
     {
@@ -197,7 +197,7 @@
       "sayfa": "elci.html",
       "satir": 258,
       "iddia": "2.588 TL",
-      "kanun": "400",
+      "kanun": "588",
       "metin": "Staja Giriş (SGS) 400 TL 2.988 → 2.588 TL"
     },
     {
@@ -3077,19 +3077,19 @@
     },
     {
       "sayfa": "sinav-gibi.html",
-      "satir": 245,
+      "satir": 248,
       "iddia": "10 yıl",
       "metin": "HAVUZ: veri/deneme/smmm-ders-havuz.json (dersin sitedeki TÜM soruları, yalnız kimlik, son 10 yılda sık sorulan konu"
     },
     {
       "sayfa": "sinav-gibi.html",
-      "satir": 426,
+      "satir": 429,
       "iddia": "14 gün",
       "metin": "/* bu tarayıcıdaki yarım (ya da son 14 günde biten) kayıtlar hesapta yoksa / eskiyse hesaba */"
     },
     {
       "sayfa": "sinav-gibi.html",
-      "satir": 539,
+      "satir": 542,
       "iddia": "%5",
       "metin": "if(Math.floor(DURUM.kalanSn)%5===0) yaz();"
     },
@@ -3305,25 +3305,25 @@
     },
     {
       "sayfa": "sorular.html",
-      "satir": 439,
+      "satir": 440,
       "iddia": "10 yıl",
       "metin": "+' Sınavda en çok çıkan konulardan sorular Son 10 yılın çıkmış sorularını tek tek okuduk; '+(sikSinav==='sgs'?'en sık 20 konudan':'her dersin en sık 5 konusundan')+' ders ders 20 s"
     },
     {
       "sayfa": "sorular.html",
-      "satir": 442,
+      "satir": 443,
       "iddia": "20 Gün",
       "metin": "kart yalnız devam (ya da Son 20 Gün) olur. Ziyaretçide büyük kalır (paketin içini gösteren kanca). */"
     },
     {
       "sayfa": "sorular.html",
-      "satir": 525,
+      "satir": 526,
       "iddia": "20 Gün",
       "metin": "+(S20D.sgs?' Alıştırma denemesi, Son 20 Gün sözüne sayılmaz. ':'')+son"
     },
     {
       "sayfa": "sorular.html",
-      "satir": 551,
+      "satir": 552,
       "iddia": "20 Gün",
       "metin": "+(S20D.yet?' Alıştırma denemesi, Son 20 Gün sözüne sayılmaz. ':'')+son2"
     },
