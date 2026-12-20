@@ -4,7 +4,7 @@
  * "Nöbetçi sesli anlatsın" düğmesi çıkar; ders 5 örnek soruda onaylanan ekranla (kaydir/vitrin/ornek-smmm-yeni.html)
  * tam ekran çerçevede açılır. Ders verisi ve ses paralı içeriktir: veri soru_dersi_getir (paket kapılı RPC), ses
  * cizim-ses-paket kovasından 30 dk'lık imzalı adresle gelir; bu dosyada ve ders sayfasında soru içeriği DURMAZ.
- * Yükleyen: paket-kapisi.js (yalnız /kaydir/smmm/ ders sayfaları). Dersi olmayan soruda hiçbir şey değişmez.
+ * Yükleyen: paket-kapisi.js (/kaydir/smmm/ ve /kaydir/sgs/ ders sayfaları; SGS 20.12). Dersi olmayan soruda hiçbir şey değişmez.
  * 🚫 GÖRMEZ: imzalı adres 30 dk boyunca adresi bilen herkese açıktır; ders dinleme kasa sayacına yazılmaz.
  */
 (function () {

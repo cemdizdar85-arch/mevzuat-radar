@@ -353,12 +353,12 @@
   document.addEventListener('input', function (e) { if (e.target && e.target.classList && e.target.classList.contains('notumAlan')) say('notum-yaz'); }, true);
 })();
 
-/* 27.11 prova: dersi yazılıp sesi basılmış sorularda sesli Nöbetçi dersi (soru-dersi.js). Yalnız Yeterlilik üye ders
-   sayfaları (kaydir/smmm/<ders>.html); kart şablonuna dokunmaz, basım gerekmez. Dersi olmayan soruda bir şey değişmez. */
+/* 27.11 prova: dersi yazılıp sesi basılmış sorularda sesli Nöbetçi dersi (soru-dersi.js). Yeterlilik + SGS üye ders
+   sayfaları (kaydir/smmm|sgs/<ders>.html; SGS 20.12 Cem "Evet, yaz ve iste"); kart şablonuna dokunmaz, basım gerekmez. Dersi olmayan soruda bir şey değişmez. */
 (function () {
-  if (!/\/kaydir\/smmm\/[a-z-]+(\.html)?$/.test(location.pathname) || /\/index(\.html)?$/.test(location.pathname) || window.__soruDersiYuk) return; window.__soruDersiYuk = true;
+  if (!/\/kaydir\/(smmm|sgs)\/[a-z-]+(\.html)?$/.test(location.pathname) || /\/index(\.html)?$/.test(location.pathname) || window.__soruDersiYuk) return; window.__soruDersiYuk = true;
   var bu = document.querySelector('script[src*="paket-kapisi.js"]'), kok = bu ? bu.src.replace(/paket-kapisi\.js.*$/, '') : '/';
-  var s = document.createElement('script'); s.src = kok + 'soru-dersi.js?v=8'; s.defer = true; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = kok + 'soru-dersi.js?v=9'; s.defer = true; document.head.appendChild(s);
 })();
 
 /* 04.10 "💬 Nöbetçiye sor": soru sayfalarında nobetci-sor.js yüklenir (kart şablonuna dokunmadan; basım gerekmez).
