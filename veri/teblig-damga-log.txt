@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261220052124
+Start time: 20261220180725
 Username: runnervmee2he\runner
 RunAs User: runnervmee2he\runner
 Configuration Name: 
 Machine: runnervmee2he (Unix 7.0.0.1024)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/55a64b04-ee69-46a9-8a8f-244938259a98.ps1'
-Process ID: 11854
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/8b198038-e427-4721-b98d-58421b521243.ps1'
+Process ID: 11727
 PSVersion: 7.6.11
 PSEdition: Core
 GitCommitId: 7.6.11
@@ -18,12 +18,6 @@ SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
 Izlenecek teblig: 172 mevzuatNo  (175 teblig no)
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
-PS>TerminatingError(Invoke-WebRequest): "Resource temporarily unavailable"
-PS>TerminatingError(Invoke-WebRequest): "Resource temporarily unavailable"
   ...10/172
   ...20/172
   ...30/172
@@ -41,19 +35,14 @@ PS>TerminatingError(Invoke-WebRequest): "Resource temporarily unavailable"
   ...150/172
   ...160/172
   ...170/172
-  gercekten olculen (PDF geldi) : 166
+  gercekten olculen (PDF geldi) : 172
   OLCULEMEDI (PDF gelmedi)      : 0
-  inemeyen (istek dustu)        : 6
-     8602 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
-     8624 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
-     8814 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
-     8823 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
-     8824 (Resource temporarily unavailable (www.mevzuat.gov.tr:443))
+  inemeyen (istek dustu)        : 0
   yazildi: teblig-damga.json
 -> veri/teblig-damga.json
 
-TEMIZ: olculen 166 tebligin hicbiri degismemis - gtip-durum.json guncel.
+TEMIZ: olculen 172 tebligin hicbiri degismemis - gtip-durum.json guncel.
 **********************
 PowerShell transcript end
-End time: 20261220055629
+End time: 20261220183830
 **********************
