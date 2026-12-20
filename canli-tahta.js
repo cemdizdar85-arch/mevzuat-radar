@@ -835,6 +835,19 @@
     var d2 = {}; for (var k2 in ders) d2[k2] = ders[k2]; d2.cizim = cz;
     return { ders: d2, hiz: h2, sira: sira };
   }
+  /* 20.12 Cem ("ekrandan rahat çıkabiliyorlar"): telefonun / tarayıcının GERİ tuşu açık pencereyi kapatır, sayfadan çıkarmaz
+     (Netflix/YouTube oynatıcısı gibi). Açılışta geçmişe bir adım eklenir; ✕ / Esc ile kapanınca o adım geri alınır.
+     Arka arkaya açılan pencerede (ör. "Konunun tamamı") geri alma bitmeden yeni adım eklenmez (__ttGeriBekle). */
+  function geriBagla(kapatFn) {
+    var W = window, acik = true, itildi = false;
+    if (!W.__ttGeriDin) { W.__ttGeriDin = 1; W.addEventListener('popstate', function () { W.__ttGeriBekle = false; }); }
+    function pop() { if (!acik) return; acik = false; itildi = false; W.removeEventListener('popstate', pop); kapatFn(); }
+    (function it() { if (!acik) return; if (W.__ttGeriBekle) return setTimeout(it, 40); try { history.pushState({ ttKat: 1 }, ''); itildi = true; W.addEventListener('popstate', pop); } catch (e) {} })();
+    return function birak() {
+      if (!acik) return; acik = false; W.removeEventListener('popstate', pop);
+      if (itildi) { itildi = false; W.__ttGeriBekle = true; try { history.back(); } catch (e) { W.__ttGeriBekle = false; } setTimeout(function () { W.__ttGeriBekle = false; }, 1500); }
+    };
+  }
   var HIZLAR = [0.5, 0.75, 1, 1.25, 1.5, 2];
   function hizYaz(h) { return String(h).replace('.', ',') + '×'; }
   function oynaticiAc(ad, ders, hiz, konu, kapaninca, soruN, yan, ayar) {
@@ -876,6 +889,7 @@
     var no = ust.querySelector('.ctNo'), bOyn = alt.querySelector('.ctOyn'), rng = alt.querySelector('input'), sure = alt.querySelector('.ctSure');
     rng.max = TOPLAM.toFixed(1);
     document.body.appendChild(perde);
+    var geriBirak = geriBagla(function () { kapat(); });
     var eskiTasma = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
 
     var SES = {}, cur = BOL[0], caliyor = false, bitti = false, kapandi = false, hataVar = false;
@@ -980,6 +994,7 @@
       BOL.forEach(function (b) { try { SES[b].pause(); SES[b].removeAttribute('src'); SES[b].load(); } catch (e) {} });
       window.removeEventListener('resize', yenidenOlc); document.removeEventListener('keydown', tus);
       perde.remove(); document.documentElement.style.overflow = eskiTasma;
+      geriBirak();
     }
     function tus(e) { if (e.key === 'Escape') kapat(); else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); caliyor ? dur() : (bitti ? (git(0), cal()) : cal()); } }
     document.addEventListener('keydown', tus);
