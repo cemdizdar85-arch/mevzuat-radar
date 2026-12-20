@@ -20,6 +20,7 @@ let SIK_AD_ = '';
 const SIK_KURAL = (() => { try { const d = JSON.parse(fs.readFileSync(path.join(KOK, 'veri', 'deneme', 'smmm-sik-dizin.json'), 'utf8')); SIK_AD_ = esc(d.deneme_ad || 'Bu konulardan deneme çöz'); return d.kural.slice(0, 2).map(esc).join(' · ') + ' · konu konu karne'; } catch (e) { console.error('KIRMIZI: veri/deneme/smmm-sik-dizin.json okunamadı (önce node motor/sik-konu-deneme-bas.js)'); process.exit(4); } })();
 const SIK_AD = SIK_AD_;
 const DONEM = ok.donem, PENCERE = ok.pencere;
+const TEST_DON = (d => d.slice(0, -1).join(', ') + ' ve ' + d[d.length - 1])([...new Set(ok.kararlar.map(k => k.donem).filter(d => d.startsWith('2026/')))].sort());
 const dizin = JSON.parse(fs.readFileSync(path.join(KOK, 'veri', 'soru-dizini.json'), 'utf8')).sinavlar.find(x => x.kod === 'smmm');
 const dersSira = dizin.dersler.map(d => d.ad), dersSayfa = {}; dizin.dersler.forEach(d => { dersSayfa[d.ad] = d.sayfa; });
 const srt = d => { const [y, n] = d.split('/'); return +y * 10 + +n; };
@@ -54,7 +55,7 @@ const ilk = dersSira.map(d => ({ d, x: dersTop[d][0] })).filter(z => z.x).sort((
 const SSS = [
   ['SMMM Yeterlilik sınavında en çok hangi konular çıkıyor?', `Yeterlilikte her ders ayrı sınavdır; bu yüzden liste ders ders verildi. ${PENCERE} arasındaki ${DONEM} dönemde en düzenli sorulan konulardan biri ${ilk.d} dersinde "${gorunen(ilk.x.konu)}" (${ilk.x.don} dönem). Her konunun altında çıktığı sınav ve soru numarası yazıyor.`],
   ['Bu sayılar nasıl hesaplandı?', `Her dersin ${DONEM} dönemlik çıkmış sorusu baştan sona tek bir okuyucu tarafından okundu ve her soru (çok parçalıysa her alt soru) ölçtüğü konuya bağlandı. Aynı konu her dönemde aynı adla işaretlendi. Sayı, o konudan kaç ayrı sınav döneminde soru geldiğidir.`],
-  ['2026 test formatı bu listeyi değiştiriyor mu?', '2026/1 ve 2026/2 dönemleri çoktan seçmeli test olarak yapıldı ve sayıma dahil. Test formatında bir derste 20 soru olduğu için konu yelpazesi klasik sınava göre geniş; eski dönemlerde sık sorulan konular yine en güvenli başlangıç noktasıdır.'],
+  ['2026 test formatı bu listeyi değiştiriyor mu?', `${TEST_DON} dönemleri çoktan seçmeli test olarak yapıldı ve sayıma dahil. Test formatında bir derste 20 soru olduğu için konu yelpazesi klasik sınava göre geniş; eski dönemlerde sık sorulan konular yine en güvenli başlangıç noktasıdır.`],
   ['Listede olmayan konulara çalışmalı mıyım?', 'Evet. Liste "nereden başlamalı" sorusunun cevabıdır, sınırı değildir.'],
 ];
 

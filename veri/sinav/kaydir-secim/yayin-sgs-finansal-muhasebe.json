@@ -64,14 +64,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-fmuh-zor-r2",
-        "id":  "kp-06",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "depozito iadesi kaydi",
-        "donem":  4,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-fmuh-zor",
         "id":  "kp-07",
         "ders":  "Finansal Muhasebe",
@@ -92,6 +84,14 @@
         "id":  "kp-05",
         "ders":  "Finansal Muhasebe",
         "konu":  "gelecek aylara ait giderler",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d2-fmuh-zor-r2",
+        "id":  "kp-06",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "depozito iadesi kaydi",
         "donem":  4,
         "kurtarma":  false
     },
@@ -128,22 +128,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-fmuh-kolay-r2",
-        "id":  "kp-01",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan",
-        "donem":  10,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-kolay",
-        "id":  "kp-21",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "menkul kiymet satisi",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-fmuh-kolay-r4",
         "id":  "kp-13",
         "ders":  "Finansal Muhasebe",
@@ -173,6 +157,22 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "tahvil hisse donusumu",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d2-fmuh-kolay-r2",
+        "id":  "kp-01",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "kesin mizan",
+        "donem":  10,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d5-fmuh-cokzor-r1",
+        "id":  "kp-23",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "menkul kiymet satisi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -292,14 +292,6 @@
         "id":  "kp-30",
         "ders":  "Finansal Muhasebe",
         "konu":  "gelir tablosu hesaplari",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c2-fmuh-cokzor-r1",
-        "id":  "kp-15",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "hazine bonosu tahsili",
         "donem":  3,
         "kurtarma":  false
     },
@@ -432,6 +424,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-c2-fmuh-cokzor-r1",
+        "id":  "kp-15",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "hazine bonosu tahsili",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t2-fmuh-zor",
         "id":  "kp-114",
         "ders":  "Finansal Muhasebe",
@@ -452,14 +452,6 @@
         "id":  "kp-06",
         "ders":  "Finansal Muhasebe",
         "konu":  "tfrs 15 sozlesme maliyetleri",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-kolay-b",
-        "id":  "kp-188",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "hisse senedi deger dusuklugu",
         "donem":  1,
         "kurtarma":  false
     },
@@ -632,6 +624,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t1-fmuh-kolay-b",
+        "id":  "kp-188",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "hisse senedi deger dusuklugu",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-fmuh-zor-b",
         "id":  "kp-96",
         "ders":  "Finansal Muhasebe",
@@ -736,14 +736,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-fmuh-kolay",
-        "id":  "kp-08",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan bakiye",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-fmuh-kolay-b",
         "id":  "kp-101",
         "ders":  "Finansal Muhasebe",
@@ -840,14 +832,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-maliyet-cokzor-r3",
-        "id":  "kp-01",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "borclanma maliyetleri tms23",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d5-fmuh-zor-r1",
         "id":  "kp-20",
         "ders":  "Finansal Muhasebe",
@@ -872,19 +856,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-fmuh-kolay",
-        "id":  "kp-01",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "donemsellik kavrami",
-        "donem":  5,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t4-fmuh-cokzor",
         "id":  "kp-16",
         "ders":  "Finansal Muhasebe",
         "konu":  "ozkaynak negatif analizi",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-e16-fmuh-kolay",
+        "id":  "kp-01",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "donemsellik kavrami",
+        "donem":  5,
         "kurtarma":  false
     },
     {
@@ -957,14 +941,6 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "aktiflestirilmis giderler",
         "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t2-fmuh-cokzor",
-        "id":  "kp-106",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan hesap kalani",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -1096,19 +1072,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c2-fmuh-kolay-r3",
-        "id":  "kp-03",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "tms 36 deger dusuklugu",
-        "donem":  7,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-fmuh-zor-r1",
         "id":  "kp-25",
         "ders":  "Finansal Muhasebe",
         "konu":  "brut satis kari",
         "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c2-fmuh-kolay-r3",
+        "id":  "kp-03",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "tms 36 deger dusuklugu",
+        "donem":  7,
         "kurtarma":  false
     },
     {
@@ -1232,18 +1208,26 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-fmuh-zor-b",
-        "id":  "kp-189",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "genel mizan",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-fmuh-cokzor-b",
         "id":  "kp-114",
         "ders":  "Finansal Muhasebe",
         "konu":  "tms 2 stok degerleme",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t3-fmuh-kolay",
+        "id":  "kp-13",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "aktiflesen gider",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-fmuh-zor-r1",
+        "id":  "kp-11",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "tahvil satin alma",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1288,30 +1272,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k12-fmuh-cokzor",
-        "id":  "kp-01",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "depozito iadesi kaydi",
-        "donem":  4,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t3-fmuh-kolay",
-        "id":  "kp-13",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "aktiflesen gider",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-fmuh-zor-r1",
-        "id":  "kp-11",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "tahvil satin alma",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t4-fmuh-cokzor",
         "id":  "kp-29",
         "ders":  "Finansal Muhasebe",
@@ -1344,14 +1304,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-fmuh-kolay-r1",
-        "id":  "kp-21",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "duran varlik takasi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t2-fmuh-kolay",
         "id":  "kp-61",
         "ders":  "Finansal Muhasebe",
@@ -1372,6 +1324,14 @@
         "id":  "kp-51",
         "ders":  "Finansal Muhasebe",
         "konu":  "aralikli envanter yontemi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-fmuh-kolay-r1",
+        "id":  "kp-21",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "duran varlik takasi",
         "donem":  2,
         "kurtarma":  false
     },
@@ -1456,6 +1416,30 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-k1-fmuh-zor",
+        "id":  "kp-24",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "surdurulebilirlik standartlari issb",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-fmuh-cokzor-r3",
+        "id":  "kp-22",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "ozel maliyet itfasi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-fmuh-kolay-b",
+        "id":  "kp-148",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "aralikli envanter stok hesabi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-a6-fmuh-cokzor-r1",
         "id":  "kp-07",
         "ders":  "Finansal Muhasebe",
@@ -1480,35 +1464,19 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-k12-fmuh-cokzor",
+        "id":  "kp-01",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "depozito iadesi kaydi",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-fmuh-cokzor",
         "id":  "kp-08",
         "ders":  "Finansal Muhasebe",
         "konu":  "tms 2 stoklar",
         "donem":  5,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-k1-fmuh-zor",
-        "id":  "kp-24",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "surdurulebilirlik standartlari issb",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-p-fmuh-cokzor-r3",
-        "id":  "kp-22",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "ozel maliyet itfasi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-kolay-b",
-        "id":  "kp-148",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "aralikli envanter stok hesabi",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -1600,22 +1568,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-fmuh-kolay-r4",
-        "id":  "kp-01",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan",
-        "donem":  10,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d5-fmuh-cokzor-r1",
-        "id":  "kp-23",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "menkul kiymet satisi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-k5-fmuh-cokzor",
         "id":  "kp-04",
         "ders":  "Finansal Muhasebe",
@@ -1696,6 +1648,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-d2-maliyet-cokzor-r3",
+        "id":  "kp-01",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "borclanma maliyetleri tms23",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-c5-fmuh-cokzor-r2",
         "id":  "kp-19",
         "ders":  "Finansal Muhasebe",
@@ -1752,6 +1712,22 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t1-fmuh-zor-b",
+        "id":  "kp-169",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "menkul kiymet alimi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t2-fmuh-kolay",
+        "id":  "kp-74",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "faaliyet nakit akisi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-fmuh-zor-r1",
         "id":  "kp-12",
         "ders":  "Finansal Muhasebe",
@@ -1765,6 +1741,22 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "tahvil hisse donusumu",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-fmuh-kolay-r4",
+        "id":  "kp-01",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "kesin mizan",
+        "donem":  10,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-fmuh-zor-b",
+        "id":  "kp-159",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "menkul kiymet satisi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -1789,22 +1781,6 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "tms 21 kur cevrimi",
         "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-zor-b",
-        "id":  "kp-169",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "menkul kiymet alimi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t2-fmuh-kolay",
-        "id":  "kp-74",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "faaliyet nakit akisi",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -1944,19 +1920,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-fmuh-zor-b",
-        "id":  "kp-93",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "reeskont vade sonu kaydi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d5-fmuh-cokzor-r2",
         "id":  "kp-01",
         "ders":  "Finansal Muhasebe",
         "konu":  "tms 36 deger dusuklugu",
         "donem":  7,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-fmuh-zor-b",
+        "id":  "kp-93",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "reeskont vade sonu kaydi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -2152,14 +2128,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-fmuh-kolay-b",
-        "id":  "kp-131",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "doviz kredisi kapatma",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-fmuh-zor",
         "id":  "kp-48",
         "ders":  "Finansal Muhasebe",
@@ -2228,14 +2196,6 @@
         "id":  "kp-08",
         "ders":  "Finansal Muhasebe",
         "konu":  "duran varlik satisi",
-        "donem":  4,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-k1-fmuh-zor",
-        "id":  "kp-05",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "depozito iadesi kaydi",
         "donem":  4,
         "kurtarma":  false
     },
@@ -2336,14 +2296,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-ticaret-zor-r2",
-        "id":  "kp-03",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "hazine bonosu tahsili",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-c2-fmuh-cokzor-r3",
         "id":  "kp-11",
         "ders":  "Finansal Muhasebe",
@@ -2392,14 +2344,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2-fmuh-kolay",
-        "id":  "kp-02",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "donemsellik kavrami",
-        "donem":  5,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-fmuh-cokzor-b",
         "id":  "kp-124",
         "ders":  "Finansal Muhasebe",
@@ -2413,6 +2357,14 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "demirbas yenileme amacli satis kaydi",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t2-fmuh-kolay",
+        "id":  "kp-02",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "donemsellik kavrami",
+        "donem":  5,
         "kurtarma":  false
     },
     {
@@ -2436,14 +2388,6 @@
         "id":  "kp-15",
         "ders":  "Finansal Muhasebe",
         "konu":  "aralikli envanter smm hesabi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-e16-fmuh-zor",
-        "id":  "kp-12",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kur degerleme",
         "donem":  1,
         "kurtarma":  false
     },
@@ -2504,6 +2448,30 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t2-ticaret-kolay",
+        "id":  "kp-03",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "alacak senedi ciro kaydi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-fmuh-zor-r2",
+        "id":  "kp-19",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "bagli menkul kiymetler kaydi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-fmuh-zor-r1-2",
+        "id":  "kp-13",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "azalan bakiyeler amortismani",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-fmuh-kolay-r2",
         "id":  "kp-12",
         "ders":  "Finansal Muhasebe",
@@ -2536,35 +2504,19 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-k1-fmuh-zor",
+        "id":  "kp-05",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "depozito iadesi kaydi",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-fmuh-zor",
         "id":  "kp-08",
         "ders":  "Finansal Muhasebe",
         "konu":  "tms 2 stoklar",
         "donem":  5,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t2-ticaret-kolay",
-        "id":  "kp-03",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "alacak senedi ciro kaydi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-p-fmuh-zor-r2",
-        "id":  "kp-19",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "bagli menkul kiymetler kaydi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-fmuh-zor-r1-2",
-        "id":  "kp-13",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "azalan bakiyeler amortismani",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -2648,6 +2600,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-d2-ticaret-zor-r2",
+        "id":  "kp-03",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "hazine bonosu tahsili",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t2-fmuh-cokzor",
         "id":  "kp-128",
         "ders":  "Finansal Muhasebe",
@@ -2668,14 +2628,6 @@
         "id":  "kp-116",
         "ders":  "Finansal Muhasebe",
         "konu":  "tfrs 15 sozlesme maliyetleri",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-zor-b",
-        "id":  "kp-188",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "hisse senedi deger dusuklugu",
         "donem":  1,
         "kurtarma":  false
     },
@@ -2752,22 +2704,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c2-fmuh-kolay-r1",
-        "id":  "kp-01",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan",
-        "donem":  10,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-zor-b",
-        "id":  "kp-159",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "menkul kiymet satisi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d2-fmuh-kolay-r1",
         "id":  "kp-10",
         "ders":  "Finansal Muhasebe",
@@ -2796,6 +2732,14 @@
         "id":  "kp-05",
         "ders":  "Finansal Muhasebe",
         "konu":  "stok deger dusuklugu karsiligi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-e16-fmuh-kolay",
+        "id":  "kp-08",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "kesin mizan bakiye",
         "donem":  1,
         "kurtarma":  false
     },
@@ -2920,6 +2864,22 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-c5-fmuh-zor-r2",
+        "id":  "kp-17",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "kasa sayim farki kaydi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c2-denetim-zor-r1",
+        "id":  "kp-12",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "muhasebenin temel kavramlari",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t2-fmuh-kolay",
         "id":  "kp-01",
         "ders":  "Finansal Muhasebe",
@@ -2976,14 +2936,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-fmuh-zor-r4",
-        "id":  "kp-04",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "depozito iadesi kaydi",
-        "donem":  4,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-fmuh-30",
         "id":  "kp-25",
         "ders":  "Finansal Muhasebe",
@@ -2997,6 +2949,22 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "tahvil hisse donusumu",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c2-fmuh-kolay-r1",
+        "id":  "kp-01",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "kesin mizan",
+        "donem":  10,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-fmuh-cokzor-r2",
+        "id":  "kp-20",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "menkul kiymet satisi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -3144,6 +3112,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t2-fmuh-kolay",
+        "id":  "kp-101",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "hisse senedi deger dusuklugu",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-fmuh-cokzor-b",
         "id":  "kp-96",
         "ders":  "Finansal Muhasebe",
@@ -3233,22 +3209,6 @@
     },
     {
         "etiket":  "sgs-c5-fmuh-zor-r2",
-        "id":  "kp-17",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kasa sayim farki kaydi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c2-denetim-zor-r1",
-        "id":  "kp-12",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "muhasebenin temel kavramlari",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-fmuh-zor-r2",
         "id":  "kp-10",
         "ders":  "Finansal Muhasebe",
         "konu":  "sermaye artirimi ihrac primi kayitlari",
@@ -3312,6 +3272,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-p-fmuh-zor-r4",
+        "id":  "kp-04",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "depozito iadesi kaydi",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t2-fmuh-kolay",
         "id":  "kp-03",
         "ders":  "Finansal Muhasebe",
@@ -3324,6 +3292,14 @@
         "id":  "kp-07",
         "ders":  "Finansal Muhasebe",
         "konu":  "araliksiz sayim envanter noksani",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t2-fmuh-kolay",
+        "id":  "kp-89",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "kesin mizan hesap kalani",
         "donem":  1,
         "kurtarma":  false
     },
@@ -3488,30 +3464,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d3-maliyet-zor-r2",
-        "id":  "kp-01",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "verilen siparis avansi mahsubu",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-fmuh-kolay-r1-2",
-        "id":  "kp-09",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "tms 16 yeniden degerleme modeli",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-maliyet-zor-r1",
-        "id":  "kp-10",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "brut satis kari oranindan maliyet hesabi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d3-fmuh-kolay-r1",
         "id":  "kp-12",
         "ders":  "Finansal Muhasebe",
@@ -3624,14 +3576,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-fmuh-30",
-        "id":  "kp-27",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "hazine bonosu tahsili",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-fmuh-kolay-r3",
         "id":  "kp-12",
         "ders":  "Finansal Muhasebe",
@@ -3685,6 +3629,30 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "donemsellik kavrami",
         "donem":  5,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d3-maliyet-zor-r2",
+        "id":  "kp-01",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "verilen siparis avansi mahsubu",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-fmuh-kolay-r1-2",
+        "id":  "kp-09",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "tms 16 yeniden degerleme modeli",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-maliyet-zor-r1",
+        "id":  "kp-10",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "brut satis kari oranindan maliyet hesabi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -3744,22 +3712,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-fmuh-zor-r1-2",
-        "id":  "kp-19",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "ticari mal sayim fazlasi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-k13-fmuh-zor",
-        "id":  "kp-05",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "senet vade uzatimi yenileme kaydi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d5-fmuh-kolay-r2",
         "id":  "kp-02",
         "ders":  "Finansal Muhasebe",
@@ -3784,22 +3736,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-fmuh-zor-r4",
-        "id":  "kp-13",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-fmuh-cokzor-r2",
-        "id":  "kp-20",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "menkul kiymet satisi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-k10-fmuh-kolay",
         "id":  "kp-01",
         "ders":  "Finansal Muhasebe",
@@ -3813,6 +3749,22 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "tms 37 karsiliklar",
         "donem":  7,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-fmuh-zor-r1-2",
+        "id":  "kp-19",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "ticari mal sayim fazlasi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-k13-fmuh-zor",
+        "id":  "kp-05",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "senet vade uzatimi yenileme kaydi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -3936,14 +3888,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k5-fmuh-zor",
-        "id":  "kp-03",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "depozito iadesi kaydi",
-        "donem":  4,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d2-denetim-cokzor-r2",
         "id":  "kp-03",
         "ders":  "Finansal Muhasebe",
@@ -3956,6 +3900,14 @@
         "id":  "kp-20",
         "ders":  "Finansal Muhasebe",
         "konu":  "gelir tablosu kar kalemleri",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-fmuh-zor-b",
+        "id":  "kp-189",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "genel mizan",
         "donem":  1,
         "kurtarma":  false
     },
@@ -4088,19 +4040,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-mat-zor",
-        "id":  "kp-03",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "aktif toplami islem etkisi",
-        "donem":  6,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t4-fmuh-kolay",
         "id":  "kp-26",
         "ders":  "Finansal Muhasebe",
         "konu":  "duran varlik takasi",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-genel-mat-zor",
+        "id":  "kp-03",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "aktif toplami islem etkisi",
+        "donem":  6,
         "kurtarma":  false
     },
     {
@@ -4141,6 +4093,14 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "ozel maliyetler",
         "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t2-fmuh-cokzor",
+        "id":  "kp-80",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "doviz kredisi kapatma",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -4368,30 +4328,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-fmuh-zor-r2",
-        "id":  "kp-17",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "gelir-gider hesaplari isleyisi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-kolay-b",
-        "id":  "kp-163",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan bakiye",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-cokzor-b",
-        "id":  "kp-101",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "tms 40 yatirim gayrimenkul",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-fmuh-kolay",
         "id":  "kp-10",
         "ders":  "Finansal Muhasebe",
@@ -4432,6 +4368,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-k5-fmuh-zor",
+        "id":  "kp-03",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "depozito iadesi kaydi",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-c2-fmuh-zor-r3",
         "id":  "kp-03",
         "ders":  "Finansal Muhasebe",
@@ -4453,6 +4397,22 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "tahvil hisse donusumu",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-fmuh-zor-r4",
+        "id":  "kp-13",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "kesin mizan",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-fmuh-cokzor-b",
+        "id":  "kp-134",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "menkul kiymet satisi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -4560,6 +4520,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-p-fmuh-zor-r1",
+        "id":  "kp-14",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "hazine bonosu tahsili",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t2-fmuh-kolay",
         "id":  "kp-108",
         "ders":  "Finansal Muhasebe",
@@ -4580,14 +4548,6 @@
         "id":  "kp-116",
         "ders":  "Finansal Muhasebe",
         "konu":  "tfrs 15 sozlesme maliyetleri",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t2-fmuh-kolay",
-        "id":  "kp-101",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "hisse senedi deger dusuklugu",
         "donem":  1,
         "kurtarma":  false
     },
@@ -4640,6 +4600,22 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-p-fmuh-zor-r2",
+        "id":  "kp-17",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "gelir-gider hesaplari isleyisi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-fmuh-cokzor-b",
+        "id":  "kp-101",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "tms 40 yatirim gayrimenkul",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-fmuh-cokzor",
         "id":  "kp-42",
         "ders":  "Finansal Muhasebe",
@@ -4688,6 +4664,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t2-fmuh-zor",
+        "id":  "kp-72",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "duran varlik takasi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t2-fmuh-cokzor",
         "id":  "kp-85",
         "ders":  "Finansal Muhasebe",
@@ -4724,22 +4708,6 @@
         "id":  "kp-89",
         "ders":  "Finansal Muhasebe",
         "konu":  "muhasebe bilgi sistemi kontrolleri",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t2-fmuh-zor",
-        "id":  "kp-72",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "duran varlik takasi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d2-maliyet-cokzor-r2",
-        "id":  "kp-04",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "borclanma maliyetleri tms23",
         "donem":  1,
         "kurtarma":  false
     },
@@ -4845,14 +4813,6 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "aktiflestirilmis giderler",
         "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t2-fmuh-kolay",
-        "id":  "kp-89",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan hesap kalani",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -4984,38 +4944,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t4-fmuh-cokzor",
-        "id":  "kp-03",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "brut satis kari",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c2-fmuh-kolay-r1",
-        "id":  "kp-22",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "supheli alacak kaydi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-bosluk-finansalmuhasebe",
-        "id":  "kp-06",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "arama giderleri",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-p-fmuh-cokzor-r2",
-        "id":  "kp-27",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "gelecek aylara ait gelirler",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-fmuh-cokzor-r4",
         "id":  "kp-01",
         "ders":  "Finansal Muhasebe",
@@ -5056,11 +4984,35 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-fmuh-zor-r3",
-        "id":  "kp-05",
+        "etiket":  "sgs-t4-fmuh-cokzor",
+        "id":  "kp-03",
         "ders":  "Finansal Muhasebe",
-        "konu":  "depozito iadesi kaydi",
-        "donem":  4,
+        "konu":  "brut satis kari",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c2-fmuh-kolay-r1",
+        "id":  "kp-22",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "supheli alacak kaydi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-bosluk-finansalmuhasebe",
+        "id":  "kp-06",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "arama giderleri",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-fmuh-cokzor-r2",
+        "id":  "kp-27",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "gelecek aylara ait gelirler",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -5160,14 +5112,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-fmuh-kolay",
-        "id":  "kp-44",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "genel mizan",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-fmuh-kolay-b",
         "id":  "kp-114",
         "ders":  "Finansal Muhasebe",
@@ -5248,22 +5192,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k1-fmuh-cokzor",
-        "id":  "kp-16",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kapsamli gelir",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-p-fmuh-zor-r1",
-        "id":  "kp-21",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "sermaye kaydi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-c2-fmuh-cokzor-r2",
         "id":  "kp-05",
         "ders":  "Finansal Muhasebe",
@@ -5296,22 +5224,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-fmuh-kolay-r1",
-        "id":  "kp-13",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-cokzor-b",
-        "id":  "kp-134",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "menkul kiymet satisi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-k1-fmuh-kolay",
         "id":  "kp-03",
         "ders":  "Finansal Muhasebe",
@@ -5325,6 +5237,22 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "tms 37 karsiliklar",
         "donem":  7,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-k1-fmuh-cokzor",
+        "id":  "kp-16",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "kapsamli gelir",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-fmuh-zor-r1",
+        "id":  "kp-21",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "sermaye kaydi",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -5481,18 +5409,18 @@
     },
     {
         "etiket":  "sgs-t1-fmuh-zor",
-        "id":  "kp-33",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "satilan ticari mallar maliyeti",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-zor",
         "id":  "kp-04",
         "ders":  "Finansal Muhasebe",
         "konu":  "tms 36 deger dusuklugu",
         "donem":  7,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-fmuh-zor",
+        "id":  "kp-33",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "satilan ticari mallar maliyeti",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -5592,14 +5520,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-fmuh-zor-r1",
-        "id":  "kp-14",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "hazine bonosu tahsili",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-fmuh-ek15",
         "id":  "kp-06",
         "ders":  "Finansal Muhasebe",
@@ -5668,6 +5588,14 @@
         "id":  "kp-05",
         "ders":  "Finansal Muhasebe",
         "konu":  "gelecek aylara ait giderler",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-k1-fmuh-kolay",
+        "id":  "kp-02",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "depozito iadesi kaydi",
         "donem":  4,
         "kurtarma":  false
     },
@@ -5800,6 +5728,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t4-fmuh-kolay",
+        "id":  "kp-27",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "hisse senedi deger dusuklugu",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t2-fmuh-cokzor",
         "id":  "kp-50",
         "ders":  "Finansal Muhasebe",
@@ -5828,22 +5764,6 @@
         "id":  "kp-17",
         "ders":  "Finansal Muhasebe",
         "konu":  "hisse senedi iptali",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-cokzor-b",
-        "id":  "kp-118",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "tms 16 maliyet bedeli",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t2-fmuh-zor",
-        "id":  "kp-29",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "alacak senedi yenileme",
         "donem":  2,
         "kurtarma":  false
     },
@@ -5904,14 +5824,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k1-fmuh-kolay",
-        "id":  "kp-02",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "depozito iadesi kaydi",
-        "donem":  4,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-c2-fmuh-zor-r3",
         "id":  "kp-06",
         "ders":  "Finansal Muhasebe",
@@ -5925,6 +5837,22 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "tahvil hisse donusumu",
         "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d2-fmuh-kolay-r1",
+        "id":  "kp-13",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "kesin mizan",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-fmuh-cokzor-r1",
+        "id":  "kp-17",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "menkul kiymet satisi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -5949,6 +5877,22 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "tms 21 kur cevrimi",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-fmuh-cokzor-b",
+        "id":  "kp-118",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "tms 16 maliyet bedeli",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t2-fmuh-zor",
+        "id":  "kp-29",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "alacak senedi yenileme",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -6021,22 +5965,6 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "tms 38 maddi olmayan duran varlik",
         "donem":  6,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d3-fmuh-kolay-r1",
-        "id":  "kp-10",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-fmuh-cokzor-r1",
-        "id":  "kp-17",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "menkul kiymet satisi",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -6136,6 +6064,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t2-fmuh-zor",
+        "id":  "kp-09",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "hazine bonosu tahsili",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t3-fmuh-kolay",
         "id":  "kp-14",
         "ders":  "Finansal Muhasebe",
@@ -6156,14 +6092,6 @@
         "id":  "kp-06",
         "ders":  "Finansal Muhasebe",
         "konu":  "tfrs 15 sozlesme maliyetleri",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t4-fmuh-kolay",
-        "id":  "kp-27",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "hisse senedi deger dusuklugu",
         "donem":  1,
         "kurtarma":  false
     },
@@ -6256,22 +6184,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-fmuh-zor-r2-2",
-        "id":  "kp-08",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "tms 10 duzeltme gerektiren olaylar",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-e16-fmuh-kolay",
-        "id":  "kp-04",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "alacak senetleri",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t4-fmuh-zor",
         "id":  "kp-26",
         "ders":  "Finansal Muhasebe",
@@ -6304,11 +6216,43 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-d3-fmuh-cokzor-r1",
+        "id":  "kp-05",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "depozito iadesi kaydi",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-fmuh-kolay",
         "id":  "kp-08",
         "ders":  "Finansal Muhasebe",
         "konu":  "tms 2 stoklar",
         "donem":  5,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-fmuh-zor-r2-2",
+        "id":  "kp-08",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "tms 10 duzeltme gerektiren olaylar",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-e16-fmuh-kolay",
+        "id":  "kp-04",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "alacak senetleri",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d2-maliyet-cokzor-r1",
+        "id":  "kp-06",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "borclanma maliyetleri tms23",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -6352,6 +6296,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-c2-fmuh-zor-r2",
+        "id":  "kp-14",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "donemsellik kavrami",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-c5-fmuh-kolay-r1-2",
         "id":  "kp-12",
         "ders":  "Finansal Muhasebe",
@@ -6381,14 +6333,6 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "faaliyet nakit akisi",
         "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c2-fmuh-zor-r2",
-        "id":  "kp-14",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "donemsellik kavrami",
-        "donem":  3,
         "kurtarma":  false
     },
     {
@@ -6552,38 +6496,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2-fmuh-kolay",
-        "id":  "kp-48",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "ticari mal satis kaydi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-e16-fmuh-zor",
-        "id":  "kp-08",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "sermaye taahhudu-hisse iptali",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-kolay-b",
-        "id":  "kp-182",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "fifo hammadde stok degerleme",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-cokzor-b",
-        "id":  "kp-95",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "ertelenen kdv 192 392 kaydi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-fmuh-cokzor",
         "id":  "kp-02",
         "ders":  "Finansal Muhasebe",
@@ -6621,14 +6533,6 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "duran varlik satisi",
         "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d3-fmuh-cokzor-r1",
-        "id":  "kp-05",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "depozito iadesi kaydi",
-        "donem":  4,
         "kurtarma":  false
     },
     {
@@ -6728,14 +6632,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2-fmuh-zor",
-        "id":  "kp-09",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "hazine bonosu tahsili",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-fmuh-kolay-r4",
         "id":  "kp-12",
         "ders":  "Finansal Muhasebe",
@@ -6784,6 +6680,38 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t2-fmuh-kolay",
+        "id":  "kp-48",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "ticari mal satis kaydi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-e16-fmuh-zor",
+        "id":  "kp-08",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "sermaye taahhudu-hisse iptali",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-fmuh-kolay-b",
+        "id":  "kp-182",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "fifo hammadde stok degerleme",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-fmuh-cokzor-b",
+        "id":  "kp-95",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "ertelenen kdv 192 392 kaydi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-c5-fmuh-kolay-r1-2",
         "id":  "kp-08",
         "ders":  "Finansal Muhasebe",
@@ -6808,6 +6736,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-fmuh-zor4",
+        "id":  "kp-01",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "tms 36 deger dusuklugu",
+        "donem":  7,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-fmuh-cokzor-b",
         "id":  "kp-139",
         "ders":  "Finansal Muhasebe",
@@ -6829,14 +6765,6 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "doviz borc senedi reeskont-tasarruf degeri",
         "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-fmuh-zor4",
-        "id":  "kp-01",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "tms 36 deger dusuklugu",
-        "donem":  7,
         "kurtarma":  false
     },
     {
@@ -6872,6 +6800,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-c2-fmuh-zor-r2",
+        "id":  "kp-17",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "duran varlik takasi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-c5-fmuh-zor-r2-2",
         "id":  "kp-17",
         "ders":  "Finansal Muhasebe",
@@ -6892,14 +6828,6 @@
         "id":  "kp-03",
         "ders":  "Finansal Muhasebe",
         "konu":  "tutarlilik ilkesi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c2-fmuh-zor-r2",
-        "id":  "kp-17",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "duran varlik takasi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -6932,14 +6860,6 @@
         "id":  "kp-92",
         "ders":  "Finansal Muhasebe",
         "konu":  "reeskont islemleri",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t2-fmuh-cokzor",
-        "id":  "kp-80",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "doviz kredisi kapatma",
         "donem":  1,
         "kurtarma":  false
     },
@@ -7008,22 +6928,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-fmuh-kolay-r1-2",
-        "id":  "kp-13",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "aralikli envanter smm hesabi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-e16-fmuh-kolay",
-        "id":  "kp-40",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kur degerleme",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d3-fmuh-zor-r1",
         "id":  "kp-08",
         "ders":  "Finansal Muhasebe",
@@ -7036,6 +6940,22 @@
         "id":  "kp-119",
         "ders":  "Finansal Muhasebe",
         "konu":  "tahvil hisse donusumu",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d3-fmuh-kolay-r1",
+        "id":  "kp-10",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "kesin mizan",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-fmuh-kolay-b",
+        "id":  "kp-134",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "menkul kiymet satisi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -7061,6 +6981,14 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "tms 21 kur cevrimi",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-fmuh-kolay-r1-2",
+        "id":  "kp-13",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "aralikli envanter smm hesabi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -7176,22 +7104,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c2-fmuh-zor-r2",
-        "id":  "kp-11",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-kolay-b",
-        "id":  "kp-134",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "menkul kiymet satisi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-k1-fmuh-zor",
         "id":  "kp-10",
         "ders":  "Finansal Muhasebe",
@@ -7213,14 +7125,6 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "gelir-gider hesaplari isleyisi",
         "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-zor-b",
-        "id":  "kp-163",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan bakiye",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -7312,14 +7216,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d5-fmuh-cokzor-r1",
-        "id":  "kp-15",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "muhasebe bilgi sistemi kontrolleri",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-c2-fmuh-zor-r1",
         "id":  "kp-04",
         "ders":  "Finansal Muhasebe",
@@ -7344,6 +7240,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-c2-fmuh-kolay-r1",
+        "id":  "kp-09",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "depozito iadesi kaydi",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-a6-fmuh-cokzor-r1",
         "id":  "kp-08",
         "ders":  "Finansal Muhasebe",
@@ -7352,10 +7256,10 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-maliyet-cokzor-r1",
-        "id":  "kp-06",
+        "etiket":  "sgs-d5-fmuh-cokzor-r1",
+        "id":  "kp-15",
         "ders":  "Finansal Muhasebe",
-        "konu":  "borclanma maliyetleri tms23",
+        "konu":  "muhasebe bilgi sistemi kontrolleri",
         "donem":  1,
         "kurtarma":  false
     },
@@ -7424,19 +7328,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-fmuh-zor",
-        "id":  "kp-40",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "tms 8 muhasebe politikasi degisikligi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-c5-fmuh-kolay-r2",
         "id":  "kp-18",
         "ders":  "Finansal Muhasebe",
         "konu":  "duran varlik takasi",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-fmuh-zor",
+        "id":  "kp-40",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "tms 8 muhasebe politikasi degisikligi",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -7469,14 +7373,6 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "aktiflestirilmis giderler",
         "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-zor-b",
-        "id":  "kp-168",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan hesap kalani",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -7565,14 +7461,6 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "duran varlik satisi",
         "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c2-fmuh-kolay-r1",
-        "id":  "kp-09",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "depozito iadesi kaydi",
-        "donem":  4,
         "kurtarma":  false
     },
     {
@@ -7681,18 +7569,18 @@
     },
     {
         "etiket":  "sgs-c2-fmuh-kolay-r1",
-        "id":  "kp-02",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "tms 36 deger dusuklugu",
-        "donem":  7,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c2-fmuh-kolay-r1",
         "id":  "kp-21",
         "ders":  "Finansal Muhasebe",
         "konu":  "gelecek aylara ait gelirler",
         "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c2-fmuh-kolay-r1",
+        "id":  "kp-02",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "tms 36 deger dusuklugu",
+        "donem":  7,
         "kurtarma":  false
     },
     {
@@ -7789,14 +7677,6 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "onemlilik kavrami",
         "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-cokzor-b",
-        "id":  "kp-189",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "genel mizan",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -7904,19 +7784,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-fmuh-kolay-r3",
-        "id":  "kp-11",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "donemsellik kavrami",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t4-fmuh-kolay",
         "id":  "kp-34",
         "ders":  "Finansal Muhasebe",
         "konu":  "kavramsal cerceve yukumluluk",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-fmuh-kolay-r3",
+        "id":  "kp-11",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "donemsellik kavrami",
+        "donem":  3,
         "kurtarma":  false
     },
     {
@@ -8184,6 +8064,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t4-fmuh-cokzor",
+        "id":  "kp-27",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "hisse senedi deger dusuklugu",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-fmuh-kolay-b",
         "id":  "kp-96",
         "ders":  "Finansal Muhasebe",
@@ -8352,6 +8240,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-d5-fmuh-cokzor-r2",
+        "id":  "kp-04",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "hazine bonosu tahsili",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t3-fmuh-zor",
         "id":  "kp-14",
         "ders":  "Finansal Muhasebe",
@@ -8372,14 +8268,6 @@
         "id":  "kp-10",
         "ders":  "Finansal Muhasebe",
         "konu":  "tfrs 15 sozlesme maliyetleri",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t4-fmuh-cokzor",
-        "id":  "kp-27",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "hisse senedi deger dusuklugu",
         "donem":  1,
         "kurtarma":  false
     },
@@ -8528,14 +8416,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d5-fmuh-cokzor-r2",
-        "id":  "kp-04",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "hazine bonosu tahsili",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-c2-fmuh-cokzor-r2",
         "id":  "kp-10",
         "ders":  "Finansal Muhasebe",
@@ -8600,6 +8480,22 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-c2-fmuh-zor-r2",
+        "id":  "kp-11",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "kesin mizan",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-fmuh-zor-b",
+        "id":  "kp-134",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "menkul kiymet satisi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-fmuh-kolay",
         "id":  "kp-50",
         "ders":  "Finansal Muhasebe",
@@ -8648,22 +8544,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c2-fmuh-zor-r1",
-        "id":  "kp-17",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "kesin mizan",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-fmuh-zor-b",
-        "id":  "kp-134",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "menkul kiymet satisi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-fmuh-cokzor-r4",
         "id":  "kp-13",
         "ders":  "Finansal Muhasebe",
@@ -8701,6 +8581,14 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "gelecek aylara ait giderler",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c2-fmuh-kolay-r2",
+        "id":  "kp-09",
+        "ders":  "Finansal Muhasebe",
+        "konu":  "depozito iadesi kaydi",
+        "donem":  4,
         "kurtarma":  false
     },
     {
@@ -8749,14 +8637,6 @@
         "ders":  "Finansal Muhasebe",
         "konu":  "duran varlik satisi",
         "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c2-fmuh-kolay-r2",
-        "id":  "kp-09",
-        "ders":  "Finansal Muhasebe",
-        "konu":  "depozito iadesi kaydi",
-        "donem":  4,
         "kurtarma":  false
     },
     {

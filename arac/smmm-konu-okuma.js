@@ -68,11 +68,11 @@ async function cek(tur, filtre) {
       }
     }
     const dd = new Set(s.sorular.map(q => q.donem)).size;
-    if (dd !== 31) { console.error('KIRMIZI: ' + ders + ' ' + dd + ' dönem (31 bekleniyordu)'); process.exit(3); }
+    if (dd !== 32) { console.error('KIRMIZI: ' + ders + ' ' + dd + ' dönem (32 bekleniyordu)'); process.exit(3); }
   }
-  const cikti = { olcum: new Date().toISOString().slice(0, 10), pencere: '2016/1-2026/2', donem: donemler.size,
+  const cikti = { olcum: new Date().toISOString().slice(0, 10), pencere: '2016/1-2026/3', donem: donemler.size,
     yontem: 'her ders tek okuyucu: 31 dönemin soru metni okundu, konu sözlüğü ders içinde sabit; konu = sorunun/alt sorunun ölçtüğü başlık',
-    kaynak_notu: '2016/1-2025/3 TÜRMOB-TESMER klasik sınav soru ve komisyon cevapları (2019-2025 görüntü sayfaları OCR ile metne çevrildi); 2026/1-2026/2 test kitapçıkları. 2020/3 ambarda yok.',
+    kaynak_notu: '2016/1-2025/3 TÜRMOB-TESMER klasik sınav soru ve komisyon cevapları (2019-2025 görüntü sayfaları OCR ile metne çevrildi); 2026/1-2026/3 test kitapçıkları. 2020/3 ambarda yok.',
     gormez: 'okuyucunun konu genişliği seçimi dersler arasında eşit değil · ambarda olmayan dönem',
     konular, kararlar };
   fs.writeFileSync(path.join(KOK, 'veri', 'sinav', 'smmm-konu-okuma.json'), JSON.stringify(cikti).replace(/\},\{/g, '},\n{'));
