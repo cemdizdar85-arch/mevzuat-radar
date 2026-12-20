@@ -97,6 +97,9 @@
 .notumDurum{font-size:.74em;color:var(--dim);margin-top:2px;min-height:1em}
 .bilmiyorum{display:block;margin:10px 0 0;background:none;border:1px dashed var(--cizgi);color:var(--dim);border-radius:12px;padding:10px 13px;width:100%;font:inherit;font-size:.9em;cursor:pointer}
 .kutuNot{margin-top:6px;font-size:.88em;color:var(--dim)}
+.rovansNot{margin-top:8px;font-size:.92em;color:var(--yazi);border:1px solid var(--cizgi);border-radius:10px;padding:8px 10px}
+.rovansB{font:inherit;font-weight:700;border:0;border-radius:999px;padding:8px 14px;margin-top:6px;background:var(--mavi);color:var(--ustYazi);cursor:pointer;min-height:44px}
+.rovansRozet{font-weight:700;color:var(--mavi);white-space:nowrap}
 .tekrarUyari{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;background:var(--kart);color:var(--yazi);border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;font-size:.92em;display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);box-shadow:0 8px 24px color-mix(in srgb,var(--yazi) 18%,transparent)}
 .tekrarUyari .tuMetin{flex:1 1 auto;min-width:0;line-height:1.45}
 .tekrarUyari{width:min(560px,calc(100% - 24px));box-sizing:border-box}
@@ -428,7 +431,7 @@ const akis=document.getElementById('akis');
 const durum={cevap:{},dogru:0,seri:0,ok:{}};   /* ok[i]: true/false — set noktaları + set özeti (10.10) */
 try{ durum.seri=parseInt(localStorage.getItem('kc_seri')||'0')||0; }catch(e){}
 // ===== YANLIS KUTUSU + HAZIRLIK SKORU (Cem 04.09 "1 yap goreyim") — Surgent ReadySCORE + Duolingo Mistakes Hub =====
-const GUN=86400000; const KUTU={ kayit:[], kutu:[], oyun:[], ileri:0 };   // ileri: demo icin "zaman ileri sarma" (ms)
+const GUN=86400000; const ARALIK=[1,3,7,21];   /* 16.12 aralıklı tekrar: gün */ const KUTU={ kayit:[], kutu:[], oyun:[], ileri:0 };   // ileri: demo icin "zaman ileri sarma" (ms)
 try{ KUTU.kayit=JSON.parse(localStorage.getItem('kc_kayit')||'[]'); KUTU.kutu=JSON.parse(localStorage.getItem('kc_kutu')||'[]'); KUTU.oyun=JSON.parse(localStorage.getItem('kc_oyun')||'[]'); KUTU.ileri=parseInt(localStorage.getItem('kc_ileri')||'0')||0; }catch(e){}
 const simdi=()=>Date.now()+KUTU.ileri;
 /* 04.10 📝 NOTUM: cihazda (kc_not) + giriş yapmışsa hesapta (soru_not; her üye yalnız kendi notunu görür - RLS) */
@@ -451,8 +454,11 @@ function oyunKaydet(s,sonuc){ KUTU.oyun.push({id:s.id,sonuc:sonuc,t:simdi()}); k
 function cevapKaydet(s,dogruMu){
   KUTU.kayit.push({id:s.id,konu:s.konu,ders:s.ders,donem:s.donem,dogru:dogruMu,t:simdi()});
   const k=KUTU.kutu.find(x=>x.id===s.id);
-  if(!dogruMu){ if(k){ k.tur=1; k.due=simdi()+2*GUN; k.yanlis=(k.yanlis||0)+1; } else { KUTU.kutu.push({id:s.id,konu:s.konu,ders:s.ders,donem:s.donem,tur:1,due:simdi()+2*GUN,yanlis:1}); } }
-  else if(k){ if(k.tur>=2){ KUTU.kutu=KUTU.kutu.filter(x=>x.id!==s.id); } else { k.tur=2; k.due=simdi()+7*GUN; } }
+  /* 16.12 ARALIKLI TEKRAR (Cem "ikisinide onaylıyorum kur"): yanlış → 1 gün; vadesinde doğru → 3 → 7 → 21 gün; 4. tekrarı da doğruysa kutudan çıkar.
+     Yanlışta başa (1 gün) döner. Vadesi gelmeden doğru bilinen soru ilerlemez (tarih aynı kalır). Eski kayıt (tur 1-2, 2/7 gün) aynı alanla okunur.
+     🚫 GÖRMEZ: eski uygulama sürümü (1.9.x) eski kuralı uygular, 2. turdan sonra doğruda soruyu kutudan çıkarır. */
+  if(!dogruMu){ if(k){ k.tur=1; k.due=simdi()+ARALIK[0]*GUN; k.yanlis=(k.yanlis||0)+1; } else { KUTU.kutu.push({id:s.id,konu:s.konu,ders:s.ders,donem:s.donem,tur:1,due:simdi()+ARALIK[0]*GUN,yanlis:1}); } }
+  else if(k&&k.due<=simdi()){ if(k.tur>=ARALIK.length){ KUTU.kutu=KUTU.kutu.filter(x=>x.id!==s.id); } else { k.due=simdi()+ARALIK[k.tur]*GUN; k.tur=k.tur+1; } }
   kutuKaydet(); skorCiz();
 }
 function skorHesapla(){
@@ -460,13 +466,52 @@ function skorHesapla(){
   // 11.10: setli yüklemede henüz inmemiş sorular da sayılsın diye dersin içeriksiz fihristi (window.__KASA_FIHRIST) esas alınır.
   const konular={}; (window.__KASA_FIHRIST||SORULAR).forEach(s=>{ konular[s.id]={ders:s.ders,w:Math.max(1,parseInt(s.donem,10)||1),u:0,cozuldu:false}; });
   KUTU.kayit.forEach(r=>{ const k=konular[r.id]; if(k){ k.cozuldu=true; k.u=r.dogru?1:0; } });
-  KUTU.kutu.forEach(x=>{ const k=konular[x.id]; if(k){ k.u=x.tur>=2?0.6:0.3; } });
+  KUTU.kutu.forEach(x=>{ const k=konular[x.id]; if(k){ k.u=x.tur>=2?0.6:0.3; } });   /* 16.12: 2.-4. tekrar 0,6 */
   const sonOyun={}; KUTU.oyun.forEach(o=>{ sonOyun[o.id]=o.sonuc; }); let oyTam=0,oyIp=0;
   Object.entries(konular).forEach(([id,k])=>{ const o=sonOyun[id]; if(o==='tam'){ k.u=Math.min(1,k.u+0.25); oyTam++; } else if(o==='ipuclu'){ k.u=Math.min(1,k.u+0.12); oyIp++; } });
   const ders={}; let tw=0,tu=0,cz=0; Object.values(konular).forEach(k=>{ if(!ders[k.ders]) ders[k.ders]={w:0,u:0,n:0,c:0}; ders[k.ders].w+=k.w; ders[k.ders].u+=k.w*k.u; ders[k.ders].n++; if(k.cozuldu){ ders[k.ders].c++; cz++; } tw+=k.w; tu+=k.w*k.u; });
   return { toplam: tw?Math.round(tu/tw*100):0, cozulen:cz, n:SORULAR.length, oyunTam:oyTam, oyunIpuclu:oyIp, ders:Object.entries(ders).map(([ad,d])=>({ad,yuzde:d.w?Math.round(d.u/d.w*100):0,cozulen:d.c,n:d.n})) };
 }
 function skorCiz(){ const sk=skorHesapla(); const vade=KUTU.kutu.filter(x=>x.due<=simdi()).length; const azVeri=KUTU.kayit.length<5; document.querySelectorAll('.skorCip').forEach(el=>{ el.textContent=azVeri?'🎯 —':('🎯 %'+sk.toplam); el.title=azVeri?'Hazırlık skoru 5 sorudan sonra görünür':'Hazırlık skoru'; }); /* 05.09: ilk yanlıştan sonra "%4" görmek caydırıcı; 5 cevaptan önce yüzde yok */ document.querySelectorAll('.kutuCip').forEach(el=>{ el.textContent='📥 '+KUTU.kutu.length+(vade?' ·'+vade+' hazır':''); el.classList.toggle('hazir',vade>0); }); }
+/* 16.12 ARALIKLI TEKRAR — RÖVANŞ (Cem "ikisinide onaylıyorum kur"; deneme sayfasındaki "Rövanş sorusu" düzeni).
+   Bu ders sayfasında üst üste 4 yeni soru cevaplanınca, vadesi gelmiş bir kutu sorusu varsa cevap panelinde "Rövanş sorusu" düğmesi çıkar ve
+   "Sonraki" o soruya götürür; rövanş çözülünce "Kaldığın yere dön" (__DONUS) eski yere getirir. Tek cevap kuralı aynen: rövanş, aynı sorunun
+   günler sonra yeniden sorulmasıdır. Sıra: çıkmış dönem sayısı (donem) büyük olan önce, eşitse en eski vade. Ders başına günde en çok 10 (kc_rovans).
+   Sayım: gcOlay rovans/teklif · rovans/tikla · rovans/dogru · rovans/yanlis. Vitrin, tek kart ve örnek sayfada yok.
+   🚫 GÖRMEZ: düğmeye basmadan kaydırarak geçen rövanşı o an atlar (soru kutuda bekler, 4 soru sonra yeniden önerilir). */
+const ROVANS_TAVAN=10, ROVANS_ARA=4; let rovansYeni=0;
+function rovansGun(){ const d=new Date(simdi()); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function rovansSayac(){ let o={}; try{ o=JSON.parse(localStorage.getItem('kc_rovans')||'{}'); }catch(e){} if(o.g!==rovansGun()) o={g:rovansGun(),n:{}}; return o; }
+function rovansAday(simdiId){
+  const t=simdi(), fih=new Set((window.__KASA_FIHRIST||[]).map(f=>f.id));
+  const l=KUTU.kutu.filter(x=>x.due<=t&&x.id!==simdiId).map(x=>{ const j=SORULAR.findIndex(q=>q.id===x.id); return {x,j}; })
+    .filter(({x,j})=>(j>=0&&durum.cevap[j]===undefined)||(j<0&&fih.has(x.id)));
+  l.sort((a,b)=>((parseInt(b.x.donem,10)||0)-(parseInt(a.x.donem,10)||0))||(a.x.due-b.x.due));
+  return l[0]||null;
+}
+function rovansSay(k,s,i,dogruMu,geri){
+  if(VITRIN||TEK||/\/vitrin\//.test(location.pathname)) return;
+  if(k.dataset.rovans){ const o=rovansSayac(), d=String(s.ders||''); o.n[d]=(o.n[d]||0)+1; try{ localStorage.setItem('kc_rovans',JSON.stringify(o)); }catch(e){} rovansYeni=0;
+    gcOlay('rovans/'+(dogruMu?'dogru':'yanlis')+'/'+GC_YOL,'Rövanş sorusu: '+(dogruMu?'doğru':'yanlış')); return; }
+  if(++rovansYeni<ROVANS_ARA) return;
+  const o=rovansSayac(); if((o.n[String(s.ders||'')]||0)>=ROVANS_TAVAN) return;
+  const a=rovansAday(s.id); if(!a) return;
+  rovansYeni=0; window.__ROVANS={from:i,geri:i+1,j:a.j,id:a.x.id};
+  const d=document.createElement('div'); d.className='rovansNot';
+  d.innerHTML='🔁 <b>Rövanş zamanı:</b> daha önce yanlış yaptığın bir soru seni bekliyor. <button type="button" class="rovansB">Rövanş sorusuna geç →</button>';
+  geri.appendChild(d); gcOlay('rovans/teklif/'+GC_YOL,'Rövanş sorusu: teklif');
+  d.querySelector('.rovansB').addEventListener('click',()=>{ const rv=window.__ROVANS; if(rv&&rv.from===i){ window.__ROVANS=null; rovansAc(rv); } });
+  const sb=k.querySelector('.sadeSonraki'); if(sb) sb.textContent='Rövanş sorusuna geç →';
+}
+function rovansAc(rv){
+  gcOlay('rovans/tikla/'+GC_YOL,'Rövanş sorusu: tıklandı');
+  const git=n=>{ const h=akis.children[n]; if(!h) return; if(durum.cevap[n]!==undefined) kartSifirla(n);
+    h.dataset.rovans='1'; if(!h.querySelector('.rovansRozet')){ const r=document.createElement('span'); r.className='rovansRozet'; r.textContent='🔁 Rövanş sorusu'; const u=h.querySelector('.ust'); if(u) u.insertBefore(r,u.children[1]||null); }
+    window.__DONUS=(n!==rv.geri)?{j:n,geri:rv.geri}:null; const sb=h.querySelector('.sadeSonraki'); if(sb&&window.__DONUS) sb.textContent='Kaldığın yere dön →';
+    h.scrollIntoView({behavior:'smooth'}); };
+  if(rv.j>=0) return git(rv.j);
+  if(window.__kasaIdGetir) window.__kasaIdGetir(rv.id).then(n=>{ if(n>=0) git(n); });
+}
 function kartSifirla(i){ const k=akis.children[i]; if(!k) return; delete durum.cevap[i]; delete durum.ok[i];k.querySelectorAll('.sik').forEach(x=>{ x.disabled=false; x.classList.remove('dogru','yanlis'); }); const p=k.querySelector('.panel'); p.classList.remove('acik'); k.querySelectorAll('.sek').forEach(x=>x.classList.remove('acik')); k.querySelectorAll('.cip2').forEach(x=>x.classList.remove('acik')); k.querySelector('.ipucu').style.display=''; document.querySelectorAll('.noktalar i[data-j="'+i+'"]').forEach(n=>{ n.classList.remove('ok','yan'); }); k.scrollIntoView({behavior:'smooth'}); }
 function kutuEkraniAc(){
   let e=document.getElementById('kutuEkran'); if(!e){ e=document.createElement('div'); e.id='kutuEkran'; e.className='kutuEkran'; document.body.appendChild(e); }
@@ -487,9 +532,9 @@ function kutuEkraniAc(){
    +'<div class="skorBuyuk">%'+sk.toplam+'</div><div class="ipnot">Sınav DNA’sı ağırlıklı: çok çıkan konudaki yanlış daha çok düşürür. Çözülen '+sk.cozulen+' / '+sk.n+' konu · Sen çöz: '+sk.oyunTam+' ipuçsuz (tam puan) · '+sk.oyunIpuclu+' ipuçlu (yarım puan).</div>'
    +sk.ders.map(d=>'<div class="dersSat"><span>'+esc(d.ad)+'</span><div class="bar"><i style="width:'+d.yuzde+'%"></i></div><b>%'+d.yuzde+'</b></div>').join('')
    +'<div class="et" style="margin-top:14px">📥 Bu dersin yanlış kutusu ('+buDers.length+')</div>'
-   +(buDers.length?buDers.map(({x,i})=>'<div class="kutuSat"><div><b>'+esc(x.konu)+'</b> <span class="ipnot" style="display:inline">· '+(x.tur>=2?'2. tur (7 gün)':'1. tur (2 gün)')+' · '+gunStr(x.due)+'</span></div>'+(x.due<=t?'<button class="btn mavi kutuCoz" data-i="'+i+'" data-id="'+esc(x.id)+'">Şimdi çöz</button>':'')+'</div>').join(''):'<p class="ipnot">'+(KUTU.kutu.length?'Bu derste kutuda soru yok.':'Kutu boş. Yanlış yaptığın her soru buraya düşer ve 2 gün sonra geri gelir.')+'</p>')
+   +(buDers.length?buDers.map(({x,i})=>'<div class="kutuSat"><div><b>'+esc(x.konu)+'</b> <span class="ipnot" style="display:inline">· '+(Math.min(x.tur||1,ARALIK.length))+'. tekrar'+' · '+gunStr(x.due)+'</span></div>'+(x.due<=t?'<button class="btn mavi kutuCoz" data-i="'+i+'" data-id="'+esc(x.id)+'">Şimdi çöz</button>':'')+'</div>').join(''):'<p class="ipnot">'+(KUTU.kutu.length?'Bu derste kutuda soru yok.':'Kutu boş. Yanlış yaptığın her soru buraya düşer ve ertesi gün geri gelir.')+'</p>')
    +(digerAd.length?'<p class="ipnot" style="margin-top:8px">Diğer dersler: '+digerAd.map(d=>esc(d)+' '+diger[d]).join(', ')+' · <a href="../../yanlislarim.html">Yanlışlarım →</a></p>':'')
-   +'<p class="ipnot">Nasıl çalışır: yanlış → kutuya girer, 2 gün sonra geri gelir; o gün doğru bilirsen 7 gün sonra bir kez daha gelir; onu da bilirsen kutudan çıkar ve ustalık tam sayılır.</p></div>';
+   +'<p class="ipnot">Nasıl çalışır: yanlış → kutuya girer, ertesi gün geri gelir; doğru bildikçe 3, 7 ve 21 gün sonra yeniden gelir. Dördünü de bilirsen kutudan çıkar ve ustalık tam sayılır; arada yanlış yaparsan ertesi güne döner. Ders sayfasında her 4 yeni sorudan sonra sırası gelen bir soru “Rövanş sorusu” olarak araya girer.</p></div>';
   e.classList.add('acik');
   e.querySelector('#kutuKapat').addEventListener('click',()=>e.classList.remove('acik'));
   e.onclick=ev=>{ if(ev.target===e) e.classList.remove('acik'); };   /* 24.11 ✕ denetimi: boşluğa dokununca ve Esc ile de kapanır */
@@ -577,7 +622,7 @@ function setOzet(no){   /* no: biten set (0 tabanlı); hiç cevap yoksa ya da bi
     +'<div class="srYorum"><span>🧑‍🏫 Nöbetçi</span><p>'+yorum+'</p></div>'
     +(satir?'<table class="srTablo"><tr><th>Konu</th><th class="srS">Doğru</th><th class="srS">Durum</th></tr>'+satir+'</table>':'')
     +(guclu.length&&!eksik.length?'':(guclu.length?'<p class="srNot">Tam yaptığın: '+guclu.slice(0,3).map(esc).join(', ')+'</p>':''))
-    +(yan?'<p class="srNot">'+yan+' yanlışın kutuna girdi; 2 gün sonra yeniden karşına çıkar.</p>':'')
+    +(yan?'<p class="srNot">'+yan+' yanlışın kutuna girdi; yarın yeniden karşına çıkar.</p>':'')
     +'<p class="srHedef">🎯 Set '+(no+2)+' hedefin: <b>'+(oran>=90?'%90 üstünü koru':'%'+hedef)+'</b>'+(oran>=90?'':' · bu setten '+(hedef-oran)+' puan yukarı')+'</p>'
     +'<div class="srDug"><button type="button" class="btn ana setDevam">Sonraki sete geç · Set '+(no+2)+' ▶</button>'+(konuB?'<button type="button" class="btn mavi setKonuB">🎯 Önce bu konuyu çalış</button>':'')+(yan?'<button type="button" class="btn mavi setTekrarB">🔁 Bu setin '+yan+' yanlışını yeniden çöz</button><button type="button" class="btn setKutuB">📥 Yanlışlarıma bak</button>':'')+'</div></div>';
   const kapat=()=>{ d.remove(); document.removeEventListener('keydown',esc_); }, esc_=e=>{ if(e.key==='Escape'){ gcOlay('set-kutusu/'+GC_YOL+'/kapat','Set kutusu: kapat'); kapat(); } };
@@ -730,13 +775,14 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
     if(og||kvH||sikH){ const nedenT=(t.metin||'').split(/Doğrusu:|Dogrusu:/)[1]; k.querySelector('.ogret').innerHTML=sikH+kvH+(og?'<div class="et">📘 Hesapları tanı</div>'+og+(nedenT&&!dogruMu?'<p class="neden"><b>Neden bu hesap?</b> '+esc(sdSik?sdSik:nedenT.trim().replace(/THP'de özel olarak /,''))+'</p>':''):''); const cO=k.querySelector('.cOgret'); if(cO&&!og){ cO.textContent=sikH?'📋 Şıklar':'📘 Kavramlar'; } }
     else { const cO=k.querySelector('.cOgret'); if(cO) cO.style.display='none'; }
     durum.ok[i]=dogruMu; document.querySelectorAll('.noktalar i[data-j="'+i+'"]').forEach(n=>n.classList.add(dogruMu?'ok':'yan'));
-    const kutudaydi=KUTU.kutu.some(x=>x.id===s.id);
+    const kutuOnce=KUTU.kutu.find(x=>x.id===s.id), kutudaydi=!!kutuOnce, vadeliydi=!!(kutuOnce&&kutuOnce.due<=simdi());
     cevapKaydet(s,dogruMu);   // yanlis kutusu + hazirlik skoru
+    try{ rovansSay(k,s,i,dogruMu,geri); }catch(e){}   // 16.12 aralıklı tekrar: rövanş sorusu araya girer
     // 03.10 (Cem, V2 madde 11): tekrar sistemi gorunur - cevaptan hemen sonra kutunun ne yaptigi tek satirla yazar
     if(!VITRIN){ const kk=KUTU.kutu.find(x=>x.id===s.id); let kn='';
-      if(!dogruMu) kn='📥 Bu soru yanlış kutuna düştü; <b>2 gün sonra</b> yeniden karşına çıkacak.';
-      else if(kutudaydi&&kk&&kk.tur>=2) kn='🔁 Tekrarı bildin; <b>7 gün sonra</b> bir kez daha gelecek.';
-      else if(kutudaydi&&!kk) kn='🎓 İki tekrarı da bildin; soru kutudan çıktı.';
+      if(!dogruMu) kn='📥 Bu soru yanlış kutuna düştü; <b>yarın</b> yeniden karşına çıkacak.';
+      else if(vadeliydi&&kk) kn='🔁 Tekrarı bildin; <b>'+ARALIK[kk.tur-1]+' gün sonra</b> bir kez daha gelecek.';
+      else if(kutudaydi&&!kk) kn='🎓 Dört tekrarı da bildin; soru kutudan çıktı.';
       if(kn){ const d=document.createElement('div'); d.className='kutuNot'; d.innerHTML=kn; geri.appendChild(d); } }
     // 13.09 Cem "1.2.3 yap": ana sayfa cercevesi cevabi duysun (yanlista "kutuna dustu" kancasi). Yalniz vitrin + ayni koken.
     if(VITRIN&&window.parent!==window){ try{ window.parent.postMessage({tetikte:'vitrin-cevap',id:s.id,dogru:!!dogruMu},location.origin); }catch(e){} }
@@ -906,7 +952,7 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
   k.querySelector('.cCikmis').addEventListener('click',e=>{ const ic=k.querySelector('.cikmisIc'); if(!ic.innerHTML){ const c=s.cikmis||{yillar:[],ornekler:[]}; ic.innerHTML='<p>Bu konu çıkmış sınavlarda <b>'+((c.donemler&&c.donemler.length)||s.donem)+' dönemde</b> soruldu'+(c.donemler&&c.donemler.length?': <b>'+esc(c.donemler.join(', '))+'</b>.':'.')+'</p>'+(c.ornekler||[]).map(o=>'<div class="cikmisK"><span class="yil">'+esc(o.yil)+'</span> …'+esc(o.alinti)+'…</div>').join('')+((c.ornekler&&c.ornekler.length)?'<p class="ipnot">Alıntılar gerçek kitapçık metninden, kısaltılmış. Bizim soru aynı konuyu bugünün mevzuatıyla soruyor.</p>':'<p class="ipnot">Bizim soru aynı konuyu bugünün mevzuatıyla soruyor.</p>'); } sekAc('cikmis',e.currentTarget); });
   k.querySelector('.cKural').addEventListener('click',e=>sekAc('kuralK',e.currentTarget));
   k.querySelector('.bDiger').addEventListener('click',e=>{ const d=k.querySelector('.diger'); if(!d.innerHTML){ d.innerHTML=Object.keys(s.tuzak).sort().map(h=>'<div><b>'+h+')</b> <b style="color:var(--kirmizi)">'+esc(s.tuzak[h].ad)+':</b> '+esc(s.tuzak[h].metin)+'</div>').join(''); } sekAc('diger',e.currentTarget); });
-  k.querySelector('.bSonraki').addEventListener('click',()=>{ const dn=window.__DONUS; if(dn&&dn.j===i){ window.__DONUS=null; const sb=k.querySelector('.sadeSonraki'); if(sb) sb.textContent='Sonraki soru →'; const h=akis.children[dn.geri]; if(h){ h.scrollIntoView({behavior:'smooth'}); return; } }   /* 27.10 kolay benzer sorudan kaldığı yere dönüş */
+  k.querySelector('.bSonraki').addEventListener('click',()=>{ const rv=window.__ROVANS; if(rv&&rv.from===i){ window.__ROVANS=null; return rovansAc(rv); }   /* 16.12 rövanş sorusu */ const dn=window.__DONUS; if(dn&&dn.j===i){ window.__DONUS=null; const sb=k.querySelector('.sadeSonraki'); if(sb) sb.textContent='Sonraki soru →'; const h=akis.children[dn.geri]; if(h){ h.scrollIntoView({behavior:'smooth'}); return; } }   /* 27.10 kolay benzer sorudan kaldığı yere dönüş */
     const tk=window.__TK; if(tk&&tk.liste.indexOf(i)>-1){ const nx=tk.liste.find(x=>x>i&&durum.ok[x]===undefined); if(nx===undefined) window.__TK=null; const h=akis.children[nx!==undefined?nx:tk.son]; if(h){ h.scrollIntoView({behavior:'smooth'}); return; } } const n=akis.children[i+1]; if(n) n.scrollIntoView({behavior:'smooth'}); });   /* 18.10: yeniden çözmede sıradaki yanlışa */
   // --- surukleme oyunu
   const oyun=k.querySelector('.oyun'); const satirlar=oyun.querySelector('.satirlar');
@@ -1407,7 +1453,7 @@ akis.addEventListener('scroll',()=>{ const i=Math.round(akis.scrollTop/akis.clie
   if(window.__KASA_DEVAM&&window.__kasaSonraki&&i>=SORULAR.length-10) window.__kasaSonraki();   /* 11.10: son 10 karta gelince sıradaki 20 arkadan iner */
   if(i>=SORULAR.length&&window.__KASA_DEVAM){ document.getElementById('sonSkor').innerHTML='<p style="color:var(--dim)">Kalan sorular geliyor…</p>'; return; }   /* 07.10 parça yükleme */
   /* 10.10: son kart da bankanın toplamını yazmaz; çözdüğü soru üzerinden (durum.ok) sayar. */
-  if(i>=SORULAR.length){ const okL=Object.values(durum.ok), c=okL.length, dg=okL.filter(Boolean).length; document.getElementById('sonSkor').innerHTML='<div class="buyuk">'+dg+' / '+c+'</div><div style="color:var(--dim);font-size:.85em">çözdüğün sorularda doğru</div><div class="seri">🔥 Denk serisi: '+durum.seri+'</div><p style="color:var(--dim);font-size:.9em">'+(c-dg)+' yanlış kutuya girdi, 2 gün sonra yeniden gelir.</p><div class="skorBuyuk" style="font-size:2.2em">🎯 Hazırlık %'+skorHesapla().toplam+'</div><button class="btn mavi" onclick="kutuEkraniAc()">📥 Yanlış kutusu ('+KUTU.kutu.length+')</button><div class="paylas">Tetikte · Kaydır-Çöz<br><b>'+dg+'/'+c+' doğru · seri '+durum.seri+'</b><br><span style="color:var(--dim)">Yanlışını böyle öğrenirsin.</span></div><button class="btn ana" onclick="akis.scrollTo({top:0,behavior:\'smooth\'})">Baştan ▲</button>'; } });
+  if(i>=SORULAR.length){ const okL=Object.values(durum.ok), c=okL.length, dg=okL.filter(Boolean).length; document.getElementById('sonSkor').innerHTML='<div class="buyuk">'+dg+' / '+c+'</div><div style="color:var(--dim);font-size:.85em">çözdüğün sorularda doğru</div><div class="seri">🔥 Denk serisi: '+durum.seri+'</div><p style="color:var(--dim);font-size:.9em">'+(c-dg)+' yanlış kutuya girdi, yarın yeniden gelir.</p><div class="skorBuyuk" style="font-size:2.2em">🎯 Hazırlık %'+skorHesapla().toplam+'</div><button class="btn mavi" onclick="kutuEkraniAc()">📥 Yanlış kutusu ('+KUTU.kutu.length+')</button><div class="paylas">Tetikte · Kaydır-Çöz<br><b>'+dg+'/'+c+' doğru · seri '+durum.seri+'</b><br><span style="color:var(--dim)">Yanlışını böyle öğrenirsin.</span></div><button class="btn ana" onclick="akis.scrollTo({top:0,behavior:\'smooth\'})">Baştan ▲</button>'; } });
 document.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='PageDown'){ akis.scrollBy({top:akis.clientHeight,behavior:'smooth'}); } if(e.key==='ArrowUp'||e.key==='PageUp'){ akis.scrollBy({top:-akis.clientHeight,behavior:'smooth'}); } });
 /* 16.12: bilgisayarda sağ kenar ▲▼ (yalnız fareli geniş ekranda görünür; CSS .akisOk) */
 (function(){ const o=document.createElement('div'); o.className='akisOk'; o.innerHTML='<button type="button" aria-label="Önceki soru" title="Önceki soru (klavye ↑)">▲<small>Önceki</small></button><button type="button" class="akisSon" aria-label="Sonraki soru" title="Sonraki soru (klavye ↓)">▼<small>Sonraki<br>soru</small></button>'; document.body.appendChild(o);
