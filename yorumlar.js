@@ -74,11 +74,11 @@
       : (v.ortalama != null ? '<p class="ty-ozet"><b>' + String(v.ortalama).replace('.', ',') + ' / 5</b> · ' + v.sayi + ' üye yorumu</p>'
         : '<p class="ty-ozet">' + v.sayi + ' üye yorumu · ortalama puan 5 yorumdan sonra gösterilir</p>');
     var govde = !L.length
-      ? '<div class="ty-bos">Henüz yorum yok. İlk yorumlar üyelerimizden gelecek: burada yalnız ödemesi yapılmış ve en az 20 soru çözmüş üyelerin yorumu yayınlanır.</div>'
+      ? '<div class="ty-bos">Henüz yorum yok.</div>'
       : '<div class="ty-liste">' + (hepsi ? L : L.slice(0, GOSTER)).map(kart).join('') + '</div>'
         + (!hepsi && L.length > GOSTER ? '<p><button type="button" class="ty-dugme" data-ty-hepsi>Tüm yorumları göster (' + L.length + ')</button></p>' : '');
     kap.querySelector('[data-ty-liste]').innerHTML = ozet + govde
-      + '<p class="ty-not">Yorumlar yalnız ödemesi yapılmış üyelerden gelir; olumlu ya da olumsuz, yazıldığı gibi yayınlanır. Yalnız küfür ve kişisel veri içeren yorumlar kaldırılır.</p>';
+      + '<p class="ty-not">Yorumları yalnız ödemesi yapılmış ve en az 20 soru çözmüş üyeler yazar. Olumlu ya da olumsuz, yazıldığı gibi yayınlanır; yalnız küfür ve kişisel veri içeren yorumlar kaldırılır.</p>';
   }
 
   async function listeYukle(kap) {
