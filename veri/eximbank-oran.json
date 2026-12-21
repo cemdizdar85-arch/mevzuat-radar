@@ -1,15 +1,8 @@
 {
-  "guncelleme": "Kaynak: Turk Eximbank faiz ve kar payi oranlari (bankanin kendi veri ucundan robotla). Son cekim: 21.12.2026 05:33.",
+  "guncelleme": "Kaynak: Turk Eximbank faiz ve kar payi oranlari (bankanin kendi veri ucundan robotla). Son cekim: 21.12.2026 09:44.",
   "kaynakSayfa": "https://www.eximbank.gov.tr/tr/faiz-ve-kar-payi-oranlari",
   "not": "Oranlar Eximbank yayinidir ve degisebilir; kullandirim kosullari, limit ve teminat icin bankayla gorusulur. SOFR/EURIBOR/TLREF tabanli ifadeler kaynaktaki bicimiyle tasinir.",
   "oranlar": [
-    {
-      "program": "İhracata Hazırlık Kredisi",
-      "doviz": "TRY",
-      "vade": "120 GÜN 1 TAKSİT",
-      "kobi": "38",
-      "kobiDisi": "38"
-    },
     {
       "program": "Sevk Öncesi İhracat Kredisi",
       "doviz": "TRY",
@@ -18,7 +11,14 @@
       "kobiDisi": "38"
     },
     {
-      "program": "İsticrar Finansmanı",
+      "program": "İhracata Hazırlık Kredisi",
+      "doviz": "TRY",
+      "vade": "120 GÜN 1 TAKSİT",
+      "kobi": "38",
+      "kobiDisi": "38"
+    },
+    {
+      "program": "Murabaha (Kar Beyanı ile Satım) Finansmanı",
       "doviz": "TRY",
       "vade": "120 GÜN 1 TAKSİT",
       "kobi": "38",
@@ -32,9 +32,30 @@
       "kobiDisi": "38"
     },
     {
-      "program": "Murabaha (Kar Beyanı ile Satım) Finansmanı",
+      "program": "İsticrar Finansmanı",
       "doviz": "TRY",
       "vade": "120 GÜN 1 TAKSİT",
+      "kobi": "38",
+      "kobiDisi": "38"
+    },
+    {
+      "program": "İhracata Hazırlık Kredisi",
+      "doviz": "TRY",
+      "vade": "180 GÜN 1 TAKSİT",
+      "kobi": "38",
+      "kobiDisi": "38"
+    },
+    {
+      "program": "Sevk Öncesi İhracat Kredisi",
+      "doviz": "TRY",
+      "vade": "180 GÜN 1 TAKSİT",
+      "kobi": "38",
+      "kobiDisi": "38"
+    },
+    {
+      "program": "Eser (İstisna) Finansmanı",
+      "doviz": "TRY",
+      "vade": "180 GÜN 1 TAKSİT",
       "kobi": "38",
       "kobiDisi": "38"
     },
@@ -46,13 +67,6 @@
       "kobiDisi": "38"
     },
     {
-      "program": "İhracata Hazırlık Kredisi",
-      "doviz": "TRY",
-      "vade": "180 GÜN 1 TAKSİT",
-      "kobi": "38",
-      "kobiDisi": "38"
-    },
-    {
       "program": "Murabaha (Kar Beyanı ile Satım) Finansmanı",
       "doviz": "TRY",
       "vade": "180 GÜN 1 TAKSİT",
@@ -67,28 +81,14 @@
       "kobiDisi": "38"
     },
     {
-      "program": "Sevk Öncesi İhracat Kredisi",
-      "doviz": "TRY",
-      "vade": "180 GÜN 1 TAKSİT",
-      "kobi": "38",
-      "kobiDisi": "38"
-    },
-    {
-      "program": "Eser (İstisna) Finansmanı",
-      "doviz": "TRY",
-      "vade": "180 GÜN 1 TAKSİT",
-      "kobi": "38",
-      "kobiDisi": "38"
-    },
-    {
-      "program": "İhracata Yönelik İşletme Sermayesi Kredisi",
+      "program": "Faizsiz Finansal Kiralama Finansmanı",
       "doviz": "TRY",
       "vade": "3 YIL 12 TAKSİT",
       "kobi": "35",
       "kobiDisi": "35"
     },
     {
-      "program": "Faizsiz Finansal Kiralama Finansmanı",
+      "program": "İhracata Yönelik İşletme Sermayesi Kredisi",
       "doviz": "TRY",
       "vade": "3 YIL 12 TAKSİT",
       "kobi": "35",
@@ -109,6 +109,34 @@
       "kobiDisi": "35"
     },
     {
+      "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
+      "doviz": "TRY",
+      "vade": "360 GÜN 4 TAKSİT",
+      "kobi": "38",
+      "kobiDisi": "38"
+    },
+    {
+      "program": "İsticrar Finansmanı",
+      "doviz": "TRY",
+      "vade": "360 GÜN 4 TAKSİT",
+      "kobi": "38",
+      "kobiDisi": "38"
+    },
+    {
+      "program": "E-İhracat Destek Kredisi Programı",
+      "doviz": "TRY",
+      "vade": "360 GÜN 4 TAKSİT",
+      "kobi": "35",
+      "kobiDisi": "35"
+    },
+    {
+      "program": "İhracata Hazırlık Kredisi",
+      "doviz": "TRY",
+      "vade": "360 GÜN 4 TAKSİT",
+      "kobi": "38",
+      "kobiDisi": "38"
+    },
+    {
       "program": "Eser (İstisna) Finansmanı",
       "doviz": "TRY",
       "vade": "360 GÜN 4 TAKSİT",
@@ -123,21 +151,7 @@
       "kobiDisi": "38"
     },
     {
-      "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
-      "doviz": "TRY",
-      "vade": "360 GÜN 4 TAKSİT",
-      "kobi": "38",
-      "kobiDisi": "38"
-    },
-    {
       "program": "Sevk Öncesi İhracat Kredisi",
-      "doviz": "TRY",
-      "vade": "360 GÜN 4 TAKSİT",
-      "kobi": "38",
-      "kobiDisi": "38"
-    },
-    {
-      "program": "İhracata Hazırlık Kredisi",
       "doviz": "TRY",
       "vade": "360 GÜN 4 TAKSİT",
       "kobi": "38",
@@ -149,37 +163,9 @@
       "vade": "360 GÜN 4 TAKSİT",
       "kobi": "38",
       "kobiDisi": "38"
-    },
-    {
-      "program": "E-İhracat Destek Kredisi Programı",
-      "doviz": "TRY",
-      "vade": "360 GÜN 4 TAKSİT",
-      "kobi": "35",
-      "kobiDisi": "35"
     },
     {
       "program": "İsticrar Finansmanı",
-      "doviz": "TRY",
-      "vade": "360 GÜN 4 TAKSİT",
-      "kobi": "38",
-      "kobiDisi": "38"
-    },
-    {
-      "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
-      "doviz": "TRY",
-      "vade": "540 GÜN 6 TAKSİT",
-      "kobi": "37",
-      "kobiDisi": "37"
-    },
-    {
-      "program": "Murabaha (Kar Beyanı ile Satım) Finansmanı",
-      "doviz": "TRY",
-      "vade": "540 GÜN 6 TAKSİT",
-      "kobi": "37",
-      "kobiDisi": "37"
-    },
-    {
-      "program": "Sevk Öncesi İhracat Kredisi",
       "doviz": "TRY",
       "vade": "540 GÜN 6 TAKSİT",
       "kobi": "37",
@@ -193,14 +179,14 @@
       "kobiDisi": "37"
     },
     {
-      "program": "İhracata Hazırlık Kredisi",
+      "program": "Sevk Öncesi İhracat Kredisi",
       "doviz": "TRY",
       "vade": "540 GÜN 6 TAKSİT",
       "kobi": "37",
       "kobiDisi": "37"
     },
     {
-      "program": "İsticrar Finansmanı",
+      "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
       "doviz": "TRY",
       "vade": "540 GÜN 6 TAKSİT",
       "kobi": "37",
@@ -209,33 +195,19 @@
     {
       "program": "Murabaha (Kar Beyanı ile Satım) Finansmanı",
       "doviz": "TRY",
-      "vade": "720 GÜN 8 TAKSİT",
+      "vade": "540 GÜN 6 TAKSİT",
       "kobi": "37",
       "kobiDisi": "37"
     },
     {
       "program": "İhracata Hazırlık Kredisi",
       "doviz": "TRY",
-      "vade": "720 GÜN 8 TAKSİT",
+      "vade": "540 GÜN 6 TAKSİT",
       "kobi": "37",
       "kobiDisi": "37"
     },
     {
-      "program": "Faizsiz Finansal Kiralama Finansmanı",
-      "doviz": "TRY",
-      "vade": "720 GÜN 8 TAKSİT",
-      "kobi": "37",
-      "kobiDisi": "37"
-    },
-    {
-      "program": "İsticrar Finansmanı",
-      "doviz": "TRY",
-      "vade": "720 GÜN 8 TAKSİT",
-      "kobi": "37",
-      "kobiDisi": "37"
-    },
-    {
-      "program": "Sevk Öncesi İhracat Kredisi",
+      "program": "Eser (İstisna) Finansmanı",
       "doviz": "TRY",
       "vade": "720 GÜN 8 TAKSİT",
       "kobi": "37",
@@ -249,7 +221,21 @@
       "kobiDisi": "37"
     },
     {
-      "program": "Eser (İstisna) Finansmanı",
+      "program": "Sevk Öncesi İhracat Kredisi",
+      "doviz": "TRY",
+      "vade": "720 GÜN 8 TAKSİT",
+      "kobi": "37",
+      "kobiDisi": "37"
+    },
+    {
+      "program": "İhracata Hazırlık Kredisi",
+      "doviz": "TRY",
+      "vade": "720 GÜN 8 TAKSİT",
+      "kobi": "37",
+      "kobiDisi": "37"
+    },
+    {
+      "program": "İsticrar Finansmanı",
       "doviz": "TRY",
       "vade": "720 GÜN 8 TAKSİT",
       "kobi": "37",
@@ -257,10 +243,17 @@
     },
     {
       "program": "Faizsiz Finansal Kiralama Finansmanı",
-      "doviz": "USD",
-      "vade": "1 YIL GERİ ÖDEMESİZ 3 YIL",
-      "kobi": "9,35",
-      "kobiDisi": "10,10"
+      "doviz": "TRY",
+      "vade": "720 GÜN 8 TAKSİT",
+      "kobi": "37",
+      "kobiDisi": "37"
+    },
+    {
+      "program": "Murabaha (Kar Beyanı ile Satım) Finansmanı",
+      "doviz": "TRY",
+      "vade": "720 GÜN 8 TAKSİT",
+      "kobi": "37",
+      "kobiDisi": "37"
     },
     {
       "program": "Finansal Kiralama İşlemlerine Yönelik Kredi Programı",
@@ -277,13 +270,6 @@
       "kobiDisi": "SOFR 6 AY + 5,25"
     },
     {
-      "program": "İhracata Yönelik Yatırım Kredisi",
-      "doviz": "USD",
-      "vade": "1 YIL GERİ ÖDEMESİZ 5 YIL",
-      "kobi": "SOFR 6 AY + 5",
-      "kobiDisi": "SOFR 6 AY + 5,75"
-    },
-    {
       "program": "İhracata Yönelik İşletme Sermayesi Kredisi",
       "doviz": "USD",
       "vade": "1 YIL GERİ ÖDEMESİZ 5 YIL",
@@ -291,11 +277,11 @@
       "kobiDisi": "SOFR 6 AY + 5,75"
     },
     {
-      "program": "Sevk Öncesi İhracat Kredisi",
+      "program": "İhracata Yönelik Yatırım Kredisi",
       "doviz": "USD",
-      "vade": "120 GÜN 1 TAKSİT",
-      "kobi": "SOFR 6 AY + 4",
-      "kobiDisi": "SOFR 6 AY + 4,50"
+      "vade": "1 YIL GERİ ÖDEMESİZ 5 YIL",
+      "kobi": "SOFR 6 AY + 5",
+      "kobiDisi": "SOFR 6 AY + 5,75"
     },
     {
       "program": "İhracata Hazırlık Kredisi",
@@ -305,11 +291,11 @@
       "kobiDisi": "SOFR 6 AY + 4,50"
     },
     {
-      "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
+      "program": "Sevk Öncesi İhracat Kredisi",
       "doviz": "USD",
       "vade": "120 GÜN 1 TAKSİT",
-      "kobi": "8,40",
-      "kobiDisi": "8,90"
+      "kobi": "SOFR 6 AY + 4",
+      "kobiDisi": "SOFR 6 AY + 4,50"
     },
     {
       "program": "İhracata Hazırlık Kredisi",
@@ -324,13 +310,6 @@
       "vade": "180 GÜN 1 TAKSİT",
       "kobi": "SOFR 6 AY + 4",
       "kobiDisi": "SOFR 6 AY + 4,50"
-    },
-    {
-      "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
-      "doviz": "USD",
-      "vade": "180 GÜN 1 TAKSİT",
-      "kobi": "8,40",
-      "kobiDisi": "8,90"
     },
     {
       "program": "İhracata Yönelik Yatırım Kredisi",
@@ -361,14 +340,14 @@
       "kobiDisi": "SOFR 6 AY + 3,83"
     },
     {
-      "program": "İhracata Hazırlık Kredisi",
+      "program": "Sevk Öncesi İhracat Kredisi",
       "doviz": "USD",
       "vade": "360 GÜN 1 TAKSİT - F",
       "kobi": "SOFR 6 AY + 4,25",
       "kobiDisi": "SOFR 6 AY + 4,75"
     },
     {
-      "program": "Sevk Öncesi İhracat Kredisi",
+      "program": "İhracata Hazırlık Kredisi",
       "doviz": "USD",
       "vade": "360 GÜN 1 TAKSİT - F",
       "kobi": "SOFR 6 AY + 4,25",
@@ -380,20 +359,6 @@
       "vade": "360 GÜN 1 TAKSİT - F",
       "kobi": "9,10",
       "kobiDisi": "9,60"
-    },
-    {
-      "program": "İhracata Hazırlık Kredisi",
-      "doviz": "USD",
-      "vade": "360 GÜN 2 TAKSİT",
-      "kobi": "SOFR 6 AY + 4",
-      "kobiDisi": "SOFR 6 AY + 4,50"
-    },
-    {
-      "program": "Sevk Öncesi İhracat Kredisi",
-      "doviz": "USD",
-      "vade": "360 GÜN 2 TAKSİT",
-      "kobi": "SOFR 6 AY + 4",
-      "kobiDisi": "SOFR 6 AY + 4,50"
     },
     {
       "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
@@ -403,6 +368,27 @@
       "kobiDisi": "9,30"
     },
     {
+      "program": "Sevk Öncesi İhracat Kredisi",
+      "doviz": "USD",
+      "vade": "360 GÜN 2 TAKSİT",
+      "kobi": "SOFR 6 AY + 4",
+      "kobiDisi": "SOFR 6 AY + 4,50"
+    },
+    {
+      "program": "İhracata Hazırlık Kredisi",
+      "doviz": "USD",
+      "vade": "360 GÜN 2 TAKSİT",
+      "kobi": "SOFR 6 AY + 4",
+      "kobiDisi": "SOFR 6 AY + 4,50"
+    },
+    {
+      "program": "Sevk Öncesi İhracat Kredisi",
+      "doviz": "USD",
+      "vade": "540 GÜN 2 TAKSİT",
+      "kobi": "SOFR 6 AY + 4,25",
+      "kobiDisi": "SOFR 6 AY + 4,75"
+    },
+    {
       "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
       "doviz": "USD",
       "vade": "540 GÜN 2 TAKSİT",
@@ -410,28 +396,21 @@
       "kobiDisi": "9,60"
     },
     {
+      "program": "İhracata Hazırlık Kredisi",
+      "doviz": "USD",
+      "vade": "540 GÜN 2 TAKSİT",
+      "kobi": "SOFR 6 AY + 4,25",
+      "kobiDisi": "SOFR 6 AY + 4,75"
+    },
+    {
       "program": "Sevk Öncesi İhracat Kredisi",
-      "doviz": "USD",
-      "vade": "540 GÜN 2 TAKSİT",
-      "kobi": "SOFR 6 AY + 4,25",
-      "kobiDisi": "SOFR 6 AY + 4,75"
-    },
-    {
-      "program": "İhracata Hazırlık Kredisi",
-      "doviz": "USD",
-      "vade": "540 GÜN 2 TAKSİT",
-      "kobi": "SOFR 6 AY + 4,25",
-      "kobiDisi": "SOFR 6 AY + 4,75"
-    },
-    {
-      "program": "İhracata Hazırlık Kredisi",
       "doviz": "USD",
       "vade": "540 GÜN 3 TAKSİT",
       "kobi": "SOFR 6 AY + 4,25",
       "kobiDisi": "SOFR 6 AY + 4,75"
     },
     {
-      "program": "Sevk Öncesi İhracat Kredisi",
+      "program": "İhracata Hazırlık Kredisi",
       "doviz": "USD",
       "vade": "540 GÜN 3 TAKSİT",
       "kobi": "SOFR 6 AY + 4,25",
@@ -452,14 +431,14 @@
       "kobiDisi": "SOFR 6 AY + 5"
     },
     {
-      "program": "İhracata Yönelik Yatırım Kredisi",
+      "program": "İhracata Yönelik İşletme Sermayesi Kredisi",
       "doviz": "USD",
       "vade": "6 AYDA BIR ÖDEMELI 4 YIL",
       "kobi": "SOFR 6 AY + 4,50",
       "kobiDisi": "SOFR 6 AY + 5,25"
     },
     {
-      "program": "İhracata Yönelik İşletme Sermayesi Kredisi",
+      "program": "İhracata Yönelik Yatırım Kredisi",
       "doviz": "USD",
       "vade": "6 AYDA BIR ÖDEMELI 4 YIL",
       "kobi": "SOFR 6 AY + 4,50",
@@ -494,7 +473,7 @@
       "kobiDisi": "SOFR 6 AY + 5,50"
     },
     {
-      "program": "Sevk Öncesi İhracat Kredisi",
+      "program": "İhracata Hazırlık Kredisi",
       "doviz": "USD",
       "vade": "720 GÜN 3 TAKSİT",
       "kobi": "SOFR 6 AY + 4,50",
@@ -508,11 +487,25 @@
       "kobiDisi": "9,80"
     },
     {
-      "program": "İhracata Hazırlık Kredisi",
+      "program": "Sevk Öncesi İhracat Kredisi",
       "doviz": "USD",
       "vade": "720 GÜN 3 TAKSİT",
       "kobi": "SOFR 6 AY + 4,50",
       "kobiDisi": "SOFR 6 AY + 5"
+    },
+    {
+      "program": "İhracata Hazırlık Kredisi",
+      "doviz": "USD",
+      "vade": "720 GÜN 4 TAKSİT",
+      "kobi": "SOFR 6 AY + 4,25",
+      "kobiDisi": "SOFR 6 AY + 4,75"
+    },
+    {
+      "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
+      "doviz": "USD",
+      "vade": "720 GÜN 4 TAKSİT",
+      "kobi": "9,10",
+      "kobiDisi": "9,60"
     },
     {
       "program": "Faizsiz Finansal Kiralama Finansmanı",
@@ -527,20 +520,6 @@
       "vade": "720 GÜN 4 TAKSİT",
       "kobi": "SOFR 6 AY + 4,25",
       "kobiDisi": "SOFR 6 AY + 4,75"
-    },
-    {
-      "program": "İhracata Hazırlık Kredisi",
-      "doviz": "USD",
-      "vade": "720 GÜN 4 TAKSİT",
-      "kobi": "SOFR 6 AY + 4,25",
-      "kobiDisi": "SOFR 6 AY + 4,75"
-    },
-    {
-      "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
-      "doviz": "USD",
-      "vade": "720 GÜN 4 TAKSİT",
-      "kobi": "9,10",
-      "kobiDisi": "9,60"
     },
     {
       "program": "Faizsiz Finansal Kiralama Finansmanı",
@@ -564,13 +543,6 @@
       "kobiDisi": "EURIBOR 6 AY + 5,25"
     },
     {
-      "program": "İhracata Yönelik Yatırım Kredisi",
-      "doviz": "EUR",
-      "vade": "1 YIL GERİ ÖDEMESİZ 5 YIL",
-      "kobi": "EURIBOR 6 AY + 5",
-      "kobiDisi": "EURIBOR 6 AY + 5,75"
-    },
-    {
       "program": "İhracata Yönelik İşletme Sermayesi Kredisi",
       "doviz": "EUR",
       "vade": "1 YIL GERİ ÖDEMESİZ 5 YIL",
@@ -578,14 +550,14 @@
       "kobiDisi": "EURIBOR 6 AY + 5,75"
     },
     {
-      "program": "İhracata Hazırlık Kredisi",
+      "program": "İhracata Yönelik Yatırım Kredisi",
       "doviz": "EUR",
-      "vade": "120 GÜN 1 TAKSİT",
-      "kobi": "EURIBOR 6 AY + 4",
-      "kobiDisi": "EURIBOR 6 AY + 4,50"
+      "vade": "1 YIL GERİ ÖDEMESİZ 5 YIL",
+      "kobi": "EURIBOR 6 AY + 5",
+      "kobiDisi": "EURIBOR 6 AY + 5,75"
     },
     {
-      "program": "Sevk Öncesi İhracat Kredisi",
+      "program": "İhracata Hazırlık Kredisi",
       "doviz": "EUR",
       "vade": "120 GÜN 1 TAKSİT",
       "kobi": "EURIBOR 6 AY + 4",
@@ -599,7 +571,14 @@
       "kobiDisi": "7,60"
     },
     {
-      "program": "İhracata Hazırlık Kredisi",
+      "program": "Sevk Öncesi İhracat Kredisi",
+      "doviz": "EUR",
+      "vade": "120 GÜN 1 TAKSİT",
+      "kobi": "EURIBOR 6 AY + 4",
+      "kobiDisi": "EURIBOR 6 AY + 4,50"
+    },
+    {
+      "program": "Sevk Öncesi İhracat Kredisi",
       "doviz": "EUR",
       "vade": "180 GÜN 1 TAKSİT",
       "kobi": "EURIBOR 6 AY + 4",
@@ -613,7 +592,7 @@
       "kobiDisi": "7,60"
     },
     {
-      "program": "Sevk Öncesi İhracat Kredisi",
+      "program": "İhracata Hazırlık Kredisi",
       "doviz": "EUR",
       "vade": "180 GÜN 1 TAKSİT",
       "kobi": "EURIBOR 6 AY + 4",
@@ -655,6 +634,13 @@
       "kobiDisi": "EURIBOR 6 AY + 3,50"
     },
     {
+      "program": "Sevk Öncesi İhracat Kredisi",
+      "doviz": "EUR",
+      "vade": "360 GÜN 1 TAKSİT - F",
+      "kobi": "EURIBOR 6 AY + 4,25",
+      "kobiDisi": "EURIBOR 6 AY + 4,75"
+    },
+    {
       "program": "İhracata Hazırlık Kredisi",
       "doviz": "EUR",
       "vade": "360 GÜN 1 TAKSİT - F",
@@ -671,9 +657,9 @@
     {
       "program": "Sevk Öncesi İhracat Kredisi",
       "doviz": "EUR",
-      "vade": "360 GÜN 1 TAKSİT - F",
-      "kobi": "EURIBOR 6 AY + 4,25",
-      "kobiDisi": "EURIBOR 6 AY + 4,75"
+      "vade": "360 GÜN 2 TAKSİT",
+      "kobi": "EURIBOR 6 AY + 4",
+      "kobiDisi": "EURIBOR 6 AY + 4,50"
     },
     {
       "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
@@ -683,13 +669,6 @@
       "kobiDisi": "7,90"
     },
     {
-      "program": "Sevk Öncesi İhracat Kredisi",
-      "doviz": "EUR",
-      "vade": "360 GÜN 2 TAKSİT",
-      "kobi": "EURIBOR 6 AY + 4",
-      "kobiDisi": "EURIBOR 6 AY + 4,50"
-    },
-    {
       "program": "İhracata Hazırlık Kredisi",
       "doviz": "EUR",
       "vade": "360 GÜN 2 TAKSİT",
@@ -704,6 +683,13 @@
       "kobiDisi": "EURIBOR 6 AY + 4,75"
     },
     {
+      "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
+      "doviz": "EUR",
+      "vade": "540 GÜN 2 TAKSİT",
+      "kobi": "7,70",
+      "kobiDisi": "8,20"
+    },
+    {
       "program": "İhracata Hazırlık Kredisi",
       "doviz": "EUR",
       "vade": "540 GÜN 2 TAKSİT",
@@ -711,11 +697,11 @@
       "kobiDisi": "EURIBOR 6 AY + 4,75"
     },
     {
-      "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
+      "program": "İhracata Hazırlık Kredisi",
       "doviz": "EUR",
-      "vade": "540 GÜN 2 TAKSİT",
-      "kobi": "7,70",
-      "kobiDisi": "8,20"
+      "vade": "540 GÜN 3 TAKSİT",
+      "kobi": "EURIBOR 6 AY + 4,25",
+      "kobiDisi": "EURIBOR 6 AY + 4,75"
     },
     {
       "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
@@ -726,13 +712,6 @@
     },
     {
       "program": "Sevk Öncesi İhracat Kredisi",
-      "doviz": "EUR",
-      "vade": "540 GÜN 3 TAKSİT",
-      "kobi": "EURIBOR 6 AY + 4,25",
-      "kobiDisi": "EURIBOR 6 AY + 4,75"
-    },
-    {
-      "program": "İhracata Hazırlık Kredisi",
       "doviz": "EUR",
       "vade": "540 GÜN 3 TAKSİT",
       "kobi": "EURIBOR 6 AY + 4,25",
@@ -760,13 +739,6 @@
       "kobiDisi": "EURIBOR 6 AY + 5,25"
     },
     {
-      "program": "İhracata Yönelik İşletme Sermayesi Kredisi",
-      "doviz": "EUR",
-      "vade": "6 AYDA BİR ÖDEMELİ 3 YIL",
-      "kobi": "EURIBOR 6 AY + 4,25",
-      "kobiDisi": "EURIBOR 6 AY + 5"
-    },
-    {
       "program": "Faizsiz Finansal Kiralama Finansmanı",
       "doviz": "EUR",
       "vade": "6 AYDA BİR ÖDEMELİ 3 YIL",
@@ -774,14 +746,21 @@
       "kobiDisi": "8,40"
     },
     {
-      "program": "İhracata Yönelik Yatırım Kredisi",
+      "program": "İhracata Yönelik İşletme Sermayesi Kredisi",
+      "doviz": "EUR",
+      "vade": "6 AYDA BİR ÖDEMELİ 3 YIL",
+      "kobi": "EURIBOR 6 AY + 4,25",
+      "kobiDisi": "EURIBOR 6 AY + 5"
+    },
+    {
+      "program": "İhracata Yönelik İşletme Sermayesi Kredisi",
       "doviz": "EUR",
       "vade": "6 AYDA BİR ÖDEMELİ 5 YIL",
       "kobi": "EURIBOR 6 AY + 4,75",
       "kobiDisi": "EURIBOR 6 AY + 5,50"
     },
     {
-      "program": "İhracata Yönelik İşletme Sermayesi Kredisi",
+      "program": "İhracata Yönelik Yatırım Kredisi",
       "doviz": "EUR",
       "vade": "6 AYDA BİR ÖDEMELİ 5 YIL",
       "kobi": "EURIBOR 6 AY + 4,75",
@@ -793,6 +772,13 @@
       "vade": "6 AYDA BİR ÖDEMELİ 7 YIL",
       "kobi": "EURIBOR 6 AY + 5",
       "kobiDisi": "EURIBOR 6 AY + 5,75"
+    },
+    {
+      "program": "Sevk Öncesi İhracat Kredisi",
+      "doviz": "EUR",
+      "vade": "720 GÜN 3 TAKSİT",
+      "kobi": "EURIBOR 6 AY + 4,50",
+      "kobiDisi": "EURIBOR 6 AY + 5"
     },
     {
       "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
@@ -809,18 +795,11 @@
       "kobiDisi": "EURIBOR 6 AY + 5"
     },
     {
-      "program": "Sevk Öncesi İhracat Kredisi",
-      "doviz": "EUR",
-      "vade": "720 GÜN 3 TAKSİT",
-      "kobi": "EURIBOR 6 AY + 4,50",
-      "kobiDisi": "EURIBOR 6 AY + 5"
-    },
-    {
-      "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
+      "program": "İhracata Hazırlık Kredisi",
       "doviz": "EUR",
       "vade": "720 GÜN 4 TAKSİT",
-      "kobi": "7,70",
-      "kobiDisi": "8,20"
+      "kobi": "EURIBOR 6 AY + 4,25",
+      "kobiDisi": "EURIBOR 6 AY + 4,75"
     },
     {
       "program": "Faizsiz Finansal Kiralama Finansmanı",
@@ -830,11 +809,11 @@
       "kobiDisi": "8,20"
     },
     {
-      "program": "İhracata Hazırlık Kredisi",
+      "program": "Faizsiz Sevk Öncesi İhracatın Finansmanı",
       "doviz": "EUR",
       "vade": "720 GÜN 4 TAKSİT",
-      "kobi": "EURIBOR 6 AY + 4,25",
-      "kobiDisi": "EURIBOR 6 AY + 4,75"
+      "kobi": "7,70",
+      "kobiDisi": "8,20"
     },
     {
       "program": "Sevk Öncesi İhracat Kredisi",
