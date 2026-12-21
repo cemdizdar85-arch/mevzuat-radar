@@ -503,10 +503,11 @@ function erisimYazi(anahtar){
    ve buraya aynı tarih yazılır (ekran). Tarih yokken sunucu geçici bitiş verir (gecici, sınav açıklanınca sınav + 3 güne iner).
    Kimlikler sunucudaki sgs_donem_tarih.donem ile AYNI olmalı.
 --------------------------------------------------------------------------- */
+/* 21.12.2026 Cem ("SGS 2027 sınav tarihi ne zamansa ona çek"): TÜRMOB 2027 takvimi girildi (sunucu: radar-app/sql/2026-12-21-sgs2027-donem-tarih.sql). */
 var SGS2027_DONEM = [
-  { id:'2027-nisan',  ad:'Nisan 2027 SGS',  tarih:null },
-  { id:'2027-temmuz', ad:'Temmuz 2027 SGS', tarih:null },
-  { id:'2027-kasim',  ad:'Kasım 2027 SGS',  tarih:null }
+  { id:'2027-nisan',  ad:'Nisan 2027 SGS',  tarih:'2027-04-03' },
+  { id:'2027-temmuz', ad:'Temmuz 2027 SGS', tarih:'2027-07-17' },
+  { id:'2027-kasim',  ad:'Kasım 2027 SGS',  tarih:'2027-11-06' }
 ];
 /* 23.11: en yakın, süresi geçmemiş 2027 SGS'si (tarih yoksa sırayla ilki) — sunucudaki _sgs2027_kapi ile aynı sıra */
 function sgs2027EnYakin(){ var b = new Date().toLocaleDateString('en-CA', { timeZone:'Europe/Istanbul' });
