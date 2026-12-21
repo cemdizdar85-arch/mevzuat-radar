@@ -514,6 +514,19 @@ function sgs2027EnYakin(){ var b = new Date().toLocaleDateString('en-CA', { time
   for(var i = 0; i < SGS2027_DONEM.length; i++){ var d = SGS2027_DONEM[i]; if(!d.tarih) return d;
     var son = new Date(Date.parse(d.tarih + 'T00:00:00Z') + 3 * 86400000).toISOString().slice(0, 10); if(son >= b) return d; }
   return SGS2027_DONEM[SGS2027_DONEM.length - 1]; }
+/* 21.12 Cem ("1 ve 2 yap"): sınav yaklaşınca (≤ SGS2027_UYARI_GUN gün) erişim yazısı kalan günü ve son günü söyler; alan kişi kaç gün
+   kullanacağını satın almadan görür. Tarihsiz dönemde ya da uzakta eski cümle aynen. Kart, özet ve fiyat sayfası bu yazıyı okur. */
+var SGS2027_UYARI_GUN = 21;
+function sgs2027ErisimYazi(simdi){
+  var d = sgs2027EnYakin(), eski = d.ad + '\'sinden 3 gün sonra biter';
+  if(!d.tarih) return eski;
+  var bugun = (simdi ? new Date(simdi) : new Date()).toLocaleDateString('en-CA', { timeZone:'Europe/Istanbul' });
+  var kalan = Math.round((Date.parse(d.tarih + 'T00:00:00Z') - Date.parse(bugun + 'T00:00:00Z')) / 864e5);
+  if(kalan > SGS2027_UYARI_GUN) return eski;
+  var son = new Date(Date.parse(d.tarih + 'T12:00:00Z') + 3 * 864e5).toLocaleDateString('tr-TR', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' });
+  return (kalan > 0 ? d.ad + '\'sine ' + kalan + ' gün kaldı' : kalan === 0 ? d.ad + ' bugün' : d.ad + ' yapıldı')
+    + ' · erişimin son günü ' + son;
+}
 function sgs2027Fiyat(){ return Date.now() < FIYAT.sgs2027.gecis ? FIYAT.sgs2027.kurulus : FIYAT.sgs2027.liste; }
 function sgs2027ErkenMi(){ return Date.now() < FIYAT.sgs2027.gecis; }
 /* 23.11: 2027 paketinin erişim yazısı. Sunucu bitişi = en geç(28 Kasım 2026, satın alma + 92 gün) (kart_siparis_odendi) → 28 Kasım dahil, en az 3 ay */
@@ -555,7 +568,7 @@ function paketler(){
            fiyat:sgs2027Fiyat(), liste:FIYAT.sgs2027.liste, kota:null, donemSec:false,
            taksitAdet:(FIYAT.sgs2027.taksit || 0),
            sonraYazi:(sgs2027ErkenMi() ? KAMPANYA_SON.sonraTam + '\'den itibaren' : ''),
-           erisim:sgs2027EnYakin().ad + '\'sinden 3 gün sonra biter', sinav:'sgs',
+           erisim:sgs2027ErisimYazi(), sinav:'sgs',
            harcYazi:'Sınav başvuru bedeli ' + tl(HARC.sgs.basvuru) + ' TL', acik:true });
 
   L.push({ id:'sgs', grup:'Staja Giriş (SGS)', ad:'Staja Giriş — soru bankası',
