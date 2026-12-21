@@ -995,6 +995,7 @@ jobs:
               kabuk: bash, komut: "node motor/canli-tarama.js --sinav --mutasyon" }
           # 23.11 (Cem "fiyat başka yerde çıkmasın"): haftalık fiyat denetiminin (fiyat-denetimi.yml) öz-sınavı - 8 vaka (geçerli temiz,
           # eski fiyat, "ilk 0", tek kuruş hane, soru metni / gizli öğe / resmî harç / büyük tutarlı soru alarmsız); FD_MUTASYON=gecir 1/8, =bozuk 2/8, =tavan 1/8 KIRMIZI (yerelde ölçüldü)
+          # 21.12 (Cem "Evet, ekle"): ₺ ile yazılı tutar paket fiyatı sayılmaz (soru metni "11.520 ₺ + KDV" yanlış alarmı) - 11 vaka; FD_MUTASYON=lira|gecir|bozuk|tavan 4/4 KIRMIZI (yerelde ölçüldü)
           - { ad: "Fiyat denetimi OZ-SINAVI",
               kabuk: bash, komut: "node motor/fiyat-denetimi.js --sinav" }
           # 24.11: ders sayfasi paylasim etiketi araci (esleme, idempotent, KGK kapaksiz) - 6 vaka, ag yok

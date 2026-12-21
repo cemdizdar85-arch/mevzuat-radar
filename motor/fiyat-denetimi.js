@@ -19,7 +19,7 @@
  *     bağlamında geçen başka meşru tutar (yanlış alarm verir → GEÇERLİ_EK'e yazılır) · oturum isteyen sayfalar (Hesabım,
  *     yönetim) · telefon genişliği · mobil uygulama · reklam görselleri · e-postalar · kampanya-son-20-gun.html (biten
  *     kampanyanın kayıtlı koşulları; "sona erdi" notuyla bilerek eski tutar taşır, ATLANIR).
- *  Öz-sınav: node motor/fiyat-denetimi.js --sinav  (data: sayfalarla) · bozma: FD_MUTASYON=gecir|bozuk|tavan
+ *  Öz-sınav: node motor/fiyat-denetimi.js --sinav  (data: sayfalarla) · bozma: FD_MUTASYON=gecir|bozuk|tavan|lira
  * ==========================================================================*/
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -65,17 +65,22 @@ const TOPLA = String.raw`(function(){
   function gizli(el){ for(var e=el; e && e.nodeType===1; e=e.parentElement){ if(e.hidden) return true; var cs=getComputedStyle(e); if(cs.display==='none') return true; if(/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(e.tagName)) return true; } return false; }
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), p=[], n;
   while((n=w.nextNode())){ if(!n.nodeValue.trim()) continue; if(gizli(n.parentElement)) continue; p.push(n.nodeValue); }
-  var t=p.join(' ').replace(/\s+/g,' '), out=[], re=/(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?)\s*(?:TL|₺)/g, m;
-  while((m=re.exec(t))){ out.push({ tutar:m[1], cevre:t.slice(Math.max(0,m.index-60), m.index+m[0].length+30) }); }
+  var t=p.join(' ').replace(/\s+/g,' '), out=[], re=/(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?)\s*(TL|₺)/g, m;
+  while((m=re.exec(t))){ out.push({ tutar:m[1], birim:m[2], cevre:t.slice(Math.max(0,m.index-60), m.index+m[0].length+30) }); }
   var ilk0 = /ilk 0 ödeyene/.test(t);
   return { tutarlar: out, ilk0: ilk0 }; })()`;
 
-function denetle(sayfa, veri, kume) {
+function denetle(sayfa, veri, kume, sayac) {
   const B = [];
   if (veri.ilk0 && MUT !== 'bozuk') B.push({ kural: 'BOZUK', sayfa, not: '"ilk 0 ödeyene" yazıyor' });
   for (const x of veri.tutarlar) {
     if (/,\d$/.test(x.tutar) && MUT !== 'bozuk') { B.push({ kural: 'BOZUK', sayfa, not: x.tutar + ' TL tek kuruş haneli · ' + x.cevre }); continue; }
     if (!BAGLAM.test(x.cevre)) continue;
+    /* 21.12 (Cem "Evet, ekle"): paket fiyatı sitede HEP "TL" ile yazılır (fiyat-motoru.js / paket-kartlari.js / uye-durumu.js'te ₺ 0;
+       statik sayfalarda ₺ yalnız soru metninde, 21.12 ölçüldü). Soru metni "11.520 ₺ + KDV" gibi KDV'li tutar taşıyınca yanlış ESKI
+       veriyordu (kaydir/smmm/finansal-muhasebe.html, 2 bulgu) → ₺ ile yazılı tutar paket fiyatı sayılmaz, rapora ayrı sayı düşer.
+       🚫 GÖRMEZ: ileride ₺ ile yazılan bir paket fiyatı. */
+    if (x.birim === '₺' && MUT !== 'lira') { if (sayac) sayac.lira++; continue; }
     if (sayi(x.tutar) > TAVAN_TL && MUT !== 'tavan') continue;
     if (MUT === 'gecir' || kume.has(x.tutar)) continue;
     B.push({ kural: 'ESKI', sayfa, not: x.tutar + ' TL geçerli fiyatlarda yok · ' + x.cevre });
@@ -123,6 +128,9 @@ async function sinav() {
     ['V5 soru metnindeki tutar alarm vermez', sayfa('<p>İşletme 350.000 ₺ malzeme gideri ve 180.000 ₺ işçilik gideri yapmıştır.</p>'), 0, null],
     ['V6 gizli öğedeki eski fiyat alarm vermez', sayfa('<div hidden>Tam Paket 2.490 TL + KDV</div><div style="display:none">2.388 TL paket</div>'), 0, null],
     ['V8 soru metninde "satın almıştır" / "taksit" + büyük tutar alarm vermez (23.11 canlı yanlış alarmı)', sayfa('<p>Bir makine satın almıştır. Makinenin fatura bedeli 780.000 ₺; bir yıl içinde ödenecek 185.000 ₺\'lik taksit tutarı</p>'), 0, null],
+    ['V9 soru metninde "₺ + KDV" alarm vermez (21.12 canlı yanlış alarmı)', sayfa('<p>Satın aldığı ticari malların işletme deposuna taşınması için 11.520 ₺ + KDV, müşteriye taşınması için 6.300 ₺ + KDV ödemiştir.</p>'), 0, null],
+    ['V10 TL ile yazılı eski paket fiyatı yine yakalanır', sayfa('<p>Taşıma 11.520 ₺ + KDV · SGS 2027 paketi 2.490 TL + KDV</p>'), 1, 'ESKI'],
+    ['V11 TL ile yazılı büyük tutar (tavan üstü) alarm vermez — tavanı ₺ istisnasından bağımsız sınar', sayfa('<p>Bir makine satın almıştır. Fatura bedeli 780.000 TL olup taksitle ödenecektir.</p>'), 0, null],
     ['V7 resmî harç alarm vermez', sayfa('<p>Kalınan her ders için harç 1.260 TL, ilk başvuruda sekiz ders 10.080 TL; Tetikte 1 ders paketi</p>'), 0, null]
   ];
   const t = await tarayiciAc(); if (t.hata) { console.log('KOR: tarayıcı açılmadı ' + t.hata); process.exit(1); }
@@ -148,17 +156,17 @@ async function canli() {
   const kume = gecerliKume(motor);
   const L = sayfaListesi();
   const t = await tarayiciAc(); if (t.hata) { const m = 'FİYAT DENETİMİ KÖR: tarayıcı açılmadı (' + t.hata + ')'; console.log(m); if (cikti) fs.writeFileSync(cikti, m); process.exit(1); }
-  const B = []; let kor = 0, tutarli = 0;
+  const B = []; let kor = 0, tutarli = 0; const sayac = { lira: 0 };
   try {
     const o = await sekme(t);
     for (const s of L) {
       const url = TABAN + '/' + s + (s.includes('?') ? '&' : '?') + '_=' + Date.now();
       let v; try { v = await topla(t, o, url, 4000); } catch (e) { kor++; B.push({ kural: 'KOR', sayfa: s, not: e.message }); continue; }
       if (v.tutarlar.length) tutarli++;
-      B.push(...denetle(s, v, kume));
+      B.push(...denetle(s, v, kume, sayac));
     }
   } finally { t.kapat(); }
-  const ozet = `FİYAT DENETİMİ: sayfa ${L.length} · tutar gösteren ${tutarli} · geçerli tutar ${kume.size} · bulgu ${B.length} (KÖR ${kor})`;
+  const ozet = `FİYAT DENETİMİ: sayfa ${L.length} · tutar gösteren ${tutarli} · geçerli tutar ${kume.size} · bulgu ${B.length} (KÖR ${kor}) · ₺ ile yazılı paket bağlamlı tutar ${sayac.lira} (soru metni sayıldı, denetlenmedi)`;
   const rapor = [ozet].concat(B.map(x => `  ${x.kural}  ${x.sayfa}: ${x.not}`)).join('\n');
   console.log(rapor + '\n' + (B.length ? 'FİYAT DENETİMİ: KIRMIZI' : 'FİYAT DENETİMİ: YEŞİL'));
   if (cikti) fs.writeFileSync(cikti, rapor);
