@@ -10,6 +10,17 @@ AS $function$
 $function$
 ;
 
+-- _cihaz_siniri(uuid)
+CREATE OR REPLACE FUNCTION public._cihaz_siniri(p_uid uuid)
+ RETURNS integer
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+  select coalesce((select s.sinir from public.uye_cihaz_sinir s where s.user_id = p_uid), 3);
+$function$
+;
+
 -- _kaynak_artir(date,text,text)
 CREATE OR REPLACE FUNCTION public._kaynak_artir(p_gun date, p_etiket text, p_olay text)
  RETURNS boolean
@@ -1073,6 +1084,7 @@ declare
   v_sayi   int;
   v_ekran  record;
   v_etiket text := left(coalesce(p_etiket, ''), 60);
+  v_sinir  int;
 begin
   if v_uid is null then
     return jsonb_build_object('durum', 'oturum_yok');
@@ -1087,10 +1099,11 @@ begin
      where user_id = v_uid and cihaz_id = p_cihaz;
   else
     select count(*) into v_sayi from public.uye_cihazlar where user_id = v_uid;
-    if v_sayi >= 3 then
+    v_sinir := public._cihaz_siniri(v_uid);   -- 21.12: hesap başına sınır (satır yoksa 3)
+    if v_sayi >= v_sinir then
       insert into public.uye_cihaz_olay (user_id, cihaz_id, olay) values (v_uid, p_cihaz, 'sinir');
       return jsonb_build_object(
-        'durum', 'cihaz_siniri', 'sinir', 3,
+        'durum', 'cihaz_siniri', 'sinir', v_sinir,
         'cihazlar', coalesce((select jsonb_agg(jsonb_build_object('etiket', etiket, 'son_gorulme', son_gorulme) order by son_gorulme desc)
                               from public.uye_cihazlar where user_id = v_uid), '[]'::jsonb));
     end if;
@@ -1128,7 +1141,7 @@ CREATE OR REPLACE FUNCTION public.cihazlarim(p_cihaz text DEFAULT ''::text)
  SET search_path TO ''
 AS $function$
   select jsonb_build_object(
-    'sinir', 3,
+    'sinir', public._cihaz_siniri(auth.uid()),
     'cikarma_hakki', greatest(0, 2 - (select count(*) from public.uye_cihaz_olay
                                        where user_id = auth.uid() and olay = 'cikarildi'
                                          and zaman > now() - interval '30 days')),
@@ -5443,7 +5456,7 @@ begin
   select count(*), min(zaman) into v_cikan, v_ilk from public.uye_cihaz_olay
    where user_id = v_uid and olay = 'cikarildi' and zaman > now() - interval '30 days';
   return jsonb_build_object(
-    'sinir', 3,
+    'sinir', public._cihaz_siniri(v_uid),
     'cikarma_hakki', greatest(0, 2 - v_cikan),
     'hak_acilis', case when v_cikan >= 2 then v_ilk + interval '30 days' end,
     'sinir_7g', (select count(*) from public.uye_cihaz_olay

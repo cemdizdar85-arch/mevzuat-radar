@@ -1,5 +1,6 @@
 ad	argumanlar	tur	anon	uye	donus	tanim
 _anlik_teklif_secenekler	p_sinav text	SD	f	f	jsonb	depoda
+_cihaz_siniri	p_uid uuid	SD	f	f	integer	depoda
 _kaynak_artir	p_gun date, p_etiket text, p_olay text	SD	f	f	boolean	depoda
 _kaynak_hesap_etiketi	p_meta jsonb	inv	f	f	text	depoda
 _konu_dersi_erisim	p_id text	SD	f	f	boolean	depoda
