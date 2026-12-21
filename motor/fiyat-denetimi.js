@@ -29,7 +29,7 @@ const TABAN = 'https://tetikte.com';
 const MUT = process.env.FD_MUTASYON || '';
 const ATLA = new Set(['kampanya-son-20-gun.html', 'yonetim.html', 'elci.html', '404.html']);
 /* paket bağlamı: bu kelimelerden biri tutarın çevresinde yoksa (soru metni, hesap örneği) tutar sayılmaz */
-const BAGLAM = /KDV|paket|Paket|taksit|Taksit|[Ss]atın al\b|ders(?:ler)?\b|Kodunla|Sitede|açılış fiyat|1 Ocak|oluyor|daha az öde/;
+const BAGLAM = /KDV|paket|Paket|taksit|Taksit|[Ss]atın al\b|ders(?:ler)?\b|Kodunla|Sitede|açılış fiyat|1 Ocak|1 Şubat|oluyor|daha az öde/;
 /* 23.11 ilk canlı koşu: soru metnindeki "makine satın almıştır … 780.000 ₺" ve "185.000 ₺'lik taksit" yanlış alarm verdi →
    paket fiyatı TAVAN_TL'yi geçmez; üstündeki tutar paket fiyatı sayılmaz (bugünkü en yüksek paket 10.425,60 TL) */
 const TAVAN_TL = 50000;

@@ -331,7 +331,7 @@
 
 <script src="seviye-model.js"></script>
 <script src="seviye-model-yet.js?v=20261012a"></script>
-<script src="fiyat-motoru.js?v=20261124a"></script>
+<script src="fiyat-motoru.js?v=20261221a"></script>
 <script src="anlik-teklif.js?v=20261012c"></script>
 <!-- 07.10: sürüm numarası tarayıcı önbelleğini kırar (Cem eski oynatıcıyı görüyordu, max-age 600). nobetci-oynatici.js her değiştiğinde ?v= artırılır. -->
 <script src="nobetci-oynatici.js?v=20261007k"></script>
@@ -360,7 +360,7 @@ try{ if(window.TetikteUye&&TetikteUye.SINAVLAR.kgk&&TetikteUye.SINAVLAR.kgk.icer
   /* 06.10 (Cem "1.2.3" GM2): sınava 7 gün kala (Cem: 2 değil 1 hafta) bir ücretsiz hak daha - son testi o pencereden ÖNCE çözmüş kişi yeniden
      ölçülebilsin (ilerlemesini görür; sınava yakın test kalibrasyona girer, seviye-model.js). Pencerede bir kez: yeni sonuç
      pencere içinde tarihlenince hak yine kapanır. Tarihler veri/sinav-takvimi.json (SGS 21.11, Yeterlilik 28.11). */
-  var SINAV_GUNU=YET?'2026-11-28':'2026-11-21';
+  var SINAV_GUNU=YET?'2027-03-20':'2027-04-03';   /* 21.12: TÜRMOB 2027 takvimi 1. dönem */
   function sonIkiHafta(){ var s=new Date(SINAV_GUNU+'T00:00:00'), a=new Date(s-7*86400000), n=new Date(); return n>=a&&n<s?a:null; }
   /* 07.10 ÜYE HAFTALIK HAK: paket sahibi (TetikteUye durum 'aktif') sınırsız; ücretsiz üye son sonucundan 7 gün sonra.
      Sınavın son haftasında, son sonucu o haftadan önceyse bir ek hak (sonIkiHafta). Dönüş: kalan gün (0 = açık). */

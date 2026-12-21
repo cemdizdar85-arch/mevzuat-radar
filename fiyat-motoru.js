@@ -27,12 +27,19 @@
 
 var KDV_ORAN = 0.20;
 
-/* Tarihler TÜRMOB 2026 resmî sınav takviminden (22.07.2026'da okundu).
-   KGK Kasım 2026 sınavının kesin günü henüz İLAN EDİLMEDİ — teyitsiz tarih yazılmaz. */
+/* Tarihler TÜRMOB 2027 Yılı Sınav Takvimi'nden (PDF 04.12.2026, 21.12.2026'da okundu): Staja Giriş 1. dönem 3 Nisan 2027,
+   SMMM 1. dönem 20 Mart 2027. Eski hâl (2026 sınavları) geçmişte kaldığı için bitisTarihi() "sınav + 3 gün" sözünü
+   uygulayamıyordu (21.12 dış rapor: ana sayfa 20 Mart, satın alma 21 Mart). ⚠ mobil uygulama doğrulaması
+   (radar-app/edge/magaza-dogrula.ts SINAV_TARIHI) ve yonetim.html SINAV_GUNU AYNI commit'te değişir (mobil/magaza-sinavi.js C2).
+   Sınav geçince bir sonraki dönem yazılır (2. dönem: SGS 17 Temmuz, SMMM 24 Temmuz 2027). */
 var SINAVLAR = [
-  { ad:'Staja Giriş', tarih:'2026-11-21', yazi:'21 Kasım 2026', anahtar:'sgs' },
-  { ad:'Yeterlilik',    tarih:'2026-11-28', yazi:'28 Kasım 2026', anahtar:'yeterlilik' }
+  { ad:'Staja Giriş', tarih:'2027-04-03', yazi:'3 Nisan 2027', anahtar:'sgs' },
+  { ad:'Yeterlilik',    tarih:'2027-03-20', yazi:'20 Mart 2027', anahtar:'yeterlilik' }
 ];
+/* 21.12.2026 Cem ("kampanya süresini 31 Ocak 2027'ye taşıyalım, sitede her yerde, hem bitirme hem SGS"): açılış fiyatının son
+   günü TEK yerden. Geçiş anı FIYAT.sgs2027.gecis + FIYAT.yet2027.gecis (sunucu iyzico-odeme.ts aynı dosyayı okur);
+   ekrandaki "31 Ocak'a kadar" / "1 Şubat'tan" yazıları bu nesneden. Tarih değişirse İKİSİ birlikte değişir. */
+var KAMPANYA_SON = { son:'31 Ocak', sonTam:'31 Ocak 2027', sonra:'1 Şubat', sonraTam:'1 Şubat 2027' };
 
 /* ---------------------------------------------------------------------------
    RESMÎ HARÇLAR — fiyat argümanımızın belkemiği. Hepsi BİRİNCİL kaynaktan,
@@ -254,14 +261,14 @@ var FIYAT = {
      DEĞİŞMEDİ → takipçi 2.588 öder (Cem'in elçilere ilk paylaşımı "2.590, 400 TL indirim"; söz tutulur).
      Kalan (tahmin, 750 komisyon, %25 KV): elçili havale ~1.055 / kart ~900. Fiyat düştü → m.14 sahte indirim riski yok. */
   sgs:            { kurulus:2988, liste:5988 },   /* 23.11: 2026 SGS paketi SATIŞTAN KALKTI (acik:false); eski alıcının erişimi aynen */
-  /* 23.11.2026 CEM KARARI — SGS 2027 PAKETİ: 31.12.2026 23:59 (TR) dahil 2.988 TL + KDV = KDV dahil 3.585,60; 1 Ocak 2027 00:00'dan
+  /* 23.11.2026 CEM KARARI — SGS 2027 PAKETİ (21.12: açılış 31.01.2027 23:59'a uzadı, KAMPANYA_SON): 31.12.2026 23:59 (TR) dahil 2.988 TL + KDV = KDV dahil 3.585,60; 1 Ocak 2027 00:00'dan
      7.488 TL + KDV = KDV dahil 8.985,60. Geçiş KOTA değil TARİH: gecis = 1 Ocak 2027 00:00 TR (epoch ms). Üstü çizili eski fiyat YOK
-     (Fiyat İndirimi Yön.); ekranda "1 Ocak 2027'den itibaren 7.488 TL + KDV" yazar. Bugünkü Tam Paketten (2.490 + KDV) %20 YÜKSEK
+     (Fiyat İndirimi Yön.); ekranda "1 Şubat 2027'den itibaren 7.488 TL + KDV" yazar (21.12'ye dek "1 Ocak"). Bugünkü Tam Paketten (2.490 + KDV) %20 YÜKSEK
      → reklamda "2026 fiyatıyla" DENMEZ. Kotasız; elçi / özel kod / erken kayıt kodu işlemez (sunucu da reddeder).
      taksit: 3 = kartla 3 taksit gösterimi ("3 × 1.195,20 TL") + iyzico'da 3 taksit açık. 0 = kapalı. Cem ödeme firmasıyla taksit
      anlaşmasını yapınca 3 yapılır; iyzico-odeme.ts aynı alanı okur (taksitsiz ödeme sayfası taksit göstermez, gösterim de kalkar).
      ⚠ Bu nesneyi sunucu (radar-app/edge/iyzico-odeme.ts fiyatlar()) JSON diye okur: değer yalnız sayı, ifade/fonksiyon YAZILMAZ. */
-  sgs2027:        { kurulus:3585.6, liste:8985.6, gecis:1798750800000, taksit:3 },   /* 23.11 Cem "peşin fiyatına 3 taksit imkânı var diyelim": AÇIK. iyzico ölçümü (?taksit=1, para çekmez) 7 kart ailesinde 3 × 1.195,20 = 3.585,60 */
+  sgs2027:        { kurulus:3585.6, liste:8985.6, gecis:1801429200000, taksit:3 },   /* 21.12 Cem: gecis 1 Ocak → 1 Şubat 2027 00:00 TR */   /* 23.11 Cem "peşin fiyatına 3 taksit imkânı var diyelim": AÇIK. iyzico ölçümü (?taksit=1, para çekmez) 7 kart ailesinde 3 × 1.195,20 = 3.585,60 */
   /* 27.10.2026 CEM KARARI ("sadece soru alana 999 tl"): Son 20 Gün "Sadece 7 Deneme" — 7 deneme + konu görevleri,
      sitedeki diğer SGS soruları YOK. KDV dahil 999 (832,50 + KDV). Kotasız; elçi/erken kayıt kodu işlemez. */
   son20Sgs:       { kurulus:999, liste:999 },
@@ -281,12 +288,12 @@ var FIYAT = {
                           {kurulus:2508,liste:5016,taksit:3}, {kurulus:2988,liste:5976,taksit:3} ],
   yeterlilikTum:  { kurulus:3468, liste:6936, taksit:3 },
   /* 23.11.2026 CEM KARARI ("A — SGS'nin aynısı … peşin fiyatına 3 taksit"): YETERLİLİK 2027. 28 Kasım 2026 sınavına kadar yukarıdaki fiyat;
-     29.11.2026 00:00 TR'den 31.12.2026 23:59'a kadar AÇILIŞ (+%20: 1.188 / 1.908 / 2.508 / 2.988 / 3.468 + KDV), 1 Ocak 2027'den
+     29.11.2026 00:00 TR'den 31.12.2026 23:59'a kadar (21.12 Cem: 31.01.2027 23:59'a uzadı) AÇILIŞ (+%20: 1.188 / 1.908 / 2.508 / 2.988 / 3.468 + KDV), 1 Ocak 2027'den
      açılışın 2,5 katı (2.988 / 4.788 / 6.288 / 7.488 / 8.688 + KDV). KDV dahil tutulur (×1,2). Geçiş TARİHLE kendiliğinden; kota yok.
      Siparişin OLUŞTUĞU an esas (iyzico-odeme.ts). Dizinler ders sayısı (0 boş). ⚠ Sunucu JSON okur: yalnız sayı. */
   /* 23.11 akşam Cem ("fiyatları yeni fiyat yap, bir gün içinde kimse almaz, site yeni fiyatlar olsun sadece"): başlangıç 29.11 yerine
      23.11.2026 20:50 TR (bu değişikliğin canlıya çıktığı an); öncesinde verilmiş ödeme bekleyen sipariş eski fiyatından ödenir. */
-  yet2027:        { baslangic:1795456200000, gecis:1798750800000,
+  yet2027:        { baslangic:1795456200000, gecis:1801429200000,   /* 21.12 Cem: açılış 31 Ocak 2027 23:59'a kadar (eski 31.12.2026) */
                     acilis:[0, 1425.6, 2289.6, 3009.6, 3585.6], son:[0, 3585.6, 5745.6, 7545.6, 8985.6],
                     acilisTum:4161.6, sonTum:10425.6 },
   /* KGK modül merdiveni — çapa e-sınav harcı: 7 konu × 950 = 6.650 TL */
@@ -517,7 +524,7 @@ function yetErisim(ye){ var s = sinav('yeterlilik'); if(!ye) return erisimYazi('
 function artisBilgi(p){
   if(!p || !p.sonraYazi || !(p.liste > p.fiyat)) return null;
   var f = Math.round((p.liste - p.fiyat) * 100) / 100;
-  return { tarih:"1 Ocak'ta", yeni:fiyatAna(p.id, p.liste), fark:(KDV_HARIC_GOSTER[p.id] ? kdvHaric(f) + ' TL + KDV' : tl(f) + ' TL') };
+  return { tarih:KAMPANYA_SON.sonra + "'ta", yeni:fiyatAna(p.id, p.liste), fark:(KDV_HARIC_GOSTER[p.id] ? kdvHaric(f) + ' TL + KDV' : tl(f) + ' TL') };
 }
 function yet2027Evre(){ var t = Date.now(), y = FIYAT.yet2027; return !y || t < y.baslangic ? 0 : t < y.gecis ? 1 : 2; }
 /* 23.11 Cem: "Peşin fiyatına 3 taksit · 3 × 1.195,20 TL (KDV dahil toplam 3.585,60 TL)" — yalnız taksit açıkken (FIYAT.sgs2027.taksit);
@@ -546,7 +553,7 @@ function paketler(){
   L.push({ id:'sgs-2027', grup:'Staja Giriş (SGS)', ad:'SGS 2027 paketi',
            fiyat:sgs2027Fiyat(), liste:FIYAT.sgs2027.liste, kota:null, donemSec:false,
            taksitAdet:(FIYAT.sgs2027.taksit || 0),
-           sonraYazi:(sgs2027ErkenMi() ? '1 Ocak 2027\'den itibaren' : ''),
+           sonraYazi:(sgs2027ErkenMi() ? KAMPANYA_SON.sonraTam + '\'den itibaren' : ''),
            erisim:sgs2027EnYakin().ad + '\'sinden 3 gün sonra biter', sinav:'sgs',
            harcYazi:'Sınav başvuru bedeli ' + tl(HARC.sgs.basvuru) + ' TL', acik:true });
 
@@ -574,13 +581,13 @@ function paketler(){
     L.push({ id:'yeterlilik-' + n, grup:'SMMM Yeterlilik',
              ad:'Yeterlilik ' + (ye ? '2027 ' : '') + '— ' + n + ' ders', ders:n,   /* 23.11 Cem "2027 diye belirtelim" */
              fiyat:(ye === 0 ? FIYAT.yeterlilik[n].kurulus : ye === 1 ? Y7.acilis[n] : Y7.son[n]),
-             liste:(ye === 0 ? FIYAT.yeterlilik[n].liste : Y7.son[n]), sonraYazi:(ye === 1 ? "1 Ocak 2027'den itibaren" : ''),
+             liste:(ye === 0 ? FIYAT.yeterlilik[n].liste : Y7.son[n]), sonraYazi:(ye === 1 ? KAMPANYA_SON.sonraTam + "'den itibaren" : ''),
              kota:(ye === 0 ? KOTA.yeterlilik : null), erisim:yetErisim(ye), sinav:'yeterlilik', taksitAdet:(FIYAT.yeterlilik[n].taksit || 0),
              harcYazi:n + ' dersin harcı ' + tl(HARC.yeterlilik.ders * n) + ' TL', acik:ICERIK_HAZIR.yeterlilik });
   }
   L.push({ id:'yeterlilik-tum', grup:'SMMM Yeterlilik', ad:'Yeterlilik ' + (ye ? '2027 ' : '') + '— tüm dersler', ders:8,
            fiyat:(ye === 0 ? FIYAT.yeterlilikTum.kurulus : ye === 1 ? Y7.acilisTum : Y7.sonTum),
-           liste:(ye === 0 ? FIYAT.yeterlilikTum.liste : Y7.sonTum), sonraYazi:(ye === 1 ? "1 Ocak 2027'den itibaren" : ''),
+           liste:(ye === 0 ? FIYAT.yeterlilikTum.liste : Y7.sonTum), sonraYazi:(ye === 1 ? KAMPANYA_SON.sonraTam + "'den itibaren" : ''),
            kota:(ye === 0 ? KOTA.yeterlilik : null), erisim:yetErisim(ye), sinav:'yeterlilik', taksitAdet:(FIYAT.yeterlilikTum.taksit || 0),
            harcYazi:'İlk başvuru harcı ' + tl(HARC.yeterlilik.ilkBasvuru) + ' TL', acik:ICERIK_HAZIR.yeterlilik });
 
@@ -629,7 +636,7 @@ function paketler(){
     p.indirim = indirimYuzde(p.fiyat, p.liste);
     /* 25.09 Cem: yüzde rozeti kaldırıldı. Liste fiyatı ÜSTÜ ÇİZİLİ de gösterilmez: o fiyattan hiç satış yapılmadı,
      çizili 'eski fiyat' İndirimli Satış mevzuatında sahte indirim sayılır (29.08 dersi 6). Liste ileriye dönük yazılır. */
-  p.not     = (p.liste > p.fiyat && p.kota) ? 'açılış fiyatı · ilk ' + tl(p.kota) + ' üye' : (p.sonraYazi ? '31 Aralık 2026 23:59\'a kadar' : p.indirim ? 'açılış fiyatı' : 'sabit fiyat');   /* 08.10 Cem: "kurucu fiyatı" yerine "açılış fiyatı" · 23.11 SGS 2027 tarihli */
+  p.not     = (p.liste > p.fiyat && p.kota) ? 'açılış fiyatı · ilk ' + tl(p.kota) + ' üye' : (p.sonraYazi ? KAMPANYA_SON.sonTam + ' 23:59\'a kadar' : p.indirim ? 'açılış fiyatı' : 'sabit fiyat');   /* 08.10 Cem: "kurucu fiyatı" yerine "açılış fiyatı" · 23.11 SGS 2027 tarihli */
     p.taksit  = taksitYazi(p.fiyat);
   });
   return L;

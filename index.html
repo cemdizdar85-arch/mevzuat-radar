@@ -948,8 +948,8 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
 
 <!-- 07.10: sürüm numarası tarayıcı önbelleğini kırar (Cem eski oynatıcıyı görüyordu, max-age 600). nobetci-oynatici.js her değiştiğinde ?v= artırılır. -->
 <script src="nobetci-oynatici.js?v=20261007k"></script>
-<script src="fiyat-motoru.js?v=20261124a"></script>
-<script src="paket-kartlari.js?v=18"></script>
+<script src="fiyat-motoru.js?v=20261221a"></script>
+<script src="paket-kartlari.js?v=19"></script>
 <script src="gkt.js?v=20261101g5"></script>
 <script src="uye-durumu.js?v=20261123a"></script>
 <script src="calisma-ozet.js?v=20261219t"></script>
@@ -1078,13 +1078,13 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
     var iz=document.querySelector('#kayanSerit .kayan-iz'), a=$('kayanA'); if(!iz||!a) return;
     var erken=(typeof erkenKayitAcik==='function'&&erkenKayitAcik()), m, href;
     /* 23.11 Cem ("sgs açılış yazsak … senin önerin" → "tamam yapalım"): SGS sekmesinde SGS 2027 açılış şeridi. Rakamlar fiyat-motoru.js'ten;
-       "31 Aralık'a kadar" gerçek tarih (FIYAT.sgs2027.gecis), 1 Ocak'ta kendiliğinden yeni fiyata döner. Paketli üyede şerit hiç çizilmez (dugmeCiz). */
+       "31 Ocak'a kadar" gerçek tarih (FIYAT.sgs2027.gecis + KAMPANYA_SON, 21.12 uzatıldı), 1 Şubat'ta kendiliğinden yeni fiyata döner. Paketli üyede şerit hiç çizilmez (dugmeCiz). */
     var p7=(sec==='sgs'&&typeof paketBul==='function')?paketBul('sgs-2027'):null;
     if(p7&&p7.acik){
       var n7=p7.taksitAdet||0, tk7=n7?' · peşin fiyatına '+n7+' × '+tl(Math.round(p7.fiyat/n7*100)/100)+' TL':'';
-      m='🎯 <b>'+(p7.sonraYazi?'SGS 2027 AÇILIŞ':'SGS 2027 PAKETİ')+'</b> · '+(p7.sonraYazi?'31 Aralık\'a kadar ':'')+fiyatAna(p7.id,p7.fiyat)+tk7
-        +(p7.sonraYazi?' · 1 Ocak\'tan '+fiyatAna(p7.id,p7.liste):'')+' · <u>Paketi gör →</u>';
-      href='satin-al.html?paket=sgs-2027'; a.setAttribute('aria-label','SGS 2027 paketi: '+fiyatAna(p7.id,p7.fiyat)+(p7.sonraYazi?', 31 Aralık\'a kadar':'')+'. Paketi gör.');
+      m='🎯 <b>'+(p7.sonraYazi?'SGS 2027 AÇILIŞ':'SGS 2027 PAKETİ')+'</b> · '+(p7.sonraYazi?KAMPANYA_SON.son+'\'a kadar ':'')+fiyatAna(p7.id,p7.fiyat)+tk7
+        +(p7.sonraYazi?' · '+KAMPANYA_SON.sonra+'\'tan '+fiyatAna(p7.id,p7.liste):'')+' · <u>Paketi gör →</u>';
+      href='satin-al.html?paket=sgs-2027'; a.setAttribute('aria-label','SGS 2027 paketi: '+fiyatAna(p7.id,p7.fiyat)+(p7.sonraYazi?', '+KAMPANYA_SON.son+'\'a kadar':'')+'. Paketi gör.');
     }
     else if(sec==='sgs'&&erken){ m='🎯 <b>GEÇENE KADAR TETİKTE</b> · 1 Kasım 23:59\'a kadar Staja Giriş Tam Paket '+tl(sgsTam())+' TL ('+tl(paketBul('sgs').fiyat)+' TL yerine) · Son 20 Gün: 7 deneme · <u>Hemen al →</u>'; href='satin-al.html?paket=sgs-2027'; a.setAttribute('aria-label','Staja Giriş erken kayıt: 1 Kasım 23:59\'a kadar Tam Paket '+tl(sgsTam())+' TL. Satın al.'); }
     else if(sec==='yeterlilik'&&typeof erkenYetAcik==='function'&&erkenYetAcik()){   /* 28.10: Yeterlilik erken kayıt (7 Kasım 23:59) */

@@ -59,7 +59,7 @@ const DERSLER = {
                "Vergi Mevzuatı ve Uygulaması", "Hukuk", "Sermaye Piyasası Mevzuatı", "Meslek Hukuku"]
 };
 // fiyat-motoru.js SINAVLAR + SURE_GUN + bitisTarihi() ile AYNI (mobil/magaza-sinavi.js kıyaslar).
-const SINAV_TARIHI = { sgs: "2026-11-21", yeterlilik: "2026-11-28" };
+const SINAV_TARIHI = { sgs: "2027-04-03", yeterlilik: "2027-03-20" };   // 21.12: TÜRMOB 2027 takvimi 1. dönem
 const SURE_GUN = 90;
 
 function trGunu(ms) { return new Date(ms + 3 * 3600000).toISOString().slice(0, 10); }
@@ -152,7 +152,7 @@ function appleHukmu(a, kullaniciId, urunId) {
 // SAF-BITIS
 
 // Kod imzası: arac/edge-imza.js --yaz yazar, ELLE DEĞİŞTİRME. ?surum=1 bunu döndürür.
-const KOD_IMZA = "3f8d305da3a13606";
+const KOD_IMZA = "139c70ccdd893c36";
 
 // Uygulama kökenleri: Android WebView https://localhost, iOS capacitor://localhost.
 const IZINLI_KOKEN = new Set(["https://localhost", "capacitor://localhost", "http://localhost"]);

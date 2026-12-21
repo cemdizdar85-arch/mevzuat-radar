@@ -31,7 +31,7 @@ html.fy-bekle .kartlar,html.fy-bekle #takvim,html.fy-bekle #fozet{visibility:hid
 <meta name="theme-color" content="#1b1a18">
 <title>Paket fiyatlarımız | Tetikte</title>
 <link rel="canonical" href="https://tetikte.com/fiyat.html">
-<meta name="description" content="SMMM Staja Giriş ve Yeterlilik soru bankası. Staja Giriş'te SGS 2027 paketi 31 Aralık 2026'ya kadar 2.988 TL + KDV (KDV dahil 3.585,60 TL); Yeterlilik'te ders ders paket, peşin fiyatına 3 taksit. Gizli ücret yok.">
+<meta name="description" content="SMMM Staja Giriş ve Yeterlilik soru bankası. Staja Giriş'te SGS 2027 paketi 31 Ocak 2027'ye kadar 2.988 TL + KDV (KDV dahil 3.585,60 TL); Yeterlilik'te ders ders paket, peşin fiyatına 3 taksit. Gizli ücret yok.">
 <!-- Paylaşım etiketleri (30.08, arac/paylasim-etiketi.ps1). Sayfanın kendi
      title/description'ından türetildi; genel kapak kullanılır. -->
 <meta property="og:type" content="website">
@@ -39,13 +39,13 @@ html.fy-bekle .kartlar,html.fy-bekle #takvim,html.fy-bekle #fozet{visibility:hid
 <meta property="og:site_name" content="Tetikte">
 <meta property="og:url" content="https://tetikte.com/fiyat.html">
 <meta property="og:title" content="Paket fiyatlarımız">
-<meta property="og:description" content="SMMM Staja Giriş ve Yeterlilik soru bankası. Staja Giriş'te SGS 2027 paketi 31 Aralık 2026'ya kadar 2.988 TL + KDV (KDV dahil 3.585,60 TL); Yeterlilik'te ders ders paket, peşin fiyatına 3 taksit. Gizli ücret yok.">
+<meta property="og:description" content="SMMM Staja Giriş ve Yeterlilik soru bankası. Staja Giriş'te SGS 2027 paketi 31 Ocak 2027'ye kadar 2.988 TL + KDV (KDV dahil 3.585,60 TL); Yeterlilik'te ders ders paket, peşin fiyatına 3 taksit. Gizli ücret yok.">
 <meta property="og:image" content="https://tetikte.com/og-kapak-ana.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fiyatlar">
-<meta name="twitter:description" content="SMMM Staja Giriş ve Yeterlilik soru bankası. Staja Giriş'te SGS 2027 paketi 31 Aralık 2026'ya kadar 2.988 TL + KDV (KDV dahil 3.585,60 TL); Yeterlilik'te ders ders paket, peşin fiyatına 3 taksit. Gizli ücret yok.">
+<meta name="twitter:description" content="SMMM Staja Giriş ve Yeterlilik soru bankası. Staja Giriş'te SGS 2027 paketi 31 Ocak 2027'ye kadar 2.988 TL + KDV (KDV dahil 3.585,60 TL); Yeterlilik'te ders ders paket, peşin fiyatına 3 taksit. Gizli ücret yok.">
 <meta name="twitter:image" content="https://tetikte.com/og-kapak-ana.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='7' fill='%23f5a524'/></svg>">
 <link rel="stylesheet" href="stil.css">
@@ -431,12 +431,12 @@ TÜRMOB takvimi güncelleyebilir; başvurudan önce <a href="https://www.tesmer.
      29.08'de patladi: kutu 2.190 yazarken manset 1.790 diyordu. Kota bizim
      kontrolumuzde, sessizce tetiklenmez. 27.09: SGS + Yeterlilik ilk 1.000 kurucu; kalan yer SUNUCUDAN gelirse gosterilir. -->
 <div class="kutu">
-  <h2>Açılış fiyatı ve sonrası</h2><!-- 23.11: SGS 2027 kotasız, tarihli (31.12.2026 23:59); Yeterlilik ilk 1.000 üye -->
+  <h2>Açılış fiyatı ve sonrası</h2><!-- 23.11: SGS 2027 kotasız, tarihli (21.12: 31.01.2027 23:59); Yeterlilik ilk 1.000 üye -->
   <div class="tabsar" tabindex="0" role="region" aria-label="Tablo, yana kaydırılabilir"><table id="kotaTablo">
     <tr><th>Paket</th><th class="sag">Açılış fiyatı</th><th class="sag">Sonrası</th><th>Kota / süre</th></tr>
   </table></div>
   <p class="kucuk" style="margin-top:10px"><b>Sahte indirim yapmıyoruz:</b> "Sonrası" sütunundaki rakam,
-  açılış süresi bitince (1 Ocak 2027'den itibaren) gerçekten uygulayacağımız fiyattır;
+  açılış süresi bitince (<span id="kampSonra">1 Şubat 2027</span>'den itibaren) gerçekten uygulayacağımız fiyattır;
   "son 3 saat" sayacı ya da üstü çizili uydurma fiyat yok. Ödeyeceğin KDV dahil toplam her fiyatın yanında yazar.</p><!-- 05.10 Cem: "bir yıl değil, iki sınavda ayrı ayrı ilk 1.000 dedik" - "bir yıl boyunca o fiyatta kalır" sözü verilmedi, kalktı -->
 </div>
 
@@ -497,7 +497,9 @@ TÜRMOB takvimi güncelleyebilir; başvurudan önce <a href="https://www.tesmer.
   <p style="margin:10px 0 0;font-size:14px" id="nasilOdeKart">Kart bilgin iyzico'nun güvenli ödeme sayfasında girilir; bize gelmez, bizde saklanmaz.</p>
   <p style="margin:14px 0 0"><a class="btn" style="display:inline-block;padding:11px 22px" href="satin-al.html">Paketi seç ve satın al</a></p>
   <!-- 02.10 Cem: eski "günde 15 soruyu ücretsiz çöz" (deneme.html) — günlük ücretsiz katman açılırsa geri al -->
-  <p class="kucuk" style="margin:12px 0 0">Kararsızsan önce <a href="kaydir/vitrin/ornek-sgs.html">5 ücretsiz örnek soruyu</a>
+  <!-- 21.12 dış rapor: bağlantı hep SGS örneğine gidiyordu, Yeterlilik seçiliyken Staja Giriş seti açılıyordu. İki bağlantı,
+       sayfanın sınav süzgeci (html.fs-sgs / fs-yeterlilik, [data-sinav]) seçili sınavınkini gösterir. -->
+  <p class="kucuk" style="margin:12px 0 0">Kararsızsan önce <a data-sinav="sgs" href="kaydir/vitrin/ornek-sgs.html">5 ücretsiz örnek soruyu</a><a data-sinav="yeterlilik" href="kaydir/vitrin/ornek-smmm.html">5 ücretsiz örnek soruyu</a>
   çöz; üyelik ve kart bilgisi istemiyoruz.</p>
 </div>
 
@@ -524,8 +526,8 @@ deneme ve açıklama sunar; ders anlatımı, canlı yayın veya sertifika içerm
 <!-- GERCEK TAKVIM — uydurma geri sayim yok. Takvim ve fiyat verisi 21.08'de
      fiyat-motoru.js'e tasindi: satin-al.html ayni dosyadan okuyor, boylece
      "sayfada yazan rakam ile odenecek rakam" ayrilamiyor. Rakam yalniz orada degisir. -->
-<script src="fiyat-motoru.js?v=20261124a"></script>
-<script src="paket-kartlari.js?v=18"></script>
+<script src="fiyat-motoru.js?v=20261221a"></script>
+<script src="paket-kartlari.js?v=19"></script>
 <script src="gkt.js?v=20261101g5" defer></script>
 <script>
 var tk = document.getElementById('takvim'), h = '';
@@ -570,7 +572,7 @@ function kart(id, p){
   }
   var kt = document.getElementById('kt' + id);
   if(kt && p.kota){ kt.textContent = 'ilk ' + tl(p.kota) + ' üye'; }
-  else if(kt && p.sonraYazi){ kt.textContent = p.not; }   /* 23.11 SGS 2027: "31 Aralık 2026 23:59'a kadar" */
+  else if(kt && p.sonraYazi){ kt.textContent = p.not; }   /* 23.11 SGS 2027: "31 Ocak 2027 23:59'a kadar" (KAMPANYA_SON) */
   var tkE = document.getElementById('tk' + id), tks = (typeof taksitGoster === 'function') ? taksitGoster(p) : '';
   if(tkE){ tkE.textContent = tks; tkE.hidden = !tks; }
   // 27.09 Cem: '+KDV' gosterimi kalkti (Yon. m.13/2). Bu satir artik GERCEK kalan kurucu yerini yazar;

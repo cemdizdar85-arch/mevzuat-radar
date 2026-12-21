@@ -221,13 +221,6 @@
   <a class="ust-marka" href="index.html">tetikte</a>
 </div>
 
-<!-- ⚠️ KURULUM: banka bilgisi tek yerden (fiyat-motoru.js ODEME_BANKA) okunur.
-     IBAN girilmeden bu sayfa YAYINA ÇIKMAZ - girilmediği sürece sayfanın
-     tepesinde kırmızı uyarı çıkar ve sipariş düğmesi kapalı kalır. -->
-<div class="uyari" id="kurulumUyari" style="display:none">
-  ⚠️ KURULUM EKSİK — banka/IBAN bilgisi girilmemiş. Bu sayfa bu hâliyle yayına alınamaz.
-  <code>fiyat-motoru.js</code> içindeki <code>ODEME_BANKA</code> satırını doldur.
-</div>
 
 <!-- 03.10 TASARIM YENİLEMESİ (Cem'in tasarım talimatı, "Büyük firmaların rakip stratejisi" oturumu devretti):
      masaüstünde iki kolon (solda adımlar, sağda kaydırınca sabit "Sipariş özeti"), adımlar akordiyon
@@ -535,7 +528,7 @@ açıklama sunar; ders anlatımı, canlı yayın veya sertifika içermez.</p>
 
 </div>
 
-<script src="fiyat-motoru.js?v=20261124a"></script>
+<script src="fiyat-motoru.js?v=20261221a"></script>
 <script>
 /* 23.11 Cem: 2026 SGS paketi ve Son 20 Gün satıştan kalktı; eski bağlantı (reklam, uygulama, e-posta: ?paket=sgs / son20-sgs)
    SGS 2027 paketine iner. Sayfanın öteki betikleri adresi bundan SONRA okur. */
@@ -612,12 +605,12 @@ function pkFiyatHtml(p){
   if(net)
     return '<span class="fy"><b>' + kdvHaric(net) + ' TL + KDV</b><span style="color:var(--ink);font-weight:700">KDV dahil ' + tl(net) + ' TL · ' + tl(p.fiyat) + ' TL yerine</span>'
       + '<span>erken kayıt · ' + erkenBitisYazi(p.id) + '</span>' + ayr;
-  /* 23.11 SGS 2027: üstü çizili eski fiyat YOK; geçiş ileriye dönük "1 Ocak 2027'den itibaren …" · taksit yalnız açıkken */
+  /* 23.11 SGS 2027: üstü çizili eski fiyat YOK; geçiş ileriye dönük "1 Şubat 2027'den itibaren …" (21.12) · taksit yalnız açıkken */
   var tk = (typeof taksitGoster === 'function') ? taksitGoster(p) : '';
   return '<span class="fy"><b>' + fiyatAna(p.id, p.fiyat) + '</b>'
     + (fiyatDahilNot(p.id, p.fiyat) ? '<span style="color:var(--ink);font-weight:700">' + fiyatDahilNot(p.id, p.fiyat) + '</span>' : '')
     + (tk ? '<span style="color:var(--ink);font-weight:700">' + tk + '</span><span>kartla, ' + TAKSIT_KARTLAR + ' kartlarında</span>' : '')
-    /* 23.11 Cem "Yasal güçlü kart": tarihli pakette 1 Ocak fiyatı + fark büyük ve renkli (üstü çizili YOK) */
+    /* 23.11 Cem "Yasal güçlü kart": tarihli pakette 1 Şubat fiyatı + fark büyük ve renkli (üstü çizili YOK) */
     + ((typeof artisBilgi === 'function' && artisBilgi(p)) ? (function(ar){ return '<span style="display:block;margin:6px 0 2px;padding:7px 10px;border-radius:10px;border-left:4px solid var(--red);background:color-mix(in srgb,var(--red) 9%,transparent);color:var(--ink);font-weight:600;line-height:1.4">🔺 ' + ar.tarih + ' <b style="color:var(--red)">' + ar.yeni + '</b> oluyor · şimdi alırsan <b style="color:var(--red)">' + ar.fark + ' daha az</b> ödersin</span>'; })(artisBilgi(p))
       : p.liste > p.fiyat ? '<span>' + (p.kota ? 'ilk ' + tl(p.kota) + ' üyeden sonra ' : p.sonraYazi ? p.sonraYazi + ' ' : 'sonra ') + fiyatAna(p.id, p.liste) + (fiyatDahilNot(p.id, p.liste) ? ' (' + fiyatDahilNot(p.id, p.liste) + ')' : '') + '</span>' : '')
     + ayr;
@@ -1743,10 +1736,9 @@ btn.addEventListener('click', function(){
     }, yedekYol);
 });
 
-if(!KURULUM_TAMAM){
-  document.getElementById('kurulumUyari').style.display = 'block';
-  btn.disabled = true;
-}
+/* 21.12 dış rapor: ekibe yazılmış "KURULUM EKSİK" kutusu sayfa kaynağında müşteriye gidiyordu, kaldırıldı. Koruma aynen:
+   banka bilgisi (fiyat-motoru.js ODEME_BANKA) eksikse sipariş düğmesi kapalı kalır. */
+if(!KURULUM_TAMAM){ btn.disabled = true; }
 </script>
 <script src="google-giris.js?v=20261123a"></script><!-- 23.11: Google ile devam et bu sayfada -->
 <script src="kutuphane/supabase-2.112.3.js"></script>

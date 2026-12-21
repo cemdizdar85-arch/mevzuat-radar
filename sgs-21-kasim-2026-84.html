@@ -267,9 +267,9 @@ table.oz td.yk{font-size:12.5px;color:var(--muted)}
   <section class="cagri" id="sgs-2027">
     <h2>SGS 2027'ye şimdi başla</h2>
     <p style="margin:0;color:var(--muted)">SGS 2027 paketi: Nisan 2027 SGS'sine kadar bütün dersler, sınavdan 3 gün sonrasına kadar erişim.</p>
-    <p class="fy" id="fy"><b>31 Aralık'a kadar peşin fiyatına 3 taksit</b><br>3 × 1.195,20 TL (KDV dahil toplam 3.585,60 TL)</p>
+    <p class="fy" id="fy"><b>31 Ocak'a kadar peşin fiyatına 3 taksit</b><br>3 × 1.195,20 TL (KDV dahil toplam 3.585,60 TL)</p>
     <small id="fy-kart">Taksit anlaşmalı kartlarla (Bankkart, Paraf, World, Axess, QNB, Bonus, SağlamKart); diğer kartlarda tek çekim.</small>
-    <small id="fy-sonra">1 Ocak 2027'den itibaren 7.488 TL + KDV.</small>
+    <small id="fy-sonra">1 Şubat 2027'den itibaren 7.488 TL + KDV.</small>
     <a class="git" href="satin-al.html?paket=sgs-2027">SGS 2027 paketini al →</a>
   </section>
 
@@ -284,7 +284,7 @@ table.oz td.yk{font-size:12.5px;color:var(--muted)}
   </div>
 </div>
 
-<script src="fiyat-motoru.js"></script>
+<script src="fiyat-motoru.js?v=20261221a"></script>
 <script>
 (function(){
   var SB='https://bjrleanjpyujtajmazxn.supabase.co', KEY='sb_publishable_kTZpYwrL7skw8Ryj5Vs8_Q_-5_Fhkcg', LISTE='sgs-2026-3';
@@ -295,12 +295,12 @@ table.oz td.yk{font-size:12.5px;color:var(--muted)}
     if(p){
       var erken=sgs2027ErkenMi(), tk=taksitGoster(p);
       var fy=document.getElementById('fy');
-      if(erken && tk){ var i=tk.indexOf(' · '); fy.innerHTML='<b>31 Aralık\'a kadar '+tk.slice(0,i).replace('Peşin','peşin')+'</b><br>'+tk.slice(i+3); }
+      if(erken && tk){ var i=tk.indexOf(' · '); fy.innerHTML='<b>'+KAMPANYA_SON.son+'\'a kadar '+tk.slice(0,i).replace('Peşin','peşin')+'</b><br>'+tk.slice(i+3); }
       else { fy.innerHTML='<b>'+fiyatAna('sgs-2027',p.fiyat)+'</b>'+(fiyatDahilNot('sgs-2027',p.fiyat)?'<br>'+fiyatDahilNot('sgs-2027',p.fiyat):''); }
       document.getElementById('fy-kart').style.display=tk?'':'none';
       if(tk) document.getElementById('fy-kart').textContent='Taksit anlaşmalı kartlarla ('+TAKSIT_KARTLAR+'); diğer kartlarda tek çekim.';
       var so=document.getElementById('fy-sonra');
-      if(erken) so.textContent='1 Ocak 2027\'den itibaren '+fiyatAna('sgs-2027',FIYAT.sgs2027.liste)+'.'; else so.style.display='none';
+      if(erken) so.textContent=KAMPANYA_SON.sonraTam+'\'den itibaren '+fiyatAna('sgs-2027',FIYAT.sgs2027.liste)+'.'; else so.style.display='none';
     }
   }catch(e){}
 

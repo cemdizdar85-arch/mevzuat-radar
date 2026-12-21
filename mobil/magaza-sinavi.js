@@ -72,11 +72,11 @@ const X = E.X;
 /* ---- A) hakKarari ---- */
 const SIMDI = new Date('2026-09-25T10:00:00+03:00').getTime();
 const Y = X.DERSLER.yeterlilik;
-const gelecek = '2026-12-31', gecmis = '2026-01-01';
+const gelecek = '2027-12-31', gecmis = '2026-01-01';   /* 21.12: SINAV_TARIHI 2027'ye geçti (SGS 3 Nisan) → "kısalmaz" vakası için gelecek, yeni bitişin (2027-04-06) ötesinde */
 const k = (satir, urun, dersler) => X.hakKarari(satir, urun, dersler, SIMDI);
 
 let r = k(null, 'sgs', null);
-t('A1 satırı yok + SGS → ekle, paket sgs, bitiş = geç olan (90 gün 2026-12-24 > sınav+3 2026-11-24)', r.islem === 'ekle' && r.yeni.paket === 'sgs' && r.yeni.bitis === '2026-12-24', JSON.stringify(r));
+t('A1 satırı yok + SGS → ekle, paket sgs, bitiş = geç olan (sınav+3 2027-04-06 > 90 gün 2026-12-24)', r.islem === 'ekle' && r.yeni.paket === 'sgs' && r.yeni.bitis === '2027-04-06', JSON.stringify(r));
 r = k({ paket: 'sgs', bitis: gecmis, dersler: null }, 'yeterlilik_2', [Y[0], Y[1]]);
 t('A2 süresi bitmiş SGS + Yeterlilik 2 ders → guncelle (eskinin yerine)', r.islem === 'guncelle' && r.yeni.paket === 'yeterlilik-2' && r.yeni.dersler.length === 2, JSON.stringify(r));
 r = k({ paket: 'sgs', bitis: gelecek, dersler: null }, 'yeterlilik_1', [Y[0]]);
@@ -84,7 +84,7 @@ t('A3 aktif SGS + Yeterlilik → RED baska-sinav (tek satır sınırı)', r.isle
 r = k({ paket: 'kurucu', bitis: null, dersler: null }, 'sgs', null);
 t('A4 kurucu (her şey açık) + SGS → RED zaten-acik', r.islem === 'red' && r.neden === 'zaten-acik', JSON.stringify(r));
 r = k({ paket: 'sgs', bitis: gelecek, dersler: null }, 'sgs', null);
-t('A5 aktif SGS + SGS yeniden → guncelle, bitiş KISALMAZ (2026-12-31 kalır)', r.islem === 'guncelle' && r.yeni.bitis === gelecek, JSON.stringify(r));
+t('A5 aktif SGS + SGS yeniden → guncelle, bitiş KISALMAZ (2027-12-31 kalır)', r.islem === 'guncelle' && r.yeni.bitis === gelecek, JSON.stringify(r));
 r = k({ paket: 'yeterlilik-2', bitis: gelecek, dersler: [Y[0], Y[1]] }, 'yeterlilik_1', [Y[2]]);
 t('A6 2 ders + 1 yeni ders → yeterlilik-3, 3 ders', r.islem === 'guncelle' && r.yeni.paket === 'yeterlilik-3' && r.yeni.dersler.length === 3, JSON.stringify(r));
 r = k({ paket: 'yeterlilik-2', bitis: gelecek, dersler: [Y[0], Y[1]] }, 'yeterlilik_1', [Y[1]]);
@@ -132,7 +132,7 @@ t('B19 sandbox + izinsiz + AÇIK paket → RED sandbox-acik-paket (gerçek paket
 r = sk({ paket: 'sgs', bitis: gecmis, dersler: null }, false);
 t('B20 sandbox + izinsiz + bitmiş paket → guncelle, bitiş YARIN', r.islem === 'guncelle' && r.yeni.bitis === '2026-09-26', JSON.stringify(r));
 r = sk(null, true);
-t('B21 sandbox + izinli (inceleme hesabı/yönetici) → normal hak (2026-12-24)', r.islem === 'ekle' && r.yeni.bitis === '2026-12-24', JSON.stringify(r));
+t('B21 sandbox + izinli (inceleme hesabı/yönetici) → normal hak (2027-04-06)', r.islem === 'ekle' && r.yeni.bitis === '2027-04-06', JSON.stringify(r));
 
 /* ---- C) bitiş = fiyat-motoru.js ---- */
 const F = { window: {}, console };
