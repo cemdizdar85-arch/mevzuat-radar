@@ -8,7 +8,7 @@
  *   <section data-tetikte-yorumlar data-form="1" id="yorumlar"></section>   liste + (hakkı olan üyeye) yazma formu
  *   <section data-tetikte-yorumlar></section>                               liste + "yorumunu yaz" bağlantısı
  *   <div data-tetikte-yorum-cagri></div>   Hesabım: hakkı olan, henüz yazmamış üyeye ✕'li çağrı kartı
- *   data-form-adres="fiyat.html#yorumlar" ile bağlantının hedefi değişir.
+ *   data-form-adres ile bağlantının hedefi değişir (varsayılan yorumlar.html; 21.12 Cem "yorum sayfası olsun sadece").
  * Uydurma / örnek yorum YOK: liste boşsa "henüz yorum yok" yazar.
  * GÖRMEZ: sınav seçicisine göre süzme (hepsi bir arada, sınav adı kartta) · 100'den eski yorum (sunucu 100 döndürür).
  */
@@ -154,7 +154,7 @@
 
   async function durumYukle(kap) {
     var alan = kap.querySelector('[data-ty-form]'); if (!alan) return;
-    var formVar = kap.getAttribute('data-form') === '1', adres = kap.getAttribute('data-form-adres') || 'fiyat.html#yorumlar';
+    var formVar = kap.getAttribute('data-form') === '1', adres = kap.getAttribute('data-form-adres') || 'yorumlar.html';
     if (!anahtarVar()) {
       alan.innerHTML = '<p class="ty-not">Tetikte üyesiysen <a href="ogrenci.html">giriş yapıp</a> yorumunu yazabilirsin.</p>'; return;
     }
@@ -176,7 +176,7 @@
     try {
       var sb = await istemci(); var r = await sb.rpc('yorum_durumum'); if (r.error) return;
       var d = r.data || {}; if (!d.hak || d.yorumum) return;
-      var adres = el.getAttribute('data-form-adres') || 'fiyat.html#yorumlar';
+      var adres = el.getAttribute('data-form-adres') || 'yorumlar.html';
       el.innerHTML = '<div class="ty-cagri" role="region" aria-label="Tetikte\'yi değerlendir"><strong>Tetikte\'yi değerlendirir misin?</strong>'
         + '<p>Görüşün sınava hazırlanan diğer adaylara yol gösterir. Olumlu ya da olumsuz, yazdığın gibi yayınlanır.</p>'
         + '<a class="ty-ana" style="display:inline-block;text-decoration:none" href="' + esc(adres) + '">Yorum yaz</a>'
