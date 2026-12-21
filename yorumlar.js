@@ -47,7 +47,7 @@
     + '.ty-yildiz{letter-spacing:1px}.ty-y{color:var(--line2)}.ty-y.dolu{color:var(--accent)}'
     + '.ty-bos{background:var(--kagit);border:1px dashed var(--line2);border-radius:14px;padding:16px;color:var(--muted)}'
     + '.ty-not{font-size:.85em;color:var(--muted);margin:10px 0 0}.ty-dugme{cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit}'
-    + '.ty-ana{cursor:pointer;border:0;background:var(--accent);color:var(--amber-uzeri);border-radius:10px;padding:10px 18px;font:inherit;font-weight:600}'
+    + '.ty-ana{cursor:pointer;border:0;background:var(--amber-dolgu);color:var(--amber-uzeri);border-radius:10px;padding:10px 18px;font:inherit;font-weight:600}'
     + '.ty-ana[disabled]{opacity:.6;cursor:default}'
     + '.ty-form{background:var(--kagit);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px;display:grid;gap:12px}'
     + '.ty-form label{display:grid;gap:4px;font-size:.92em}.ty-form textarea,.ty-form input[type=text],.ty-form select{font:inherit;color:var(--ink);background:var(--yuzey);'
