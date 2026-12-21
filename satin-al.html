@@ -969,13 +969,20 @@ function elciDenetle(){
   elciIndirim = 0; kodTur = ''; otoKod = '';
   /* 02.11 Cem ("999 TL tekliflerde hiçbir indirim kodu kullanılamasın"): Son 20 Gün paketlerinde kod kutusu yok, girilmiş kod
      uygulanmaz (sunucu da reddeder: radar-app/sql/2026-11-02-son20-indirimsiz.sql) */
-  /* 23.11 SGS 2027 de kodsuz (Cem: reklam fiyatı tek; sunucu INDIRIM_YOK_SGS2027 ile reddeder) */
+  /* 23.11 SGS 2027'de elçi kodu / anlık teklif yok (Cem: reklam fiyatı tek; sunucu INDIRIM_YOK_SGS2027 ile reddeder).
+     21.12 Cem ("SGS 2027 için istemiştik zaten … ödeme adımında kullanabilsinler"): yönetimin verdiği ÖZEL kod (OZ…) geçer
+     — kutu görünür, yalnız özel kod sorulur (radar-app/sql/2026-12-21-sgs2027-ozel-kod-odeme.sql) */
   var s27 = !!(secili && secili.id === 'sgs-2027');
-  var s20 = !!(secili && (/^son20-/.test(secili.id) || s27)), ka = document.getElementById('kodAc'), kk = document.getElementById('kodKutu');
+  var s20 = !!(secili && /^son20-/.test(secili.id)), ka = document.getElementById('kodAc'), kk = document.getElementById('kodKutu');
   if(ka) ka.hidden = s20 || (kk && !kk.hidden);
   if(kk && s20) kk.hidden = true;
   var kr = document.getElementById('kodRozet'); if(kr) kr.hidden = s20;
-  if(s20){ elciDurumYaz(ham.trim() ? (s27 ? 'SGS 2027 paketinde indirim kodu kullanılmaz.' : '999 TL Son 20 Gün paketlerinde indirim kodu kullanılmaz.') : '', 'var(--amber)'); ozetCiz(); return; }
+  if(s20){ elciDurumYaz(ham.trim() ? '999 TL Son 20 Gün paketlerinde indirim kodu kullanılmaz.' : '', 'var(--amber)'); ozetCiz(); return; }
+  if(s27){
+    if(!ham.trim()){ elciDurumYaz(''); ozetCiz(); return; }
+    if(kod && ozelKodMu(kod)){ ozelKodDenetle(kod, sira); return; }
+    elciDurumYaz('SGS 2027 paketinde yalnız size özel verilen indirim kodu (OZ ile başlar) geçer.', 'var(--amber)'); ozetCiz(); return;
+  }
   if(!ham.trim()){
     var ek = (secili && typeof erkenKod === 'function') ? erkenKod(secili.id) : '';   /* 28.10: SGS Tam Paket + Yeterlilik tüm dersler */
     if(ek){ kod = otoKod = ek; }
@@ -1690,7 +1697,7 @@ btn.addEventListener('click', function(){
           btn.disabled = false; adimSay('sgs2027-kapi');
           goster(kapiHatasi(r.error, 'SGS_DONEM_GEREKLI') ? 'Sipariş verilmedi: <b>2027 SGS dönemi bulunamadı</b>. Sayfayı yenileyip yeniden dene; sürerse destek@tetikte.com\'a yaz.'
             : kapiHatasi(r.error, 'PAKET_SATISTA_DEGIL') ? 'Sipariş verilmedi: <b>bu paket satıştan kalktı</b>. Sayfayı yenileyip SGS 2027 paketini seç.'
-            : 'Sipariş verilmedi: <b>SGS 2027 paketinde indirim kodu kullanılmaz</b>. Kod alanını boşaltıp yeniden dene.', false);
+            : 'Sipariş verilmedi: <b>SGS 2027 paketinde yalnız size özel verilen indirim kodu geçer</b>. Kod alanını boşaltıp ya da özel kodunu yazıp yeniden dene.', false);
           return;
         }
         if(kapiHatasi(r.error, 'BASKA_SINAV_ACIK')){
