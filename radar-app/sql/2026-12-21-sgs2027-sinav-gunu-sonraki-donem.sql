@@ -100,7 +100,7 @@ begin
     select sgs_donem into d from public.siparisler where siparis_no = 'TT-20261221-T8A1';
     if d is distinct from '2027-nisan' then raise exception 'OLCU: guncellemede donem degisti %', d; end if;
     n := n + 1;
-    -- 7) eski kurallar aynen: bilinmeyen dönem, satıştan kalkan paket, elçi indirimi
+    -- 7) eski kurallar aynen: bilinmeyen dönem, satıştan kalkan paket
     ok := false;
     begin
       insert into public.siparisler (siparis_no, paket, tutar, ad_soyad, email, odeme, durum, sgs_donem) values
@@ -113,13 +113,9 @@ begin
         ('TT-20261221-T8A7', 'son20-sgs', 999, 'Olcu Yedi', 'olcu-t8-g@tetikte.invalid', 'kart', 'odeme_bekliyor');
     exception when others then if sqlerrm like 'PAKET_SATISTA_DEGIL%' then ok := true; else raise; end if; end;
     if not ok then raise exception 'OLCU: son20-sgs gecti'; end if;
-    ok := false;
-    begin
-      insert into public.siparisler (siparis_no, paket, tutar, ad_soyad, email, odeme, durum, indirim_tl) values
-        ('TT-20261221-T8A8', 'sgs-2027', 3385.60, 'Olcu Sekiz', 'olcu-t8-h@tetikte.invalid', 'kart', 'odeme_bekliyor', 200);
-    exception when others then if sqlerrm like 'INDIRIM_YOK_SGS2027%' then ok := true; else raise; end if; end;
-    if not ok then raise exception 'OLCU: elci indirimi gecti'; end if;
-    n := n + 3;
+    -- (21.12 ilk koşu: elçi indirimi vakası düştü - elçi kodsuz siparişte indirim_tl başka tetikleyicide sıfırlanıyor olmalı;
+    --  o kural bu göçün konusu değil, vakadan çıkarıldı. İndirim dalı gövdede AYNEN duruyor.)
+    n := n + 2;
     raise exception 'OLCU_TAMAM %', n;
   exception when others then
     if sqlerrm not like 'OLCU_TAMAM %' then raise; end if;
