@@ -651,7 +651,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
            tamamen görünür (kahraman o yüzden alçak). İkisi aynı seçimi yapar (bütün .sinav[data-sinav] dinlenir). -->
       <div class="kah-secim"><p class="kah-secim-bas" id="secimBas">Sınavını seç</p>
       <div class="secim" role="group" aria-labelledby="secimBas">
-        <button class="sinav" type="button" data-sinav="sgs" data-tarih="2027-04-03" aria-pressed="true">SMMM Staja Giriş <small>2027 · Nisan 2027 sınavına kadar</small></button>
+        <button class="sinav" type="button" data-sinav="sgs" data-tarih="2027-04-03" aria-pressed="true">SMMM Staja Giriş <small>2027 · 3 Nisan 2027 sınavına kadar</small></button>
         <button class="sinav" type="button" data-sinav="yeterlilik" data-tarih="2027-03-20" aria-pressed="false">SMMM Yeterlilik <small>2027 · 20 Mart 2027 sınavına kadar</small></button>
         <span class="sinav kapali" id="kgkKapali" aria-disabled="true" title="KGK Bağımsız Denetçilik · hazırlanıyor">KGK <small>hazırlanıyor</small></span>
         <button class="sinav" type="button" id="kgkAcik" data-sinav="kgk" aria-pressed="false" hidden>KGK Bağımsız Denetçilik <small>Sınav günü KGK ilanıyla</small></button>
@@ -698,7 +698,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
   <div class="ic">
       <p class="secim-bas" id="secimBas2">Sınavını seç</p>
       <div class="secim" role="group" aria-labelledby="secimBas2">
-        <button class="sinav" type="button" data-sinav="sgs" data-tarih="2027-04-03" aria-pressed="true">SMMM Staja Giriş <small>2027 · Nisan 2027 sınavına kadar</small></button>
+        <button class="sinav" type="button" data-sinav="sgs" data-tarih="2027-04-03" aria-pressed="true">SMMM Staja Giriş <small>2027 · 3 Nisan 2027 sınavına kadar</small></button>
         <button class="sinav" type="button" data-sinav="yeterlilik" data-tarih="2027-03-20" aria-pressed="false">SMMM Yeterlilik <small>2027 · 20 Mart 2027 sınavına kadar</small></button>
         <!-- 13.10 KGK açılış hazırlığı (site kolu): tek anahtar fiyat-motoru.js ICERIK_HAZIR.kgk. Kapalıyken "Hazırlanıyor" çipi
              (03.10 Cem kararı), açılınca düğme (aşağıdaki betik değiştirir). KGK 2026 ikinci dönem sınav günü 13.10'da KGK'da ilan
@@ -971,6 +971,11 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
   var OZET=null, acik=false, TARANAN=0;
   var OZET_ANAHTAR={sgs:'sgs',yeterlilik:'smmm',kgk:'kgk'}, AD={sgs:'SMMM Staja Giriş',yeterlilik:'SMMM Yeterlilik',kgk:'KGK Bağımsız Denetçilik'};
 
+  /* 21.12 (dış rapor + GM 2): sınav düğmelerinin günü ve "… sınavına kadar" yazısı fiyat-motoru.js SINAVLAR'dan (satın alma ekranı
+     da oradan okuyor; ikisi ayrışmasın). Motor gelmezse ya da tarih geçmişse sayfadaki yazı aynen kalır. */
+  try{ if(typeof sinav==='function') document.querySelectorAll('.sinav[data-sinav="sgs"],.sinav[data-sinav="yeterlilik"]').forEach(function(b){
+    var x=sinav(b.getAttribute('data-sinav')); if(!x||!x.tarih||new Date(x.tarih+'T23:59:59+03:00')<new Date()) return;
+    b.setAttribute('data-tarih',x.tarih); var k=b.querySelector('small'); if(k) k.textContent=x.tarih.slice(0,4)+' · '+x.yazi+' sınavına kadar'; }); }catch(e){}
   /* ---- 1) DÜĞMELER: sınav × üye durumu (15.09 karar tablosu, sade hâli). Rakam YALNIZ fiyat-motoru.js'ten. ---- */
   /* 07.10 Sık Çıkan Konular Denemesi şeridi: seçili sınava göre adres + set dizinindeki tanım cümlesi */
   var SIK_ALT={};
