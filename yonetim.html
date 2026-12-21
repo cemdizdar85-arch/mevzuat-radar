@@ -119,7 +119,8 @@ a.uye-ac{color:var(--link);cursor:pointer;text-decoration:underline;text-underli
       <button type="button" role="tab" data-sekme="elciler">Elçiler ve kodlar</button>
       <button type="button" role="tab" data-sekme="destek">Destek <span class="rozet" id="rzDestek" hidden></span></button>
       <button type="button" role="tab" data-sekme="pazarlama">Pazarlama</button>
-      <button type="button" role="tab" data-sekme="kayit">İşlem kaydı</button>
+      <button type="button" role="tab" data-sekme="yorumlar">Yorumlar</button>
+<button type="button" role="tab" data-sekme="kayit">İşlem kaydı</button>
       <button type="button" role="tab" data-sekme="araclar">Araçlar</button>
     </nav>
 
@@ -186,6 +187,13 @@ a.uye-ac{color:var(--link);cursor:pointer;text-decoration:underline;text-underli
     <h2>En çok çözen üyeler (son 7 gün)</h2>
     <div class="kaydir"><table id="tCozen"></table></div>
     <p class="not">Bir üyenin ayrıntısı için adına ya da e-postasına tıkla.</p>
+    </section>
+
+    <!-- 21.12: site içi üye yorumları (radar-app/sql/2026-12-21-site-yorum.sql). Olumsuz yorum GİZLENMEZ; yalnız küfür / kişisel veri / konu dışı. -->
+    <section class="bolum" data-bolum="yorumlar" hidden>
+    <h2>Üye yorumları</h2>
+    <p class="not">Yorumu yalnız ödemesi yapılmış, en az 20 soru çözmüş üye yazar; yazıldığı anda yayına çıkar. <b>Olumsuz yorum gizlenmez</b> (Ticaret Bakanlığı tüketici yorumu kuralı). Gizle yalnız küfür, kişisel veri ya da konu dışı yazı içindir; neden yazmak zorunlu.</p>
+    <div class="kaydir"><table id="tYorum"></table></div>
     </section>
 
     <!-- 30.10: panel/ödeme olayları tek akışta (yonetim_islem_kaydi) -->
@@ -546,7 +554,7 @@ a.uye-ac{color:var(--link);cursor:pointer;text-decoration:underline;text-underli
   ['fSinav','fKaynak','fDurum','fAra'].forEach(function(i){ $(i).addEventListener('input',function(){ if(VERI) ciz(); }); });
 
   /* ---- 30.10 SEKMELER (Cem "alanları ayrı üyeleri ayrı kurumsal bir yapı"): bölüm adresi #uyeler gibi; yenileyince aynı sekme ---- */
-  var SEKMELER=['ozet','uyeler','kullanim','siparisler','elciler','destek','pazarlama','kayit','araclar'];
+  var SEKMELER=['ozet','uyeler','kullanim','siparisler','elciler','destek','pazarlama','yorumlar','kayit','araclar'];
   function sekmeAc(ad){
     if(SEKMELER.indexOf(ad)<0) ad='ozet';
     document.querySelectorAll('.sekmeler [data-sekme]').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.sekme===ad?'true':'false'); });
@@ -726,6 +734,29 @@ a.uye-ac{color:var(--link);cursor:pointer;text-decoration:underline;text-underli
         :'<tr><td colspan="5" class="not">Bu süzgeçle kayıt yok.</td></tr>');
   }
   $('kGun').addEventListener('change', function(){ kayitYukle().catch(function(){}); });
+
+  /* 21.12 üye yorumları: liste + gizle / yayına al (neden zorunlu) */
+  async function yorumYukle(){
+    var r=await sb.rpc('yonetim_yorumlar');
+    if(r.error){ $('tYorum').innerHTML='<tr><td class="not">'+(/PGRST202|Could not find/i.test(r.error.message||'')?'Kurulum bekliyor (veritabanı göçü).':'Okunamadı.')+'</td></tr>'; return; }
+    var L=r.data||[], SN={sgs:'Staja Giriş',yeterlilik:'Yeterlilik',kgk:'KGK'};
+    $('tYorum').innerHTML='<tr><th>Tarih</th><th>Ad</th><th>Sınav</th><th>Puan</th><th>Yorum</th><th>Durum</th><th></th></tr>'
+      +(L.length?L.map(function(y){
+          return '<tr><td>'+tarih(y.guncelleme)+'</td><td>'+esc(y.ad)+(y.gecti?' <span class="not">(geçtim)</span>':'')+'</td><td>'+esc(SN[y.sinav]||y.sinav)+'</td><td>'+'★'.repeat(y.puan)+'</td>'
+            +'<td style="white-space:normal;min-width:260px">'+esc(y.metin)+'</td>'
+            +'<td>'+(y.durum==='gizli'?'<b>gizli</b><br><span class="not">'+esc(y.gizleme_neden||'')+'</span>':'yayında')+'</td>'
+            +'<td><button class="btn" data-yorum="'+y.id+'" data-gizle="'+(y.durum==='gizli'?'0':'1')+'">'+(y.durum==='gizli'?'Yayına al':'Gizle')+'</button></td></tr>';
+        }).join(''):'<tr><td colspan="7" class="not">Henüz yorum yok.</td></tr>');
+  }
+  $('tYorum').addEventListener('click', async function(e){
+    var b=e.target.closest('[data-yorum]'); if(!b) return;
+    var gizle=b.dataset.gizle==='1', neden='';
+    if(gizle){ neden=(prompt('Gizleme nedeni (küfür / kişisel veri / konu dışı). Olumsuz görüş gizleme nedeni DEĞİLDİR:')||'').trim(); if(!neden) return; }
+    b.disabled=true;
+    var r=await sb.rpc('yonetim_yorum_gizle',{ p_id:Number(b.dataset.yorum), p_gizle:gizle, p_neden:neden||null });
+    if(r.error||!r.data||r.data.durum!=='tamam') alert('Olmadı: '+((r.error&&r.error.message)||(r.data&&r.data.durum)||'bilinmeyen'));
+    yorumYukle().catch(function(){});
+  });
   ['kTur','kAra'].forEach(function(i){ $(i).addEventListener('input', kayitCiz); });
 
   /* ---- 04.10 İŞLEMLER (Cem: "her gün SQL basamam ... Amazon/Trendyol nasıl yapıyorsa"): günlük işler düğmeyle.
@@ -969,6 +1000,7 @@ a.uye-ac{color:var(--link);cursor:pointer;text-decoration:underline;text-underli
     bagsizCiz();
     ozelCiz();
     kayitYukle().catch(function(){});
+    yorumYukle().catch(function(){});
   }
   /* 19.10 özel kod 2: paket kutuları + önizleme. Fiyat fiyat-motoru.js paketBul (satın alma sayfasıyla aynı rakam). */
   var OZEL_PAKET=['sgs-2027','yeterlilik-tum','yeterlilik-1','yeterlilik-2','yeterlilik-3','yeterlilik-4'];   /* 24.11: SGS 2027 eklendi (2026-11-24-ozel-kod-sgs2027.sql); eski 'sgs' paketi satışta değil, kutusu kalktı */   /* = SQL yonetim_ozel_kod_uret2 izinli */

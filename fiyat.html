@@ -503,6 +503,10 @@ TÜRMOB takvimi güncelleyebilir; başvurudan önce <a href="https://www.tesmer.
   çöz; üyelik ve kart bilgisi istemiyoruz.</p>
 </div>
 
+<!-- 21.12 Cem ("burda yorum yapsınlar"): site içi üye yorumları + hakkı olan üyeye yazma formu (yorumlar.js,
+     radar-app/sql/2026-12-21-site-yorum.sql). Uydurma/örnek yorum konmaz; boşsa "henüz yorum yok" yazar. -->
+<section data-tetikte-yorumlar data-form="1" id="yorumlar" aria-label="Üye yorumları"></section>
+
 <details class="kutu sss">
   <summary><h2>Satıcı bilgileri</h2></summary>
   <div class="tabsar" tabindex="0" role="region" aria-label="Tablo, yana kaydırılabilir"><table>
@@ -758,6 +762,7 @@ document.getElementById('harcKgkBiz').textContent = tl(pKgk.fiyat) + ' TL';
 <script src="menu.js" defer></script><link rel="stylesheet" href="komut.css">
 <script src="komut.js" defer></script>
 <script src="ayrinti.js" defer></script>
+<script src="yorumlar.js?v=20261221a" defer></script>
 <link rel="stylesheet" href="stil-acik.css">
 </body>
 </html>

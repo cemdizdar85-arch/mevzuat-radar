@@ -428,6 +428,8 @@
          Cihazlarım yalnız aktif pakette; e-posta/şifre/cihaz/çıkış "Hesap ayarları"nda. Veri mantığı aynen. -->
     <!-- 18.10 Cem ("üye ana sayfaya da Hesabım'dan ulaşabilsin"): üye ana sayfada Hesabım'a yönlenir (index.html); ?ana=1 istisnası -->
     <div class="og-ust"><h1>Hesabım</h1><span class="og-ust-sag"><span id="ogKim"></span><a class="og-btn og-kucuk" href="index.html?ana=1" style="margin-right:6px">Ana sayfa</a><button class="og-btn og-kucuk" id="ogCikisUst" type="button">Çıkış yap</button></span></div>
+    <!-- 21.12 Cem ("bizle ilgili hiç yorum yok"): yorum hakkı olan (ödemeli + ≥20 çözüm), henüz yazmamış üyeye ✕'li çağrı (yorumlar.js) -->
+    <div data-tetikte-yorum-cagri></div>
     <!-- 01.10 Cem: elçi hesabına "Elçi Panelim" düğmesi. Yalnız elci_panelim() dolu dönerse (hesap bağlama koduyla
          elçi kaydına bağlıysa) görünür; elçi olmayan hiç görmez. Panel: elci.html. -->
     <div id="ogElci" class="og-uyari og-gizli" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -2002,6 +2004,7 @@
 <script src="menu.js" defer></script>
 <link rel="stylesheet" href="komut.css">
 <script src="komut.js" defer></script>
+<script src="yorumlar.js?v=20261221a" defer></script>
 <link rel="stylesheet" href="stil-acik.css">
 </body>
 </html>
