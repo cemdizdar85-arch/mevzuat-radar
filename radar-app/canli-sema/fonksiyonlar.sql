@@ -373,10 +373,12 @@ begin
   end if;
   if p = 'sgs-2027' then
     if new.sgs_donem is null then
-      -- 23.11 Cem: dönem sorulmaz → en yakın, süresi geçmemiş 2027 SGS'si
+      -- 23.11 Cem: dönem sorulmaz → en yakın 2027 SGS'si. 21.12 Cem ("Evet, düzelt"): sınav günü gelen dönem satılmaz
+      -- (eskiden sınav + 3 gün boyunca satılıyordu: 4–6 Nisan'da alan tam fiyata ≤ 3 gün erişim alırdı) → sınavı YARIN ve sonra
+      -- olan ilk dönem. Tarihsiz dönemde eski kural (geçici bitiş bugün ya da sonra).
       select d.donem into new.sgs_donem
         from public.sgs_donem_tarih d
-       where coalesce(d.sinav_tarihi + 3, d.gecici_bitis) >= current_date
+       where case when d.sinav_tarihi is not null then d.sinav_tarihi > current_date else d.gecici_bitis >= current_date end
        order by coalesce(d.sinav_tarihi, d.gecici_bitis)
        limit 1;
       if new.sgs_donem is null then
@@ -384,6 +386,10 @@ begin
       end if;
     elsif not exists (select 1 from public.sgs_donem_tarih d where d.donem = new.sgs_donem) then
       raise exception 'SGS_DONEM_GEREKLI' using hint = 'Bilinmeyen 2027 SGS dönemi.';
+    elsif tg_op = 'INSERT' and exists (select 1 from public.sgs_donem_tarih d where d.donem = new.sgs_donem
+                                         and d.sinav_tarihi is not null and d.sinav_tarihi <= current_date) then
+      -- 21.12: dönemi açıkça gönderilen YENİ siparişte de sınavı geçmiş/bugün olan dönem satılmaz (eski siparişin güncellemesine dokunmaz)
+      raise exception 'SGS_DONEM_GECTI' using hint = 'Bu SGS dönemi yapıldı; paketi bir sonraki 2027 SGS dönemiyle al.';
     end if;
     -- 21.12: yönetimin verdiği özel kod (ozel_kod_tl) GEÇER; elçi indirimi ve anlık teklif geçmez
     if coalesce(new.indirim_tl, 0) > 0 or coalesce(new.anlik_teklif_tl, 0) > 0 then
