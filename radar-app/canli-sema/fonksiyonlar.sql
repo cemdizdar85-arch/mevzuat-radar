@@ -374,8 +374,9 @@ begin
     elsif not exists (select 1 from public.sgs_donem_tarih d where d.donem = new.sgs_donem) then
       raise exception 'SGS_DONEM_GEREKLI' using hint = 'Bilinmeyen 2027 SGS dönemi.';
     end if;
-    if coalesce(new.indirim_tl, 0) > 0 or coalesce(new.ozel_kod_tl, 0) > 0 or coalesce(new.anlik_teklif_tl, 0) > 0 then
-      raise exception 'INDIRIM_YOK_SGS2027' using hint = 'SGS 2027 paketinde indirim kodu kullanılamaz.';
+    -- 21.12: yönetimin verdiği özel kod (ozel_kod_tl) GEÇER; elçi indirimi ve anlık teklif geçmez
+    if coalesce(new.indirim_tl, 0) > 0 or coalesce(new.anlik_teklif_tl, 0) > 0 then
+      raise exception 'INDIRIM_YOK_SGS2027' using hint = 'SGS 2027 paketinde yalnız size verilen özel indirim kodu kullanılabilir.';
     end if;
   end if;
   return new;
