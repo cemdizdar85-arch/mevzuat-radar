@@ -368,7 +368,7 @@ function gcOlay(yol,baslik){ try{ const gc=window.goatcounter; if(gc&&typeof gc.
   if(t==='dark') d.setAttribute('data-theme','dark'); else d.removeAttribute('data-theme');   /* 04.10 Cem (V2 madde 21): varsayılan AÇIK, site ile aynı (tema-bas.js); 24.09 'koyu' kararının yerine */
   if(VITRIN) d.setAttribute('data-vitrin','1');
   if(/\/vitrin\/ornek-/.test(location.pathname)){ d.setAttribute('data-ornek','1');   /* 26.11: 5 örnek soru sayfası (masaüstü tek sütun) */
-    const ct=document.createElement('script'); ct.src='../../canli-tahta.js?v=27'; ct.defer=true; document.head.appendChild(ct); }   /* 10.12 Cem: canlı tahta (sesli ders + sesle çizilen tahta) YALNIZ 5 örnek soru sayfasında; dersi olmayan soruda eski çözüm */
+    const ct=document.createElement('script'); ct.src='../../canli-tahta.js?v=28'; ct.defer=true; document.head.appendChild(ct); }   /* 10.12 Cem: canlı tahta (sesli ders + sesle çizilen tahta) YALNIZ 5 örnek soru sayfasında; dersi olmayan soruda eski çözüm */
   if(TEK) d.setAttribute('data-tek','1');
   { let g=null; try{ g=localStorage.getItem('kc_gorunum'); }catch(e){} if(g!=='ayrintili') d.setAttribute('data-sade','1'); }   /* 27.10 SADE KİP varsayılan (CSS notu) */
   document.addEventListener('DOMContentLoaded',()=>{ const b=document.getElementById('temaB'); if(!b) return;
@@ -580,7 +580,8 @@ function setOzet(no){   /* no: biten set (0 tabanlı); hiç cevap yoksa ya da bi
   if(SET_GORULEN[no]||TEK) return; const a=no*SET, b=Math.min(a+SET,SORULAR.length), boy=b-a; let c=0,ok=0;
   for(let j=a;j<b;j++){ if(durum.ok[j]!==undefined){ c++; if(durum.ok[j]) ok++; } }
   if(!c) return; SET_GORULEN[no]=1;
-  const yan=c-ok, bos=boy-c, oran=Math.round(100*ok/c), yet=/\/smmm\//.test(location.pathname);
+  let bil=0; for(let j=a;j<b;j++){ if(durum.ok[j]===false&&durum.cevap[j]==='') bil++; }   /* 21.12 sınav kuralı: "Bilmiyorum" = boş bırakma; yanlış sayılmaz, net düşürmez (TESMER 2026/3 kılavuzu: yalnız yanlış 0,25 götürür) */
+  const yan=c-ok-bil, bos=boy-c+bil, oran=Math.round(100*ok/c), yet=/\/smmm\//.test(location.pathname);
   SET_SONUC[no]={ok:ok,c:c,oran:oran};
   const onc=no>0&&SET_SONUC[no-1]?SET_SONUC[no-1]:null, fark=onc?oran-onc.oran:null;
   /* konu konu: setteki her konunun doğru/toplamı; eksik (yanlışı olan) önce, sonra çok sorulu */
@@ -622,7 +623,7 @@ function setOzet(no){   /* no: biten set (0 tabanlı); hiç cevap yoksa ya da bi
     +'<div class="srYorum"><span>🧑‍🏫 Nöbetçi</span><p>'+yorum+'</p></div>'
     +(satir?'<table class="srTablo"><tr><th>Konu</th><th class="srS">Doğru</th><th class="srS">Durum</th></tr>'+satir+'</table>':'')
     +(guclu.length&&!eksik.length?'':(guclu.length?'<p class="srNot">Tam yaptığın: '+guclu.slice(0,3).map(esc).join(', ')+'</p>':''))
-    +(yan?'<p class="srNot">'+yan+' yanlışın kutuna girdi; yarın yeniden karşına çıkar.</p>':'')
+    +((yan+bil)?'<p class="srNot">'+(yan+bil)+' soru kutuna girdi ('+(yan?yan+' yanlış':'')+(yan&&bil?', ':'')+(bil?bil+' boş bıraktığın':'')+'); yarın yeniden karşına çıkar.</p>':'')
     +'<p class="srHedef">🎯 Set '+(no+2)+' hedefin: <b>'+(oran>=90?'%90 üstünü koru':'%'+hedef)+'</b>'+(oran>=90?'':' · bu setten '+(hedef-oran)+' puan yukarı')+'</p>'
     +'<div class="srDug"><button type="button" class="btn ana setDevam">Sonraki sete geç · Set '+(no+2)+' ▶</button>'+(konuB?'<button type="button" class="btn mavi setKonuB">🎯 Önce bu konuyu çalış</button>':'')+(yan?'<button type="button" class="btn mavi setTekrarB">🔁 Bu setin '+yan+' yanlışını yeniden çöz</button><button type="button" class="btn setKutuB">📥 Yanlışlarıma bak</button>':'')+'</div></div>';
   const kapat=()=>{ d.remove(); document.removeEventListener('keydown',esc_); }, esc_=e=>{ if(e.key==='Escape'){ gcOlay('set-kutusu/'+GC_YOL+'/kapat','Set kutusu: kapat'); kapat(); } };
@@ -911,11 +912,12 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
   }
   function akranYuzdesi(){
     try{ fetch(KAG_SB_URL+'/rest/v1/rpc/sik_yuzdesi',{ method:'POST', headers:{ 'Content-Type':'application/json', apikey:KAG_SB_KEY, Authorization:'Bearer '+KAG_SB_KEY }, body:JSON.stringify({ p_soru_id:s.id }) })
-      .then(r=>r.ok?r.json():null).then(rows=>{ if(!rows||!rows.length) return; const top=rows.reduce((a,r)=>a+Number(r.n||0),0); if(top<5) return;   // 5 cevaptan az: yüzde yanıltır, gösterme
-        const say={}; rows.forEach(r=>{ say[String(r.secim)]=Number(r.n||0); });
-        k.querySelectorAll('.sik').forEach(b=>{ const h=b.dataset.h; const y=Math.round(100*(say[h]||0)/top); let c=b.querySelector('.sikYuzde'); if(!c){ c=document.createElement('span'); c.className='sikYuzde'; b.appendChild(c); b.classList.add('yuzdeli'); } c.textContent='%'+y; c.title=(say[h]||0)+' / '+top+' aday bu şıkkı seçti'; b.classList.toggle('akranCok',y>=40&&h!==s.dogru); });
+      .then(r=>r.ok?r.json():null).then(rows=>{ if(!rows||!rows.length) return; const say={}; rows.forEach(r=>{ say[String(r.secim)]=(say[String(r.secim)]||0)+Number(r.n||0); });
+        /* 21.12 (dış denetim: beş oran toplamı %71): payda yalnız A–E işaretleyenler, toplam %100; "Bilmiyorum" diyen ayrı sayılır */
+        const hep=rows.reduce((a,r)=>a+Number(r.n||0),0), top=['A','B','C','D','E'].reduce((a,x)=>a+(say[x]||0),0), bosN=hep-top; if(top<5) return;   // 5 cevaptan az: yüzde yanıltır, gösterme
+        k.querySelectorAll('.sik').forEach(b=>{ const h=b.dataset.h; const y=Math.round(100*(say[h]||0)/top); let c=b.querySelector('.sikYuzde'); if(!c){ c=document.createElement('span'); c.className='sikYuzde'; b.appendChild(c); b.classList.add('yuzdeli'); } c.textContent='%'+y; c.title=(say[h]||0)+' / '+top+' aday bu şıkkı seçti (şık işaretleyenler'+(bosN>0?'; '+bosN+' aday boş bıraktı':'')+')'; b.classList.toggle('akranCok',y>=40&&h!==s.dogru); });
         const g=k.querySelector('.geri'); if(g&&!g.querySelector('.akranNot')&&durum.cevap[i]){ const secH=durum.cevap[i]; const n=document.createElement('div'); n.className='akranNot'; const yuzdeEk=y=>{ y=Math.round(y); if(y===100) return '%100\'ü'; if(y===0) return '%0\'ı'; const b=y%10, o=Math.floor(y/10); const ek=b?['','i','si','ü','ü','i','sı','si','i','u'][b]:['','u','si','u','ı','si','ı','i','i','ı'][o]; return '%'+y+'\''+ek; };   // 27.10: "%12'i" → "%12'si" (on iki-si)
-          n.textContent='👥 '+top+' adayın '+yuzdeEk(100*(say[secH]||0)/top)+' senin gibi '+secH+' dedi; '+yuzdeEk(100*(say[s.dogru]||0)/top)+' doğruyu buldu.'; g.appendChild(n); } })
+          n.textContent='👥 '+top+' adayın '+yuzdeEk(100*(say[secH]||0)/top)+' senin gibi '+secH+' dedi; '+yuzdeEk(100*(say[s.dogru]||0)/top)+' doğruyu buldu.'+(bosN>0?' '+bosN+' aday boş bıraktı.':''); g.appendChild(n); } })
       .catch(()=>{}); }catch(e){}
   }
   function kagitKasayaYaz(secH,dogruMu){ if(VITRIN) return;
@@ -1453,7 +1455,7 @@ akis.addEventListener('scroll',()=>{ const i=Math.round(akis.scrollTop/akis.clie
   if(window.__KASA_DEVAM&&window.__kasaSonraki&&i>=SORULAR.length-10) window.__kasaSonraki();   /* 11.10: son 10 karta gelince sıradaki 20 arkadan iner */
   if(i>=SORULAR.length&&window.__KASA_DEVAM){ document.getElementById('sonSkor').innerHTML='<p style="color:var(--dim)">Kalan sorular geliyor…</p>'; return; }   /* 07.10 parça yükleme */
   /* 10.10: son kart da bankanın toplamını yazmaz; çözdüğü soru üzerinden (durum.ok) sayar. */
-  if(i>=SORULAR.length){ const okL=Object.values(durum.ok), c=okL.length, dg=okL.filter(Boolean).length; document.getElementById('sonSkor').innerHTML='<div class="buyuk">'+dg+' / '+c+'</div><div style="color:var(--dim);font-size:.85em">çözdüğün sorularda doğru</div><div class="seri">🔥 Denk serisi: '+durum.seri+'</div><p style="color:var(--dim);font-size:.9em">'+(c-dg)+' yanlış kutuya girdi, yarın yeniden gelir.</p><div class="skorBuyuk" style="font-size:2.2em">🎯 Hazırlık %'+skorHesapla().toplam+'</div><button class="btn mavi" onclick="kutuEkraniAc()">📥 Yanlış kutusu ('+KUTU.kutu.length+')</button><div class="paylas">Tetikte · Kaydır-Çöz<br><b>'+dg+'/'+c+' doğru · seri '+durum.seri+'</b><br><span style="color:var(--dim)">Yanlışını böyle öğrenirsin.</span></div><button class="btn ana" onclick="akis.scrollTo({top:0,behavior:\'smooth\'})">Baştan ▲</button>'; } });
+  if(i>=SORULAR.length){ const okL=Object.values(durum.ok), c=okL.length, dg=okL.filter(Boolean).length, bl=Object.keys(durum.ok).filter(j=>durum.ok[j]===false&&durum.cevap[j]==='').length; document.getElementById('sonSkor').innerHTML='<div class="buyuk">'+dg+' / '+c+'</div><div style="color:var(--dim);font-size:.85em">çözdüğün sorularda doğru</div><div class="seri">🔥 Denk serisi: '+durum.seri+'</div><p style="color:var(--dim);font-size:.9em">'+(c-dg)+' soru kutuya girdi ('+((c-dg-bl)?(c-dg-bl)+' yanlış':'')+((c-dg-bl)&&bl?', ':'')+(bl?bl+' boş':'')+'), yarın yeniden gelir.</p><div class="skorBuyuk" style="font-size:2.2em">🎯 Hazırlık %'+skorHesapla().toplam+'</div><button class="btn mavi" onclick="kutuEkraniAc()">📥 Yanlış kutusu ('+KUTU.kutu.length+')</button><div class="paylas">Tetikte · Kaydır-Çöz<br><b>'+dg+'/'+c+' doğru · seri '+durum.seri+'</b><br><span style="color:var(--dim)">Yanlışını böyle öğrenirsin.</span></div><button class="btn ana" onclick="akis.scrollTo({top:0,behavior:\'smooth\'})">Baştan ▲</button>'; } });
 document.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='PageDown'){ akis.scrollBy({top:akis.clientHeight,behavior:'smooth'}); } if(e.key==='ArrowUp'||e.key==='PageUp'){ akis.scrollBy({top:-akis.clientHeight,behavior:'smooth'}); } });
 /* 16.12: bilgisayarda sağ kenar ▲▼ (yalnız fareli geniş ekranda görünür; CSS .akisOk) */
 (function(){ const o=document.createElement('div'); o.className='akisOk'; o.innerHTML='<button type="button" aria-label="Önceki soru" title="Önceki soru (klavye ↑)">▲<small>Önceki</small></button><button type="button" class="akisSon" aria-label="Sonraki soru" title="Sonraki soru (klavye ↓)">▼<small>Sonraki<br>soru</small></button>'; document.body.appendChild(o);

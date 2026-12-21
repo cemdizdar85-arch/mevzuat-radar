@@ -67,6 +67,7 @@
     '.ctSekB{min-width:52px;min-height:40px;padding:4px 12px;border-radius:20px;border:1px solid var(--cizgi);background:var(--kart);color:var(--metin);font:inherit;font-weight:800;cursor:pointer}',
     '.ctSekB small{font-weight:600;color:var(--dim)}',
     '.ctSekB.acik{background:var(--metin);color:var(--kart);border-color:var(--metin)}.ctSekB.acik small{color:inherit;opacity:.8}',
+    '.ctYzAc{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:4px 0 10px;padding:8px 12px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kart);color:var(--metin);font:inherit;font-weight:700;cursor:pointer}',
     '.ctSekA{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}',
     '.ctSekY{min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kart);color:var(--metin);font:inherit;font-weight:700;cursor:pointer}',
     '.ctSekY:disabled{opacity:.35;cursor:default}',
@@ -762,11 +763,41 @@
     dene(0);
     return S.length ? kutu : null;
   }
+  /* 21.12 (dış denetim raporu s.5 "Seçtiğin A" + Cem "yapalım"): şık tahtalarının yazısı öğrenciye hitap eder ("Seçtiğin: A) …",
+     "Senin yolun", "Senin faaliyet kârın"). Öğrenci o şıkkı SEÇMEDİYSE (doğru cevap, "Bilmiyorum", başka yanlış) aynı tahta
+     "X şıkkı nasıl bulunur?" diliyle gösterilir; yalnız ekran yazısı değişir, ders verisi, "ifade" (ses hizası) ve ses aynı kalır.
+     21.12 ölçümü (tahta/*.json, 18 ders): 6 derste 20 hitap alanı; hepsi aşağıdaki kalıplara giriyor. 🚫 GÖRMEZ: listede olmayan
+     hitap kalıbı (konsola "canlı tahta: hitap" yazılır, window.__canliTahta.hitap). */
+  var HITAP = [
+    [/Seçtiğin şık:\s*([A-E])/g, '$1 şıkkı'],
+    [/Seçtiğin:\s*([A-E])\)\s*/g, '$1 şıkkı: '],
+    [/Senin faaliyet giderleri toplamın/g, 'Bu yolda faaliyet giderleri toplamı'],
+    [/Senin faaliyet kârın/g, 'Bu yolda faaliyet kârı'],
+    [/senin sonucun/g, 'bu şıkkın sonucu'],
+    [/Senin yolun/g, 'Bu şıkkın yolu'], [/senin yolun/g, 'bu şıkkın yolu'],
+    [/senin kaydın/g, 'bu şıktaki kayıt'], [/senin hesabın/g, 'bu şıktaki hesap']
+  ];
+  function hitapsiz(y, x) {
+    if (!y || !Array.isArray(y.cizim)) return y;
+    function don(o, ad) {
+      if (typeof o === 'string') {
+        if (ad === 'ifade') return o;
+        var t = o; HITAP.forEach(function (r) { t = t.replace(r[0], r[1]); });
+        if (/(^|[^a-zçğıöşü])([Ss]enin|[Ss]eçtiğin)([^a-zçğıöşü]|$)/.test(t)) { (api.hitap = api.hitap || []).push(x + ': ' + t.slice(0, 60)); if (window.console) console.warn('canlı tahta: hitap kalıbı listede yok', x, t.slice(0, 60)); }
+        return t;
+      }
+      if (Array.isArray(o)) return o.map(function (v) { return don(v, ad); });
+      if (o && typeof o === 'object') { var n = {}; for (var k in o) n[k] = don(o[k], k); return n; }
+      return o;
+    }
+    var y2 = {}; for (var k in y) y2[k] = y[k]; y2.cizim = don(y.cizim, 'cizim'); return y2;
+  }
   function yaziKur(ders, s, h) {
     var Y = (ders && ders.yanlis) || {}, harfler = Object.keys(Y).filter(function (x) { return /^[A-E]$/.test(x) && x !== (s && s.dogru); }).sort();
     if (!harfler.length) return null;
     var dg = (s && s.dogru) || '', d = el('div', 'ctYazi');
-    d.appendChild(el('h4', null, '✍️ Çözüm tahtası · doğru cevap ' + esc(dg)));
+    if (!(h && Y[h])) h = '';   // doğru cevap / "Bilmiyorum" / cevapsız: hiçbir şık öğrencinin değil
+    d.appendChild(el('h4', null, h ? '✍️ Çözüm tahtası · doğru cevap ' + esc(dg) : '✍️ Öbür şıklar nasıl bulunur? · doğru cevap ' + esc(dg)));
     if (!(h && Y[h])) { var t = String(ders.kapx || '').replace(/^\s*Toparlayalım\.\s*/, '').replace(/\s*Şimdi sıra sende[\s\S]*$/, '').trim(); if (t) d.appendChild(el('div', 'ctYzA', '💡 <b>Akılda tut:</b> ' + esc(t))); }
     /* 16.12 Cem ("alt alta gelmesin, basınca direkt geçsin; YouTube/Netflix/Amazon nasıl yapıyorsa"): şık tahtaları yatay
        kaydırmalı şerit. Harf düğmesine basınca o tahtaya kayar; parmakla sağa-sola çekilir; kenarlarda ‹ › okları.
@@ -776,7 +807,7 @@
     sira.forEach(function (x, i) {
       var b = el('button', 'ctSekB', esc(x) + (x === h ? ' <small>senin</small>' : '')); b.type = 'button';
       b.setAttribute('aria-label', x + ' şıkkının çözüm tahtası'); b.addEventListener('click', function () { git(i); }); sek.appendChild(b);
-      var sl = el('div', 'ctSlayt'); sl.appendChild(durgunKur(Y[x], s) || el('div', 'ctDurgun')); ray.appendChild(sl); slayt.push(sl);
+      var sl = el('div', 'ctSlayt'); sl.appendChild(durgunKur(x === h ? Y[x] : hitapsiz(Y[x], x), s) || el('div', 'ctDurgun')); ray.appendChild(sl); slayt.push(sl);
     });
     var okS = el('button', 'ctOkB ctOkSol', '‹'), okG = el('button', 'ctOkB ctOkSag', '›'); okS.type = okG.type = 'button';
     okS.setAttribute('aria-label', 'Önceki şık'); okG.setAttribute('aria-label', 'Sonraki şık');
@@ -807,8 +838,21 @@
     });
     window.addEventListener('resize', function () { if (serit.isConnected) boyla(); });
     [60, 400, 1200, 2500].forEach(function (t) { setTimeout(boyla, t); });
-    if (sira.length > 1) d.appendChild(sek);
-    d.appendChild(kap);
+    /* 21.12 (rapor s.5/s.16): doğru cevapta ve "Bilmiyorum"da şık tahtaları KAPALI başlar; öğrenci ilk bakışta yanlış
+       bir şıkkın hesabını kendi yolu sanmasın. Düğmeye basınca açılır (gizliyken çizgi ölçülemediği için açılınca yeniden çizilir). */
+    var sar = d;
+    if (!h) {
+      sar = el('div', 'ctYzKapali'); sar.hidden = true;
+      var ac = el('button', 'ctYzAc', 'Şıkların nasıl bulunduğunu göster (' + sira.join(', ') + ')'); ac.type = 'button'; ac.setAttribute('aria-expanded', 'false');
+      ac.addEventListener('click', function () {
+        sar.hidden = !sar.hidden; ac.setAttribute('aria-expanded', sar.hidden ? 'false' : 'true');
+        ac.textContent = sar.hidden ? 'Şıkların nasıl bulunduğunu göster (' + sira.join(', ') + ')' : 'Şıkların çözümünü gizle';
+        if (!sar.hidden) { slayt.forEach(function (sl) { var k = sl.firstChild; if (k && k.__ciz) k.__ciz(); }); git(ak < 0 ? 0 : ak); setTimeout(boyla, 60); }
+      });
+      d.appendChild(ac); d.appendChild(sar);
+    }
+    if (sira.length > 1) sar.appendChild(sek);
+    sar.appendChild(kap);
     git(0);
     if (s && s.konu) d.appendChild(el('div', 'ctYzKonu', '📌 Konu: ' + esc(s.konu)));
     return d;
