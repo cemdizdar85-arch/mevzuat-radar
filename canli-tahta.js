@@ -663,7 +663,8 @@
     } else if (o.isaret === 'x') {
       d = 'M ' + (g.x - 4) + ' ' + (g.y - 2) + ' L ' + (g.x + g.w + 4) + ' ' + (g.y + g.h + 2) + ' M ' + (g.x - 4) + ' ' + (g.y + g.h + 2) + ' L ' + (g.x + g.w + 4) + ' ' + (g.y - 2); gen = 5;
     } else if (o.isaret === 'ustunu_ciz') {
-      satirKutulari(o.hedef, s.e).forEach(function (q) { var y = q.y + q.h * 0.55; d += 'M ' + (q.x - 3) + ' ' + y + ' L ' + (q.x + q.w + 3) + ' ' + (y - 2) + ' '; }); gen = 4;
+      // 21.12 (dış denetim s.5, Cem "yap"): 4 px opak çizgi "420.000"ı "120.000" gibi okutuyordu; ince + yarı saydam + biraz yukarıda (0,55 → 0,42: el yazısı 4ün yatay çubuğunu örtmesin), rakam okunur kalır
+      satirKutulari(o.hedef, s.e).forEach(function (q) { var y = q.y + q.h * 0.42; d += 'M ' + (q.x - 3) + ' ' + y + ' L ' + (q.x + q.w + 3) + ' ' + (y - 2) + ' '; }); gen = 2.5; opak = 0.7;
     } else if (o.isaret === 'vurgu') {
       var kut = satirKutulari(o.hedef, s.e); kut.forEach(function (q) { var y = q.y + q.h / 2; d += 'M ' + q.x + ' ' + y + ' L ' + (q.x + q.w) + ' ' + y + ' '; });
       renk = 'var(--ct-turuncu)'; gen = Math.max(14, (kut[0] ? kut[0].h : 20) * 0.95); opak = 0.33;
