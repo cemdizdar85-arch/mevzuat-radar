@@ -1144,7 +1144,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
         /* yalnız bu kodun gizlediği geri açılır (öteki kuralların gizlediğine dokunulmaz) */
         gz.forEach(function(e){ if(!e) return; if(paketli){ if(!e.hidden){ e.hidden=true; e.dataset.uyeGizli='1'; } } else if(e.dataset.uyeGizli){ e.hidden=false; delete e.dataset.uyeGizli; } });
         var se=document.querySelector('#sikKart .sik-etiket'); if(se){ if(!se.dataset.ilk) se.dataset.ilk=se.textContent; se.textContent=paketli?'Paketinde · yeni':se.dataset.ilk; }
-        var kk=$('uyeKonuA'); if(paketli&&secili==='yeterlilik'){ if(!kk){ kk=document.createElement('a'); kk.id='uyeKonuA'; kk.className='sik-liste'; kk.href='konular.html'; kk.textContent='📚 Konu konu çöz →'; var sd=document.querySelector('#sikKart .sik-dugme'); if(sd) sd.appendChild(kk); } kk.hidden=false; } else if(kk) kk.hidden=true;
+        var kk=$('uyeKonuA'); if(paketli&&(secili==='yeterlilik'||secili==='sgs')){ if(!kk){ kk=document.createElement('a'); kk.id='uyeKonuA'; kk.className='sik-liste'; } kk.href=secili==='sgs'?'konular.html?sinav=sgs':'konular.html'; if(!kk.parentNode){ kk.textContent='📚 Konu konu çöz →'; var sd=document.querySelector('#sikKart .sik-dugme'); if(sd) sd.appendChild(kk); } kk.hidden=false; } else if(kk) kk.hidden=true;
       }catch(e){}
       if(ks){ if(kgkSec||paketli) ks.hidden=true; else { kayanCiz(secili);   /* 28.10: seçili sınavın kampanyası */
         var kAnah=secili+'|'+String(ks.textContent||'').replace(/\s+/g,' ').trim().slice(0,120), kk=false;
@@ -1404,7 +1404,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
       return KAPAK.indexOf(b)>-1?'<img class="kp-img" src="gorsel/ders/'+b+'.webp" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="kp-ort"></span>':''; };
     raf.innerHTML=s.dersler.map(function(d,i){
       var y=ilr[d.sayfa], bol=String(d.bolum||'').replace(/^Yeterlilik$/,'').toLocaleUpperCase('tr-TR');
-      var kyol=/^kaydir\/smmm\//.test(d.sayfa||'')?'konular.html?ders='+String(d.sayfa).split('/').pop().replace(/\.html$/,''):d.sayfa;   /* 18.12 Cem: Yeterlilik ders kartı konu listesine */
+      var kyol=/^kaydir\/smmm\//.test(d.sayfa||'')?'konular.html?ders='+String(d.sayfa).split('/').pop().replace(/\.html$/,''):/^kaydir\/sgs\/(finansal-muhasebe|borclar-hukuku|denetim|ekonomi|is-ve-sosyal-guvenlik-hukuku|maliye|maliyet-muhasebesi|meslek-hukuku|mali-tablolar-analizi|ticaret-hukuku|vergi-hukuku)\.html$/.test(d.sayfa||'')?'konular.html?sinav=sgs&ders='+String(d.sayfa).split('/').pop().replace(/\.html$/,''):d.sayfa;   /* 20.12: SGS kartlı 11 ders de konu listesine (kartsız 4 ders doğrudan) */   /* 18.12 Cem: Yeterlilik ders kartı konu listesine */
       return '<a class="dr-kart dr-k" href="'+esc(kyol)+'"><span class="dr-kapak" style="background:linear-gradient(135deg,'+REN[i%REN.length]+')">'+kapakImg(d.sayfa)+'<small>'+esc(bol)+'</small><b>'+esc(d.ad)+'</b>'
         +(y>0?'<span class="dr-bar"><i style="width:'+y+'%"></i></span>':'')+'</span><span class="dr-git">'+(y>0?'%'+y+' · devam et →':(kyol!==d.sayfa?'Konular →':'Soru çöz →'))+'</span></a>';   /* 23.11 Cem: soru sayısı yazılmaz */
     }).join('')+'<a class="dr-kart dr-tum" href="sorular.html#'+ANAH[k]+'">Tüm dersler →</a>';

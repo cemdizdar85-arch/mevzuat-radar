@@ -46,9 +46,23 @@
     '.osBlok small{font-weight:500;opacity:.8}';
   document.head.appendChild(css);
 
-  var kat = null;
+  /* 20.12 Cem ("ekrandan rahat çıkabiliyorlar"): telefonun / tarayıcının GERİ tuşu açık pencereyi kapatır, sayfadan çıkarmaz
+     (Netflix/YouTube oynatıcısı gibi). Açılışta geçmişe bir adım eklenir; ✕ / Esc ile kapanınca o adım geri alınır.
+     Arka arkaya açılan pencerede (ör. "Konunun tamamı") geri alma bitmeden yeni adım eklenmez (__ttGeriBekle). */
+  function geriBagla(kapatFn) {
+    var W = window, acik = true, itildi = false;
+    if (!W.__ttGeriDin) { W.__ttGeriDin = 1; W.addEventListener('popstate', function () { W.__ttGeriBekle = false; }); }
+    function pop() { if (!acik) return; acik = false; itildi = false; W.removeEventListener('popstate', pop); kapatFn(); }
+    (function it() { if (!acik) return; if (W.__ttGeriBekle) return setTimeout(it, 40); try { history.pushState({ ttKat: 1 }, ''); itildi = true; W.addEventListener('popstate', pop); } catch (e) {} })();
+    return function birak() {
+      if (!acik) return; acik = false; W.removeEventListener('popstate', pop);
+      if (itildi) { itildi = false; W.__ttGeriBekle = true; try { history.back(); } catch (e) { W.__ttGeriBekle = false; } setTimeout(function () { W.__ttGeriBekle = false; }, 1500); }
+    };
+  }
+  var kat = null, geriBirak = null;
   function kapat() {
     if (!kat) return; kat.remove(); kat = null; document.documentElement.style.overflow = '';
+    if (geriBirak) { var g = geriBirak; geriBirak = null; g(); }
   }
   function ac(adres, olay) {
     kapat();
@@ -57,6 +71,7 @@
     var x = document.createElement('button'); x.className = 'osX'; x.type = 'button'; x.setAttribute('aria-label', 'Kapat'); x.textContent = '✕';
     x.addEventListener('click', kapat);
     kat.appendChild(f); kat.appendChild(x); document.body.appendChild(kat);
+    geriBirak = geriBagla(function () { geriBirak = null; kapat(); });
     document.documentElement.style.overflow = 'hidden';
     try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: 'ornek-sesli/' + olay, title: olay, event: true }); } catch (e) {}
   }

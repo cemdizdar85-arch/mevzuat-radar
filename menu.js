@@ -557,21 +557,27 @@ function ustSeritKur(){
    Telefonda (≤759 px) bant gizlenir, yerine sağ altta küçük yuvarlak WhatsApp düğmesi (alt menünün üstünde). Bilgisayarda bant AYNEN.
    Sınav gibi deneme ve satın alma ekranında düğme yok (dikkat dağıtmasın). Oynatıcı katmanı (z 2147483000) düğmenin üstünde kalır. */
 function ttWpDugme(){
-  if(document.getElementById('ttWp')||/sinav-gibi\.html|satin-al\.html/.test(location.pathname)) return;
-  var st=document.createElement('style');
+  /* 20.12 Cem ("üst üste gelmiyor, ekrandan rahat çıkabiliyorlar"): köşedeki yüzen WhatsApp düğmesi telefonda yazı, düğme ve
+     alt bilgi satırının üstüne biniyordu (390 px taramasında 20 sayfanın çoğunda). Yüzen düğme KALKTI; telefonda WhatsApp
+     sayfa dibindeki bilgi bandının başında tam genişlik bir satır (hiçbir şeyin üstüne binmez). Üst bant telefonda yine gizli. */
+  if(document.getElementById('ttWp')) return;
+  var yer=document.getElementById('ttOdemeBandi');
+  if(!yer){ ttWpDugme.n=(ttWpDugme.n||0)+1; if(ttWpDugme.n<20) setTimeout(ttWpDugme,300); return; }   /* bant menü kurulumundan sonra eklenir */
+  if(!document.getElementById('ttWpStil')){ var st=document.createElement('style'); st.id='ttWpStil';
   st.textContent='#ttWp{display:none}'
     +'@media(max-width:759px){html body #ttUlas,html body #ulasBant{display:none!important}'
-    +'#ttWp{display:flex;position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:55;width:48px;height:48px;border-radius:50%;'
-    +'align-items:center;justify-content:center;background:var(--ink);color:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.22);text-decoration:none}'
-    +'#ttWp::after{content:"";position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:var(--amber-dolgu);border:2px solid var(--ink)}'
-    +'#ttWp svg{width:24px;height:24px}}'
+    +'#ttWp{display:flex;align-items:center;gap:10px;flex-basis:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;margin:0 0 6px;border:1px solid var(--line);border-radius:12px;'
+    +'background:var(--kart,var(--bg));color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}'
+    +'#ttWp small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}'
+    +'#ttWp svg{width:22px;height:22px;flex:none}}'
     +'@media print{#ttWp{display:none!important}}';
-  document.head.appendChild(st);
+  document.head.appendChild(st); }
   var a=document.createElement('a'); a.id='ttWp'; a.target='_blank'; a.rel='noopener';
   a.href='https://wa.me/905323448058?text=Merhaba%2C%20Tetikte%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.';
   a.setAttribute('aria-label','WhatsApp ile yaz: 0532 344 80 58');
   a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg>';
-  document.body.appendChild(a);
+  a.insertAdjacentHTML('beforeend','<span>WhatsApp\'tan yaz<small>0532 344 80 58 · soru, paket, ödeme</small></span>');
+  yer.insertBefore(a, yer.firstChild);
 }
 
 /* 28.10 Cem ("bunu en yukarıya koymayalım mı, küçük şeklini"): üstteki "Bize hemen ulaş" bandında uygulama bağlantıları, YAZI hâlinde
@@ -653,6 +659,13 @@ function kur(){
   try{ yeniUst(); }catch(e){}
   try{ ttUlasUygulama(); }catch(e){}
   try{ ttWpDugme(); }catch(e){}
+  /* 20.12 Cem ("üst üste gelmiyor"): yapışkan üst şeridin boyu --tt-ust-h; bağlantıyla atlanan başlık ve yapışkan yan kutular (satın almada özet) şeridin altına girmesin */
+  try{ var ustOlc=function(){ var u=document.getElementById('ttUst')||document.getElementById('nav'); var h=u&&getComputedStyle(u).position==='sticky'?u.offsetHeight:0; document.documentElement.style.setProperty('--tt-ust-h',h+'px'); };
+    ustOlc(); addEventListener('resize',ustOlc); setTimeout(ustOlc,800);
+    var us=document.createElement('style'); us.textContent='html{scroll-padding-top:calc(var(--tt-ust-h,0px) + 10px)}'
+      /* 20.12 telefon taraması: parmakla zor basılan küçük bağlantılar (yol satırı, konu adı, sık deneme, satır içi Giriş yap) —
+         görünüş aynı kalır, basılabilen alan yukarı-aşağı büyür (dolgu + eksi kenar boşluğu, satır kaymaz) */
+      +'@media(max-width:759px){nav.yol a,#kListe a.ad,.sik-deneme a,#kOzet a,a.marka.ust-logo{display:inline-block;padding-top:11px;padding-bottom:11px;margin-top:-11px;margin-bottom:-11px}}'; document.head.appendChild(us); }catch(e){}
   /* 07.10: tema-bas.js eski .top iz satırını bu ana dek gizliyordu (görünüp kaybolmasın) - şerit kuruldu ya da kurulmayacak, aç */
   document.documentElement.classList.remove('tt-ust-bekle');
   if(!ortakSerit){ try{ geriKur(); }catch(e){} }
@@ -680,7 +693,7 @@ function kur(){
             kisi:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', oynat:'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM10 8.5v7l6-3.5z',
             etiket:'M3 12V4h8l10 10-8 8zM7.5 7.5h.01' };
     var OGELER=uyeAlt
-      ? [['ogrenci.html','Hesabım',I.kisi],['sorular.html','Soru çöz',I.sinav],['yanlislarim.html','Yanlışlar',I.yanlis],['konular.html','Konular',I.oynat]]   /* 19.12 Cem: denemeler kalktı; Deneme yerine Konular */
+      ? [['ogrenci.html','Hesabım',I.kisi],['sorular.html','Soru çöz',I.sinav],['yanlislarim.html','Yanlışlar',I.yanlis],[(function(){ var v=''; try{ v=localStorage.getItem('tt_sinav')||''; }catch(e){} return (v==='sgs'&&!/[?&]sinav=smmm/.test(location.search))||/[?&]sinav=sgs/.test(location.search)?'konular.html?sinav=sgs':'konular.html'; })(),'Konular',I.oynat]]   /* 20.12: Staja Giriş üyesi kendi konularına · 19.12 Cem: denemeler kalktı; Deneme yerine Konular */
       : [['index.html','Ana sayfa',I.ev],['sorular.html','Sınavlar',I.sinav],[ornekYol,'Örnek sorular',I.oynat],['fiyat.html','Fiyatlar',I.etiket],['ogrenci.html','Giriş yap',I.kisi]];
     var aktif=yol===''?'index.html':yol;
     var st2=document.createElement('style');

@@ -221,6 +221,29 @@
     window.__KASA_KONU = kf[0].konu;
     return kf.filter(function (f) { return !coz[f.id]; }).concat(kf.filter(function (f) { return coz[f.id]; }));
   }
+  /* 20.12 SGS KONU (Cem "sgs aynı şekilde konu konu ders ders"): Staja Giriş konu sayfası (konu.html?sinav=sgs) konuyu kart
+     ailesi adıyla gönderir; soruların kasa konu adı daha ince olduğundan ad tutmaz → veri/deneme/sgs-ders-havuz.json içindeki o konunun
+     soru kimlikleriyle süzülür. Ad tutarsa (konuSuz) ya da dosya okunamazsa dokunulmaz (fail-open: bütün ders). Yalnız /kaydir/sgs/. */
+  async function sgsKonuSuz(sira) {
+    if (window.__KASA_KONU || !/\/kaydir\/sgs\//.test(location.pathname)) return sira;
+    var m = location.search.match(/[?&]konu=([^&#]*)/), q = '';
+    try { q = m ? konuNrm(decodeURIComponent(m[1].replace(/\+/g, ' '))) : ''; } catch (e) { q = ''; }
+    if (!q) return sira;
+    try {
+      var r = await fetch('../../veri/deneme/sgs-ders-havuz.json', { cache: 'no-cache' }); if (!r.ok) return sira;
+      var H = await r.json(), dosya = location.pathname.split('/').pop(), D = null;
+      Object.keys(H.dersler || {}).forEach(function (ad) { var d = H.dersler[ad]; if (String(d.sayfa || '').split('/').pop() === dosya) D = d; });
+      if (!D) return sira;
+      var ix = -1; (D.konular || []).forEach(function (k, i) { if (konuNrm(k) === q) ix = i; });
+      if (ix < 0) return sira;
+      var v = {}; (D.sorular || []).forEach(function (s) { if (s[1] === ix) v[s[0]] = 1; });
+      var kf = sira.filter(function (f) { return v[f.id]; });
+      if (!kf.length) return sira;
+      var coz = {}; try { (JSON.parse(localStorage.getItem('kc_kayit') || '[]') || []).forEach(function (x) { if (x && x.id) coz[x.id] = 1; }); } catch (e) {}
+      window.__KASA_KONU = D.konular[ix];
+      return kf.filter(function (f) { return !coz[f.id]; }).concat(kf.filter(function (f) { return coz[f.id]; }));
+    } catch (e) { return sira; }
+  }
   /* 05.12 SESLİ DERS ÇALIŞMASI (Cem "burdan göster burdan bulayım"): Hesabım'daki "🔊 Sesli anlatımı olan sorular" → aynı ders
      sayfası ?sesli=1. Sıra yalnız sesli Nöbetçi dersi olan sorular (soru_dersi_liste, paket kapılı); konu şeridi aynı yoldan çıkar.
      Liste boş/okunamazsa bütün ders açılır (fail-open). Önce çözülmemişler (konuSuz ile aynı kural). */
@@ -282,7 +305,7 @@
         'Hesabındaki paket bu dersi kapsamıyor. Ders eklemek için paketini güncelleyebilirsin.',
         dugme('../../satin-al.html', 'Paketi güncelle'));
     }
-    var sira = await sesliSuz(k.sb, konuSuz(seviyeSirala(fih))), yuklu = {}, imlec = 0, bekliyor = null, durdu = false;
+    var sira = await sesliSuz(k.sb, await sgsKonuSuz(konuSuz(seviyeSirala(fih)))), yuklu = {}, imlec = 0, bekliyor = null, durdu = false;
     if (!window.__KASA_KONU) sira = cozulmemisOnce(sira, await hesapP);
     if (window.__KASA_HEPSI) setTimeout(function () { hepsiGordu(fih[0] && fih[0].ders); }, 1200);
     function siradakiIdler(adet) {

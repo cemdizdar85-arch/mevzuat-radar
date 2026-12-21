@@ -56,7 +56,7 @@
   .duzen{ display:block; }
   @media (min-width:960px){
     .duzen{ display:grid; grid-template-columns:minmax(0,3fr) minmax(320px,2fr); gap:32px; align-items:start; }
-    .sag{ position:sticky; top:20px; }
+    aside.sag{ position:sticky; top:calc(var(--tt-ust-h,0px) + 16px); max-height:calc(100vh - var(--tt-ust-h,0px) - 32px); overflow:auto; }   /* 20.12: özet üst şeridin altına giriyordu */
     .sag .ozet{ margin-top:0; }
   }
   .akd{ background:var(--kart); border:1px solid var(--line); border-radius:14px; margin:0 0 14px; }
@@ -1877,7 +1877,7 @@ if(!KURULUM_TAMAM){
 })();
 </script>
 <script data-goatcounter="https://mevzuatradar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="menu.js?v=20261219c" defer></script>
+<script src="menu.js?v=20261220a" defer></script>
 <link rel="stylesheet" href="komut.css">
 <script src="komut.js" defer></script>
 <script src="ayrinti.js" defer></script>

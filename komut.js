@@ -32,7 +32,8 @@
       /* 24.11 Cem ("iki kere arattıran şeyleri düzelt"): menüde olup aramada çıkmayan sayfalar eklendi; 'Deneme' artık
          sınav gibi deneme sayfasına gider (paket kapısı üyeyi kendi sınavının denemesine götürür). */
       ['Yanlışlarım', 'yanlislarim.html', 'yanlis yanlislarim hata tekrar kutu yanlis kutusu'],
-      ['Konu konu çöz', 'konular.html', 'konu konular konu listesi'],
+      ['Konu konu çöz · Yeterlilik', 'konular.html', 'konu konular konu listesi yeterlilik smmm'],
+      ['Konu konu çöz · Staja Giriş', 'konular.html?sinav=sgs', 'konu konular konu listesi sgs staja giris'],   /* 20.12 */
       ['En çok çıkan konular', 'en-cok-cikan-sorular.html', 'cikmis cikmis sorular en cok cikan sik sorulan gecmis sinav'],
       ['Sınav duyuruları', 'sinav-nobeti.html', 'duyuru tesmer turmob sinav tarihi basvuru takvim'],
       /* 08.10 Cem "canlı deneme kaldır": arama satırı çıktı (sayfa GİZLİ) */

@@ -3,22 +3,22 @@
 > Türetilmiştir (`arac/sgs-konu-kapsama.js`), **elle düzenlenmez**. Hedef: sitede **1 kat** (son 10 yılda çıkan soru sayısı kadar × 1). Pencere: 2016+ (32 dönem).
 > Eşleme sözlüğü: `veri/sinav/sgs-konu-es.json` (aynı konunun farklı arşiv adları tek kümede). Tam liste: `veri/fabrika/sgs-konu-kapsama.csv`.
 
-Sitede sayfadan okunan soru: **4.925** (kasa modundaki sayfa seçim dosyasından) · konu kümesi: 2.450 · sözlükte olmayan arşiv etiketi: **0**
+Sitede sayfadan okunan soru: **4.905** (kasa modundaki sayfa seçim dosyasından) · konu kümesi: 2.450 · sözlükte olmayan arşiv etiketi: **0**
 
 | Ders | Çıkmış konu | Son 10 yılda çıkan soru | Sınav başı | Sitede | VAR | AZ | Hiç yok (2+ dönem) | Hiç yok (1 dönem) | 3+ dönem konularda hedefe eksik |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Finansal Muhasebe | 483 | 897 | 28,0 | 1098 | 294 | 31 | 3 | 155 | 25 |
+| Finansal Muhasebe | 483 | 897 | 28,0 | 1083 | 292 | 32 | 3 | 156 | 26 |
 | Denetim | 284 | 495 | 15,5 | 716 | 213 | 3 | 0 | 68 | 0 |
 | Yabancı Dil | 85 | 321 | 10,0 | 374 | 63 | 1 | 0 | 21 | 1 |
 | Maliyet Muhasebesi | 139 | 266 | 8,3 | 387 | 110 | 2 | 1 | 26 | 0 |
 | Matematik | 115 | 254 | 7,9 | 474 | 61 | 3 | 1 | 50 | 3 |
 | Türkçe | 127 | 225 | 7,0 | 164 | 41 | 5 | 1 | 80 | 7 |
-| Vergi Hukuku | 162 | 206 | 6,4 | 171 | 55 | 5 | 1 | 101 | 3 |
+| Vergi Hukuku | 162 | 206 | 6,4 | 170 | 55 | 5 | 1 | 101 | 3 |
 | Ticaret Hukuku | 120 | 205 | 6,4 | 228 | 64 | 4 | 0 | 52 | 3 |
 | Mali Tablolar Analizi | 94 | 192 | 6,0 | 209 | 61 | 8 | 3 | 22 | 2 |
 | Ekonomi | 137 | 190 | 5,9 | 166 | 57 | 3 | 1 | 76 | 1 |
 | İş ve Sosyal Güvenlik Hukuku | 97 | 187 | 5,8 | 197 | 55 | 4 | 0 | 38 | 1 |
-| Meslek Hukuku | 91 | 187 | 5,8 | 188 | 48 | 3 | 0 | 40 | 17 |
+| Meslek Hukuku | 91 | 187 | 5,8 | 184 | 47 | 4 | 0 | 40 | 18 |
 | Borçlar Hukuku | 92 | 178 | 5,6 | 238 | 64 | 2 | 0 | 26 | 1 |
 | Maliye | 120 | 172 | 5,4 | 137 | 38 | 5 | 4 | 73 | 3 |
 | Atatürk İlkeleri ve İnkılap Tarihi | 114 | 159 | 5,0 | 176 | 36 | 1 | 0 | 77 | 2 |
@@ -28,9 +28,9 @@ Sitede sayfadan okunan soru: **4.925** (kasa modundaki sayfa seçim dosyasından
 
 ## Hedefe eksik
 
-- 3+ dönem çıkmış: **36 konu / 69 soru**
+- 3+ dönem çıkmış: **38 konu / 71 soru**
 - 2 dönem çıkmış: 58 konu / 73 soru
-- 1 dönem çıkmış: 908 konu / 910 soru
+- 1 dönem çıkmış: 909 konu / 911 soru
 
 ## Birden çok dönem çıkmış, sitede hiç sorusu olmayan
 
@@ -67,6 +67,7 @@ Sitede sayfadan okunan soru: **4.925** (kasa modundaki sayfa seçim dosyasından
 | Borçlar Hukuku | genel islem kosullari | 9 / 9 | 8 | 1 |
 | Ekonomi | rasyonel beklentiler hipotezi | 3 / 3 | 2 | 1 |
 | Finansal Muhasebe | hisse senedi satisi | 11 / 10 | 10 | 1 |
+| Finansal Muhasebe | depozito iadesi kaydi | 10 / 10 | 9 | 1 |
 | Finansal Muhasebe | kar dagitimi kaydi | 6 / 6 | 5 | 1 |
 | Finansal Muhasebe | ozkaynak degisimi | 4 / 4 | 3 | 1 |
 | Finansal Muhasebe | tms 8 muhasebe politikasi degisikligi | 4 / 4 | 3 | 1 |
@@ -82,7 +83,6 @@ Sitede sayfadan okunan soru: **4.925** (kasa modundaki sayfa seçim dosyasından
 | Maliye | operasyonel acik | 3 / 3 | 2 | 1 |
 | Matematik | denklem cozme | 13 / 9 | 12 | 1 |
 | Meslek Hukuku | meslek mensubu olma engelleri | 6 / 6 | 5 | 1 |
+| Meslek Hukuku | etik kurulu gorev yetkileri | 3 / 3 | 2 | 1 |
 | Ticaret Hukuku | haksiz rekabet davalari | 7 / 7 | 6 | 1 |
 | Ticaret Hukuku | cek hukuku | 3 / 3 | 2 | 1 |
-| Ticaret Hukuku | limited sirket sermayesi | 3 / 3 | 2 | 1 |
-| Türkçe | yazim kurallari | 15 / 14 | 14 | 1 |

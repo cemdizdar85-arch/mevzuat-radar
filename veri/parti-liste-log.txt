@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261219053440
-Username: ip-10-0-141-178\runner
-RunAs User: ip-10-0-141-178\runner
+Start time: 20261221060040
+Username: ip-10-0-132-29\runner
+RunAs User: ip-10-0-132-29\runner
 Configuration Name: 
-Machine: ip-10-0-141-178 (Unix 7.0.0.1021)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/1aab4020-5bfa-4034-a425-a33c5a1b633d.ps1'
-Process ID: 2284
+Machine: ip-10-0-132-29 (Unix 7.0.0.1021)
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/98314194-71e3-43c4-b191-979a74e88a47.ps1'
+Process ID: 2292
 PSVersion: 7.6.11
 PSEdition: Core
 GitCommitId: 7.6.11
@@ -33,6 +33,121 @@ Parti listesi cekiliyor (GET /v1/messages/batches)...
 TOPLAM 1000 parti bulundu.
 
 KIMLIK                         DURUM           BITEN     HATA OLUSTURULDU
+msgbatch_01FoPPRq1MW21WZXbph6RfP4 ended              20        0 12/20/2026 21:32:19
+msgbatch_016JBwPZuvQa9WXwVPVGZASn ended              20        0 12/20/2026 21:02:19
+msgbatch_01DVX8wawDzpaxAAWFBACwdt ended              20        0 12/20/2026 20:32:19
+msgbatch_01L6xCFHZEq62RDLbfNTi1os ended              20        0 12/20/2026 20:02:19
+msgbatch_013tEmvkH4Zh4AEuBUXagtnQ ended              20        0 12/20/2026 19:32:19
+msgbatch_01Nnq5X182vLA46P4qwjgyob ended              20        0 12/20/2026 19:02:20
+msgbatch_01KGfdRE6M7oaLMxgU9ixD5M ended              20        0 12/20/2026 18:32:19
+msgbatch_01VAhR7awu43xCqMvRZRYBNt ended              20        0 12/20/2026 18:02:22
+msgbatch_01NTeU9jZGFZnhd8dS8RiZRE ended              20        0 12/20/2026 17:32:19
+msgbatch_012QBtgn79uhV78Fr661hBXj ended              20        0 12/20/2026 17:02:19
+msgbatch_01VEvBC3d9GFaHj27mKXoJcS ended              20        0 12/20/2026 16:32:19
+msgbatch_01KorgGSJyGbLJZRuaJBiqqg ended              20        0 12/20/2026 16:02:19
+msgbatch_01QwbxNqEVunpNDZo375Lxo2 ended              20        0 12/20/2026 15:32:18
+msgbatch_018ML765YkXT2XykNrSTtoZD ended              20        0 12/20/2026 15:02:18
+msgbatch_01KtkecDJXgADriL3sVTeMuL ended              20        0 12/20/2026 14:32:18
+msgbatch_0138uaPmNgXSYdyLsZSRzu2Q ended              20        0 12/20/2026 14:02:18
+msgbatch_015iE4ELVV656TZDXSuEyS3d ended              20        0 12/20/2026 13:32:21
+msgbatch_01HhE9CB8kpoERes6GCSpmF3 ended              20        0 12/20/2026 13:02:18
+msgbatch_01AnYmXBhyd6wopTZrQ3FzJ7 ended              20        0 12/20/2026 12:32:18
+msgbatch_01HAdQUcAuaMqdFZ3umTjiYc ended              20        0 12/20/2026 12:02:18
+msgbatch_01WXHTokbMEYMBNZqHZLXY4q ended              20        0 12/20/2026 11:32:20
+msgbatch_011FbN6kTPr411djqEPhrQv2 ended              20        0 12/20/2026 11:02:18
+msgbatch_01RQhguEGyVCC6BJbU6aw6ym ended              20        0 12/20/2026 10:32:17
+msgbatch_01Ejb4i662oozR9nN3Ujxxv8 ended              20        0 12/20/2026 10:02:21
+msgbatch_01DrB7W9mmEfrQBsddJeGFfN ended              20        0 12/20/2026 09:32:17
+msgbatch_01Fqzn49ZzYL8c2G9Kth37dK ended              20        0 12/20/2026 09:02:17
+msgbatch_01Uqy3EL5TZ8GJTkjNCmkaLy ended              20        0 12/20/2026 08:32:17
+msgbatch_018XTtEUVQXqbDo5MaqemQ72 ended              20        0 12/20/2026 08:02:19
+msgbatch_01C9cv7DJeu53TZSD4uK6NL2 ended              12        0 12/20/2026 08:01:35
+msgbatch_012v9J7AU9SXSFhLQFeUMtNb ended               1        0 12/20/2026 07:59:12
+msgbatch_01Ugyygn1Vn8VunidyMuqEbw ended               1        0 12/20/2026 07:48:24
+msgbatch_012aRZedok6EJ8aP1xdL62ZR ended               2        0 12/20/2026 07:37:46
+msgbatch_01Hir65Pk24ZbP7zLrniQ5B6 ended               1        0 12/20/2026 07:35:07
+msgbatch_01F4Uoxm3sS9J6Pcfyj6yU4m ended               1        0 12/20/2026 07:34:33
+msgbatch_01NoN8SeYoUE6kv1JVqtmhgf ended               1        0 12/20/2026 07:33:38
+msgbatch_01SCoXsBj4hkQgYLSjEF2Z65 ended              20        0 12/20/2026 07:32:24
+msgbatch_0141YKyYYP24gqi16hpuzjNy ended               1        0 12/20/2026 07:31:53
+msgbatch_01FNCs8XTFMpw4YvchUaetDd ended               1        0 12/20/2026 07:30:58
+msgbatch_01EiYquK2LxA6GW37ZL2MFE5 ended               1        0 12/20/2026 07:30:58
+msgbatch_012VMCLRsNuwAG5RRPtFdfNx ended               1        0 12/20/2026 07:29:03
+msgbatch_01GuE2SadGDbh8yXhxksAJkL ended               1        0 12/20/2026 07:27:57
+msgbatch_01LKXDWfwBxszdEjDrdKkRXK ended               1        0 12/20/2026 07:27:20
+msgbatch_01Y3PzzhVRLHdVuMwhGUKVQy ended               1        0 12/20/2026 07:26:45
+msgbatch_01UcXsesPjMiPVgifZUZBPfT ended               1        0 12/20/2026 07:25:08
+msgbatch_0188gQzvfUZsDtvZfivDdyUJ ended               2        0 12/20/2026 07:25:06
+msgbatch_01WWv56SanGnRw2rnd8vfDV8 ended               1        0 12/20/2026 07:24:53
+msgbatch_01J9EGSe6g4Uv87C32mBpmzM ended               1        0 12/20/2026 07:22:53
+msgbatch_017tiv9zgKSKSkeC4i7aTzR1 ended               1        0 12/20/2026 07:22:44
+msgbatch_01RFMMYK1mneqJWfRbDQ4CcQ ended               1        0 12/20/2026 07:21:32
+msgbatch_01NoZqo1JbSKeRMi7knKpxoz ended               1        0 12/20/2026 07:18:42
+msgbatch_01B6jJqmgvy18vEjgg56noSJ ended               1        0 12/20/2026 07:18:26
+msgbatch_01GwG8eXYABKVWUv4ZNiH1w1 ended               1        0 12/20/2026 07:17:31
+msgbatch_014iaF9fvwALHofVpNxgTZzj ended               1        0 12/20/2026 07:16:44
+msgbatch_01CiDXiQNNJ6uYRSsEfz1fWx ended               1        0 12/20/2026 07:16:42
+msgbatch_01VLkkcQJeuzVa9ZhNveAz9z ended               1        0 12/20/2026 07:15:07
+msgbatch_012TzDAZVpJMayb9464skA94 ended               1        0 12/20/2026 07:11:53
+msgbatch_01GRKBok9LvsVSogu7oeEsn8 ended               1        0 12/20/2026 07:11:51
+msgbatch_01N2KYrm6MpapyMB1ubPKzTh ended               2        0 12/20/2026 07:10:32
+msgbatch_01V7rwbhDFGmmh21SWA746rt ended               1        0 12/20/2026 07:10:27
+msgbatch_01PGWXX8vRvPXdjRKJxwxMSV ended               1        0 12/20/2026 07:09:59
+msgbatch_01Tb5hnDqbS1ErVo5wokEryJ ended               1        0 12/20/2026 07:09:56
+msgbatch_01HJGfgvyfNg34GTjN8ess5g ended               1        0 12/20/2026 07:09:31
+msgbatch_019m6Ubo77oTzej8LcsFNeNr ended               2        0 12/20/2026 07:07:04
+msgbatch_01UVBbUMQPVJHj9YKJSKoFsu ended               2        0 12/20/2026 07:04:33
+msgbatch_01TeePdioPDyZYYchtohxMpU ended               1        0 12/20/2026 07:03:51
+msgbatch_01Kes9WtZKJp3ZNeiXsmqh1Q ended               1        0 12/20/2026 07:03:36
+msgbatch_01JWQzhFbRguF5rP83T1LX83 ended              20        0 12/20/2026 07:02:56
+msgbatch_01AMPqeqby484NDb3ozWbEFH ended               2        0 12/20/2026 07:00:31
+msgbatch_01MmLkkfwAfQWaJS7w83vFzB ended               1        0 12/20/2026 06:58:34
+msgbatch_01RLvyz8FSF53di7wTH69ADH ended               3        0 12/20/2026 06:58:33
+msgbatch_01TTNjpEzFVvsHvLBJoHPSJj ended               2        0 12/20/2026 06:57:57
+msgbatch_01Bd7oLoR1351UeR6HKND4nC ended               1        0 12/20/2026 06:57:24
+msgbatch_01BSTVj9uGTsz8AiVNmYpzP6 ended               2        0 12/20/2026 06:53:46
+msgbatch_019V2JdphkXjqkpXhtmeXMnZ ended               1        0 12/20/2026 06:53:38
+msgbatch_01G138kN1QNgENVSSQiW1YzJ ended               2        0 12/20/2026 06:53:28
+msgbatch_01FpnsHiA7tykrxgM2nXN7i2 ended               1        0 12/20/2026 06:51:03
+msgbatch_013LLDLWgqE7efNqYryE87Sp ended              20        0 12/20/2026 06:32:16
+msgbatch_01HxNuFUEmBnN1YtaBcCHimK ended              20        0 12/20/2026 06:02:16
+msgbatch_011VcS1m1q58umDQ2tsKb6dM ended              20        0 12/20/2026 05:32:16
+msgbatch_01P2iiAGqJdn6LGGWAdMiSXC ended              20        0 12/20/2026 05:02:17
+msgbatch_01GFgtEWjwhuFZ7d2NTh9rZK ended              20        0 12/20/2026 04:32:18
+msgbatch_019JtJA6SNMQVBmYmc4R6E2Z ended              20        0 12/20/2026 04:02:18
+msgbatch_01FUD6oj39XLj28jLTe6zM4D ended              20        0 12/20/2026 03:32:17
+msgbatch_01DeXJKcm2qubh6v9fHwsQe5 ended              20        0 12/20/2026 03:02:16
+msgbatch_012B7z1i6JPaGh1TSxc8geeo ended              20        0 12/20/2026 02:32:17
+msgbatch_016oy98xuRMkKQBFPUumrrGt ended              20        0 12/20/2026 02:02:16
+msgbatch_01WZ3g9NRPR4vvz1kT2gtVVy ended              20        0 12/20/2026 01:32:16
+msgbatch_01PZnVJbZWJb83dk1apSB7zi ended              20        0 12/20/2026 01:02:20
+msgbatch_01G5X3S5d1tFwLtZ3Zs3G9by ended              20        0 12/20/2026 00:32:20
+msgbatch_012JpWmccq9LPvG2Pjz2f426 ended              20        0 12/20/2026 00:04:12
+msgbatch_01DRytfUJYfagY1xEpMG2riS ended              20        0 12/19/2026 23:32:28
+msgbatch_012jNFTfsWUeYmfjv4Ge58ay ended              20        0 12/19/2026 23:02:20
+msgbatch_01ArXzh4GkfxbyTJuRYNxVha ended              20        0 12/19/2026 22:32:25
+msgbatch_01G5ekmvK2Bm9x6Xa6gRDYdp ended              20        0 12/19/2026 22:02:45
+msgbatch_015D4DscA9wddGnpTr4LNViu ended              20        0 12/19/2026 21:37:16
+msgbatch_01XmsP1wvq8JULVqKs2CNaKZ ended              20        0 12/19/2026 20:36:13
+msgbatch_01YN56ivE9R7j1JC39Vg3XeB ended              20        0 12/19/2026 20:02:19
+msgbatch_019TVbHxbzswzrrCiNWrcY8v ended              20        0 12/19/2026 19:33:08
+msgbatch_01X8WNfPW71MYz9ua9BK5m73 ended              20        0 12/19/2026 19:02:21
+msgbatch_01T2EAJJBgwvAe4yutr36s5s ended              20        0 12/19/2026 18:33:07
+msgbatch_01Sv8wBCLoRDYXVHgUr7ukeX ended              20        0 12/19/2026 18:02:19
+msgbatch_01Shxd2nsNBFQMCtPiBPJrdr ended              20        0 12/19/2026 17:32:45
+msgbatch_017UyUXwJMxGPkFQKjnyXRuD ended              20        0 12/19/2026 17:02:19
+msgbatch_019HxaGYn86UstPSfgbuJ7gw ended              20        0 12/19/2026 16:32:39
+msgbatch_01PsqRySTeFerJ2s1DMCZcp9 ended              20        0 12/19/2026 11:02:19
+msgbatch_015WxX6dKjBZ2jGoEcigBX7e ended              20        0 12/19/2026 10:32:46
+msgbatch_01CfgqHvAzL9hmXAXckxUZ2b ended              20        0 12/19/2026 10:02:37
+msgbatch_01K9rfWW4CG6p7ZhS14ChXar ended              20        0 12/19/2026 09:32:18
+msgbatch_01C1cqWuTCmHbspSraUAnxMB ended              20        0 12/19/2026 09:02:18
+msgbatch_01V6rYWpMhH93fHKRTXMeZ4h ended              20        0 12/19/2026 08:32:40
+msgbatch_014LTubxbuVHZSXBQf439RbR ended              20        0 12/19/2026 08:02:22
+msgbatch_01QZ8RRhfmDivr5r75fDUp2u ended              20        0 12/19/2026 07:32:22
+msgbatch_019A9hRzdiSsuGze6oWMrKUR ended              20        0 12/19/2026 07:02:21
+msgbatch_01Y8x1H1fAhPdHaYfiRd6vkU ended              20        0 12/19/2026 06:32:18
+msgbatch_01CA7YuUPQxihXnWC6nPedw8 ended              20        0 12/19/2026 06:02:17
 msgbatch_01C8qaEsLvDCopCe86hRN5zU ended              20        0 12/19/2026 05:32:17
 msgbatch_012dYbSR8fxX1GpjdFGTyk32 ended              20        0 12/19/2026 05:02:18
 msgbatch_01KQTEvMEf8kwwH5KHKuRFgP ended              20        0 12/19/2026 04:32:17
@@ -918,125 +1033,10 @@ msgbatch_01AdTXTDsr2jULMKXYALWBVp ended               1        0 12/03/2026 02:1
 msgbatch_019qYy3Z22yaCAAnxQg9CYg3 ended               1        0 12/03/2026 02:17:08
 msgbatch_01FEUwEedpvJ6BJR7PAp8zwT ended               1        0 12/03/2026 02:17:03
 msgbatch_01HV5TfsnTuXHzWRLUXMq3Uc ended               1        0 12/03/2026 02:16:33
-msgbatch_01N5m3BTkXMc4gvRcSjK4BoP ended               1        0 12/03/2026 02:15:44
-msgbatch_01X8sUceVbxhzrguAvfozUzg ended               1        0 12/03/2026 02:15:11
-msgbatch_01Tq17dxaTgtKCVH9YhPJFs3 ended               1        0 12/03/2026 02:15:04
-msgbatch_0155yNzLAMK87EnKikkotvwX ended               1        0 12/03/2026 02:13:50
-msgbatch_01BpXxvo9GfqfvvdX3MNW2U4 ended               1        0 12/03/2026 02:13:00
-msgbatch_01YYom1rH1h6QJ7uc18RDniW ended               1        0 12/03/2026 02:12:25
-msgbatch_011kR25cDsmQsy6o7K1n6dJr ended               1        0 12/03/2026 02:12:16
-msgbatch_01MVikrGyKptAXSTuV4Ck1vA ended               3        0 12/03/2026 02:11:45
-msgbatch_017GSbF9jD6CBZ8QNgzaagV3 ended               1        0 12/03/2026 02:11:18
-msgbatch_01LgR3dipuWUNB31u7fCmdWW ended               1        0 12/03/2026 02:09:56
-msgbatch_01L2t1WGap5hoaNWBaPVbeHA ended               1        0 12/03/2026 02:07:26
-msgbatch_01GbLqoW3Lt2nV5G7TGfEcLa ended               2        0 12/03/2026 02:07:08
-msgbatch_01Hmx8bV57XJEawP1wu5GSKP ended               1        0 12/03/2026 02:04:48
-msgbatch_01RVWkQJKt1G1QeakJjeDdzU ended               1        0 12/03/2026 02:04:42
-msgbatch_01QmSatrT5mTKzKFSeQxVUQK ended               2        0 12/03/2026 02:04:31
-msgbatch_012PqTGLyihJm6fQubpR9sbJ ended               2        0 12/03/2026 02:03:57
-msgbatch_01Bq4hxFjKdqjConviRSXWpx ended               1        0 12/03/2026 02:03:52
-msgbatch_01WbTTYWJdX6PHASPrsh2TT5 ended               1        0 12/03/2026 02:02:45
-msgbatch_019HZDxmS6UHwrDePmPZ1mFR ended              20        0 12/03/2026 02:02:20
-msgbatch_011p8TNHtDTKuNLMnUZp6bkF ended               1        0 12/03/2026 02:01:05
-msgbatch_01C6afcQ5gBqVbZYUtjKQzW3 ended               1        0 12/03/2026 01:59:10
-msgbatch_01PpoVWD6qtgMZyYbBRcMq76 ended               1        0 12/03/2026 01:58:57
-msgbatch_0132N4pkX6AT4NrSakCUBw7u ended               2        0 12/03/2026 01:58:11
-msgbatch_01Kmod7ZEUbjSrgQQ2Z5e9NQ ended               2        0 12/03/2026 01:57:48
-msgbatch_01EHoQrSKEBZsZ74ebCVofyY ended               1        0 12/03/2026 01:57:36
-msgbatch_01LV9cuheK5QHToLCvU5SKdt ended               1        0 12/03/2026 01:57:31
-msgbatch_01R5Ps9aqNeR5AGABLrgfDRD ended               1        0 12/03/2026 01:57:11
-msgbatch_01BCi8ZmpUrDxCmfD4mYg8AM ended               2        0 12/03/2026 01:56:55
-msgbatch_015y1QTavrdSL2HJNyXpXxeV ended               1        0 12/03/2026 01:56:50
-msgbatch_012Agp5Ym2SLKNmWCmerKcJX ended               1        0 12/03/2026 01:56:03
-msgbatch_01X52sAi5nquDghMbfKjyHQc ended               1        0 12/03/2026 01:55:29
-msgbatch_01XZpTSiYJJJZUCUmADuSdCP ended               2        0 12/03/2026 01:53:18
-msgbatch_014HVz1aqcbdGCBuLGdmpSr2 ended               1        0 12/03/2026 01:52:51
-msgbatch_01QWbJWGKqASgYmGaqtqRG9u ended               2        0 12/03/2026 01:52:44
-msgbatch_01HLpF2epVpgphPiZmhxkJE5 ended               1        0 12/03/2026 01:51:52
-msgbatch_01QUubZSpmbCgyintQjjHqpS ended               1        0 12/03/2026 01:51:20
-msgbatch_013NYTeQf1zPsAy4Mdj6PMuW ended               1        0 12/03/2026 01:50:35
-msgbatch_011nKbGeves4rWoVbi8bjs15 ended               1        0 12/03/2026 01:50:15
-msgbatch_01REhfu6vJhND5QMkn2FjeQr ended               1        0 12/03/2026 01:50:14
-msgbatch_01JhsHnFUHqbTN4botuYKSCQ ended               1        0 12/03/2026 01:49:58
-msgbatch_015UpMnBju6hqP6iAr1Da7dv ended               1        0 12/03/2026 01:48:31
-msgbatch_019TvSzth2sYbBTeLbNVymqg ended               2        0 12/03/2026 01:48:25
-msgbatch_01Tu1b837P4kFHmRVaC6Gj7u ended               2        0 12/03/2026 01:48:21
-msgbatch_01Gm2oY3V8pfyRS1aiK7j9BX ended               1        0 12/03/2026 01:48:10
-msgbatch_01NgGsDDBtBCEXqUwphqERMk ended               1        0 12/03/2026 01:47:42
-msgbatch_01GLHbzERaXAUgv2zdtXuqyj ended               2        0 12/03/2026 01:46:40
-msgbatch_016Bkow2me5XxbCRZxsF9xc8 ended               1        0 12/03/2026 01:43:08
-msgbatch_012F4RXi6a2MnEAirfWDgYSS ended               1        0 12/03/2026 01:41:22
-msgbatch_01QSwWRhi7d7pqkngUtvEmTL ended               1        0 12/03/2026 01:40:23
-msgbatch_011YoABkr8y4DuCVQUTaSfb9 ended               1        0 12/03/2026 01:38:11
-msgbatch_01KrkwgyiVoUtVukSAYAgo5x ended               1        0 12/03/2026 01:34:43
-msgbatch_01Pb7BAEiTBmYrw3zdS15L7r ended               1        0 12/03/2026 01:34:39
-msgbatch_011gQcra1d793jrRe4bQDCmh ended               1        0 12/03/2026 01:33:01
-msgbatch_01KxxZQKiEeRQK5aPeFtTJG7 ended              20        0 12/03/2026 01:32:17
-msgbatch_01Koqz3QwMp6bMyobtpcAA6u ended               1        0 12/03/2026 01:31:35
-msgbatch_016JwC6bJW2CCwGhFaxUQP5k ended               1        0 12/03/2026 01:31:27
-msgbatch_01Mak5fM3ntv9tMCqZgb3Mnf ended               1        0 12/03/2026 01:26:16
-msgbatch_01VMnnKCiprXDUW3E55hKhSQ ended               1        0 12/03/2026 01:25:27
-msgbatch_012gtQrwk4EHY5F9x6HVkWzJ ended               1        0 12/03/2026 01:24:16
-msgbatch_01MgaPKFvfzjDLeFvTQsAVqq ended               1        0 12/03/2026 01:21:55
-msgbatch_01WAgBEjR1k4EqpsqWYhTG3r ended               1        0 12/03/2026 01:20:31
-msgbatch_01D5obWVmCknGGEWJjwED1C8 ended               1        0 12/03/2026 01:19:13
-msgbatch_013S92vCEbEgPwtq5g3NeEbN ended               1        0 12/03/2026 01:15:43
-msgbatch_017SVnP1vrreNAH4UU7ChQNB ended               1        0 12/03/2026 01:14:52
-msgbatch_019tTmtJVTuaoFoTmFXGKkR3 ended               1        0 12/03/2026 01:11:58
-msgbatch_0167hmuTzRmRy5GaRFQpzoM4 ended               1        0 12/03/2026 01:10:56
-msgbatch_014kQfWazUwjt49JPQHexjks ended               1        0 12/03/2026 01:10:31
-msgbatch_016oVdJhTJvWGkYXrDt1i8S5 ended               1        0 12/03/2026 01:06:07
-msgbatch_01L1zvm9j2zr29UhMs7hxkta ended               1        0 12/03/2026 01:03:58
-msgbatch_016r39YS1ixsqJeTbwrLgxJ9 ended              20        0 12/03/2026 01:02:23
-msgbatch_01CnLgiijk4P4NrneBsQqNvV ended               2        0 12/03/2026 01:02:12
-msgbatch_01UmoGCxPKud6zYKbMxVRW5G ended               1        0 12/03/2026 01:02:10
-msgbatch_01P6ZVD8HrRtBpKLWxihB87x ended               1        0 12/03/2026 00:57:44
-msgbatch_0157PhhJ15Y7EsL92yKAHube ended               1        0 12/03/2026 00:57:04
-msgbatch_01VZP9m2peZHznPC9WigNkkY ended               1        0 12/03/2026 00:54:44
-msgbatch_01Y5fSFzkf1zVjPoHsAJnPbG ended               3        0 12/03/2026 00:53:47
-msgbatch_01DLeNR4gDkbdt88AWX5VJ5s ended               1        0 12/03/2026 00:51:20
-msgbatch_01CfNBoPV9FvQ7bZE9t1tA5Z ended               1        0 12/03/2026 00:51:11
-msgbatch_01BYgTwVZ5uLQwTaWyBzp12Q ended               2        0 12/03/2026 00:50:38
-msgbatch_0164uVYTvSzednEcB4DttFUU ended               1        0 12/03/2026 00:48:56
-msgbatch_01AUwSjMifizdDWFwJBMN5oA ended               1        0 12/03/2026 00:47:19
-msgbatch_01WfTyR2U67W9TTYec4X9DQx ended               3        0 12/03/2026 00:45:46
-msgbatch_01EPLMeVCWRGdRM1kBX83EwC ended               1        0 12/03/2026 00:44:02
-msgbatch_01XprXDoyHzJZKx1CVHwdBcX ended               1        0 12/03/2026 00:43:09
-msgbatch_01Ds2SV2JBbWnVer4UTYuLar ended               2        0 12/03/2026 00:41:29
-msgbatch_011uHtmaSGHhoDP7ssE6L1rT ended               1        0 12/03/2026 00:40:07
-msgbatch_01UbbtQCjU9xxzQBzZXa8YuZ ended               1        0 12/03/2026 00:40:00
-msgbatch_01Y7VEUe7xP2HPuWPUvuRYpM ended               3        0 12/03/2026 00:38:27
-msgbatch_01GLCct4i8MasDDibydd1yoZ ended               1        0 12/03/2026 00:37:09
-msgbatch_01DtBqXmMoeHpmrRWGwWpvzL ended               1        0 12/03/2026 00:37:07
-msgbatch_01Tro57qqv3tZE9r6LcLdjKE ended               1        0 12/03/2026 00:32:36
-msgbatch_01WsU6XqgTCKNfjoLxWMv31o ended              20        0 12/03/2026 00:32:18
-msgbatch_01AUYjFBaqQ83xj8YjjGmCYs ended               3        0 12/03/2026 00:31:31
-msgbatch_01KkBA2MznQmXNQDs7pVzLyW ended               1        0 12/03/2026 00:31:00
-msgbatch_01KoKK4Xcwr4XpZEX6mdmPcH ended               3        0 12/03/2026 00:28:44
-msgbatch_01FJYUXjBFxaSZEP4ec8c7E8 ended               1        0 12/03/2026 00:28:03
-msgbatch_01Ar14T9caVL3NJ9Cp1rDk6Q ended               1        0 12/03/2026 00:26:18
-msgbatch_01Fz4FVFA6ZZo9HZyuw7FhTH ended               1        0 12/03/2026 00:23:25
-msgbatch_019CGVHCHiDw4gGRmwww4qSJ ended               1        0 12/03/2026 00:20:30
-msgbatch_01GM9o6zWuTy5fVS35WgMdEq ended               1        0 12/03/2026 00:20:13
-msgbatch_01MNSe3cbyPNSLmKuqfz2H1y ended               1        0 12/03/2026 00:19:06
-msgbatch_012qQ3VkmxhVGWwSoF5nSocr ended               1        0 12/03/2026 00:17:22
-msgbatch_01FfLBMXQuKHt17zTSRjYqbx ended               1        0 12/03/2026 00:16:41
-msgbatch_01DWfemH2hP36UnJVdGmv1tN ended               1        0 12/03/2026 00:15:05
-msgbatch_01R6dkrA9REwucSvR5yrJ7f1 ended               1        0 12/03/2026 00:12:24
-msgbatch_012EnniBLmX2U3pstkiDw8TY ended               1        0 12/03/2026 00:11:47
-msgbatch_01XcowFZxbS2JjdHyRFCR7zs ended               1        0 12/03/2026 00:11:12
-msgbatch_015js1V13PKAmTQgdRzQTbBk ended               1        0 12/03/2026 00:11:10
-msgbatch_01UJEDjcJJDwa2xWoE5bbcf3 ended               1        0 12/03/2026 00:10:23
-msgbatch_0146e3RaBPd3fuSBNCN62g8Q ended               1        0 12/03/2026 00:08:10
-msgbatch_01AsMCerDtrkdHsqRBnDisED ended               1        0 12/03/2026 00:04:33
-msgbatch_011QbKUC4pKW1CgJbd9T62ST ended               1        0 12/03/2026 00:04:30
-msgbatch_011EsPPcGWmCp9UX1zqSTGCZ ended               1        0 12/03/2026 00:04:27
-msgbatch_019yYTqE71RtmpU1WckeDy6h ended               1        0 12/03/2026 00:03:09
-msgbatch_01HHiD9BEeYysdVdWBksjrjn ended              20        0 12/03/2026 00:02:19
 
 -> veri/parti-listesi.json (1000 kayit)
 HASADA HAZIR (ended + basarili>0): 1000 parti,  sonuc
 **********************
 PowerShell transcript end
-End time: 20261219053443
+End time: 20261221060044
 **********************

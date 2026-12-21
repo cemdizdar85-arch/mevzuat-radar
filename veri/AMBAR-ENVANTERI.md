@@ -1,9 +1,9 @@
 # AMBAR ENVANTERİ — TEK DOĞRU SAYFA
 
-> Üretim: **19.12.2026 14:02** (makine; elle düzenlenmez — motor/ambar-envanteri.ps1, günlük görevle tazelenir)
+> Üretim: **20.12.2026 14:18** (makine; elle düzenlenmez — motor/ambar-envanteri.ps1, günlük görevle tazelenir)
 > **KURAL:** "Eksik var mı?" sorusunun cevabı YALNIZ bu sayfadan verilir. "Var" üç sorudur: VAR MI (canlı sayım) · TAM MI (bütünlük kapısı) · GÜNCEL Mİ (sürüm kapısı). ÖLÇÜLMEDİ hücresi "yok" sayılmaz — dürüstçe ölçülmemiştir.
 
-**ÖZET:** 51980 parça · 2830 tekil kaynak | Bütünlük ölçülen: 2830 (delikli: 412; son ölçüm: 19.12.2026) | Sürüm ölçülen: 50 (sorunlu: 1; son ölçüm: 19.12.2026 14:00)
+**ÖZET:** 51988 parça · 2830 tekil kaynak | Bütünlük ölçülen: 2830 (delikli: 412; son ölçüm: 20.12.2026) | Sürüm ölçülen: 50 (sorunlu: 1; son ölçüm: 20.12.2026 14:16)
 
 ## ÇIKMIŞ SINAV ARŞİVİ DÖKÜMÜ (üç sınav kuralı)
 
@@ -13,7 +13,7 @@
 |---|---:|---:|---|
 | KGK | 120 | 11 | ?(62) · 2025/1(2) · y.2016(12) · y.2017(4) · y.2018(4) · y.2020(8) · y.2021(8) · y.2022(4) · y.2023(4) · y.2024(6) · y.2025(6) |
 | SGS | 129 | 65 | 2005/1(1) · 2005/2(1) · 2005/3(1) · 2006/1(1) · 2006/2(1) · 2006/3(1) · 2007/1(1) · 2007/2(1) · 2007/3(1) · 2008/1(1) · 2008/2(1) · 2008/3(1) · 2009/1(1) · 2009/2(1) · 2009/3(1) · 2010/1(1) · 2010/2(1) · 2010/3(1) · 2011/1(1) · 2011/2(1) · 2011/3(1) · 2012/1(1) · 2012/2(1) · 2012/3(1) · 2013/1(1) · 2013/2(1) · 2013/3(1) · 2014/1(1) · 2014/2(1) · 2014/3(1) · 2015/1(1) · 2015/2(1) · 2015/3(1) · 2016/1(3) · 2016/2(3) · 2016/3(3) · 2017/1(3) · 2017/2(3) · 2017/3(3) · 2018/1(3) · 2018/2(3) · 2018/3(3) · 2019/1(3) · 2019/2(3) · 2019/3(3) · 2020/1(3) · 2020/2(3) · 2020/3(3) · 2021/1(3) · 2021/2(3) · 2021/3(3) · 2022/1(3) · 2022/2(3) · 2022/3(3) · 2023/1(3) · 2023/2(3) · 2023/3(3) · 2024/1(3) · 2024/2(3) · 2024/3(3) · 2025/1(3) · 2025/2(3) · 2025/3(3) · 2026/1(3) · 2026/2(3) |
-| SMMM | 16 | 2 | 2026/1(8) · 2026/2(8) |
+| SMMM | 24 | 3 | 2026/1(8) · 2026/2(8) · 2026/3(8) |
 | SMMM (yazılı/komisyon) | 403 | 53 | 2008/1(7) · 2008/2(7) · 2008/3(7) · 2009/1(7) · 2009/2(7) · 2009/3(7) · 2010/1(7) · 2010/2(7) · 2010/3(7) · 2011/1(7) · 2011/2(7) · 2011/3(7) · 2012/1(7) · 2012/2(7) · 2012/3(7) · 2013/1(7) · 2013/2(7) · 2013/3(7) · 2014/1(7) · 2014/2(7) · 2014/3(7) · 2015/1(8) · 2015/2(8) · 2015/3(8) · 2016/1(8) · 2016/2(8) · 2016/3(8) · 2017/1(8) · 2017/2(8) · 2017/3(8) · 2018/1(8) · 2018/2(8) · 2018/3(8) · 2019/1(8) · 2019/2(8) · 2019/3(8) · 2020/1(8) · 2020/2(8) · 2021/1(8) · 2021/2(8) · 2021/3(8) · 2022/1(8) · 2022/2(8) · 2022/3(8) · 2023/1(8) · 2023/2(8) · 2023/3(8) · 2024/1(8) · 2024/2(8) · 2024/3(8) · 2025/1(8) · 2025/2(8) · 2025/3(8) |
 
 ## KAYNAK TABLOSU
@@ -21,7 +21,7 @@
 | Kaynak | Tür | Parça | TAM MI | GÜNCEL Mİ |
 |---|---|---:|---|---|
 | [ARŞİV] ÇIKMIŞ SINAV (cikmis-komisyon-cevabi) | cikmis-komisyon-cevabi | 403 | DELİK-İNCELE(par:0/kesik:41/oksuz:0) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
-| [ARŞİV] ÇIKMIŞ SINAV (cikmis-soru) | cikmis-soru | 265 | DELİK-İNCELE(par:0/kesik:34/oksuz:0) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
+| [ARŞİV] ÇIKMIŞ SINAV (cikmis-soru) | cikmis-soru | 273 | DELİK-İNCELE(par:0/kesik:34/oksuz:0) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
 | [GRUP] TEORİ NOTLARI | teori-notu | 599 | DELİK-İNCELE(par:494/kesik:5/oksuz:0) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
 | 1475 s. Is K. (kidem tazminati | kanun-madde | 9 | TAM | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
 | 1475 s. İş K. (kıdem | kanun-madde | 1 | TAM | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |

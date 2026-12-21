@@ -4,7 +4,7 @@
  * "Nöbetçi sesli anlatsın" düğmesi çıkar; ders 5 örnek soruda onaylanan ekranla (kaydir/vitrin/ornek-smmm-yeni.html)
  * tam ekran çerçevede açılır. Ders verisi ve ses paralı içeriktir: veri soru_dersi_getir (paket kapılı RPC), ses
  * cizim-ses-paket kovasından 30 dk'lık imzalı adresle gelir; bu dosyada ve ders sayfasında soru içeriği DURMAZ.
- * Yükleyen: paket-kapisi.js (yalnız /kaydir/smmm/ ders sayfaları). Dersi olmayan soruda hiçbir şey değişmez.
+ * Yükleyen: paket-kapisi.js (/kaydir/smmm/ ve /kaydir/sgs/ ders sayfaları; SGS 20.12). Dersi olmayan soruda hiçbir şey değişmez.
  * 🚫 GÖRMEZ: imzalı adres 30 dk boyunca adresi bilen herkese açıktır; ders dinleme kasa sayacına yazılmaz.
  */
 (function () {
@@ -51,7 +51,7 @@
     if (tahtaP) return tahtaP;
     var bu = document.querySelector('script[src*="soru-dersi.js"]'), yer = bu ? bu.src.replace(/soru-dersi\.js.*$/, '') : '/';
     window.__ctUye = true;
-    tahtaP = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = yer + 'canli-tahta.js?v=26'; s.onload = ok; s.onerror = function () { tahtaP = null; no(); }; document.head.appendChild(s); });
+    tahtaP = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = yer + 'canli-tahta.js?v=27'; s.onload = ok; s.onerror = function () { tahtaP = null; no(); }; document.head.appendChild(s); });
     return tahtaP;
   }
   function dersAc(k, q, dugme, not, sessiz) {
