@@ -507,6 +507,12 @@ jobs:
               kabuk: bash, komut: "node arac/fiyat-urun-kapisi.js --sinav" }
           - { ad: "KAPI-FU fiyat-urun GERCEK DEPO (satistaki her paketin karsiligi var)",
               kabuk: bash, komut: "node arac/fiyat-urun-kapisi.js" }
+          # 21.12.2026 - KAPI-ST sinav takvimi (arac/sinav-takvimi-kapisi.js): fiyat-motoru.js SINAVLAR'daki gelecek sinav gunu
+          # radar-app/sql gocleriyle public.sinav_takvimi'ne yazilmis mi (odemede erisim tabani), yonetim/seviye-testi kopyalari ayni mi.
+          # 8 vaka; mutasyon 4/4 KIRMIZI. Taban gocu cikarilinca gercek depoda 2 bulgu verdi.
+          - { ad: "KAPI-ST sinav takvimi OZ-SINAVI", kabuk: bash, komut: "node arac/sinav-takvimi-kapisi.js --sinav" }
+          - { ad: "KAPI-ST sinav takvimi MUTASYON", kabuk: bash, komut: "node arac/sinav-takvimi-kapisi.js --mutasyon" }
+          - { ad: "KAPI-ST sinav takvimi GERCEK DEPO (site = sunucu takvimi)", kabuk: bash, komut: "node arac/sinav-takvimi-kapisi.js" }
           # 10.10.2026 - KAPI-DA ders adi (arac/ders-adi-kapisi.js): fiyat-motoru.js / edge magaza-dogrula / karne-gonder Yeterlilik
           # ders adlari = veri/soru-dizini.json ders adlari. Olay: "Temel Hukuk" satildi, sitede "Hukuk" -> ders kilitli kaldi.
           # 9 vaka; mutasyonla olculdu: yok 2/9, eksik 4/9, kor 2/9 KIRMIZI. Duzeltme oncesi depoda 2 bulgu verdi.
