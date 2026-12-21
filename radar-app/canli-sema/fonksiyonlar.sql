@@ -434,6 +434,21 @@ begin
 end $function$
 ;
 
+-- _sinav_taban(text,date)
+CREATE OR REPLACE FUNCTION public._sinav_taban(p_paket text, p_gun date DEFAULT CURRENT_DATE)
+ RETURNS date
+ LANGUAGE sql
+ STABLE
+ SET search_path TO 'public'
+AS $function$
+  select min(t.tarih) + 3
+    from public.sinav_takvimi t
+   where t.tarih >= p_gun
+     and t.sinav = case when p_paket ~ '^(yeterlilik|son20-yet)' then 'yeterlilik'
+                        when p_paket ~ '^(sgs|son20-sgs)'        then 'sgs' end;
+$function$
+;
+
 -- _siparis_isle(bigint,uuid,text)
 CREATE OR REPLACE FUNCTION public._siparis_isle(p_sid bigint, p_uid uuid, p_yol text)
  RETURNS text
@@ -453,7 +468,7 @@ begin
   if s.bagli_kullanici is not null and s.bagli_kullanici <> p_uid then return 'BASKA_HESAPTA'; end if;
   v_bitis := coalesce(s.paket_bitis,
                       case when s.paket = 'sgs-2027' then public._sgs_donem_bitis(s.sgs_donem)   -- 23.11 SGS 2027: seçilen dönem + 3 gün
-                           else greatest(case when s.paket ~ '^sgs' then date '2026-11-21' else date '2026-11-28' end, current_date + 92) end);
+                           else greatest(coalesce(public._sinav_taban(s.paket), current_date), current_date + 92) end);
   if v_bitis < current_date then return 'SURESI_GECMIS'; end if;
   v_ders := case when s.paket ~ '^(yeterlilik-[1-4]|kgk-[1-3])$' then s.secilen_dersler else null end;
   -- KGK modül paketinde boş seçim = kasada "hepsi"; tek konu parasına dört konu açılmasın
@@ -1838,7 +1853,7 @@ begin
   if s.durum <> 'odeme_bekliyor' then raise exception 'DURUM_%', upper(s.durum); end if;
 
   v_bitis := case when s.paket = 'sgs-2027' then public._sgs_donem_bitis(s.sgs_donem)   -- 23.11 SGS 2027: seçilen dönem + 3 gün
-                  else greatest(case when s.paket ~ '^sgs' then date '2026-11-21' else date '2026-11-28' end, current_date + 92) end;
+                  else greatest(coalesce(public._sinav_taban(s.paket), current_date), current_date + 92) end;
   update public.siparisler set durum = 'odendi', odeme = 'kart', paket_bitis = v_bitis where id = s.id;   -- odendi_tarihi tetikleyicide
 
   select id into v_uid from auth.users where lower(email) = lower(s.email) limit 1;

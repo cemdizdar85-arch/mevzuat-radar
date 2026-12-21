@@ -23,6 +23,7 @@ _s20y_kapi	p_ders text, p_no integer	SD	f	f	void	depoda
 _sgs2027_kapi		SD	f	f	trigger	depoda
 _sgs_donem_bitis	p_donem text	SD	f	f	date	depoda
 _sgs_donem_tarih_uygula	p_donem text, p_tarih date	SD	f	f	jsonb	depoda
+_sinav_taban	p_paket text, p_gun date	inv	f	f	date	depoda
 _siparis_isle	p_sid bigint, p_uid uuid, p_yol text	SD	f	f	text	depoda
 _son20_indirimsiz		inv	f	f	trigger	depoda
 _soz_hakki_kapi		inv	f	f	trigger	depoda
