@@ -1,11 +1,11 @@
 {
-  "tarih": "21.12.2026 20:19",
+  "tarih": "21.12.2026 20:41",
   "aciklama": "Yetki-devri denetimi: KIRMIZI = sayisal iddia, yetki-devri kalibi tasiyan bir kanuna atifla ayni baglamda. Her aday ELLE okunur - kapi karar vermez. Iki yasanmis vaka bu siniftandi: 5746 esik 50->15 (2016/9093), 5510 tavan 7,5->9 kat (7566).",
   "ambar_dosya": 924,
   "riskli_madde": 1321,
-  "sayfa": 86,
+  "sayfa": 87,
   "atifli_iddia": 320,
-  "dayanaksiz_iddia": 579,
+  "dayanaksiz_iddia": 580,
   "kirmizi_aday": 30,
   "yeni_aday": 2,
   "yeni": [
@@ -1163,13 +1163,13 @@
     },
     {
       "sayfa": "fiyat.html",
-      "satir": 550,
+      "satir": 549,
       "iddia": "2.388 TL",
       "metin": "2.388 TL (KDV dahil; satın almada kodsuz uygulanan indirimle aynı). \"İlk 1.000 üyeden sonra\" satırı bu sürede yazılmaz;"
     },
     {
       "sayfa": "fiyat.html",
-      "satir": 748,
+      "satir": 747,
       "iddia": "1.635 TL",
       "metin": "/* üst blok SGS harcına dayanıyor (1.635 TL): yalnız SGS'de */"
     },
@@ -1517,61 +1517,61 @@
     },
     {
       "sayfa": "index.html",
-      "satir": 999,
+      "satir": 996,
       "iddia": "30 gün",
       "metin": "/* 13.10: Instagram/Facebook'tan gelen mi? menu.js'in kaynak etiketi (?k=, 30 gün cihazda) ya da yönlendiren adres. */"
     },
     {
       "sayfa": "index.html",
-      "satir": 1071,
+      "satir": 1068,
       "iddia": "20 Gün",
       "metin": "/* 23.11 Cem: SGS 2027 paketi; Son 20 Gün satıştan kalktı. Üstü çizili fiyat yok, geçiş ileriye dönük yazılır. */"
     },
     {
       "sayfa": "index.html",
-      "satir": 1081,
+      "satir": 1078,
       "iddia": "20 Gün",
       "metin": "+(paketBul('son20-yet')&&paketBul('son20-yet').acik?' · Son 20 Gün Sadece Denemeler '+tl(paketBul('son20-yet').fiyat)+' TL, '+(Date.now() '; } /* 08.11 Cem: açıldıktan sonra \"8 Kas"
     },
     {
       "sayfa": "index.html",
-      "satir": 1102,
+      "satir": 1099,
       "iddia": "20 Gün",
       "metin": "else if(sec==='yeterlilik'&&Date.now()<Date.parse('2026-11-08T00:00:00+03:00')){ /* 28.10: Yeterlilik Son 20 Gün ön kaydı */"
     },
     {
       "sayfa": "index.html",
-      "satir": 1165,
+      "satir": 1162,
       "iddia": "20 Gün",
       "metin": "/* 28.10 Cem (\"7 deneme alan sadece onu görecek\"): yalnız Son 20 Gün paketi olan üyeye kendi paketi (şerit ✕ ile kapanır) */"
     },
     {
       "sayfa": "index.html",
-      "satir": 1168,
+      "satir": 1165,
       "iddia": "20 Gün",
       "metin": "$('uyeHosMetin').innerHTML='👋 Senin paketin: '+(y20?'Yeterlilik Son 20 Gün':'Sadece 7 Deneme')+'. '+(once20?'Denemelerin '+(y20?'8':'1')+' Kasım\\'da açılır.':'Denemelerin seni bek"
     },
     {
       "sayfa": "index.html",
-      "satir": 1177,
+      "satir": 1174,
       "iddia": "20 Gün",
       "metin": "/* 28.10 Cem (GM önerisi 2 \"yap\"): Son 20 Gün denemeleri AÇIKKEN paketli üyenin karşılama şeridi Son 20 Gün olur (Hesabım ve Soru çöz"
     },
     {
       "sayfa": "index.html",
-      "satir": 1252,
+      "satir": 1249,
       "iddia": "10 yıl",
       "metin": "ZOR/ÇOK ZOR finansal muhasebe + maliyet hesap sorularını gün gün döndürür. SGS: konusu son 10 yılda 4-12 dönem çıkmış (konu"
     },
     {
       "sayfa": "index.html",
-      "satir": 1318,
+      "satir": 1315,
       "iddia": "21 gün",
       "metin": "if(!m.dogru) kanca('Bu yanlışın kutuna düştü.','Yarın bu soru yeniden karşına çıkar. Bildikçe 3, 7 ve 21 gün sonra yine gelir; dördünü de bilirsen kutundan çıkar.','Kutun bu tarayı"
     },
     {
       "sayfa": "index.html",
-      "satir": 1369,
+      "satir": 1366,
       "iddia": "20 Gün",
       "metin": "/* 02.11 Cem (\"staja girişte altındaki çizgi görünüyor, bitirme gibi olsun\"): ilk ekran büyük düğmelerle biter; Son 20 Gün"
     },
@@ -3710,6 +3710,12 @@
       "satir": 1095,
       "iddia": "24 saat",
       "metin": "+(gec?' · ⏰ '+saat+' saattir bekliyor (söz: 24 saat) ':'')"
+    },
+    {
+      "sayfa": "yorumlar.html",
+      "satir": 38,
+      "iddia": "en az 20",
+      "metin": "Buradaki yorumları yalnız ödemesi yapılmış ve en az 20 soru çözmüş üyelerimiz yazar. Olumlu ya da olumsuz, yazıldığı gibi yayınlanır."
     }
   ],
   "riskli_maddeler": [
