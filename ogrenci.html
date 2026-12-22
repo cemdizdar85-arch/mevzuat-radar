@@ -388,18 +388,24 @@
         <!-- ŞİFREMİ UNUTTUM -->
         <form class="og-form og-gizli" id="ogFormSifremi" novalidate>
           <h2 class="og-baslik2">Şifreni sıfırla</h2>
-          <p class="og-alt" style="margin:0 0 4px;font-size:14px">Hesabının e-posta adresini yaz; şifreni yenilemen için bir bağlantı gönderelim.</p>
+          <p class="og-alt" style="margin:0 0 4px;font-size:14px">Hesabının e-posta adresini yaz; şifreni yenilemen için bir kod gönderelim.</p>
           <label class="og-et" for="ogSEposta">E-posta</label>
           <input id="ogSEposta" name="email" type="email" autocomplete="username" inputmode="email" required>
-          <button class="og-btn ana" id="ogSGonder" type="submit">Sıfırlama bağlantısı gönder</button>
+          <button class="og-btn ana" id="ogSGonder" type="submit">Sıfırlama kodu gönder</button>
           <div class="og-hata" id="ogSHata" role="alert"></div>
           <div class="og-gonderildi og-gizli" id="ogSTamam" role="status">
-            <b>E-postanı kontrol et.</b> <span id="ogSAdres"></span> adresine kayıtlı bir hesap varsa şifre yenileme bağlantısını gönderdik.
+            <b>E-postanı kontrol et.</b> <span id="ogSAdres"></span> adresine kayıtlı bir hesap varsa şifre yenileme kodunu gönderdik.
             <ul>
               <li>E-posta <b>hesap@tetikte.com</b> adresinden birkaç saniye içinde gelir.</li>
               <li>Gelen kutunda yoksa <b>Gereksiz / Spam</b> klasörüne bak.</li>
-              <li>Bağlantı tek kullanımlıktır, 1 saat geçerlidir.</li>
+              <li>Maildeki <b>kodu</b> aşağıya yaz. Kod tek kullanımlıktır, 1 saat geçerlidir.</li>
             </ul>
+            <!-- 22.12 Hotmail/Outlook bağlantıyı güvenlik taraması için kendisi açıyor, tek kullanımlık bağlantı üye tıklamadan yanıyordu
+                 (ölçüldü: gönderimden 1 sn sonra oturum). Kodu tarayıcı kullanamaz. -->
+            <label class="og-et" for="ogSKod" style="margin-top:10px">Maildeki kod</label>
+            <input id="ogSKod" name="one-time-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="6 haneli kod" style="letter-spacing:.2em;font-size:18px">
+            <button class="og-btn ana" id="ogSKodOnay" type="button">Kodu onayla</button>
+            <div class="og-hata" id="ogSKodHata" role="alert"></div>
             <p style="margin:8px 0 0"><button class="og-goster" type="button" id="ogSTekrar" disabled>Tekrar gönder</button> <span id="ogSSayac" class="og-ipucu"></span></p>
             <p class="og-ipucu" style="margin-top:8px">Hâlâ gelmedi mi? <a class="og-link" href="mailto:destek@tetikte.com?subject=%C5%9Eifre%20s%C4%B1f%C4%B1rlama">destek@tetikte.com</a> adresine yaz.</p>
           </div>
@@ -1761,7 +1767,7 @@
   /* 02.10 KURUMSAL GİRİŞ — dört ekran. Adres: #uye-ol / #sifremi-unuttum doğrudan açar (başka sayfalar bağlayabilir). */
   var EKRAN={ giris:{form:'ogFormGiris',baslik:'Tekrar hoş geldin',sekme:true},   /* 18.10 rakip kalıbı: "Giriş yap" sekmede/düğmede, başlık karşılama */
               kayit:{form:'ogFormKayit',baslik:'Hesabını oluştur',sekme:true,aciklama:'Ücretsiz hesap aç; çözdüklerin, yanlışların ve deneme sonuçların hesabına kaydedilsin. Paket aldıysan aynı e-postayı yaz.'},   /* 13.10: eski metin "Paketi aldığın (ya da alacağın) e-postayla" ücretsiz deneyene "bu sayfa ödeyenler için" diyordu */
-              sifremi:{form:'ogFormSifremi',baslik:'Şifreni sıfırla',sekme:false,aciklama:'Hesabının e-posta adresine bir bağlantı göndeririz; bağlantıdan yeni şifreni belirlersin. Sonuçların ve paketin olduğu gibi kalır.'},
+              sifremi:{form:'ogFormSifremi',baslik:'Şifreni sıfırla',sekme:false,aciklama:'Hesabının e-posta adresine bir kod göndeririz; kodu buraya yazıp yeni şifreni belirlersin. Sonuçların ve paketin olduğu gibi kalır.'},
               yeni:{form:'ogFormYeni',baslik:'Yeni şifre belirle',sekme:false,aciklama:'Yeni şifreni iki kez yaz ve kaydet. Kaydettikten sonra doğrudan hesabına geçersin.'} };
   /* 23.11 (Cem "YouTube ve Amazon gibi: kolay üyelik", denetim bulgusu 4): satin-al.html'deki "Önce hesabına gir" kapısından gelen
      alıcı bu sayfada satın almayı anan tek bir satır bile görmüyordu. ?sonra=satin-al… ise başlık ve açıklama siparişi anar;
@@ -1912,12 +1918,34 @@
     try{
       var r=await sb.auth.resetPasswordForEmail(ep,{redirectTo:location.origin+'/ogrenci.html',captchaToken:await captchaJeton()});
       if(r.error){ hataYaz('ogSHata',trHata(r.error)); return; }
-      $('ogSAdres').textContent=ep; $('ogSTamam').classList.remove('og-gizli');
-      b.classList.add('og-gizli'); tekrarSayaci(30);   /* Supabase kişi başı aralık 11.10'da 60→5 sn; 30 sn = ilk mail gelmeden yenisi istenmesin (yeni bağlantı öncekini geçersiz kılar) */
-    } finally { mesgul(b,false,'Sıfırlama bağlantısı gönder'); }
+      sifirlamaEposta=ep; $('ogSAdres').textContent=ep; $('ogSTamam').classList.remove('og-gizli');
+      b.classList.add('og-gizli'); tekrarSayaci(30); try{ $('ogSKod').focus(); }catch(x){}   /* Supabase kişi başı aralık 11.10'da 60→5 sn; 30 sn = ilk mail gelmeden yenisi istenmesin (yeni bağlantı öncekini geçersiz kılar) */
+    } finally { mesgul(b,false,'Sıfırlama kodu gönder'); }
   }
   $('ogFormSifremi').addEventListener('submit',function(ev){ ev.preventDefault(); sifirlamaGonder(); });
   $('ogSTekrar').addEventListener('click',function(){ sifirlamaGonder(); });
+  /* 22.12 KODLA SIFIRLAMA: maildeki kod → verifyOtp(recovery) → oturum → yeni şifre ekranı */
+  var sifirlamaEposta='';
+  async function kodOnayla(){
+    hataYaz('ogSKodHata','');
+    var kod=($('ogSKod').value||'').replace(/\D/g,'');
+    var ep=sifirlamaEposta||$('ogSEposta').value.trim();
+    if(kod.length<6){ hataYaz('ogSKodHata','Maildeki kodu eksiksiz yaz.'); $('ogSKod').focus(); return; }
+    var b=$('ogSKodOnay'); mesgul(b,true,'Kontrol ediliyor…');
+    try{
+      var r=await sb.auth.verifyOtp({email:ep,token:kod,type:'recovery'});
+      if(r.error || !(r.data&&r.data.session)){
+        hataYaz('ogSKodHata', /expired|invalid|not.*found|otp/i.test(((r.error&&r.error.code)||'')+' '+((r.error&&r.error.message)||''))
+          ? 'Kod yanlış ya da süresi dolmuş. Yalnız EN SON gelen maildeki kod çalışır; gerekirse "Tekrar gönder"e bas.'
+          : trHata(r.error||{message:'Kod doğrulanamadı.'}));
+        return;
+      }
+      $('ogSKod').value='';
+      yeniSifreEkrani(r.data.session.user);
+    } finally { mesgul(b,false,'Kodu onayla'); }
+  }
+  $('ogSKodOnay').addEventListener('click',kodOnayla);
+  $('ogSKod').addEventListener('keydown',function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); kodOnayla(); } });
 
   /* YENİ ŞİFRE — e-postadaki bağlantıyla gelindi (window.__ttKurtarma) ya da Supabase PASSWORD_RECOVERY olayı */
   var kurtarmaModu=!!window.__ttKurtarma;
