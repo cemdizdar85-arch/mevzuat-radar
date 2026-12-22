@@ -1,0 +1,45 @@
+# Bu dosyanin GitHub'daki yolu: .github/workflows/uye-mail-teshis.yml
+# NEDEN VAR (22.12.2026, Cem: "sifirlama maili gitmiyormus bakar misin"):
+# Panellere (Supabase/Resend) oturum yokken tek bir uyenin sifre/onay maili durumunu YALNIZ OKUYARAK gosterir.
+# KVKK: depo ve Actions gunlugu HERKESE ACIK. Bu yuzden girdi e-posta DEGIL, kucuk harfli e-postanin
+# sha256 ozetidir (virgulle birden cok aday: tireli/tiresiz). Gunluge e-posta, IP, kullanici kimligi BASILMAZ;
+# yalniz eslesen adayin sira numarasi, zaman damgalari ve olay adlari basilir.
+# Ozet: powershell -> [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes('ad@ornek.com'))).Replace('-','').ToLower()
+# Hicbir sey YAZMAZ. Anahtar: secrets.SUPABASE_ACCESS_TOKEN.
+name: Uye mail teshisi (yalniz okur)
+on:
+  workflow_dispatch:
+    inputs:
+      ozetler:
+        description: "kucuk harfli e-postanin sha256 ozeti; birden coksa virgulle"
+        required: true
+permissions:
+  contents: read
+jobs:
+  teshis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Oku
+        env:
+          TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          OZETLER: ${{ github.event.inputs.ozetler }}
+        run: |
+          REF=bjrleanjpyujtajmazxn
+          L=$(node -e 'const a=process.argv[1].split(",").map(s=>s.trim().toLowerCase()).filter(s=>/^[0-9a-f]{64}$/.test(s));if(!a.length){console.error("gecerli ozet yok");process.exit(1)}console.log(a.map(s=>"'"'"'"+s+"'"'"'").join(","))' "$OZETLER")
+          sorgu() {
+            node -e 'process.stdout.write(JSON.stringify({query:process.argv[1]}))' "$1" > /tmp/q.json
+            curl -s -X POST "https://api.supabase.com/v1/projects/$REF/database/query" \
+              -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" --data @/tmp/q.json
+            echo
+          }
+          ADAY="with o(ozet,sira) as (select x, row_number() over () from unnest(array[$L]) x), u as (select u.*, o.sira from auth.users u join o on encode(extensions.digest(lower(u.email),'sha256'),'hex') = o.ozet)"
+          echo "=== 1. HESAP (sira = kacinci ozet eslesti) ==="
+          sorgu "$ADAY select sira, created_at, email_confirmed_at, confirmation_sent_at, last_sign_in_at, recovery_sent_at, banned_until, deleted_at, is_sso_user, raw_app_meta_data->'providers' as saglayici, (encrypted_password is not null and encrypted_password <> '') as sifresi_var from u"
+          echo "=== 2. BU HESABIN SON 30 GUN OLAYLARI (IP yok) ==="
+          sorgu "$ADAY select a.created_at, a.payload->>'action' as olay, a.payload->>'log_type' as tur from auth.audit_log_entries a join u on a.payload->>'actor_id' = u.id::text where a.created_at > now() - interval '30 days' order by a.created_at desc limit 40"
+          echo "=== 3. GENEL: SON 7 GUN SIFIRLAMA ISTEGI (gun bazinda sayi) ==="
+          sorgu "select date_trunc('day',created_at)::date as gun, count(*) from auth.audit_log_entries where payload->>'action' = 'user_recovery_requested' and created_at > now() - interval '7 days' group by 1 order by 1"
+          echo "=== 4. GENEL: SON 7 GUN SIFIRLAMA GONDERILEN HESAP / BASARILI GIRIS ==="
+          sorgu "select (select count(*) from auth.users where recovery_sent_at > now() - interval '7 days') as sifirlama_gonderilen, (select max(recovery_sent_at) from auth.users) as en_son_sifirlama, (select count(*) from auth.users where last_sign_in_at > now() - interval '1 day') as son24s_giris"
+          echo "=== 5. AUTH MAIL AYARI (sifre yok) ==="
+          curl -s "https://api.supabase.com/v1/projects/$REF/config/auth" -H "Authorization: Bearer $TOKEN" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const c=JSON.parse(s);for(const k of ["smtp_host","smtp_port","smtp_sender_name","smtp_max_frequency","rate_limit_email_sent","mailer_autoconfirm","security_captcha_enabled","site_url","mailer_subjects_recovery"])console.log(k+": "+JSON.stringify(c[k]))})'
