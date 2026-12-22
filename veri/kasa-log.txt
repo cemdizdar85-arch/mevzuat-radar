@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261221070557
+Start time: 20261221224611
 Username: runnervmee2he\runner
 RunAs User: runnervmee2he\runner
 Configuration Name: 
 Machine: runnervmee2he (Unix 7.0.0.1024)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/da454f35-663a-42aa-b562-1d6a6da3ef65.ps1'
-Process ID: 2396
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/90d05e49-f085-4323-89bb-ecb62fb567d5.ps1'
+Process ID: 2391
 PSVersion: 7.6.11
 PSEdition: Core
 GitCommitId: 7.6.11
@@ -108,8 +108,8 @@ KASA SAYIMI basliyor... (kuyruk yenileme)
        73x  Finansal Tablolar ve Analizi|dikey yuzde analizi
        71x  Turkce|cumle ogeleri
        63x  Hukuk|belirli süreli iş sözleşmesinin belirsiz süreli hale dönüşümü
-       62x  Finansal Tablolar ve Analizi|asit-test oranı
        62x  Maliyet Muhasebesi|satilan mamul maliyeti
+       62x  Finansal Tablolar ve Analizi|asit-test oranı
        60x  Finansal Muhasebe|supheli alacak karsiligi
        59x  Maliyet Muhasebesi|birim maliyet hesabi
 
@@ -170,7 +170,7 @@ KASA SAYIMI basliyor... (kuyruk yenileme)
      hesap plani (THP) : 1143
      toplam            : 4309
      standart+THP orani: %56.6
-  SITEDE (paket_soru): 10430 · KGK 1957 · SGS 4907 · SMMM 3566
+  SITEDE (paket_soru): 10429 · KGK 1957 · SGS 4907 · SMMM 3565
 
 -> veri/kasa-sayim.json
 -> arac sayimi: 0 kart tarandi, 0 calisan arac
@@ -180,5 +180,5 @@ PS>$global:?
 True
 **********************
 PowerShell transcript end
-End time: 20261221070730
+End time: 20261221224753
 **********************
