@@ -5,7 +5,8 @@
 # sha256 ozetidir (virgulle birden cok aday: tireli/tiresiz). Gunluge e-posta, IP, kullanici kimligi BASILMAZ;
 # yalniz eslesen adayin sira numarasi, zaman damgalari ve olay adlari basilir.
 # Ozet: powershell -> [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes('ad@ornek.com'))).Replace('-','').ToLower()
-# Hicbir sey YAZMAZ. Anahtar: secrets.SUPABASE_ACCESS_TOKEN.
+# Hicbir sey YAZMAZ. Anahtarlar: secrets.SUPABASE_DB_URL (psql) + secrets.RESEND_KEY (gonderim gunlugu).
+# (SUPABASE_ACCESS_TOKEN'in database_read yetkisi yok - 22.12 ilk koşu.)
 name: Uye mail teshisi (yalniz okur)
 on:
   workflow_dispatch:
@@ -21,25 +22,34 @@ jobs:
     steps:
       - name: Oku
         env:
-          TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          RESEND_KEY: ${{ secrets.RESEND_KEY }}
           OZETLER: ${{ github.event.inputs.ozetler }}
         run: |
-          REF=bjrleanjpyujtajmazxn
+          set -uo pipefail
+          command -v psql >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client >/dev/null; }
+          export PGCONNECT_TIMEOUT=20
           L=$(node -e 'const a=process.argv[1].split(",").map(s=>s.trim().toLowerCase()).filter(s=>/^[0-9a-f]{64}$/.test(s));if(!a.length){console.error("gecerli ozet yok");process.exit(1)}console.log(a.map(s=>"'"'"'"+s+"'"'"'").join(","))' "$OZETLER")
-          sorgu() {
-            node -e 'process.stdout.write(JSON.stringify({query:process.argv[1]}))' "$1" > /tmp/q.json
-            curl -s -X POST "https://api.supabase.com/v1/projects/$REF/database/query" \
-              -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" --data @/tmp/q.json
-            echo
-          }
+          q() { psql "$DB" -q -P pager=off -c "$1" 2>&1 | grep -v -i "postgres://" ; }
           ADAY="with o(ozet,sira) as (select x, row_number() over () from unnest(array[$L]) x), u as (select u.*, o.sira from auth.users u join o on encode(extensions.digest(lower(u.email),'sha256'),'hex') = o.ozet)"
           echo "=== 1. HESAP (sira = kacinci ozet eslesti) ==="
-          sorgu "$ADAY select sira, created_at, email_confirmed_at, confirmation_sent_at, last_sign_in_at, recovery_sent_at, banned_until, deleted_at, is_sso_user, raw_app_meta_data->'providers' as saglayici, (encrypted_password is not null and encrypted_password <> '') as sifresi_var from u"
+          q "$ADAY select sira, created_at, email_confirmed_at, confirmation_sent_at, last_sign_in_at, recovery_sent_at, banned_until, deleted_at, raw_app_meta_data->'providers' as saglayici, (coalesce(encrypted_password,'') <> '') as sifresi_var from u"
           echo "=== 2. BU HESABIN SON 30 GUN OLAYLARI (IP yok) ==="
-          sorgu "$ADAY select a.created_at, a.payload->>'action' as olay, a.payload->>'log_type' as tur from auth.audit_log_entries a join u on a.payload->>'actor_id' = u.id::text where a.created_at > now() - interval '30 days' order by a.created_at desc limit 40"
-          echo "=== 3. GENEL: SON 7 GUN SIFIRLAMA ISTEGI (gun bazinda sayi) ==="
-          sorgu "select date_trunc('day',created_at)::date as gun, count(*) from auth.audit_log_entries where payload->>'action' = 'user_recovery_requested' and created_at > now() - interval '7 days' group by 1 order by 1"
-          echo "=== 4. GENEL: SON 7 GUN SIFIRLAMA GONDERILEN HESAP / BASARILI GIRIS ==="
-          sorgu "select (select count(*) from auth.users where recovery_sent_at > now() - interval '7 days') as sifirlama_gonderilen, (select max(recovery_sent_at) from auth.users) as en_son_sifirlama, (select count(*) from auth.users where last_sign_in_at > now() - interval '1 day') as son24s_giris"
-          echo "=== 5. AUTH MAIL AYARI (sifre yok) ==="
-          curl -s "https://api.supabase.com/v1/projects/$REF/config/auth" -H "Authorization: Bearer $TOKEN" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const c=JSON.parse(s);for(const k of ["smtp_host","smtp_port","smtp_sender_name","smtp_max_frequency","rate_limit_email_sent","mailer_autoconfirm","security_captcha_enabled","site_url","mailer_subjects_recovery"])console.log(k+": "+JSON.stringify(c[k]))})'
+          q "$ADAY select a.created_at, a.payload->>'action' as olay from auth.audit_log_entries a join u on a.payload->>'actor_id' = u.id::text where a.created_at > now() - interval '30 days' order by a.created_at desc limit 40"
+          echo "=== 3. GENEL: SON 7 GUN SIFIRLAMA ISTEGI ==="
+          q "select date_trunc('day',created_at)::date as gun, count(*) from auth.audit_log_entries where payload->>'action' = 'user_recovery_requested' and created_at > now() - interval '7 days' group by 1 order by 1"
+          echo "=== 4. GENEL: SON 7 GUN ==="
+          q "select (select count(*) from auth.users where recovery_sent_at > now() - interval '7 days') as sifirlama_gonderilen, (select max(recovery_sent_at) from auth.users) as en_son_sifirlama, (select count(*) from auth.users where last_sign_in_at > now() - interval '1 day') as son24s_giris"
+          echo "=== 5. RESEND: BU ADRESE GIDEN SON MAILLER (konu + son olay) ==="
+          curl -s "https://api.resend.com/emails?limit=100" -H "Authorization: Bearer $RESEND_KEY" > /tmp/r.json
+          node -e '
+            const crypto=require("crypto");const oz=process.argv[1].split(",").map(s=>s.trim().toLowerCase());
+            let j;try{j=JSON.parse(require("fs").readFileSync("/tmp/r.json","utf8"))}catch(e){console.log("okunamadi");process.exit(0)}
+            if(!Array.isArray(j.data)){console.log("Resend cevabi: "+(j.name||"")+" "+(j.message||"").slice(0,120));process.exit(0)}
+            const h=e=>crypto.createHash("sha256").update(String(e).trim().toLowerCase()).digest("hex");
+            console.log("listelenen mail: "+j.data.length+" | en eski: "+(j.data.length?j.data[j.data.length-1].created_at:"-"));
+            const sayac={};for(const m of j.data){sayac[m.last_event]=(sayac[m.last_event]||0)+1}
+            console.log("genel son olay dagilimi: "+JSON.stringify(sayac));
+            let n=0;for(const m of j.data){const to=[].concat(m.to||[]);const i=to.map(h).findIndex(x=>oz.includes(x));if(i<0)continue;n++;
+              console.log(m.created_at+" | sira "+(oz.indexOf(h(to[i]))+1)+" | "+m.last_event+" | "+(m.subject||"").slice(0,60))}
+            console.log("bu adrese: "+n);' "$OZETLER"
