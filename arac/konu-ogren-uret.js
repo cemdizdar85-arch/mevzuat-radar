@@ -1,20 +1,19 @@
 #!/usr/bin/env node
-/* KONUYU BAŞTAN ÖĞREN — yazılı konu dersi (kasa/konu-dersi/yazili/<ders>/ders.html) → kaydir/vitrin/konu/<ad>.json   24.12.2026
- * Cem 24.12: "5 soruyu böyle değiştir siteden, ben ordan bakayım" + "hiç bilmeyen anlamalı": örnek sorudan sonra konu 1. bölümden açılır.
- * Oynatan: kaydir/vitrin/konu/konu-ogren.js. Sınıf adları sayfayla (.sik, .kart …) çakışmasın diye "ko-" öneki alır.
- * 🚫 GÖRMEZ: dersin içerik doğruluğu (onu yazili/_ortak/kalip.js ve iki okuyucu gözü denetler).
+/* KONUYU BAŞTAN ÖĞREN — soru → sesli, çizimli konu dersi eşlemesi: kaydir/vitrin/konu/liste.json   24.12.2026
+ * Dersin kendisi (ders.html, <ders>.cizim.json, <ders>-<bölüm>.mp3) kasadaki konu-dersi/yazili/_cizimli/kur.js --site ile gelir; elle düzenlenmez.
+ * Oynatan: kaydir/vitrin/konu/konu-ogren.js.
+ * 🚫 GÖRMEZ: dersin içerik doğruluğu (kasadaki denetle.js + okuyucu gözü bakar).
  * Kullanım: node arac/konu-ogren-uret.js */
 'use strict';
 const fs = require('fs'), path = require('path');
-const Y = path.join(process.env.TT_KASA || 'C:/Users/cemdi/OneDrive/Masaüstü/mevzuat işi/_yerel-veri-kasasi', 'konu-dersi/yazili');
 const C = path.join(__dirname, '../kaydir/vitrin/konu');
-// soru kimliği → [ders klasörü, kısa ad, "burada takıldım" adımı]
+// soru kimliği → [ders, "burada takıldım" adımı]
 const S = {
-  'sgs-c5-fmuh-kolay-r2-3/kp-06': ['sgs-fm-gelecek-donem-ve-tahakkuklar', 'gelecek-donem', '6.2'],
-  'sgs-t3-maliyet-kolay/kp-04': ['sgs-maliyet-satislarin-maliyeti-tablosu', 'satislarin-maliyeti', '5.1'],
-  'sgs-t1-ticaret-zor/kp-09': ['sgs-borclar-haksiz-fiil-ve-kusursuz-sorumluluk', 'haksiz-fiil', '3.5'],
-  'sgs-k13-vergi-kolay/kp-02': ['sgs-vergi-kurumlar-vergisi', 'kurumlar-vergisi', '7.1'],
-  'sgs-c5-ticaret-kolay-r1/kp-08': ['sgs-ticaret-police-ve-bono', 'police-bono', '4.3'],
+  'sgs-c5-fmuh-kolay-r2-3/kp-06': ['gelecek-donem', '6.2'],
+  'sgs-t3-maliyet-kolay/kp-04': ['satislarin-maliyeti', '5.1'],
+  'sgs-t1-ticaret-zor/kp-09': ['haksiz-fiil', '3.5'],
+  'sgs-k13-vergi-kolay/kp-02': ['kurumlar-vergisi', '7.1'],
+  'sgs-c5-ticaret-kolay-r1/kp-08': ['police-bono', '4.3'],
 };
 const AD = { 'gelecek-donem': 'Gelecek dönem ve tahakkuklar', 'satislarin-maliyeti': 'Satışların maliyeti', 'haksiz-fiil': 'Haksız fiil', 'kurumlar-vergisi': 'Kurumlar vergisi', 'police-bono': 'Poliçe ve bono' };
 // "Sen A dedin, çünkü…": kasadaki soru dersi metninin (sgs-cozum-toplu/<id>.json siklar) rakamla yazılmış hâli. Sesli tahtası olan soruda gerekmez.
@@ -46,15 +45,11 @@ const YANLIS = {
 };
 fs.mkdirSync(C, { recursive: true });
 const liste = {};
-for (const [id, [d, ad, adim]] of Object.entries(S)) {
-  let h = fs.readFileSync(path.join(Y, d, 'ders.html'), 'utf8');
-  h = h.replace(/class="([^"]+)"/g, (m, x) => 'class="' + x.split(/\s+/).map(c => 'ko-' + c).join(' ') + '"').replace(/id="([^"]+)"/g, 'id="ko-$1"').replace(/href="#([^"]+)"/g, 'href="#ko-$1"');
-  const bolum = [...h.matchAll(/<section id="ko-([^"]+)">([\s\S]*?)<\/section>/g)].map(m => ({ id: m[1], ad: (m[2].match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [])[1].replace(/<[^>]+>/g, ''), html: m[2].replace(/<small>BÖLÜM[^<]*<\/small>/, '') }));
-  const hedef = 'ko-a' + adim.replace('.', '-');
-  if (bolum.length < 9 || !bolum.some(b => b.html.includes('id="' + hedef + '"'))) throw new Error(id + ': bölüm ya da adım yok');
-  if (/style=|<script|on\w+="/.test(bolum.map(b => b.html).join(''))) throw new Error(id + ': satır içi stil ya da betik');
-  fs.writeFileSync(path.join(C, ad + '.json'), JSON.stringify({ ad: AD[ad], baslik: h.match(/<h1>([\s\S]*?)<\/h1>/)[1], bolum }));
-  liste[id] = { ders: ad, ad: AD[ad], adim: hedef, yanlis: YANLIS[id] };
-  console.log(ad, bolum.length + ' bölüm', Math.round(fs.statSync(path.join(C, ad + '.json')).size / 1024) + ' KB');
+for (const [id, [ad, adim]] of Object.entries(S)) {
+  const d = JSON.parse(fs.readFileSync(path.join(C, ad + '.cizim.json'), 'utf8')), [b, s] = adim.split('.').map(Number);
+  if (!d.b[b - 1] || !d.b[b - 1].s[s - 1]) throw new Error(id + ': ' + adim + ' sahnesi yok');
+  for (const x of d.b) if (!fs.existsSync(path.join(C, x.ses.split('?')[0]))) throw new Error(ad + ': ses yok ' + x.ses);
+  liste[id] = { ders: ad, ad: AD[ad], bolum: d.b.length, dk: Math.round(d.b.reduce((x, y) => x + y.son, 0) / 60), adim, adimAd: d.b[b - 1].s[s - 1].ad, adimSn: Math.round(d.b[b - 1].s[s - 1].t1 - (s > 1 ? d.b[b - 1].s[s - 2].t1 : 0)), yanlis: YANLIS[id] };
+  console.log(ad, d.b.length + ' bölüm · takıldım → ' + d.b[b - 1].s[s - 1].ad);
 }
 fs.writeFileSync(path.join(C, 'liste.json'), JSON.stringify(liste, null, 1) + '\n');

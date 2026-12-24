@@ -1,84 +1,71 @@
-/* konu-ogren.js — ÖRNEK SORUDA "KONUYU BAŞTAN ÖĞREN" (24.12.2026)
- * Cem 24.12: "hiç bilmeyen anlamalı" → varsayılan yol konunun 1. bölümüdür; dersin ortasındaki tek adım yalnız "burada takıldım" diyene.
- * Son bölümden sonra öğrenci aynı soruya döner ve yeniden çözer. Yükleyen: canli-tahta.js (yalnız kaydir/vitrin/ornek-*).
- * Veri: konu/liste.json (soru → ders) + konu/<ders>.json (arac/konu-ogren-uret.js üretir). Listede olmayan soruda hiçbir şey değişmez.
+/* konu-ogren.js — ÖRNEK SORUDA "KONUYU BAŞTAN ÖĞREN": SESLİ, ÇİZEREK (24.12.2026)
+ * Cem 24.12: hiç bilmeyen anlamalı; hoca konuşur, kalem tahtaya RESİM çizer. İki düğme de çizimli dersi açar, yazılı ders açılmaz.
+ * Ana düğme konuyu 1. bölümden (ya da kalınan yerden) başlatır; "burada takıldım" dersin o sahnesine gider. Ders bitince aynı soru temiz hâliyle döner.
+ * Yükleyen: canli-tahta.js (yalnız kaydir/vitrin/ornek-*). Oynatıcı: konu/ders.html?d=<ders> → konu/<ders>.cizim.json + konu/<ders>-<bölüm>.mp3.
+ * Veri: konu/liste.json (soru → ders; arac/konu-ogren-uret.js). Listede olmayan soruda hiçbir şey değişmez.
  * 🚫 GÖRMEZ: öğrencinin gerçekten öğrenip öğrenmediği; kaldığı yer yalnız o cihazda saklanır. */
 (function () {
   'use strict';
   if (window.__konuOgren) return; window.__konuOgren = true;
-  var KOK = 'konu/', LISTE = null, DERS = {}, kat = null, onceki = null;
+  var KOK = 'konu/', LISTE = null, kat = null, onceki = null, aktif = null;
   var css = document.createElement('style');
   css.textContent = [
     '.ko-blok{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}',
-    '.ko-ana{min-height:56px;padding:10px 14px;border:0;border-radius:14px;background:var(--mavi);color:var(--kart);font:inherit;font-weight:800;cursor:pointer;text-align:left}',
-    '.ko-ana small{display:block;font-weight:500;margin-top:2px}',
+    /* 24.12 Cem ("bitirmedeki gibi YouTube görüntüsü"): video kartı, ölçüler bitirme örneğiyle aynı (canli-tahta.js .ctVid, ornek-sesli.js .osKart) */
+    '.ko-v{display:flex;align-items:stretch;gap:12px;width:100%;margin:0;padding:8px;border:1px solid var(--cizgi);border-radius:14px;background:var(--kart);color:var(--yazi);font:inherit;text-align:left;cursor:pointer}',
+    '.ko-v:hover{box-shadow:0 4px 16px rgba(0,0,0,.12)}.ko-ana{border:2px solid var(--altin)}.ko-ust{margin:0 0 12px}',
+    '.ko-on{position:relative;flex:0 0 132px;height:76px;border-radius:10px;overflow:hidden;background-size:cover;background-position:top}',
+    '.ko-on i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:rgba(200,30,30,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-style:normal;padding-left:3px;box-shadow:0 2px 8px rgba(0,0,0,.3)}',
+    '.ko-on u{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.78);color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 5px;border-radius:4px;text-decoration:none}.ko-on s{position:absolute;left:0;bottom:0;height:4px;background:rgba(200,30,30,.92)}',
+    '.ko-yz{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}.ko-yz em{font-size:11px;font-weight:800;font-style:normal;letter-spacing:.6px;color:var(--mavi)}.ko-yz b{font-weight:800;line-height:1.25}.ko-yz small{font-size:.82em;color:var(--dim);line-height:1.3}',
     '.ko-sen{border:1px solid var(--cizgi);border-left:4px solid var(--altin);border-radius:12px;padding:10px 12px;line-height:1.5;color:var(--yazi)}',
-    '.ko-yan{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);font:inherit;font-weight:600;cursor:pointer;text-align:left}',
-    '.ko-kat{position:fixed;inset:0;z-index:9998;background:var(--bg2);color:var(--yazi);display:flex;flex-direction:column;font-size:17px;line-height:1.58}',
-    '.ko-ust{display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:var(--kart);border-bottom:1px solid var(--cizgi)}',
-    '.ko-ust div{flex:1;min-width:0}.ko-ust b{display:block;line-height:1.25}.ko-ust span{font-size:14px;color:var(--dim)}',
-    '.ko-x{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);font-size:20px;cursor:pointer}',
-    '.ko-cub{height:5px;background:var(--cizgi)}.ko-cub i{display:block;height:100%;background:var(--yesil);transition:width .25s}',
-    '.ko-govde{flex:1;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:break-word}.ko-ic{max-width:760px;margin:auto;padding:16px}',
-    '.ko-alt{display:flex;gap:8px;padding:8px 12px max(8px,env(safe-area-inset-bottom));background:var(--kart);border-top:1px solid var(--cizgi)}',
-    '.ko-alt .ko-ana{flex:1;text-align:center;min-height:50px}.ko-alt .ko-yan{flex:0 0 auto}',
-    '.ko-ic h1,.ko-ic h2,.ko-ic h3{line-height:1.25;margin:8px 0}.ko-ic h1{font-size:26px}.ko-ic h2{font-size:24px}.ko-ic h3{font-size:20px}.ko-ic p{margin:10px 0 14px}',
-    '.ko-ic article{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:16px;margin:14px 0;scroll-margin-top:10px}.ko-ic small{font-weight:700;color:var(--dim)}',
-    '.ko-ic details{border-radius:10px;background:color-mix(in srgb,var(--altin) 14%,var(--kart));margin-top:8px;padding:2px 10px}.ko-ic details.ko-coz,.ko-ic details.ko-coz2{background:color-mix(in srgb,var(--yesil) 13%,var(--kart))}.ko-ic details.ko-sik{background:var(--bg2)}',
-    '.ko-ic summary{cursor:pointer;font-weight:650;padding:11px 6px;min-height:46px}.ko-ic details.ko-sik summary{font-weight:500}.ko-ic details p{margin:8px 6px 12px}.ko-ic details ul{margin:4px 6px 12px;padding:10px 12px 10px 28px;background:var(--kart);border-radius:8px}',
-    '.ko-ic .ko-board{padding:8px 14px;background:color-mix(in srgb,var(--mavi) 11%,var(--kart));border-left:4px solid var(--mavi);border-radius:10px;font-variant-numeric:tabular-nums;margin:14px 0}.ko-ic .ko-board div{padding:7px 0}.ko-ic .ko-board div+div{border-top:1px solid var(--cizgi)}',
-    '.ko-ic .ko-iki{margin-top:18px;padding-top:6px;border-top:2px dashed var(--cizgi)}.ko-ic .ko-mola{background:var(--kart);border-left:4px solid var(--altin);padding:14px 16px}.ko-ic a{color:var(--mavi)}',
-    '.ko-ic table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;background:var(--kart)}.ko-ic th{background:color-mix(in srgb,var(--mavi) 14%,var(--kart));text-align:left}.ko-ic th,.ko-ic td{padding:8px;border:1px solid var(--cizgi);vertical-align:top}',
-    '.ko-ic .ko-bal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ko-ic .ko-bal>div{border:1px solid var(--cizgi);border-radius:10px;overflow:hidden}.ko-ic .ko-bal b,.ko-ic .ko-bal span,.ko-ic .ko-bal em{display:block;padding:8px;font-style:normal;border-bottom:1px solid var(--cizgi)}',
-    '.ko-kat button:focus-visible,.ko-kat summary:focus-visible,.ko-blok button:focus-visible{outline:3px solid var(--altin);outline-offset:2px}'
+    '.ko-kat{position:fixed;inset:0;z-index:9998;background:var(--bg2)}.ko-kat iframe{display:block;width:100%;height:100%;border:0}',
+    '.ko-blok button:focus-visible{outline:3px solid var(--altin);outline-offset:2px}'
   ].join('\n');
   document.head.appendChild(css);
   function say(y) { try { if (typeof gcOlay === 'function') gcOlay('konu-ogren/' + y, 'Konuyu öğren: ' + y); } catch (e) {} } // eslint-disable-line no-undef
   function getir(f) { return fetch(KOK + f, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); }); }
-  function oku(a) { try { return parseInt(localStorage.getItem('ko_' + a), 10) || 0; } catch (e) { return 0; } }
-  function yaz(a, n) { try { localStorage.setItem('ko_' + a, n); } catch (e) {} }
+  function oku(a) { try { return JSON.parse(localStorage.getItem('ders_' + a) || '{}'); } catch (e) { return {}; } }
   function gizle() { if (!kat) return; kat.remove(); kat = null; removeEventListener('popstate', gizle); if (onceki && onceki.focus) onceki.focus({ preventScroll: true }); }
   function kapat() { if (kat && history.state && history.state.koKat) history.back(); else gizle(); }
-  function ac(m, i, adim) {
-    var hazir = DERS[m.ders] ? Promise.resolve(DERS[m.ders]) : getir(m.ders + '.json').then(function (d) { return (DERS[m.ders] = d); });
-    return hazir.then(function (d) {
-      gizle(); onceki = document.activeElement; var n = 0, B = d.bolum;
-      kat = document.createElement('div'); kat.className = 'ko-kat'; kat.setAttribute('role', 'dialog'); kat.setAttribute('aria-modal', 'true'); kat.setAttribute('aria-label', d.ad);
-      kat.innerHTML = '<div class="ko-ust"><div><b></b><span></span></div><button type="button" class="ko-x" aria-label="Kapat">✕</button></div><div class="ko-cub"><i></i></div><div class="ko-govde" tabindex="-1"><div class="ko-ic"></div></div><div class="ko-alt"><button type="button" class="ko-yan">‹ Önceki</button><button type="button" class="ko-ana"></button></div>';
-      var q = function (s) { return kat.querySelector(s); }, ic = q('.ko-ic'), govde = q('.ko-govde'), geri = q('.ko-alt .ko-yan'), ileri = q('.ko-alt .ko-ana');
-      var git = function (k, hedef) {
-        n = Math.max(0, Math.min(B.length - 1, k)); if (!adim) yaz(m.ders, n);
-        ic.innerHTML = (n === 0 ? '<h1>' + d.baslik + '</h1><p>Yanına kâğıt al. Her soruda önce kendi cevabını yaz, sonra çözümü aç.</p>' : '') + B[n].html;
-        q('.ko-ust b').textContent = d.ad; q('.ko-ust span').textContent = 'Bölüm ' + (n + 1) + ' / ' + B.length + ' · ' + B[n].ad;
-        q('.ko-cub i').style.width = Math.round((n + 1) / B.length * 100) + '%'; geri.hidden = n === 0;
-        ileri.textContent = n === B.length - 1 ? 'Soruma dön, yeniden çözeyim' : 'Bölümü bitirdim, devam ›'; govde.scrollTop = 0;
-        var h = hedef && document.getElementById(hedef); if (h) h.scrollIntoView();
-      };
-      var bolumu = function (id) { for (var k = 0; k < B.length; k++) if ('ko-' + B[k].id === id || B[k].html.indexOf('id="' + id + '"') >= 0) return k; return -1; };
-      q('.ko-x').onclick = kapat; geri.onclick = function () { git(n - 1); };
-      ileri.onclick = function () {
-        if (n < B.length - 1) return git(n + 1);
-        say('bitti/' + m.ders); yaz(m.ders, 0); kapat();
-        setTimeout(function () { try { kartSifirla(i); var c = document.getElementById('akis').children[i]; c.classList.remove('cevaplandi'); delete c.dataset.ctBakildi; delete c.dataset.koBakildi; c.querySelectorAll('.ko-blok,.ctCagri,.ctYazi').forEach(function (x) { x.remove(); }); } catch (e) {} }, 60); // eslint-disable-line no-undef
-      };
-      ic.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#ko-"]'); if (!a) return; e.preventDefault(); var id = a.getAttribute('href').slice(1), k = bolumu(id); if (k >= 0) git(k, id); });
-      kat.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') kapat(); });
-      document.body.appendChild(kat); try { history.pushState({ koKat: 1 }, ''); } catch (e) {} addEventListener('popstate', gizle);
-      if (adim) git(bolumu(adim), adim); else git(oku(m.ders)); govde.focus({ preventScroll: true });
-      say((adim ? 'takildim/' : 'bastan/') + m.ders);
-    });
+  function don(i) {   // ders bitti: aynı soru temiz hâliyle geri gelir
+    kapat();
+    setTimeout(function () { try { kartSifirla(i); var c = document.getElementById('akis').children[i]; c.classList.remove('cevaplandi'); delete c.dataset.ctBakildi; delete c.dataset.koBakildi; c.querySelectorAll('.ko-blok,.ctCagri,.ctYazi').forEach(function (x) { x.remove(); }); } catch (e) {} }, 60); // eslint-disable-line no-undef
   }
+  function ac(m, i, adim) {
+    gizle(); onceki = document.activeElement; aktif = { ders: m.ders, i: i };
+    var p = adim ? adim.split('.') : null, f = document.createElement('iframe');
+    kat = document.createElement('div'); kat.className = 'ko-kat'; kat.setAttribute('role', 'dialog'); kat.setAttribute('aria-modal', 'true'); kat.setAttribute('aria-label', m.ad);
+    f.title = m.ad; f.allow = 'autoplay';
+    f.src = KOK + 'ders.html?d=' + m.ders + (document.documentElement.getAttribute('data-theme') === 'dark' ? '&tema=koyu' : '') + (p ? '&bolum=' + p[0] + '&sahne=' + p[1] : '');
+    kat.appendChild(f); document.body.appendChild(kat); try { history.pushState({ koKat: 1 }, ''); } catch (e) {} addEventListener('popstate', gizle);
+    f.onload = function () { try { f.contentWindow.focus(); } catch (e) {} };
+    say((adim ? 'takildim/' : 'bastan/') + m.ders);
+  }
+  addEventListener('message', function (e) {
+    if (!kat || e.origin !== location.origin || !e.data || e.source !== kat.firstChild.contentWindow) return;
+    if (e.data.ders === 'kapat') kapat();
+    if (e.data.ders === 'bitti') { say('bitti/' + aktif.ders); don(aktif.i); }
+  });
+  function kart(m, i, sinif, baslik, alt, oran, adim) {
+    var b = document.createElement('button'), dk = adim ? Math.floor(m.adimSn / 60) + ':' + ('0' + m.adimSn % 60).slice(-2) : m.dk + ' dk'; b.type = 'button'; b.className = 'ko-v ' + sinif;
+    b.setAttribute('aria-label', baslik + ': ' + alt + ', ' + dk);
+    b.innerHTML = '<span class="ko-on" aria-hidden="true" style="background-image:url(' + KOK + m.ders + (adim ? '-t' : '') + '.jpg?v=1)"><i>▶</i><u>' + dk + '</u>' + (oran ? '<s style="width:' + Math.round(oran * 100) + '%"></s>' : '') + '</span><span class="ko-yz"><em>KONU DERSİ · SESLİ ÇİZİM</em><b>' + baslik + '</b><small>' + alt + '</small></span>';
+    b.onclick = function () { ac(m, i, adim); }; return b;
+  }
+  // soru çözülmeden önce de görünür: bitirme örneğindeki "KONU DERSİ" kartının yeri
+  function ustKart() { document.querySelectorAll('section.kart').forEach(function (k) { var i = +k.dataset.i, s = SORULAR[i], m = s && LISTE[s.id], p = k.querySelector('.govde p.soru'); if (m && p && !k.querySelector('.ko-ust,.osKonu')) p.parentNode.insertBefore(kart(m, i, 'ko-ust', m.ad, 'Konuyu bilmiyorsan önce bunu izle, sonra soruyu çöz'), p); }); } // eslint-disable-line no-undef
   function blok(k, i, m) {
     var panel = k.querySelector('.panel'); if (!panel || panel.querySelector('.ko-blok')) return;
-    var b = document.createElement('div'), y = oku(m.ders); b.className = 'ko-blok'; b.style.setProperty('display', 'flex', 'important');
+    var b = document.createElement('div'), o = oku(m.ders), bitti = o.i >= m.bolum, y = !bitti && (o.i > 0 || o.t > 5); b.className = 'ko-blok'; b.style.setProperty('display', 'flex', 'important');
     var sec = k.querySelector('.sik.yanlis'), h = sec && sec.dataset.h, ned = h && m.yanlis && m.yanlis[h];
-    b.innerHTML = (ned ? '<div class="ko-sen"><b>Sen ' + h + ' dedin,</b> çünkü ' + ned + '</div>' : '') + '<button type="button" class="ko-ana">📖 ' + (y ? 'Konuya kaldığın yerden devam et' : 'Konuyu hiç bilmiyorum, baştan öğret') + '<small>' + m.ad + ' · ' + (y ? (y + 1) + '. bölümdesin' : 'sıfırdan, bölüm bölüm') + '</small></button><button type="button" class="ko-yan">Konuyu biliyorum, yalnız burada takıldım</button>';
-    var bas = function (el, adim) { el.onclick = function () { el.disabled = true; ac(m, i, adim).catch(function () { el.textContent = 'Ders şu an açılamadı, biraz sonra yeniden dene.'; }).then(function () { el.disabled = false; }); }; };
-    bas(b.querySelector('.ko-ana'), ''); bas(b.querySelector('.ko-yan'), m.adim);
+    b.innerHTML = ned ? '<div class="ko-sen"><b>Sen ' + h + ' dedin,</b> çünkü ' + ned + '</div>' : '';
+    b.appendChild(kart(m, i, 'ko-ana', y ? 'Konuya kaldığın yerden devam et' : bitti ? 'Konuyu baştan bir daha izle' : 'Konuyu hiç bilmiyorum, baştan öğret', m.ad + ' · ' + (y ? (o.i + 1) + '. bölümdesin' : 'sıfırdan, ' + m.bolum + ' bölüm'), y ? o.i / m.bolum : 0));
+    b.appendChild(kart(m, i, 'ko-yan', 'Konuyu biliyorum, yalnız burada takıldım', m.adimAd, 0, m.adim));
     var yer = panel.querySelector(':scope>.geri'); panel.insertBefore(b, yer ? yer.nextSibling : panel.firstChild); if (yer) b.style.order = getComputedStyle(yer).order;
     // sesli tahta sonradan gelir ve sonucun altına girer: konu düğmesi onun hemen altında kalsın (önce soru dersi, sonra konu)
     var g = new MutationObserver(function () { if (b.parentNode !== panel) return g.disconnect(); var c = panel.querySelector(':scope>.ctCagri'); if (!c) return; g.disconnect(); panel.insertBefore(b, c.nextSibling); }); g.observe(panel, { childList: true });
   }
   function tara() { document.querySelectorAll('.kart.cevaplandi').forEach(function (k) { if (k.dataset.koBakildi) return; k.dataset.koBakildi = '1'; var i = +k.dataset.i, s = SORULAR[i], m = s && LISTE[s.id]; if (m) blok(k, i, m); }); } // eslint-disable-line no-undef
-  getir('liste.json').then(function (l) { LISTE = l; tara(); new MutationObserver(tara).observe(document.getElementById('akis'), { subtree: true, attributes: true, attributeFilter: ['class'] }); }).catch(function () {});
+  getir('liste.json').then(function (l) { LISTE = l; ustKart(); tara(); new MutationObserver(function () { ustKart(); tara(); }).observe(document.getElementById('akis'), { subtree: true, attributes: true, attributeFilter: ['class'] }); }).catch(function () {});
 })();
