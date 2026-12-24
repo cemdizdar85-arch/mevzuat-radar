@@ -20,6 +20,7 @@
     '.ko-yz{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}.ko-yz em{font-size:11px;font-weight:800;font-style:normal;letter-spacing:.6px;color:var(--mavi)}.ko-yz b{font-weight:800;line-height:1.25}.ko-yz small{font-size:.82em;color:var(--dim);line-height:1.3}',
     '.ko-sen{border:1px solid var(--cizgi);border-left:4px solid var(--altin);border-radius:12px;padding:10px 12px;line-height:1.5;color:var(--yazi)}',
     '.ko-kat{position:fixed;inset:0;z-index:9998;background:var(--bg2)}.ko-kat iframe{display:block;width:100%;height:100%;border:0}',
+    '.ko-on.ko-kagit{background:linear-gradient(var(--cizgi) 1px,transparent 1px) 0 0/15px 15px,linear-gradient(90deg,var(--cizgi) 1px,transparent 1px) 0 0/15px 15px,var(--bg2);border:1px solid var(--cizgi);box-sizing:border-box}',
     '.ko-blok button:focus-visible{outline:3px solid var(--altin);outline-offset:2px}'
   ].join('\n');
   document.head.appendChild(css);
@@ -50,18 +51,20 @@
   function kart(m, i, sinif, baslik, alt, oran, adim) {
     var b = document.createElement('button'), dk = adim ? Math.floor(m.adimSn / 60) + ':' + ('0' + m.adimSn % 60).slice(-2) : m.dk + ' dk'; b.type = 'button'; b.className = 'ko-v ' + sinif;
     b.setAttribute('aria-label', baslik + ': ' + alt + ', ' + dk);
-    b.innerHTML = '<span class="ko-on" aria-hidden="true" style="background-image:url(' + KOK + m.ders + (adim ? '-t' : '') + '.jpg?v=2)"><i>▶</i><u>' + dk + '</u>' + (oran ? '<s style="width:' + Math.round(oran * 100) + '%"></s>' : '') + '</span><span class="ko-yz"><em>KONU DERSİ · SESLİ ÇİZİM</em><b>' + baslik + '</b><small>' + alt + '</small></span>';
-    b.onclick = function () { ac(m, i, adim); }; return b;
+    b.innerHTML = '<span class="ko-on" aria-hidden="true" ' + (m.tahta ? '' : 'style="background-image:url(' + KOK + m.ders + (adim ? '-t' : '') + '.jpg?v=2)"') + '><i>▶</i><u>' + dk + '</u>' + (oran ? '<s style="width:' + Math.round(oran * 100) + '%"></s>' : '') + '</span><span class="ko-yz"><em>KONU DERSİ · SESLİ ÇİZİM</em><b>' + baslik + '</b><small>' + alt + '</small></span>';
+    if (m.tahta) { b.querySelector('.ko-on').classList.add('ko-kagit'); b.querySelector('em').textContent = 'KONU ANLATIMI · SESLİ TAHTA'; }
+    b.onclick = function () { if (m.tahta) { say('tahta/' + m.ders); window.__canliTahta.konuAc(m.tahta, m.ad).catch(function () { b.querySelector('small').textContent = 'Ders açılamadı, bağlantını kontrol edip yeniden dokun'; }); } else ac(m, i, adim); }; return b;
   }
   // soru çözülmeden önce de görünür: bitirme örneğindeki "KONU DERSİ" kartının yeri
   function ustKart() { document.querySelectorAll('section.kart').forEach(function (k) { var i = +k.dataset.i, s = SORULAR[i], m = s && LISTE[s.id], p = k.querySelector('.govde p.soru'); if (m && p && !k.querySelector('.ko-ust,.osKonu')) p.parentNode.insertBefore(kart(m, i, 'ko-ust', m.ad, 'Konuyu bilmiyorsan önce bunu izle, sonra soruyu çöz'), p); }); } // eslint-disable-line no-undef
+  // 25.12: m.tahta = konu, soru dersiyle AYNI tahtada anlatılır (canli-tahta.js konuAc); "burada takıldım" yok, onu soru dersi zaten yapıyor
   function blok(k, i, m) {
     var panel = k.querySelector('.panel'); if (!panel || panel.querySelector('.ko-blok')) return;
     var b = document.createElement('div'), o = oku(m.ders), bitti = o.i >= m.bolum, y = !bitti && (o.i > 0 || o.t > 5); b.className = 'ko-blok'; b.style.setProperty('display', 'flex', 'important');
     var sec = k.querySelector('.sik.yanlis'), h = sec && sec.dataset.h, ned = h && m.yanlis && m.yanlis[h];
     b.innerHTML = ned ? '<div class="ko-sen"><b>Sen ' + h + ' dedin,</b> çünkü ' + ned + '</div>' : '';
-    b.appendChild(kart(m, i, 'ko-ana', y ? 'Konuya kaldığın yerden devam et' : bitti ? 'Konuyu baştan bir daha izle' : 'Konuyu hiç bilmiyorum, baştan öğret', m.ad + ' · ' + (y ? (m.bolum > 1 ? (o.i + 1) + '. bölümdesin' : 'kaldığın dakikadan') : m.bolum > 1 ? 'sıfırdan, ' + m.bolum + ' bölüm' : 'sıfırdan, resim çizerek'), y ? (m.bolum > 1 ? o.i / m.bolum : Math.min(1, o.t / m.sn)) : 0));
-    b.appendChild(kart(m, i, 'ko-yan', 'Konuyu biliyorum, yalnız burada takıldım', m.adimAd, 0, m.adim));
+    b.appendChild(kart(m, i, 'ko-ana', y ? 'Konuya kaldığın yerden devam et' : bitti ? 'Konuyu baştan bir daha izle' : 'Konuyu hiç bilmiyorum, baştan öğret', m.ad + ' · ' + (y ? (m.bolum > 1 ? (o.i + 1) + '. bölümdesin' : 'kaldığın dakikadan') : m.bolum > 1 ? 'sıfırdan, ' + m.bolum + ' bölüm' : (m.tahta ? 'sıfırdan, yazarak' : 'sıfırdan, resim çizerek')), y ? (m.bolum > 1 ? o.i / m.bolum : Math.min(1, o.t / m.sn)) : 0));
+    if (!m.tahta) b.appendChild(kart(m, i, 'ko-yan', 'Konuyu biliyorum, yalnız burada takıldım', m.adimAd, 0, m.adim));
     var yer = panel.querySelector(':scope>.geri'); panel.insertBefore(b, yer ? yer.nextSibling : panel.firstChild); if (yer) b.style.order = getComputedStyle(yer).order;
     // sesli tahta sonradan gelir ve sonucun altına girer: konu düğmesi onun hemen altında kalsın (önce soru dersi, sonra konu)
     var g = new MutationObserver(function () { if (b.parentNode !== panel) return g.disconnect(); var c = panel.querySelector(':scope>.ctCagri'); if (!c) return; g.disconnect(); panel.insertBefore(b, c.nextSibling); }); g.observe(panel, { childList: true });

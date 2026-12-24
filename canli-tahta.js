@@ -775,7 +775,7 @@
     [/Senin faaliyet giderleri toplamın/g, 'Bu yolda faaliyet giderleri toplamı'],
     [/Senin faaliyet kârın/g, 'Bu yolda faaliyet kârı'],
     [/senin sonucun/g, 'bu şıkkın sonucu'],
-    [/Senin yolun/g, 'Bu şıkkın yolu'], [/senin yolun/g, 'bu şıkkın yolu'],
+    [/Senin cevabın: ([A-E])/g, '$1 şıkkı'], [/Senin yolun/g, 'Bu şıkkın yolu'], [/senin yolun/g, 'bu şıkkın yolu'],
     [/senin kaydın/g, 'bu şıktaki kayıt'], [/senin hesabın/g, 'bu şıktaki hesap']
   ];
   function hitapsiz(y, x) {
@@ -1141,7 +1141,7 @@
   function basla() {
     if (window.__ctUye) return;   /* 17.12: üye sayfasında soru-dersi.js yükledi; örnek listesi aranmaz, yalnız api.uyeAc kullanılır */
     liste();
-    if (/\/vitrin\/ornek-sgs/.test(location.pathname)) { var ko = document.createElement('script'); ko.src = 'konu/konu-ogren.js?v=3'; ko.defer = true; document.head.appendChild(ko); }   /* 24.12 Cem: örnek soruda "Konuyu baştan öğren" */
+    if (/\/vitrin\/ornek-sgs/.test(location.pathname)) { var ko = document.createElement('script'); ko.src = 'konu/konu-ogren.js?v=4'; ko.defer = true; document.head.appendChild(ko); }   /* 24.12 Cem: örnek soruda "Konuyu baştan öğren" */
     new MutationObserver(function () { tara(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
     tara();
   }
