@@ -23,6 +23,8 @@ sitemap.xml
 kaydir/**/*.html
 kaydir/vitrin/tahta/*.json  # 10.12 canli-tahta.js: 5 örnek soru sayfasının canlı tahta dersleri (liste.json + <ad>.json + <ad>__<bölüm>-hizalama.json)
 kaydir/vitrin/tahta/*.mp3   # 10.12 canli-tahta.js: MERT v3 ders sesi (<ad>__oku|coz|kapx.mp3)
+kaydir/vitrin/konu/*.json    # 24.12 örnek soruda "Konuyu baştan öğret": yazılı konu dersleri (arac/konu-ogren-uret.js)
+kaydir/vitrin/konu/*.js      # 24.12 konu-ogren.js (yükleyen: canli-tahta.js)
 kutuphane/*.js
 kutuphane/*.woff2
 gorsel/**/*.png
