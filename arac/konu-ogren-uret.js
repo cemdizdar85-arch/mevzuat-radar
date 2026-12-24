@@ -9,10 +9,6 @@ const fs = require('fs'), path = require('path');
 const C = path.join(__dirname, '../kaydir/vitrin/konu');
 // soru kimliği → [ders, "burada takıldım" adımı]
 const S = {
-  'sgs-c5-fmuh-kolay-r2-3/kp-06': ['pesin-gelir', '1.4'],
-  'sgs-t1-ticaret-zor/kp-09': ['hukuka-aykirilik', '1.7'],
-  'sgs-k13-vergi-kolay/kp-02': ['zarar-mahsubu', '1.4'],
-  'sgs-c5-ticaret-kolay-r1/kp-08': ['beyaz-ciro', '1.5'],
 };
 // 24.12 akşam Cem: 'bitirmedeki gibi anlatsın, sürekli soru sormasın' → tek, kesintisiz, resimli ders + 2 dokunmalı soru. Eski 9-11 bölümlük dersler klasörde duruyor, bağlı değil.
 const AD = { 'pesin-gelir': 'Peşin alınan para kimin geliri?', 'satilan-mamul': 'Satılan malın maliyeti', 'hukuka-aykirilik': 'Zarar verdin, ne zaman ödemezsin?', 'zarar-mahsubu': 'Eski yılın zararı', 'beyaz-ciro': 'Poliçe ve beyaz ciro', 'gelecek-donem': 'Gelecek dönem ve tahakkuklar', 'satislarin-maliyeti': 'Satışların maliyeti', 'haksiz-fiil': 'Haksız fiil', 'kurumlar-vergisi': 'Kurumlar vergisi', 'police-bono': 'Poliçe ve bono' };
