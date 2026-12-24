@@ -1,10 +1,152 @@
 {
  "sgs-t3-maliyet-kolay/kp-04": {
-  "tahta": "konu-sgs-satilan-mamul-1",
-  "ders": "satilan-mamul",
-  "ad": "Satılan mamul maliyeti nasıl bulunur?",
-  "dk": 4,
-  "sn": 208,
-  "bolum": 1
+  "ad": "Satılan mamul maliyeti",
+  "bolumler": [
+   {
+    "tahta": "konu-sgs-maliyet-1-1",
+    "kisa": "Sattığım ekmek kaça mal oldu?",
+    "sn": 216
+   },
+   {
+    "tahta": "konu-sgs-maliyet-2-1",
+    "kisa": "Bir ekmek kaça mal oldu?",
+    "sn": 206
+   },
+   {
+    "tahta": "konu-sgs-maliyet-3-1",
+    "kisa": "Bugün kalan yarına nasıl geçer?",
+    "sn": 199
+   },
+   {
+    "tahta": "konu-sgs-maliyet-4-1",
+    "kisa": "Fırıncı bugün kâr etti mi?",
+    "sn": 197
+   },
+   {
+    "tahta": "konu-sgs-maliyet-5-1",
+    "kisa": "Hangi para bu kâğıda girer?",
+    "sn": 197
+   }
+  ]
+ },
+ "sgs-c5-fmuh-kolay-r2-3/kp-06": {
+  "ad": "Peşin gelir, peşin gider ve tahakkuklar",
+  "bolumler": [
+   {
+    "tahta": "konu-sgs-gelir-1-1",
+    "kisa": "Peşin aldığım kira hangi yılın?",
+    "sn": 168
+   },
+   {
+    "tahta": "konu-sgs-gelir-2-1",
+    "kisa": "Peşin ödediğim kira kimin gideri?",
+    "sn": 176
+   },
+   {
+    "tahta": "konu-sgs-gelir-3-1",
+    "kisa": "Almadığım kira bu yılın geliri mi?",
+    "sn": 188
+   },
+   {
+    "tahta": "konu-sgs-gelir-4-1",
+    "kisa": "Ödemediğim kira bu yılın gideri mi?",
+    "sn": 174
+   },
+   {
+    "tahta": "konu-sgs-gelir-5-1",
+    "kisa": "Üç yıllık peşin kira nasıl bölünür?",
+    "sn": 185
+   }
+  ]
+ },
+ "sgs-t1-ticaret-zor/kp-09": {
+  "ad": "Hukuka uygunluk sebepleri",
+  "bolumler": [
+   {
+    "tahta": "konu-sgs-duvar-1-1",
+    "kisa": "Bunu neden yaptın?",
+    "sn": 202
+   },
+   {
+    "tahta": "konu-sgs-duvar-2-1",
+    "kisa": "Bana saldırdı, ittim. Öder miyim?",
+    "sn": 174
+   },
+   {
+    "tahta": "konu-sgs-duvar-3-1",
+    "kisa": "Yangında yıkılan duvarı kim öder?",
+    "sn": 183
+   },
+   {
+    "tahta": "konu-sgs-duvar-4-1",
+    "kisa": "Polis yetişemezse ne yapabilirim?",
+    "sn": 177
+   },
+   {
+    "tahta": "konu-sgs-duvar-5-1",
+    "kisa": "Hangisi kabul edilen cevap değil?",
+    "sn": 192
+   }
+  ]
+ },
+ "sgs-k13-vergi-kolay/kp-02": {
+  "ad": "Geçmiş yıl zararları",
+  "bolumler": [
+   {
+    "tahta": "konu-sgs-zarar-1-1",
+    "kisa": "Bu kupon hâlâ geçerli mi?",
+    "sn": 173
+   },
+   {
+    "tahta": "konu-sgs-zarar-2-1",
+    "kisa": "Başkasının kuponu ne kadar geçer?",
+    "sn": 146
+   },
+   {
+    "tahta": "konu-sgs-zarar-3-1",
+    "kisa": "Başkasının kuponu hangi şartla geçer?",
+    "sn": 161
+   },
+   {
+    "tahta": "konu-sgs-zarar-4-1",
+    "kisa": "Yurt dışından gelen kupon geçer mi?",
+    "sn": 163
+   },
+   {
+    "tahta": "konu-sgs-zarar-5-1",
+    "kisa": "Bir kupon iki kasada kullanılır mı?",
+    "sn": 148
+   }
+  ]
+ },
+ "sgs-c5-ticaret-kolay-r1/kp-08": {
+  "ad": "Poliçede ciro",
+  "bolumler": [
+   {
+    "tahta": "konu-sgs-ciro-1-1",
+    "kisa": "Kime satırı boş, M ne yapabilir?",
+    "sn": 184
+   },
+   {
+    "tahta": "konu-sgs-ciro-2-1",
+    "kisa": "M senedin arkasına ne yazabilir?",
+    "sn": 185
+   },
+   {
+    "tahta": "konu-sgs-ciro-3-1",
+    "kisa": "Para ödenmezse K kime gider?",
+    "sn": 189
+   },
+   {
+    "tahta": "konu-sgs-ciro-4-1",
+    "kisa": "K gerçekten hak sahibi mi?",
+    "sn": 200
+   },
+   {
+    "tahta": "konu-sgs-ciro-5-1",
+    "kisa": "M senedi K'ya ne için verdi?",
+    "sn": 187
+   }
+  ]
  }
 }

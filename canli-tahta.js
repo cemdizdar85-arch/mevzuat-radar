@@ -929,6 +929,10 @@
       konuB = el('button', 'ctKonu', '▶ Konunun tamamı<small>sesli konu anlatımı · ' + Math.max(1, Math.round(ksn / 60)) + ' dk</small>'); konuB.type = 'button'; konuB.style.display = 'none'; tahta.appendChild(konuB);
       konuB.addEventListener('click', function () { kapat(); oynaticiAc(ad, ders0, hiz0, konu, kapaninca, soruN, null, { sus: SUS, hiz: HIZ, ses: SESYOL }); });
     }
+    if (!konuB && ayar && ayar.sonra) {   // 24.12: konu anlatımı bölüm bölüm; bitince sıradaki bölüm
+      konuB = el('button', 'ctKonu', '▶ ' + esc(ayar.sonra.ad) + '<small>' + esc(ayar.sonra.alt) + '</small>'); konuB.type = 'button'; konuB.style.display = 'none'; tahta.appendChild(konuB);
+      konuB.addEventListener('click', function () { kapat(); ayar.sonra.fn(); });
+    }
     var bSs = alt.querySelector('.ctSs'), bHz = alt.querySelector('.ctHz');
     function ayarYaz() { bSs.textContent = SUS ? '🔇' : '🔊'; bSs.setAttribute('aria-label', SUS ? 'Sesi aç' : 'Sesi kapat'); bSs.title = SUS ? 'Sesi aç' : 'Sesi kapat'; bHz.textContent = hizYaz(HIZ); }
     ayarYaz();
@@ -942,7 +946,7 @@
     BOL.forEach(function (b) {
       var a = new Audio(); a.preload = 'auto'; a.muted = SUS; a.defaultPlaybackRate = HIZ; a.playbackRate = HIZ; a.src = (SESYOL && SESYOL[b]) || (KOK + ad + '__' + b + '.mp3');
       a.addEventListener('loadedmetadata', function () { if (isFinite(a.duration) && a.duration > 0) { DUR[b] = Math.max(H[b].son + 0.15, a.duration); TOPLAM = ofsHesapla(); rng.max = TOPLAM.toFixed(1); } });
-      a.addEventListener('ended', function () { if (b !== cur) return; var i = BOL.indexOf(b); if (i < BOL.length - 1) { cur = BOL[i + 1]; SES[cur].currentTime = 0; if (caliyor) cal(); } else { caliyor = false; bitti = true; durumYaz(); } });
+      a.addEventListener('ended', function () { if (b !== cur) return; var i = BOL.indexOf(b); if (i < BOL.length - 1) { cur = BOL[i + 1]; SES[cur].currentTime = 0; if (caliyor) cal(); } else { caliyor = false; bitti = true; durumYaz(); if (ayar && ayar.bitince) ayar.bitince(); } });
       a.addEventListener('error', function () { if (kapandi) return; hataVar = true; kapat(); if (kapaninca) kapaninca('ses'); });
       SES[b] = a;
     });
@@ -1141,7 +1145,7 @@
   function basla() {
     if (window.__ctUye) return;   /* 17.12: üye sayfasında soru-dersi.js yükledi; örnek listesi aranmaz, yalnız api.uyeAc kullanılır */
     liste();
-    if (/\/vitrin\/ornek-sgs/.test(location.pathname)) { var ko = document.createElement('script'); ko.src = 'konu/konu-ogren.js?v=4'; ko.defer = true; document.head.appendChild(ko); }   /* 24.12 Cem: örnek soruda "Konuyu baştan öğren" */
+    if (/\/vitrin\/ornek-sgs/.test(location.pathname)) { var ko = document.createElement('script'); ko.src = 'konu/konu-ogren.js?v=6'; ko.defer = true; document.head.appendChild(ko); }   /* 24.12 Cem: örnek soruda "Konuyu baştan öğren" */
     new MutationObserver(function () { tara(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
     tara();
   }
