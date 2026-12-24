@@ -126,7 +126,7 @@ async function ana() {
   const secim = s => ornekCikti.sinavlar[s].map(x => ({ etiket: x.id.split('/')[0], id: x.id.split('/')[1], ders: x.ders, konu: x.konu, donem: x.konu_donem, kurtarma: false }));
   const secimDizin = path.join(KOK, 'veri', 'sinav', 'kaydir-secim');
   for (const [hedef, nesne, ad] of [[HEDEF, cikti, 'veri/vitrin-hesap.json'], [path.join(KOK, 'veri', 'ornek-soru.json'), ornekCikti, 'veri/ornek-soru.json'],
-    [path.join(secimDizin, 'ornek-sgs-secim.json'), secim('sgs'), 'veri/sinav/kaydir-secim/ornek-sgs-secim.json'],
+    [path.join(secimDizin, 'ornek-sgs-secim.json'), ornek.sgs_sabit || secim('sgs'), 'veri/sinav/kaydir-secim/ornek-sgs-secim.json'],
     [path.join(secimDizin, 'ornek-smmm-secim.json'), secim('yeterlilik'), 'veri/sinav/kaydir-secim/ornek-smmm-secim.json']]) {
     const yeni = JSON.stringify(nesne) + '\n';
     let eski = null; try { eski = fs.readFileSync(hedef, 'utf8'); } catch (e) {}

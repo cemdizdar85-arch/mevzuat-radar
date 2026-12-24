@@ -1140,6 +1140,7 @@
   function basla() {
     if (window.__ctUye) return;   /* 17.12: üye sayfasında soru-dersi.js yükledi; örnek listesi aranmaz, yalnız api.uyeAc kullanılır */
     liste();
+    if (/\/vitrin\/ornek-sgs/.test(location.pathname)) { var ko = document.createElement('script'); ko.src = 'konu/konu-ogren.js?v=1'; ko.defer = true; document.head.appendChild(ko); }   /* 24.12 Cem: örnek soruda "Konuyu baştan öğren" */
     new MutationObserver(function () { tara(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
     tara();
   }
