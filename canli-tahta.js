@@ -871,12 +871,13 @@
     var sira = BOLUMLER.slice(); if (!yan) return { ders: ders, hiz: hiz, sira: sira };
     // 15.12 Cem: "o niye yanlış yapmış diye anlatalım" → önce seçilen şıkkın bölümü. 20.12 Cem "evet çözüm çalsın": ardından çözüm (coz) kendiliğinden.
     var h2 = {}; Object.keys(hiz).forEach(function (k) { h2[k] = hiz[k]; }); h2[yan.b] = yan.hiz;
-    sira = [yan.b, 'coz'].filter(function (b) { return h2[b]; });
+    // 24.12 Cem (SGS): 'önce soruyu çözüp en son onun verdiği cevaba baksak' → ders.yanlis_sonda ise çözüm önce, seçilen şık en sonda. Alan yoksa eski sıra.
+    var sonda = !!ders.yanlis_sonda; sira = (sonda ? ['coz', yan.b] : [yan.b, 'coz']).filter(function (b) { return h2[b]; });
     var ek = ders.yanlis[yan.h].cizim.map(function (c) { var o = {}; for (var k in c) o[k] = c[k]; o.bolum = yan.b; return o; });
     if (ek[0].tur !== 'temizle') ek.unshift({ tur: 'temizle', bolum: yan.b, ifade: ek[0].ifade, sahne: 'Senin seçimin: ' + yan.h });
     var czc = (ders.cizim || []).filter(function (c) { return c.bolum === 'coz'; });   // 20.12: çözüm yeni sahnede açılır (eski çizimli derste temizle yoksa eklenir)
     if (czc.length && czc[0].tur !== 'temizle') czc.unshift({ tur: 'temizle', bolum: 'coz', ifade: czc[0].ifade, sahne: 'Çözüm' });
-    var cz = ek.concat(czc);   // oku/kapx bu kısa derste yok; sonda "Konunun tamamı" düğmesi baştan açar
+    var cz = sonda ? czc.concat(ek) : ek.concat(czc);   // oku/kapx bu kısa derste yok; sonda "Konunun tamamı" düğmesi baştan açar
     var d2 = {}; for (var k2 in ders) d2[k2] = ders[k2]; d2.cizim = cz;
     return { ders: d2, hiz: h2, sira: sira };
   }
@@ -923,7 +924,7 @@
     kutu.appendChild(ust); kutu.appendChild(tahta); kutu.appendChild(alt);
     var basla = el('button', 'ctBasla', '▶ Dersi başlat'); basla.type = 'button'; tahta.appendChild(basla);
     var konuB = null;
-    if (yan) {
+    if (yan && !ders0.yanlis_sonda) {
       var ksn = 0; BOLUMLER.forEach(function (b) { if (hiz0[b]) ksn += hizalamaKur(hiz0[b]).son; });
       konuB = el('button', 'ctKonu', '▶ Konunun tamamı<small>sesli konu anlatımı · ' + Math.max(1, Math.round(ksn / 60)) + ' dk</small>'); konuB.type = 'button'; konuB.style.display = 'none'; tahta.appendChild(konuB);
       konuB.addEventListener('click', function () { kapat(); oynaticiAc(ad, ders0, hiz0, konu, kapaninca, soruN, null, { sus: SUS, hiz: HIZ, ses: SESYOL }); });
@@ -1109,12 +1110,12 @@
         var panel = k.querySelector('.panel'); if (!panel || panel.querySelector('.ctCagri')) return;
         stilKoy();
         var vsn = yan ? yan.sn + (p.hiz && p.hiz.coz ? hizalamaKur(p.hiz.coz).son : 0) : p.sn, vsu   /* 20.12: yanlış şıktan sonra çözüm de çalar → süre şık + çözüm */ = Math.floor(vsn / 60) + ':' + ('0' + Math.round(vsn % 60)).slice(-2);
-        var vbas = yan ? (s.siklar && s.siklar[yan.h] != null ? esc(yan.h) + ') ' + esc(s.siklar[yan.h]) + ' nereden geldi?' : esc(yan.h) + ' şıkkı') : esc(s.konu || 'Çözüm');
-        var cg = el('div', 'ctCagri', '<button type="button" class="ctAc ctVid" aria-label="' + (yan ? 'Nöbetçi anlatsın: ' + esc(yan.h) + ' şıkkını neden seçtin, ' : 'Nöbetçi soruyu çözsün, ') + vsu + '">' +
+        var vbas = yan && !p.ders.yanlis_sonda ? (s.siklar && s.siklar[yan.h] != null ? esc(yan.h) + ') ' + esc(s.siklar[yan.h]) + ' nereden geldi?' : esc(yan.h) + ' şıkkı') : esc(s.konu || 'Çözüm');
+        var cg = el('div', 'ctCagri', '<button type="button" class="ctAc ctVid" aria-label="' + (yan && !p.ders.yanlis_sonda ? 'Nöbetçi anlatsın: ' + esc(yan.h) + ' şıkkını neden seçtin, ' : 'Nöbetçi soruyu çözsün, ') + vsu + '">' +
           '<span class="ctVOn" aria-hidden="true"><i>' + vbas + '</i><span class="ctVOy">▶</span><span class="ctVSu">' + vsu + '</span></span>' +
           '<span class="ctVYa"><span class="ctVEt">NÖBETÇİ ANLATIYOR · SESLİ TAHTA</span>' +
-          '<span class="ctVAd">' + (yan ? esc(yan.h) + ' şıkkını neden seçtin?' : 'Bu soruyu tahtada çözelim') + '</span>' +
-          '<span class="ctVAl">' + (yan ? 'Önce hatanı gösterir, sonra soruyu adım adım çözer' : 'Kalemle çizerek, adım adım') + '</span></span></button>' +
+          '<span class="ctVAd">' + (yan && !p.ders.yanlis_sonda ? esc(yan.h) + ' şıkkını neden seçtin?' : 'Bu soruyu tahtada çözelim') + '</span>' +
+          '<span class="ctVAl">' + (yan ? (p.ders.yanlis_sonda ? 'Önce soruyu çözer, en sonda ' + esc(yan.h) + ' cevabına bakar' : 'Önce hatanı gösterir, sonra soruyu adım adım çözer') : 'Kalemle çizerek, adım adım') + '</span></span></button>' +
           '<button type="button" class="ctSz ctSzK"><span aria-hidden="true">🔇</span><span>Sessiz izle <small>· yavaş başlar (0,5×)</small></span></button>');
         // doğru/yanlış sonucunun hemen altına (sonuç önce okunur), yoksa panelin başına
         var yer = panel.querySelector(':scope>.geri') || panel.querySelector(':scope>.tutamac');   // panel flex + order: aynı order ile hemen arkasına
