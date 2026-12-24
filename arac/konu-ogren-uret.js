@@ -10,7 +10,6 @@ const C = path.join(__dirname, '../kaydir/vitrin/konu');
 // soru kimliği → [ders, "burada takıldım" adımı]
 const S = {
   'sgs-c5-fmuh-kolay-r2-3/kp-06': ['pesin-gelir', '1.4'],
-  'sgs-t3-maliyet-kolay/kp-04': ['satilan-mamul', '1.4'],
   'sgs-t1-ticaret-zor/kp-09': ['hukuka-aykirilik', '1.7'],
   'sgs-k13-vergi-kolay/kp-02': ['zarar-mahsubu', '1.4'],
   'sgs-c5-ticaret-kolay-r1/kp-08': ['beyaz-ciro', '1.5'],
