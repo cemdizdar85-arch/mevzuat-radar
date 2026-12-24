@@ -50,7 +50,7 @@
   function kart(m, i, sinif, baslik, alt, oran, adim) {
     var b = document.createElement('button'), dk = adim ? Math.floor(m.adimSn / 60) + ':' + ('0' + m.adimSn % 60).slice(-2) : m.dk + ' dk'; b.type = 'button'; b.className = 'ko-v ' + sinif;
     b.setAttribute('aria-label', baslik + ': ' + alt + ', ' + dk);
-    b.innerHTML = '<span class="ko-on" aria-hidden="true" style="background-image:url(' + KOK + m.ders + (adim ? '-t' : '') + '.jpg?v=1)"><i>▶</i><u>' + dk + '</u>' + (oran ? '<s style="width:' + Math.round(oran * 100) + '%"></s>' : '') + '</span><span class="ko-yz"><em>KONU DERSİ · SESLİ ÇİZİM</em><b>' + baslik + '</b><small>' + alt + '</small></span>';
+    b.innerHTML = '<span class="ko-on" aria-hidden="true" style="background-image:url(' + KOK + m.ders + (adim ? '-t' : '') + '.jpg?v=2)"><i>▶</i><u>' + dk + '</u>' + (oran ? '<s style="width:' + Math.round(oran * 100) + '%"></s>' : '') + '</span><span class="ko-yz"><em>KONU DERSİ · SESLİ ÇİZİM</em><b>' + baslik + '</b><small>' + alt + '</small></span>';
     b.onclick = function () { ac(m, i, adim); }; return b;
   }
   // soru çözülmeden önce de görünür: bitirme örneğindeki "KONU DERSİ" kartının yeri
@@ -60,7 +60,7 @@
     var b = document.createElement('div'), o = oku(m.ders), bitti = o.i >= m.bolum, y = !bitti && (o.i > 0 || o.t > 5); b.className = 'ko-blok'; b.style.setProperty('display', 'flex', 'important');
     var sec = k.querySelector('.sik.yanlis'), h = sec && sec.dataset.h, ned = h && m.yanlis && m.yanlis[h];
     b.innerHTML = ned ? '<div class="ko-sen"><b>Sen ' + h + ' dedin,</b> çünkü ' + ned + '</div>' : '';
-    b.appendChild(kart(m, i, 'ko-ana', y ? 'Konuya kaldığın yerden devam et' : bitti ? 'Konuyu baştan bir daha izle' : 'Konuyu hiç bilmiyorum, baştan öğret', m.ad + ' · ' + (y ? (o.i + 1) + '. bölümdesin' : 'sıfırdan, ' + m.bolum + ' bölüm'), y ? o.i / m.bolum : 0));
+    b.appendChild(kart(m, i, 'ko-ana', y ? 'Konuya kaldığın yerden devam et' : bitti ? 'Konuyu baştan bir daha izle' : 'Konuyu hiç bilmiyorum, baştan öğret', m.ad + ' · ' + (y ? (m.bolum > 1 ? (o.i + 1) + '. bölümdesin' : 'kaldığın dakikadan') : m.bolum > 1 ? 'sıfırdan, ' + m.bolum + ' bölüm' : 'sıfırdan, resim çizerek'), y ? (m.bolum > 1 ? o.i / m.bolum : Math.min(1, o.t / m.sn)) : 0));
     b.appendChild(kart(m, i, 'ko-yan', 'Konuyu biliyorum, yalnız burada takıldım', m.adimAd, 0, m.adim));
     var yer = panel.querySelector(':scope>.geri'); panel.insertBefore(b, yer ? yer.nextSibling : panel.firstChild); if (yer) b.style.order = getComputedStyle(yer).order;
     // sesli tahta sonradan gelir ve sonucun altına girer: konu düğmesi onun hemen altında kalsın (önce soru dersi, sonra konu)

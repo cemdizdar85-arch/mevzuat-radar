@@ -9,13 +9,14 @@ const fs = require('fs'), path = require('path');
 const C = path.join(__dirname, '../kaydir/vitrin/konu');
 // soru kimliği → [ders, "burada takıldım" adımı]
 const S = {
-  'sgs-c5-fmuh-kolay-r2-3/kp-06': ['gelecek-donem', '6.2'],
-  'sgs-t3-maliyet-kolay/kp-04': ['satislarin-maliyeti', '5.1'],
-  'sgs-t1-ticaret-zor/kp-09': ['haksiz-fiil', '3.5'],
-  'sgs-k13-vergi-kolay/kp-02': ['kurumlar-vergisi', '7.1'],
-  'sgs-c5-ticaret-kolay-r1/kp-08': ['police-bono', '4.3'],
+  'sgs-c5-fmuh-kolay-r2-3/kp-06': ['pesin-gelir', '1.4'],
+  'sgs-t3-maliyet-kolay/kp-04': ['satilan-mamul', '1.4'],
+  'sgs-t1-ticaret-zor/kp-09': ['hukuka-aykirilik', '1.7'],
+  'sgs-k13-vergi-kolay/kp-02': ['zarar-mahsubu', '1.4'],
+  'sgs-c5-ticaret-kolay-r1/kp-08': ['beyaz-ciro', '1.5'],
 };
-const AD = { 'gelecek-donem': 'Gelecek dönem ve tahakkuklar', 'satislarin-maliyeti': 'Satışların maliyeti', 'haksiz-fiil': 'Haksız fiil', 'kurumlar-vergisi': 'Kurumlar vergisi', 'police-bono': 'Poliçe ve bono' };
+// 24.12 akşam Cem: 'bitirmedeki gibi anlatsın, sürekli soru sormasın' → tek, kesintisiz, resimli ders + 2 dokunmalı soru. Eski 9-11 bölümlük dersler klasörde duruyor, bağlı değil.
+const AD = { 'pesin-gelir': 'Peşin alınan para kimin geliri?', 'satilan-mamul': 'Satılan malın maliyeti', 'hukuka-aykirilik': 'Zarar verdin, ne zaman ödemezsin?', 'zarar-mahsubu': 'Eski yılın zararı', 'beyaz-ciro': 'Poliçe ve beyaz ciro', 'gelecek-donem': 'Gelecek dönem ve tahakkuklar', 'satislarin-maliyeti': 'Satışların maliyeti', 'haksiz-fiil': 'Haksız fiil', 'kurumlar-vergisi': 'Kurumlar vergisi', 'police-bono': 'Poliçe ve bono' };
 // "Sen A dedin, çünkü…": kasadaki soru dersi metninin (sgs-cozum-toplu/<id>.json siklar) rakamla yazılmış hâli. Sesli tahtası olan soruda gerekmez.
 const YANLIS = {
  "sgs-t3-maliyet-kolay/kp-04": {
@@ -49,7 +50,7 @@ for (const [id, [ad, adim]] of Object.entries(S)) {
   const d = JSON.parse(fs.readFileSync(path.join(C, ad + '.cizim.json'), 'utf8')), [b, s] = adim.split('.').map(Number);
   if (!d.b[b - 1] || !d.b[b - 1].s[s - 1]) throw new Error(id + ': ' + adim + ' sahnesi yok');
   for (const x of d.b) if (!fs.existsSync(path.join(C, x.ses.split('?')[0]))) throw new Error(ad + ': ses yok ' + x.ses);
-  liste[id] = { ders: ad, ad: AD[ad], bolum: d.b.length, dk: Math.round(d.b.reduce((x, y) => x + y.son, 0) / 60), adim, adimAd: d.b[b - 1].s[s - 1].ad, adimSn: Math.round(d.b[b - 1].s[s - 1].t1 - (s > 1 ? d.b[b - 1].s[s - 2].t1 : 0)), yanlis: YANLIS[id] };
+  liste[id] = { ders: ad, ad: AD[ad], bolum: d.b.length, sn: Math.round(d.b.reduce((x, y) => x + y.son, 0)), dk: Math.round(d.b.reduce((x, y) => x + y.son, 0) / 60), adim, adimAd: d.b[b - 1].s[s - 1].ad, adimSn: Math.round(d.b[b - 1].s[s - 1].t1 - (s > 1 ? d.b[b - 1].s[s - 2].t1 : 0)), yanlis: YANLIS[id] };
   console.log(ad, d.b.length + ' bölüm · takıldım → ' + d.b[b - 1].s[s - 1].ad);
 }
 fs.writeFileSync(path.join(C, 'liste.json'), JSON.stringify(liste, null, 1) + '\n');
