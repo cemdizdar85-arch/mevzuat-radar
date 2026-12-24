@@ -144,19 +144,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-mta-kolay",
-        "id":  "kp-27",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "kâr marji analizi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-mta-kolay-r1",
         "id":  "kp-01",
         "ders":  "Mali Tablolar Analizi",
         "konu":  "dikey yuzde analizi",
         "donem":  11,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-mta-kolay",
+        "id":  "kp-27",
+        "ders":  "Mali Tablolar Analizi",
+        "konu":  "kâr marji analizi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -304,14 +304,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c2-mta-kolay-r3",
-        "id":  "kp-02",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "stok devir hizi",
-        "donem":  6,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t2b-mta-cokzor",
         "id":  "kp-06",
         "ders":  "Mali Tablolar Analizi",
@@ -328,6 +320,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-c5-mta-zor-r2",
+        "id":  "kp-04",
+        "ders":  "Mali Tablolar Analizi",
+        "konu":  "yatay analiz duran varlik yuzdesi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-d5-mta-zor-r2",
         "id":  "kp-01",
         "ders":  "Mali Tablolar Analizi",
@@ -336,11 +336,11 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-mta-zor-r2",
-        "id":  "kp-04",
+        "etiket":  "sgs-c2-mta-kolay-r3",
+        "id":  "kp-02",
         "ders":  "Mali Tablolar Analizi",
-        "konu":  "yatay analiz duran varlik yuzdesi",
-        "donem":  1,
+        "konu":  "stok devir hizi",
+        "donem":  6,
         "kurtarma":  false
     },
     {
@@ -408,11 +408,11 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d3-mta-kolay-r1",
-        "id":  "kp-05",
+        "etiket":  "sgs-d2-mta-kolay-r3",
+        "id":  "kp-03",
         "ders":  "Mali Tablolar Analizi",
-        "konu":  "alacak devir hizi",
-        "donem":  2,
+        "konu":  "cari oran hesaplama",
+        "donem":  4,
         "kurtarma":  false
     },
     {
@@ -432,11 +432,11 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-mta-kolay-r3",
-        "id":  "kp-03",
+        "etiket":  "sgs-d3-mta-kolay-r1",
+        "id":  "kp-05",
         "ders":  "Mali Tablolar Analizi",
-        "konu":  "cari oran hesaplama",
-        "donem":  4,
+        "konu":  "alacak devir hizi",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -528,14 +528,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-mta-zor-r1",
-        "id":  "kp-02",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "stok devir hizi",
-        "donem":  6,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d2-mta-kolay-r1",
         "id":  "kp-01",
         "ders":  "Mali Tablolar Analizi",
@@ -552,11 +544,27 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-e16-mta-kolay",
+        "id":  "kp-01",
+        "ders":  "Mali Tablolar Analizi",
+        "konu":  "cari orani artiran islemler",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-mta-kolay-r4",
         "id":  "kp-02",
         "ders":  "Mali Tablolar Analizi",
         "konu":  "aktif devir hizi",
         "donem":  8,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-mta-zor-r1",
+        "id":  "kp-02",
+        "ders":  "Mali Tablolar Analizi",
+        "konu":  "stok devir hizi",
+        "donem":  6,
         "kurtarma":  false
     },
     {
@@ -592,11 +600,11 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-mta-kolay",
+        "etiket":  "sgs-p-mta-cokzor-r4-a",
         "id":  "kp-01",
         "ders":  "Mali Tablolar Analizi",
-        "konu":  "cari orani artiran islemler",
-        "donem":  2,
+        "konu":  "yatay analiz",
+        "donem":  8,
         "kurtarma":  false
     },
     {
@@ -605,14 +613,6 @@
         "ders":  "Mali Tablolar Analizi",
         "konu":  "stokta kalma suresi",
         "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-p-mta-cokzor-r4-a",
-        "id":  "kp-01",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "yatay analiz",
-        "donem":  8,
         "kurtarma":  false
     },
     {
@@ -712,14 +712,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c2-mta-kolay-r2",
-        "id":  "kp-02",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "stok devir hizi",
-        "donem":  6,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d5-mta-cokzor-r1",
         "id":  "kp-04",
         "ders":  "Mali Tablolar Analizi",
@@ -736,19 +728,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-mta-cokzor",
-        "id":  "kp-03",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "aktif devir hizi",
-        "donem":  8,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t2b-mta-cokzor",
         "id":  "kp-17",
         "ders":  "Mali Tablolar Analizi",
         "konu":  "likidite orani hesaplama",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-mta-cokzor",
+        "id":  "kp-03",
+        "ders":  "Mali Tablolar Analizi",
+        "konu":  "aktif devir hizi",
+        "donem":  8,
         "kurtarma":  false
     },
     {
@@ -768,19 +760,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-mta-kolay-r2",
-        "id":  "kp-01",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "dikey yuzde analizi",
-        "donem":  11,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-mta-zor-r4",
         "id":  "kp-02",
         "ders":  "Mali Tablolar Analizi",
         "konu":  "nakit donusum suresi",
         "donem":  6,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d2-mta-kolay-r2",
+        "id":  "kp-01",
+        "ders":  "Mali Tablolar Analizi",
+        "konu":  "dikey yuzde analizi",
+        "donem":  11,
         "kurtarma":  false
     },
     {
@@ -832,6 +824,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-d3-mta-zor-r1",
+        "id":  "kp-06",
+        "ders":  "Mali Tablolar Analizi",
+        "konu":  "dikey yuzdelerden oz kaynak-aktif",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-mta-zor-r1",
         "id":  "kp-01",
         "ders":  "Mali Tablolar Analizi",
@@ -840,19 +840,19 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-c2-mta-kolay-r2",
+        "id":  "kp-02",
+        "ders":  "Mali Tablolar Analizi",
+        "konu":  "stok devir hizi",
+        "donem":  6,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-k2-mta-cokzor",
         "id":  "kp-02",
         "ders":  "Mali Tablolar Analizi",
         "konu":  "cari oran analizi",
         "donem":  6,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d3-mta-zor-r1",
-        "id":  "kp-06",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "dikey yuzdelerden oz kaynak-aktif",
-        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -904,14 +904,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2b-mta-zor",
-        "id":  "kp-23",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "kâr marji analizi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-mta-kolay-r4-a",
         "id":  "kp-01",
         "ders":  "Mali Tablolar Analizi",
@@ -920,10 +912,10 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2b-mta-kolay",
-        "id":  "kp-12",
+        "etiket":  "sgs-t2b-mta-zor",
+        "id":  "kp-23",
         "ders":  "Mali Tablolar Analizi",
-        "konu":  "yatay analiz yorumlama",
+        "konu":  "kâr marji analizi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -936,6 +928,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t2b-mta-kolay",
+        "id":  "kp-12",
+        "ders":  "Mali Tablolar Analizi",
+        "konu":  "yatay analiz yorumlama",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-k2-mta-cokzor",
         "id":  "kp-03",
         "ders":  "Mali Tablolar Analizi",
@@ -944,19 +944,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-mta-cokzor-r3-a",
-        "id":  "kp-04",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "cari oran duran varlik",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-mta-kolay",
         "id":  "kp-03",
         "ders":  "Mali Tablolar Analizi",
         "konu":  "aktif devir hizi",
         "donem":  8,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-mta-cokzor-r3-a",
+        "id":  "kp-04",
+        "ders":  "Mali Tablolar Analizi",
+        "konu":  "cari oran duran varlik",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -997,14 +997,6 @@
         "ders":  "Mali Tablolar Analizi",
         "konu":  "cari oran bilanco analizi",
         "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d3-mta-zor-r2",
-        "id":  "kp-02",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "stok devir hizi",
-        "donem":  6,
         "kurtarma":  false
     },
     {
@@ -1120,6 +1112,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-d2-mta-cokzor-r4",
+        "id":  "kp-01",
+        "ders":  "Mali Tablolar Analizi",
+        "konu":  "stok devir hizi",
+        "donem":  6,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-c2-mta-cokzor-r1",
         "id":  "kp-02",
         "ders":  "Mali Tablolar Analizi",
@@ -1133,14 +1133,6 @@
         "ders":  "Mali Tablolar Analizi",
         "konu":  "dikey yuzde analizi",
         "donem":  11,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d2-mta-cokzor-r4",
-        "id":  "kp-01",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "stok devir hizi",
-        "donem":  6,
         "kurtarma":  false
     },
     {
@@ -1248,6 +1240,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t1-mta-zor",
+        "id":  "kp-04",
+        "ders":  "Mali Tablolar Analizi",
+        "konu":  "cari oran hesaplama",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-mta-kolay-r2-a",
         "id":  "kp-01",
         "ders":  "Mali Tablolar Analizi",
@@ -1261,14 +1261,6 @@
         "ders":  "Mali Tablolar Analizi",
         "konu":  "aktif devir hizi",
         "donem":  8,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-mta-zor",
-        "id":  "kp-04",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "cari oran hesaplama",
-        "donem":  4,
         "kurtarma":  false
     },
     {
@@ -1344,6 +1336,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-p-mta-cokzor-r1-a",
+        "id":  "kp-02",
+        "ders":  "Mali Tablolar Analizi",
+        "konu":  "stok devir hizi",
+        "donem":  6,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t2b-mta-zor",
         "id":  "kp-17",
         "ders":  "Mali Tablolar Analizi",
@@ -1357,14 +1357,6 @@
         "ders":  "Mali Tablolar Analizi",
         "konu":  "dikey yuzde ve devir hizindan brut satislar",
         "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-p-mta-cokzor-r1-a",
-        "id":  "kp-02",
-        "ders":  "Mali Tablolar Analizi",
-        "konu":  "stok devir hizi",
-        "donem":  6,
         "kurtarma":  false
     },
     {
