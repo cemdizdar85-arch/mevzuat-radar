@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261223185815
-Username: ip-10-0-134-151\runner
-RunAs User: ip-10-0-134-151\runner
+Start time: 20261224023615
+Username: ip-10-0-131-2\runner
+RunAs User: ip-10-0-131-2\runner
 Configuration Name: 
-Machine: ip-10-0-134-151 (Unix 7.0.0.1021)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/cd90dbf8-10b1-4a79-bf67-346b9b2b85c7.ps1'
-Process ID: 2542
+Machine: ip-10-0-131-2 (Unix 7.0.0.1021)
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/e95de609-f5e3-4dc0-9f3c-8b08e6cf11ec.ps1'
+Process ID: 2631
 PSVersion: 7.6.11
 PSEdition: Core
 GitCommitId: 7.6.11
@@ -17,12 +17,25 @@ PSRemotingProtocolVersion: 2.4
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-RG gunu      : 23-12-2026
-Kart sayisi  : 10
+RG gunu      : 24-12-2026
+Kart sayisi  : 8
 Izlenen dosya: 12
 
-TEMIZ: bugunku RG kartlarinda hicbir arac verisini ilgilendiren anahtar gecmiyor.
+======================================================================
+  RG'DE ILGILI YAYIN VAR - 1 ARAC VERISI ESKIMIS OLABILIR
+======================================================================
+  veri/gtip-durum.json   (arac: gtip.html)
+      dayanak: Gozetim / korunma / kayda bagli ithalat tebligleri
+      hasat  : motor/tablo-hasat.ps1
+      <- Özellik arz eden binaların tasarım gözetimi yönetmeliğinde kısaltma
+      <- Türkiye Ürün İhtisas Borsası aracılık gözetim süresinin 2028 yılına uzatılması
+
+  YAPILACAK: ilgili kaynagin GUNCEL halini indirip hasat betigini
+  yeniden kosmak. Bu dosyalar otomatik beslenmiyor - elle tazelenir.
+  -> veri/arac-uyari.json
+
+  KOSU BILEREK KIRMIZI: sessiz rapor okunmaz.
 **********************
 PowerShell transcript end
-End time: 20261223185815
+End time: 20261224023615
 **********************
