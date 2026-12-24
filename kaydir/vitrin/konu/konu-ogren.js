@@ -27,7 +27,7 @@
   function say(y) { try { if (typeof gcOlay === 'function') gcOlay('konu-ogren/' + y, 'Konu anlatımı: ' + y); } catch (e) {} } // eslint-disable-line no-undef
   function izl() { try { return JSON.parse(localStorage.getItem(ANAH) || '{}'); } catch (e) { return {}; } }
   function izledi(t) { try { var o = izl(); o[t] = 1; localStorage.setItem(ANAH, JSON.stringify(o)); } catch (e) {} boya(); }
-  function boya() { var o = izl(); document.querySelectorAll('.ko-sat').forEach(function (b) { var v = !!o[b.dataset.t]; b.classList.toggle('izledi', v); b.querySelector('.ko-no').textContent = v ? '✓' : '▶'; b.querySelector('u').textContent = (v ? 'izledin · ' : '') + b.dataset.s; }); }
+  function boya() { var o = izl(); document.querySelectorAll('.ko-ust').forEach(ustYaz); document.querySelectorAll('.ko-sat').forEach(function (b) { var v = !!o[b.dataset.t]; b.classList.toggle('izledi', v); b.querySelector('.ko-no').textContent = v ? '✓' : '▶'; b.querySelector('u').textContent = (v ? 'izledin · ' : '') + b.dataset.s; }); }
   function sure(sn) { return Math.floor(sn / 60) + ':' + ('0' + Math.round(sn % 60)).slice(-2); }
   function dk(m) { return Math.max(1, Math.round(m.bolumler.reduce(function (a, b) { return a + b.sn; }, 0) / 60)); }
   function ac(m, n, hata) {
@@ -38,13 +38,15 @@
     }).catch(function () { if (hata) hata(); });
   }
   function siradaki(m) { var o = izl(); for (var i = 0; i < m.bolumler.length; i++) if (!o[m.bolumler[i].tahta]) return i; return 0; }
+  // karttaki süre = basınca açılacak bölümün süresi (Cem 25.12: "17 dk yazıyor ama o kadar değil"); toplam altta yazar
+  function ustYaz(b) { var m = b.konu, n = siradaki(m), x = m.bolumler[n]; b.querySelector('u').textContent = sure(x.sn); b.querySelector('small').textContent = (n + 1) + '. bölüm: ' + x.kisa + ' · hepsi ' + m.bolumler.length + ' bölüm, ' + dk(m) + ' dk'; }
   // soru çözülmeden önce: tek kart, konuyu bilmeyen buradan başlar
   function ustKart() {
     document.querySelectorAll('section.kart').forEach(function (k) {
       var s = SORULAR[+k.dataset.i], m = s && LISTE[s.id], p = k.querySelector('.govde p.soru'); if (!m || !p || k.querySelector('.ko-ust')) return; // eslint-disable-line no-undef
       var b = document.createElement('button'); b.type = 'button'; b.className = 'ko-ust';
-      b.innerHTML = '<span class="ko-on" aria-hidden="true"><i>▶</i><u>' + dk(m) + ' dk</u></span><span class="ko-yz"><em>KONU ANLATIMI · SESLİ TAHTA</em><b></b><small></small></span>';
-      b.querySelector('b').textContent = m.ad; var y = b.querySelector('small'); y.textContent = 'Konuyu bilmiyorsan önce bunu izle · ' + m.bolumler.length + ' kısa bölüm';
+      b.innerHTML = '<span class="ko-on" aria-hidden="true"><i>▶</i><u></u></span><span class="ko-yz"><em>KONU ANLATIMI · SESLİ TAHTA</em><b></b><small></small></span>';
+      b.querySelector('b').textContent = m.ad; var y = b.querySelector('small'); b.konu = m; ustYaz(b);
       b.onclick = function () { ac(m, siradaki(m), function () { y.textContent = 'Ders açılamadı, bağlantını kontrol edip yeniden dokun'; }); };
       p.parentNode.insertBefore(b, p);
     });
@@ -53,7 +55,7 @@
     var panel = k.querySelector('.panel'); if (!panel || panel.querySelector('.ko-blok')) return;
     var b = document.createElement('div'); b.className = 'ko-blok'; b.style.setProperty('display', 'flex', 'important');
     b.innerHTML = '<div class="ko-bas"><em>KONU ANLATIMI · SESLİ TAHTA</em><b></b><small></small></div>';
-    b.querySelector('b').textContent = m.ad + ', baştan sona'; b.querySelector('small').textContent = m.bolumler.length + ' kısa bölüm · ' + dk(m) + ' dk';
+    b.querySelector('b').textContent = m.ad + ', baştan sona'; b.querySelector('small').textContent = m.bolumler.length + ' kısa bölüm · toplam ' + dk(m) + ' dk';
     m.bolumler.forEach(function (x, n) {
       var r = document.createElement('button'); r.type = 'button'; r.className = 'ko-sat'; r.dataset.t = x.tahta; r.dataset.s = sure(x.sn);
       r.innerHTML = '<span class="ko-no" aria-hidden="true">▶</span><span class="ko-ad"><b></b>' + (n ? '' : '<small>bu soru buradan çıktı</small>') + '</span><u></u>';
