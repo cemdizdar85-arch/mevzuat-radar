@@ -105,7 +105,9 @@
   /* --- paket secimi --- */
   .grup{ font-size:13px; color:var(--muted); margin:16px 0 6px; font-weight:700; letter-spacing:.3px; }
   /* 17.10: ?paket= ile seçilerek gelinince yalnız o paket (öteki paketler "Başka paket seç" ile) */
-  #paketler.odak .pk:not(.sec):not(.kardes), #paketler.odak .grup, #paketler.odak > p{ display:none; }
+  #paketler.odak .pk:not(.sec):not(.kardes), #paketler.odak .grup, #paketler.odak:not(.hepsi) > p{ display:none; }
+  #paketler .pk.ders-gizli{ display:none; }
+  #paketler.odak.hepsi > p{ order:9; }
   /* 28.10: sabit sıra (tıklayınca satır kaymasın) — SGS: Tam Paket · 7 Deneme (PAKETLER sırası) · Yeterlilik: tüm dersler · ders ders · Son 20 Gün */
   #paketler.odak{ display:flex; flex-direction:column; }
   #paketler.odak .pk[data-id="yeterlilik-tum"]{ order:1; } #paketler.odak .pk[data-id^="yeterlilik-"]:not([data-id="yeterlilik-tum"]){ order:2; }
@@ -194,6 +196,23 @@
   .btn[disabled]{ opacity:.55; cursor:not-allowed; }
   .sonuc{ display:none; margin-top:12px; font-size:14px; font-weight:600; }
 
+  /* --- 25.12 telefonda kısa sayfa (Cem "ödeme sayfasını kısalt"): yalnız boşluk, tekrar ve yazı boyu; tutar ve yasal metin aynen --- */
+  #pkTaksit{ display:none; } .pk-uzun{ font-style:normal; }
+  @media (max-width:560px){
+    .s, html body.mbar-var .s{ padding-top:12px; padding-bottom:16px; }   /* çubuğun payı alttaki bantta (90 px) */
+    .bas{ margin:0 0 14px; } .bas h1{ margin:0 0 2px; } .bas .alt{ font-size:15px; line-height:1.4; margin:0 0 6px; }
+    .guven{ gap:2px 14px; } .guven li{ line-height:1.45; }
+    .akd-bas{ padding:12px 16px; } .akd{ margin-bottom:10px; } .akd.acik .akd-ic{ padding-bottom:16px; } .grup{ margin:6px 0; }
+    .kutu.satici{ padding:12px 16px; margin:10px 0; }
+    .pk{ padding:12px; line-height:1.45; } .pk > span:not(.fy){ flex:1 1 0; } .pk .fy{ padding-left:0; } .pk .fy > b{ margin-right:8px; } .pk .fy > b + span{ display:inline; }
+    .pk .pk-uzun{ display:none !important; } #pkTaksit:not(:empty){ display:block; margin:0 0 6px; }
+    .pk .pk-artis{ line-height:1.35 !important; } .pk .pk-artis b{ font-size:16px; }
+    body.paketsiz #ozetKart{ display:none; }
+    body.giris-yok .duzen:has(#akd2.acik) #ozGirisNot{ display:none !important; }   /* giriş formu hemen üstte açıkken ikinci çağrı */
+    .ozet td{ padding:5px 0; }
+    #ttOdemeBandi .ob-mag{ display:none !important; }   /* ödeme ekranında uygulama mağazası bağlantısı yok */
+  }
+
   /* --- odeme talimati (siparis sonrasi) --- */
   #tamam{ display:none; }
   .iban{ font:800 19px/1.4 ui-monospace,Consolas,monospace; letter-spacing:.5px; color:var(--amber);
@@ -212,7 +231,8 @@
 </style>
 <link rel="stylesheet" href="stil-acik.css"><!-- 07.10 baş kopyası: ilk çizim açık tema + yazı boyutları (sondaki bağ kalır, sırası değişmez) -->
 <style id="mobil14">/* 23.11 Cem "Amazon gibi" (denetim B12): telefonda en küçük yazı 14 px - ölçülen 14 px altı öğeler */
-@media (max-width:600px){html body .fy>span,html body .kv>b,html body .guven li,html body #odemeYolu,html body .akd-ozet,html body .akd-no,html body .er,html body .harc,html body .mbar-tutar>span{font-size:14px!important}}</style>
+@media (max-width:600px){html body .fy>span,html body .kv>b,html body .guven li,html body #odemeYolu,html body .akd-ozet,html body .akd-no,html body .er,html body .harc,html body .mbar-tutar>span{font-size:14px!important}
+html body .akd.tamam:not(.acik) .akd-no{font-size:0!important}/* 25.12: ✓ işaretinin altında rakam da görünüyordu */}</style>
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe atla</a>
@@ -229,7 +249,7 @@
      ⚠ "Tüm fiyatlarımıza KDV dahildir" YAZILMAZ: kartta ana fiyat "+ KDV" gösterilir (Cem 25.09 kararı). -->
 <header class="bas">
   <h1>Satın al</h1>
-  <p class="alt">Paketini seç, bilgilerini tamamla; ödeyeceğin tutar KDV dahil olarak özette yazar, sonradan eklenen ücret yok.</p>
+  <p class="alt">Ödeyeceğin tutar özette KDV dahil yazar; sonradan eklenen ücret yok.</p>
   <ul class="guven">
     <li>E-arşiv fatura</li>
     <li id="odemeYolu">Kartla (iyzico güvencesiyle) ya da havale/EFT ile ödeme</li><!-- 07.10: baştan kartlı; kart kapalıysa betik havaleye döndürür -->
@@ -267,12 +287,16 @@
       <p class="kucuk" style="margin:0 0 10px">Erişimin seçtiğin sınavdan <b>3 gün sonra</b> biter. 2027 sınav tarihleri TÜRMOB'ca açıklanınca burada yazar.</p>
       <div id="donemListe" class="dersListe"></div>
     </div>
-    <!-- 24.11 (denetim: SGS alıcısına Yeterlilik kuralı okunuyordu): yalnız seçili sınavın cümlesi görünür (akdOzetCiz); paket seçilmeden ikisi de -->
+    <p class="kucuk" id="pkTaksit"></p>
+    <!-- 23.09 hesap paylasim korumasi (cihaz-kapisi.js) - kural satin almadan ONCE gorunsun (Cem "1 yap") -->
+    <p class="kucuk" style="margin-top:6px"><b>Paketin 3 cihazda, aynı anda tek ekranda kullanılır.</b></p>
+    <!-- 25.12: iki uzun paragraf bağlantı arkasında; metin aynen. 24.11: yalnız seçili sınavın cümlesi görünür (akdOzetCiz) -->
+    <details class="fatura-ek pk-bilgi"><summary>Erişim süresi, harç ve cihazlar</summary>
     <p class="kucuk" style="margin-top:2px"><span data-ern="yet">Yeterlilik'te erişim <b>sınav gününe kadar</b> sürer ve hiçbir zaman 3 aydan kısa olmaz. </span><span data-ern="sgs"><b>SGS 2027</b>'de erişim Nisan 2027 SGS'sinden 3 gün sonra biter. </span>Sınav ertelenirse süren uzar. Harç satırı, aynı kapsam için
     <b>devlete ödeyeceğin resmî harcı</b> gösterir. Ayrıntı: <a href="fiyat.html">fiyat sayfası</a>.</p>
-    <!-- 23.09 hesap paylasim korumasi (cihaz-kapisi.js) - kural satin almadan ONCE gorunsun (Cem "1 yap") -->
-    <p class="kucuk" style="margin-top:6px"><b>Paketin 3 cihazda, aynı anda tek ekranda kullanılır.</b> Telefonda da bilgisayarda da
+    <p class="kucuk" style="margin-top:6px">Telefonda da bilgisayarda da
     çalışırsın; cihazlarını <a href="ogrenci.html#cihazlarim">Hesabım → Cihazlarım</a>'dan yönetirsin.</p>
+    </details>
 
     <!-- Ders bazli paket secilince HANGI dersler oldugu sorulur. Sormazsak
          erisimi neye acacagimizi bilemeyiz; "2 ders aldim" tek basina yetmez. (17.10: kutu paketin hemen altına taşındı) -->
@@ -609,11 +633,19 @@ function pkFiyatHtml(p){
   var tk = (typeof taksitGoster === 'function') ? taksitGoster(p) : '';
   return '<span class="fy"><b>' + fiyatAna(p.id, p.fiyat) + '</b>'
     + (fiyatDahilNot(p.id, p.fiyat) ? '<span style="color:var(--ink);font-weight:700">' + fiyatDahilNot(p.id, p.fiyat) + '</span>' : '')
-    + (tk ? '<span style="color:var(--ink);font-weight:700">' + tk + '</span><span>kartla, ' + TAKSIT_KARTLAR + ' kartlarında</span>' : '')
+    + (tk ? '<span style="color:var(--ink);font-weight:700">' + tk.replace(/ (\(KDV dahil toplam [^)]*\))$/, ' <i class="pk-uzun">$1</i>') + '</span><span class="pk-uzun">kartla, ' + TAKSIT_KARTLAR + ' kartlarında</span>' : '')
     /* 23.11 Cem "Yasal güçlü kart": tarihli pakette 1 Şubat fiyatı + fark büyük ve renkli (üstü çizili YOK) */
-    + ((typeof artisBilgi === 'function' && artisBilgi(p)) ? (function(ar){ return '<span style="display:block;margin:6px 0 2px;padding:7px 10px;border-radius:10px;border-left:4px solid var(--red);background:color-mix(in srgb,var(--red) 9%,transparent);color:var(--ink);font-weight:600;line-height:1.4">🔺 ' + ar.tarih + ' <b style="color:var(--red)">' + ar.yeni + '</b> oluyor · şimdi alırsan <b style="color:var(--red)">' + ar.fark + ' daha az</b> ödersin</span>'; })(artisBilgi(p))
+    + ((typeof artisBilgi === 'function' && artisBilgi(p)) ? (function(ar){ return '<span class="pk-artis" style="display:block;margin:6px 0 2px;padding:7px 10px;border-radius:10px;border-left:4px solid var(--red);background:color-mix(in srgb,var(--red) 9%,transparent);color:var(--ink);font-weight:600;line-height:1.4">🔺 ' + ar.tarih + ' <b style="color:var(--red)">' + ar.yeni + '</b> oluyor · şimdi alırsan <b style="color:var(--red)">' + ar.fark + ' daha az</b> ödersin</span>'; })(artisBilgi(p))
       : p.liste > p.fiyat ? '<span>' + (p.kota ? 'ilk ' + tl(p.kota) + ' üyeden sonra ' : p.sonraYazi ? p.sonraYazi + ' ' : 'sonra ') + fiyatAna(p.id, p.liste) + (fiyatDahilNot(p.id, p.liste) ? ' (' + fiyatDahilNot(p.id, p.liste) + ')' : '') + '</span>' : '')
     + ayr;
+}
+/* 25.12 (Cem "ödeme sayfasını kısalt"): Yeterlilik 1-2-3-4 ders dört ayrı karttı, her birinin içinde zaten ders sayısı düğmesi var →
+   tek kart görünür (seçilen sayı; seçim yoksa son bakılan ya da 1). Radyolar ve fiyatlar DEĞİŞMEDİ, yalnız öteki kartlar gizli. */
+var DERS_SATIR = 'yeterlilik-1';
+function dersSatirKur(){
+  if(secili && /^yeterlilik-\d$/.test(secili.id)) DERS_SATIR = secili.id;
+  Array.prototype.forEach.call(document.querySelectorAll('#paketler .pk'), function(el){
+    var id = el.getAttribute('data-id'); el.classList.toggle('ders-gizli', /^yeterlilik-\d$/.test(id) && id !== DERS_SATIR); });
 }
 (function(){
   var kap = document.getElementById('paketler'), grup = '', h = '';
@@ -634,6 +666,9 @@ function pkFiyatHtml(p){
   });
   if(ODAK_GRUP || ELCI_GRUPLAR){ h += '<p class="kucuk" style="margin:10px 0 0"><a href="satin-al.html">Diğer sınavların paketlerini gör →</a></p>'; }
   kap.innerHTML = h;
+  dersSatirKur();
+  (function(){ var y = document.getElementById('pkTaksit');   /* 25.12: taksit kartları telefonda her kartta değil, listenin altında bir kez */
+    if(y && PAKETLER.some(function(p){ return typeof taksitGoster === 'function' && taksitGoster(p); })) y.textContent = '3 taksit: ' + TAKSIT_KARTLAR + ' kartlarında.'; })();
   /* 01.10 (madde 2): "En çok seçilen" yalnız ödenmiş siparişten, eşik ve tek başına öncülükle (fiyat-motoru.js enCokSecilen) */
   ['yeterlilik'].forEach(function(sn){   /* SGS tek paket: etiket anlamsız */
     enCokSecilen(sn, function(id){
@@ -647,10 +682,12 @@ function pkFiyatHtml(p){
     e.preventDefault(); e.stopPropagation();
     var r = kap.querySelector('input[name=paket][value="' + b.getAttribute('data-pkds') + '"]'); if(!r) return;
     r.checked = true; r.dispatchEvent(new Event('change', { bubbles:true }));
+    var yb = kap.querySelector('.pk[data-id="' + r.value + '"] button[aria-pressed="true"]'); if(yb) yb.focus({ preventScroll:true });   /* 25.12: kart değişince odak kaybolmasın */
   });
   kap.addEventListener('change', function(e){
     if(e.target.name !== 'paket') return;
     secili = paketBul(e.target.value);
+    dersSatirKur();
     /* 01.10 (madde 3): hangi paket seçiliyor - yalnız paket kimliği, kişi verisi yok (index.html VİTRİN ÖLÇÜMÜ şerhi geçerli) */
     try{ if(window.goatcounter && typeof window.goatcounter.count === 'function') window.goatcounter.count({ path:'satin-al/sec/' + secili.id, title:'Satın al: paket seçildi · ' + secili.ad, event:true }); }catch(err){}
     Array.prototype.forEach.call(kap.querySelectorAll('.pk'), function(el){
@@ -819,6 +856,7 @@ function ifaYaziCiz(){
     + (a ? 'ön siparişin ödemeyle kayda geçer, denemeler ' + a + '\'da hesabında açılır.' : 'ödeme bitince paketin hemen açılır.') + ' Havale/EFT\'de hesap bilgisi sonraki ekranda.';
 }
 function ozetCiz(){
+  document.body.classList.toggle('paketsiz', !secili);   /* 25.12: paket seçilmeden telefonda boş özet kartı yok */
   if(typeof erkenKutuCiz === 'function') erkenKutuCiz(secili ? secili.id : '');
   ifaYaziCiz();
   document.getElementById('ozAd').textContent  = secili ? secili.ad : '—';
@@ -1062,11 +1100,13 @@ ozetCiz();
     function kardesKur(){
       var id = secili ? secili.id : q, liste;
       if(/^sgs/.test(id) || id === 'son20-sgs') liste = [];   /* 23.11: SGS'de tek paket (SGS 2027); Son 20 Gün satıştan kalktı */
-      else if(/^yeterlilik-|^son20-yet$/.test(id)) liste = ['yeterlilik-tum', /^yeterlilik-\d$/.test(id) ? id : 'yeterlilik-1', 'son20-yet'];
+      else if(/^yeterlilik-|^son20-yet$/.test(id)) liste = ['yeterlilik-tum', DERS_SATIR, 'son20-yet'];
       else liste = [];
       Array.prototype.forEach.call(kap.querySelectorAll('.pk'), function(el){ el.classList.toggle('kardes', liste.indexOf(el.getAttribute('data-id')) > -1); });
     }
     kardesKur(); kap.addEventListener('change', kardesKur);
+    /* 25.12: açılacak başka kart yoksa "Başka paket seç" boş düğmeydi → doğrudan öteki sınavların bağlantısı görünür */
+    if(!Array.prototype.some.call(kap.querySelectorAll('.pk'), function(el){ return !el.matches('.sec,.kardes,.ders-gizli'); })){ kap.classList.add('hepsi'); return; }
     var b = document.createElement('button'); b.type = 'button'; b.id = 'pkTumu'; b.className = 'pk-tumu';
     b.textContent = 'Başka paket seç';
     b.addEventListener('click', function(){ kap.classList.remove('odak'); b.remove(); });
@@ -1212,7 +1252,7 @@ function davetKodOku(){
   };
   /* 03.10: alt çubuk düğmesi 3. adıma gelinene kadar "Devam" der ve açık adımın Devam'ı gibi çalışır */
   function acikAdim(){ return adimlar[1].classList.contains('acik') ? 1 : adimlar[2].classList.contains('acik') ? 2 : 0; }
-  function mbEtiket(){ $('mbGit').textContent = document.body.classList.contains('giris-yok') ? 'Hesabına gir' : (acikAdim() === 1 || adim1Hata() || adim2Hata()) ? 'Devam' : (kartAcik() ? 'Kartla öde' : 'Siparişi tamamla'); }   /* 23.11: girişsizde alt çubuk giriş kapısına götürür */
+  function mbEtiket(){ $('mbGit').textContent = !secili ? 'Devam' : document.body.classList.contains('giris-yok') ? 'Hesabına gir' : (acikAdim() === 1 || adim1Hata() || adim2Hata()) ? 'Devam' : (kartAcik() ? 'Kartla öde' : 'Siparişi tamamla'); }   /* 23.11: girişsizde alt çubuk giriş kapısına götürür */
   window.akdHata = function(n, m){ akdOzetCiz(); ac(n, true); hataYaz(n, m); };
   function devam(n){
     var m = n === 1 ? adim1Hata() : adim2Hata();
