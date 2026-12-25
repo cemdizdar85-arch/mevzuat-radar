@@ -229,7 +229,7 @@
       var calistir = function () { if (window.ttIlerlemeWeb) window.ttIlerlemeWeb.kur(sb, kullanici); };
       if (window.ttIlerlemeWeb) return calistir();
       var s = document.createElement('script');
-      s.src = KOK + 'ilerleme-web.js?v=20261109a';   /* 12.10: kaldığın yer kimlikle · 09.11: uygulama yalnızKutu kipi (sitede davranış aynı) */
+      s.src = KOK + 'ilerleme-web.js?v=20261226a';   /* 12.10: kaldığın yer kimlikle · 09.11: uygulama yalnızKutu kipi (sitede davranış aynı) */
       s.onload = calistir;
       (document.head || kok).appendChild(s);
     } catch (e) {}
@@ -378,7 +378,9 @@
 (function () {
   try {
     var st = document.createElement('style');
-    st.textContent = ':root[data-sade] body:has(.panel.acik>.sadeSonraki) #evB,:root[data-sade] body:has(.panel.acik>.sadeSonraki) #temaB{bottom:72px}';
+    /* 26.12: yalnız telefon düzeninde; bilgisayarda (≥900 px) çubuk sağ sütundadır, düğme kalkınca E şıkkının yazısını örtüyordu */
+    st.textContent = '@media(max-width:899px){:root[data-sade] body:has(.panel.acik>.sadeSonraki) #evB,:root[data-sade] body:has(.panel.acik>.sadeSonraki) #temaB{bottom:72px}}' +
+      '@media(min-width:900px){#akis .kart .govde{margin-bottom:40px;padding-bottom:8px}}';   /* soru alanı düğmenin üstünde biter; uzun soru kendi içinde kayar */
     (document.head || document.documentElement).appendChild(st);
   } catch (e) {}
 })();

@@ -20,8 +20,9 @@ location.replace('ogrenci.html'+a+'#error='+encodeURIComponent(e)+'&error_code='
 <script>try{ if(!/[?&](ana|sinav)=/.test(location.search) && !/^#ekran/.test(location.hash) && Object.keys(localStorage).some(function(k){ return k.indexOf('-auth-token')>-1; })){
   /* 19.12 Cem ("Evet, pano açılsın"): Yeterlilik paketi açık üye ana sayfada KALIR → ders/konu panosu (uye-pano.js, yalnız Yeterlilik).
      Paket bilgisi uye-durumu.js önbelleğinden (tt_uye_son). Yalnız SGS'li / önbelleği olmayan üye eskisi gibi Hesabım'a. */
-  var yetAcik=false; try{ var o=JSON.parse(localStorage.getItem('tt_uye_son')||'null'); yetAcik=!!(o&&o.sinavlar&&o.sinavlar.yeterlilik&&o.sinavlar.yeterlilik.durum==='aktif'); if(yetAcik&&localStorage.getItem('tt_sinav')==='sgs'&&o.sinavlar.sgs&&o.sinavlar.sgs.durum==='aktif') yetAcik=false; /* iki paketli üye SGS seçtiyse eskisi gibi Hesabım */ }catch(x){}
-  if(yetAcik) localStorage.setItem('tt_sinav','yeterlilik'); else location.replace('ogrenci.html'); } }catch(e){}</script>
+  var yetAcik=false, sgsAcik=false; try{ var o=JSON.parse(localStorage.getItem('tt_uye_son')||'null'), ak=function(k){ return !!(o&&o.sinavlar&&o.sinavlar[k]&&o.sinavlar[k].durum==='aktif'); }; yetAcik=ak('yeterlilik'); sgsAcik=ak('sgs');
+    if(yetAcik&&sgsAcik){ if(localStorage.getItem('tt_sinav')==='sgs') yetAcik=false; else sgsAcik=false; } /* iki paketli üye: en son seçtiği sınav · 26.12: Staja Giriş üyesi de panoda */ }catch(x){}
+  if(yetAcik) localStorage.setItem('tt_sinav','yeterlilik'); else if(sgsAcik) localStorage.setItem('tt_sinav','sgs'); else location.replace('ogrenci.html'); } }catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6816072026">   <!-- 28.10: iPhone Safari akıllı bandı (App Store, Apple çizer) -->
 <meta name="color-scheme" content="light">
@@ -549,6 +550,13 @@ html body .kah h1{font-size:clamp(32px,4.2vw,50px);margin-bottom:14px}   /* html
 .pk-tek p b{color:var(--ink)}
 body.uye-pano-acik #uyeHos{display:none!important}
 body.uye-pano-acik .kah .maskot,body.uye-pano-acik .kah .kah-ust,body.uye-pano-acik #kahBas,body.uye-pano-acik .kah .kah-alt,body.uye-pano-acik #kahAlt,body.uye-pano-acik #kahLinkler,body.uye-pano-acik .kah .kah-linkler,body.uye-pano-acik #durum,body.uye-pano-acik #kahFiyat,body.uye-pano-acik #kahSoz{display:none!important}
+/* 26.12 Staja Giriş üyesi: aynı dersleri ikinci kez gösteren ders rafı ve satın alma bölümü gizli */
+body.uye-pano-sgs #dersRafi,body.uye-pano-sgs #paketler,body.uye-pano-sgs #kayanSerit{display:none!important}
+.up-kust{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;margin:10px 0 4px}.up-kust h3{margin:0;font-size:19px}.up-kust a{font-weight:700;font-size:14px;color:var(--amber);padding:12px 0;white-space:nowrap}.up-kust p{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
+body.uye-pano-sgs .up-serit{padding:6px 6px 10px;margin:0 -6px;scroll-padding:0 6px;position:relative}
+.up-dbs{font-weight:800;color:var(--ink)!important;font-size:17px!important}.up-ksira b{color:var(--ink);font-size:17px}
+html body .up-dserit .up-k{flex-basis:178px}.up-dserit{padding-top:6px}.up-dgit{display:block;font-style:normal;font-weight:800;color:var(--amber)}
+@media (max-width:600px){html body .up-dserit .up-k{flex-basis:150px}}
 </style>
 <section class="up" id="uyePano" aria-label="Senin çalışman" hidden><div class="up-ic" id="upIc"></div></section>
 <style>
@@ -982,7 +990,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
 <script src="gkt.js?v=20261101g5"></script>
 <script src="uye-durumu.js?v=20261123a"></script>
 <script src="calisma-ozet.js?v=20261219t"></script>
-<script src="uye-pano.js?v=14" defer></script>
+<script src="uye-pano.js?v=15" defer></script>
 <script src="son20-kart.js?v=20261116b"></script>
 <script src="uygulama-indir.js?v=20261028m"></script>
 <script>

@@ -209,6 +209,15 @@
     else h = kk.i || 0;
     if (h < 0 || (h > 0 && !ks[h])) return;   /* hedef henüz inmedi: sonraki parçada yeniden bakılır */
     gidildi = true;
+    /* 26.12 KONUYA DÖNÜNCE ÇÖZÜLMÜŞ SORUYA ATLIYORDU: kasa-yukle.js çözülmemişleri başa, çözülenleri sona dizer; kaldığın soru
+       çözüldüyse artık listenin SONUNDADIR → oraya gidince çözülmemişler atlanıyordu (ölçüldü: Amortisman 34 sorunun 17'si).
+       Yalnız yeniden dizilen listede, hedef çözülmüş ve ilk kart çözülmemişse başta kalınır; çözülmemiş hedefe eskisi gibi gidilir. */
+    if (h > 0 && (window.__KASA_KONU || window.__KASA_COZULEN)) {
+      var cz = {}, cvp = (IL_.veri() || {}).cevap || {};
+      try { (JSON.parse(localStorage.getItem('kc_kayit') || '[]') || []).forEach(function (x) { if (x && x.id) cz[x.id] = 1; }); } catch (e) {}
+      var cozuk = function (n) { return !!((S_[n] && cz[S_[n].id]) || cvp[sid(ks[n])]); };
+      if (cozuk(h) && !cozuk(0)) return;
+    }
     var simd = a.clientHeight ? Math.round(a.scrollTop / a.clientHeight) : 0;
     if (h > 0 && ks[h] && simd < 1) {
       a.scrollTo({ top: ks[h].offsetTop, behavior: 'instant' });
