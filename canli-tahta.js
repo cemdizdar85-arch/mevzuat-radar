@@ -990,6 +990,15 @@
     /* --- t anının tahtası (tamamen t'ye bağlı: geri sarma tutarlı) --- */
     var aktif = null, hedefKay = 0;
     function sahneBul(t) { var s = S[0]; for (var i = 1; i < S.length; i++) if (t >= T(S[i])) s = S[i]; return s; }
+    /* 26.12 Cem ('ilk 5 saniye boş geliyor'): ses başlayıp tahtaya ilk yazı gelene kadar soru metni görünür, ilk yazıyla kalkar. Soru metni yoksa (konu dersi) konu adı.
+       İlk yazısı ilk sözle gelen derste hiç görünmez. */
+    var COZ1 = S.filter(function (x) { return x.b === 'coz'; })[0] || null;   // doğru şıkta giriş cümlesinden sonraki çözüm sahnesi de boş açılmasın
+    var ACILIS = null, acMetin = String((soruN && soruN.soru) || konu || '').trim();
+    if (acMetin && S[0]) {
+      ACILIS = el('div', 'ctAcilis', (soruN && soruN.soru ? '<b>Soru</b>' : '') + '<p></p>'); ACILIS.lastChild.textContent = acMetin;
+      ACILIS.style.cssText = 'position:absolute;left:0;right:0;top:0;padding:18px 20px;box-sizing:border-box;pointer-events:none;visibility:hidden;font-family:inherit;line-height:1.45;font-size:' + (acMetin.length > 420 ? 14 : acMetin.length > 220 ? 16 : 19) + 'px';
+      ACILIS.lastChild.style.cssText = 'margin:6px 0 0;white-space:pre-line'; S[0].e.appendChild(ACILIS);
+    }
     function ciz(t, atla) {
       var s = sahneBul(t);
       if (s !== aktif) { if (aktif) aktif.e.classList.remove('acik'); s.e.classList.add('acik'); aktif = s; geometri(s); atla = true; }
@@ -1014,6 +1023,7 @@
         }
         if (gor) { var g = o.g || (o.g = goreli(o.e, s.e)); enAlt = Math.max(enAlt, g.y + g.h); }
       });
+      if (ACILIS) { var ilkS = s === S[0] || s === COZ1, av = ilkS && !enAlt ? 'visible' : 'hidden'; if (ilkS && ACILIS.parentNode !== s.e) s.e.appendChild(ACILIS); if (ACILIS.style.visibility !== av) ACILIS.style.visibility = av; }
       // yakınlaş / uzaklaş
       // odak sırasında karartılan yalnız odaktan ÖNCE çizilmiş olanlardır; sonra gelen (ör. "Sence hangisi?") tam görünür
       var odak = null, odakT = 0; s.odaklar.forEach(function (x) { var tx = (OFS[x.b] || 0) + x.lt; if (t >= tx) { odak = x.e; odakT = tx; } });
