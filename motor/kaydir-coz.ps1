@@ -327,6 +327,10 @@ function TuzakMetin($a){
 # 12.09: sayıya çevrilemeyen doldur hücreleri — sessiz atlanmaz, sonda sayılıp yazılır (kör kalma kuralı).
 $script:DOLDUR_SAYISIZ=New-Object System.Collections.Generic.List[object]
 $script:SIK_CELISKI=New-Object System.Collections.Generic.List[string]; $script:SIK_BELIRSIZ=New-Object System.Collections.Generic.List[string]   # 31.10 şık karnesi yön sayımı (yayın günlüğü)
+# 25.12 SAYFA_SABIT: parti kaydındaki sayfa_sabit nesnesi, basımın sonunda sorunun aynı adlı sayfa alanının üstüne yazılır (elle düzeltilmiş anahtar /
+#   oyunBonus / hesaplar gibi basımda yeniden hesaplanan alanlar). Kimlik, kök, şık, doğru harf, ders, dönem ve ölçüm buradan DEĞİŞMEZ (hakem partideki metni okur).
+#   GÖRMEZ: parti sonradan onarılırsa sabit eski metinde kalır; onarım sayfa_sabit'i de yenilemeli ya da silmeli.
+$SAYFA_SABIT=@{}; $SAYFA_SABIT_YASAK=@('id','soru','siklar','dogru','ders','donem','olcum')
 $sorular=@()
 foreach($x in $sec){
   $v=$x.v; $d="$($v.dogru)"; $acD=AciklamaDuz $v.aciklama.$d
@@ -532,6 +536,7 @@ foreach($x in $sec){
   # 25.09 Cem ("TESMER eski sınav sorularını kullanıyor demesinler"): çapa KAYNAĞI (hangi çıkmış soru örnek alındı)
   # sayfaya YAZILMAZ - ekranda kullanılmıyordu ama kaynak kodda her soruda "SGS 2026/2 Soru 56" gibi duruyordu. Üreticide kalır.
   $capaB=$null; if($v.PSObject.Properties['capa_metin'] -and "$($v.capa_metin)".Trim()){ $capaB=@{ kaynak=$(if($v.PSObject.Properties['capa_kaynak']){ "$($v.capa_kaynak)" } else { 'çıkmış soru' }); metin=(TurkceOnar "$($v.capa_metin)") } }
+  if($v.PSObject.Properties['sayfa_sabit'] -and $v.sayfa_sabit){ $SAYFA_SABIT["$($x.et)/$($x.id)"]=$v.sayfa_sabit }
   $sorular+=@{ id="$($x.et)/$($x.id)"; konu=$(if($x.PSObject.Properties['konuHam'] -and $x.konuHam -and $x.konuSecim){ "$($x.konuSecim)" } else { (TurkceOnar $(if($x.PSObject.Properties['konuSecim'] -and $x.konuSecim){ "$($x.konuSecim)" } else { "$($v.konu)" })) }); donem=$x.donem; oyun=$oyun; verilenler=$verilenler; konuGiris=$konuGiris; olcum=$olcum; tip=$tipB; capa=$null; oyunBonus=$oyunBonus; ders=$(if($x.PSObject.Properties['ders'] -and $x.ders){ "$($x.ders)" } else { 'Finansal Muhasebe' }); soru="$($v.soru)"; siklar=$siklar; dogru=$d; tuzak=$tz; kural=$kural; olay=$olay; hap=(TurkceOnar "$($v.hap)"); sade=$sade; taktik="$($v.sinav_taktigi)"; kayit=$kayit; kayitlar=$kayitlar; kayitBaslik="$($x.ky.baslik)"; dayanak="$($v.dayanak)"; adimlar=$adimlar; tablo=$tablo; verilen=$verilen; teshis=$teshis; celdiriciYol=$celY; teori=$(if($tablo -and (@('Adım','Şık') -contains "$(@($tablo.basliklar)[0])")){ $true } else { $false }) }
   "  $($x.et) $($x.id) · $($v.konu) · $($x.donem) donem · kayit satiri $($kayit.Count)"
 }
@@ -665,6 +670,8 @@ for($i=0;$i -lt $sorular.Count;$i++){
   "  kaynak: $($sorular[$i].konu) -> $($kl.Count) metin · alıntı $([bool]$alinti)"
 }
 Sure 'kaynak'
+foreach($sabitSoru in $sorular){ $sabitNesne=$SAYFA_SABIT["$($sabitSoru.id)"]; if($sabitNesne){ foreach($sabitAlan in $sabitNesne.PSObject.Properties){ if($SAYFA_SABIT_YASAK -notcontains $sabitAlan.Name){ $sabitSoru[$sabitAlan.Name]=$sabitAlan.Value } } } }
+"sayfa_sabit: $($SAYFA_SABIT.PSBase.Count) soru"
 $json=ConvertTo-Json -InputObject $sorular -Compress -Depth 20
 Sure 'json'
 $html=@'
@@ -1607,7 +1614,7 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
   k.querySelector('.cHata').addEventListener('click',()=>{ const uyeEposta=()=>{ try{ const a=Object.keys(localStorage).find(x=>/^sb-.+-auth-token$/.test(x)); if(!a) return ''; const u=(JSON.parse(localStorage.getItem(a))||{}).user||{}; const e=String(u.email||'').trim().toLowerCase(); return /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(e)&&e.length<=254?e:''; }catch(e){ return ''; } }; const eposta=uyeEposta(); const n=prompt('Bu soruda ne yanlış? (kısa yaz)'+(eposta?'\n\nGerekirse hesabındaki e-postadan sana döneriz.':'')); if(!n||!n.trim()) return; const not=n.trim().slice(0,1500); try{ const l=JSON.parse(localStorage.getItem('kc_hata')||'[]'); l.push({id:s.id,konu:s.konu,not:not,t:new Date().toISOString()}); localStorage.setItem('kc_hata',JSON.stringify(l.slice(-50))); }catch(e){} const govde={ subject:'Soru hata bildirimi · '+String(s.ders||'').split('|')[0], from_name:'Kaydır-Çöz', ...(eposta?{email:eposta}:{}), 'Soru kimliği':s.id, 'Ders':String(s.ders||'').split('|')[0], 'Konu':s.konu||'', 'Bildirim':not, 'Soru metni':String(s.soru||'').slice(0,600), 'Doğru şık':s.dogru||'', 'Sayfa':location.pathname+location.hash }; fetch('https://bjrleanjpyujtajmazxn.supabase.co/functions/v1/quick-task',{ method:'POST', headers:{ 'Content-Type':'application/json', apikey:KAG_SB_KEY, Authorization:'Bearer '+KAG_SB_KEY }, body:JSON.stringify(govde) }).then(r=>r.ok?r.json():null).then(j=>{ alert(j&&j.success?'Teşekkürler, bildirimin bize ulaştı. Soruyu inceleyip gerekiyorsa düzelteceğiz.':'Bildirimin bu cihaza kaydedildi ama şu an gönderilemedi. Biraz sonra yeniden dene.'); }).catch(()=>alert('Bildirimin bu cihaza kaydedildi ama şu an gönderilemedi. Biraz sonra yeniden dene.')); });
   // 🧠 SEN ANLAT (Feynman; ucretsiz surum = anahtar kavram kontrolu, model yok)
   k.querySelector('.cAnlat').addEventListener('click',e=>{ sekAc('anlat',e.currentTarget); const ta=k.querySelector('.anlatK'); if(k.querySelector('.sek.anlat').classList.contains('acik')) setTimeout(()=>ta.focus(),200); });
-  const kat=t=>String(t||'').toLowerCase().replace(/İ/g,'i').replace(/I/g,'ı');
+  const kat=t=>String(t||'').replace(/[İI]/g,'i').toLowerCase().replace(/ı/g,'i');   /* 25.12 küçültmeden önce İ/I → i, sonra ı → i: "İşçi", "SINIR", "IASB" iki tarafta aynı biçime iner */
   k.querySelector('.bAnlatGoster').addEventListener('click',()=>{ const y=kat(k.querySelector('.anlatK').value); const so=k.querySelector('.anlatSonuc'); if(y.trim().length<8){ so.innerHTML='<span style="color:var(--kirmizi)">Bir cümle yaz, sonra göster.</span>'; return; }
     const an=(s.anahtar||[]); const var_=[],yok=[]; an.forEach(a=>{ const kk=kat(a.kok); if(y.includes(kk)) var_.push(a.ornek); else yok.push(a.ornek); });
     const oran=an.length?Math.round(var_.length/an.length*100):0; const renk=oran>=60?'var(--yesil)':(oran>=30?'var(--altin)':'var(--kirmizi)');
@@ -1789,7 +1796,8 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
     const tahminGerek=(a,j,son)=>{ if(j===0||son||a.kisi||a.giris||a.verilenAdim) return false; const f=String(a.formul||''); if(/^(Verilen|Soruda ne var|Yanlış yol|Senin seçimin)/i.test(f)) return false; if(!(a.doldur&&a.doldur.length)) return false; return !(j in tahmin); };
     // 07.09 Cem (FMuh faaliyet kârı): "aday çöz kısmı çıkmadı" — adım hem kalem adını [r,0] hem tutarı [r,1] dolduruyordu, ilk koordinat kalem
     // sütunuydu, hedef değeri "Faaliyet Kârı (300.000-120.000)" metni oldu, 24 karakteri aşıp sayı sayılmadı → tahmin ekranı atlandı. Tutar sütunu alınır.
-    const hedefDegeri=a=>{ const d=(a.doldur||[]); const p=d.find(x=>x&&x[1]>0)||d[0]; if(!p||!s.tablo||!s.tablo.satirlar[p[0]]) return null; const c=String(s.tablo.satirlar[p[0]][p[1]]||''); const ad=ipucuAyir(String(s.tablo.satirlar[p[0]][0]||'')).ad; return {deger:c, ad:ad}; };
+    const hedefDegeri=a=>{ const d=(a.doldur||[]); const hucreSayi=x=>{ const h=String(((s.tablo&&s.tablo.satirlar[x[0]])||[])[x[1]]||'').trim(); return /^[-−(]*\s*\d/.test(h)&&!/\d\s*(?:TL|₺|kg|adet)?\s*[×x÷+=−–*/%-]\s*[(%]?\s*\d/i.test(h); };   /* 25.12 hedef = sonucu taşıyan ilk sayı hücresi; işlem yazılı hücre ("100 × 5") hedef olmaz, uygun hücre yoksa eski seçim */
+      const p=d.find(x=>x&&x[1]>0&&hucreSayi(x))||d.find(x=>x&&x[1]>0)||d[0]; if(!p||!s.tablo||!s.tablo.satirlar[p[0]]) return null; const c=String(s.tablo.satirlar[p[0]][p[1]]||''); const ad=ipucuAyir(String(s.tablo.satirlar[p[0]][0]||'')).ad; return {deger:c, ad:ad}; };
     // Cem 03.09 (3): "iptal kari verilmiyor, en sonda hesaplaniyor" - soruda VERILMEYEN hucreler '?' ile gizli
     // baslar, ilgili adim gelince acilir (birikimli). Verilenler bastan acik (mavi kenar).
     function dersKur(){
