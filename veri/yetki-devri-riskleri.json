@@ -1,5 +1,5 @@
 {
-  "tarih": "25.12.2026 13:58",
+  "tarih": "25.12.2026 14:37",
   "aciklama": "Yetki-devri denetimi: KIRMIZI = sayisal iddia, yetki-devri kalibi tasiyan bir kanuna atifla ayni baglamda. Her aday ELLE okunur - kapi karar vermez. Iki yasanmis vaka bu siniftandi: 5746 esik 50->15 (2016/9093), 5510 tavan 7,5->9 kat (7566).",
   "ambar_dosya": 924,
   "riskli_madde": 1321,
@@ -13,7 +13,7 @@
       "sayfa": "elci.html",
       "satir": 258,
       "iddia": "2.588 TL",
-      "kanun": "588",
+      "kanun": "400",
       "metin": "Staja Giriş (SGS) 400 TL 2.988 → 2.588 TL"
     },
     {
@@ -99,14 +99,14 @@
       "sayfa": "arge-kapi-hesabi.html",
       "satir": 300,
       "iddia": "40 katı",
-      "kanun": "5746",
+      "kanun": "4691",
       "metin": "+'· Ücret teşviklerinde brüt asgari ücretin 40 katı/ay sınırı uygulandı (5746 m.3/2, 4691 geç. m.2). '"
     },
     {
       "sayfa": "bilgi.html",
       "satir": 281,
       "iddia": "%99,4",
-      "kanun": "5746",
+      "kanun": "4691",
       "metin": "Kaynak: 5746 s. Ar-Ge Kanunu m.2-4 + 4691 s. Teknokent Kanunu geç. m.2, güncel konsolide metinler 13.08.2026'da ambara birebir yutuldu (kapsama %99,4 / %99,6), kart bu metinlerden "
     },
     {
@@ -197,7 +197,7 @@
       "sayfa": "elci.html",
       "satir": 258,
       "iddia": "2.588 TL",
-      "kanun": "588",
+      "kanun": "400",
       "metin": "Staja Giriş (SGS) 400 TL 2.988 → 2.588 TL"
     },
     {
@@ -2699,181 +2699,181 @@
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 109,
+      "satir": 111,
       "iddia": "20 Gün",
       "metin": "/* 28.10: sabit sıra (tıklayınca satır kaymasın) — SGS: Tam Paket · 7 Deneme (PAKETLER sırası) · Yeterlilik: tüm dersler · ders ders · Son 20 Gün */"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 267,
+      "satir": 287,
       "iddia": "3 gün",
       "metin": "Erişimin seçtiğin sınavdan 3 gün sonra biter. 2027 sınav tarihleri TÜRMOB'ca açıklanınca burada yazar."
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 271,
+      "satir": 295,
       "iddia": "3 gün",
       "metin": "Yeterlilik'te erişim sınav gününe kadar sürer ve hiçbir zaman 3 aydan kısa olmaz. SGS 2027 'de erişim Nisan 2027 SGS'sinden 3 gün sonra biter. Sınav ertelenirse süren uzar. Harç sa"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 307,
+      "satir": 331,
       "iddia": "en az 8",
       "metin": "Şifre belirle — en az 8 karakter"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 413,
+      "satir": 437,
       "iddia": "20 Gün",
       "metin": "<!-- 27.10.2026 Cem: Son 20 Gün erken kayıt (SGS 400 TL, 1 Kasım 23:59 TR). Satır yalnız kampanya süresince görünür; kodlar"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 488,
+      "satir": 512,
       "iddia": "20 Gün",
       "metin": "Ödeme iyzico'nun güvenli sayfasında yapılır; kart bilgin bize gelmez. SGS 2027 ve Yeterlilik paketlerinde anlaşmalı kartlarla peşin fiyatına 3 taksit; Son 20 Gün paketinde taksit y"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 533,
+      "satir": 557,
       "iddia": "20 Gün",
       "metin": "/* 23.11 Cem: 2026 SGS paketi ve Son 20 Gün satıştan kalktı; eski bağlantı (reklam, uygulama, e-posta: ?paket=sgs / son20-sgs)"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 594,
+      "satir": 618,
       "iddia": "20 Gün",
       "metin": "(paket-kartlari.js ciz ile aynı kural): erken kayıtta indirimli tutar, Son 20 Gün paketleri KDV dahil; erken kayıtta"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 597,
+      "satir": 621,
       "iddia": "20 Gün",
       "metin": "/* 28.10 görüntü turu: erken kayıt ve Son 20 Gün kartında \"açılış fiyatı · ilk 1.000 üye\" / \"sabit fiyat\" notu kalabalık yapıyordu */"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 678,
+      "satir": 715,
       "iddia": "3 gün",
       "metin": "Sunucu yanıt vermezse tarih yazılmaz, \"o sınavdan 3 gün sonra biter\" yazar (tahmini tarih yazılmaz). */"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 683,
+      "satir": 720,
       "iddia": "3 gün",
       "metin": "if(!t) return d.ad + ' Tarih henüz açıklanmadı · erişim sınavdan 3 gün sonra biter ';"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 963,
+      "satir": 1001,
       "iddia": "20 Gün",
       "metin": "/* 02.11 Cem (\"999 TL tekliflerde hiçbir indirim kodu kullanılamasın\"): Son 20 Gün paketlerinde kod kutusu yok, girilmiş kod"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 973,
+      "satir": 1011,
       "iddia": "20 Gün",
       "metin": "if(s20){ elciDurumYaz(ham.trim() ? '999 TL Son 20 Gün paketlerinde indirim kodu kullanılmaz.' : '', 'var(--amber)'); ozetCiz(); return; }"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1059,
+      "satir": 1097,
       "iddia": "20 Gün",
       "metin": "tüm dersler ↔ Son 20 Gün. Öteki paketler yine \"Başka paket seç\" ile açılır. */"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1061,
+      "satir": 1099,
       "iddia": "20 Gün",
       "metin": "1 ders; sayı ders seçicisinden değişir) · Son 20 Gün. Seçilen en üstte; kardeşler her seçimde yeniden kurulur. */"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1064,
+      "satir": 1102,
       "iddia": "20 Gün",
       "metin": "if(/^sgs/.test(id) || id === 'son20-sgs') liste = []; /* 23.11: SGS'de tek paket (SGS 2027); Son 20 Gün satıştan kalktı */"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1092,
+      "satir": 1132,
       "iddia": "1 ay",
       "metin": "/* 04.10 Cem \"+1 ay sözünü kaldır\": davet (+1 ay) programı hazır değil - davet_uygula hiçbir yerden çağrılmıyor."
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1361,
+      "satir": 1401,
       "iddia": "2 saat",
       "metin": "2 saatten yeni siparişte, siparişte bir kez (siparis-bildirim.ts). */"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1363,
+      "satir": 1403,
       "iddia": "7 gün",
       "metin": "gönderiyoruz … üye olduğunda göndereceksek göndermesek de olur\"): son 7 günde kartla 30 kişi ödedi, havaleyle 2; havalede 13"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1366,
+      "satir": 1406,
       "iddia": "3 saat",
       "metin": "(özet + sözleşme ekleri; siparis-bildirim.ts tekMail - kartla ödeyenle aynı). 3 saatlik havale hatırlatması ve"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1381,
+      "satir": 1421,
       "iddia": "3 saat",
       "metin": "kişinin elinde 3 saatlik hatırlatmaya kadar hiçbir şey yoktu, sayfa tek satır kırmızı yazı gösteriyordu (\"yeniden dene\" düğmesi bile yoktu)."
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1383,
+      "satir": 1423,
       "iddia": "2 saat",
       "metin": "aynı: ödeme bekleyen, 2 saatten yeni, siparişte bir kez) + spam notu yalnız mail gerçekten kabul edildiyse. SMS hattımız YOK. */"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1427,
+      "satir": 1467,
       "iddia": "20 Gün",
       "metin": "+ ' Ödeme iyzico\\'nun güvenli sayfasında yapılır; kart bilgin bize gelmez. SGS 2027 ve Yeterlilik paketlerinde anlaşmalı kartlarla peşin fiyatına 3 taksit; Son 20 Gün paketinde tak"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1569,
+      "satir": 1609,
       "iddia": "30 gün",
       "metin": "/* 12.10 sipariş kaynak etiketi (?k=, menu.js ttKaynak; bu cihazda 30 gün) - indirim kaynağını SUNUCU yazar (indirim_kaynak) */"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1571,
+      "satir": 1611,
       "iddia": "90 gün",
       "metin": "/* 28.10 Google Ads tıklama kimliği (menu.js tt_gclid, bu cihazda 90 gün) - ödenirse arac/gads-cevrimdisi-donusum.js"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1635,
+      "satir": 1675,
       "iddia": "24 saat",
       "metin": "/* aynı paket için bu cihazda son 24 saatte verilmiş sipariş (bitir() kaydeder); varsa YENİ sipariş yerine o ödenir */"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1710,
+      "satir": 1750,
       "iddia": "24 saat",
       "metin": "goster('Sipariş verilmedi: bu e-postayla son 24 saatte aynı paket için ödeme bekleyen bir siparişin var ; iki kez ödeme alınmasın diye yeni sipariş açmadık. ' +"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1768,
+      "satir": 1808,
       "iddia": "en az 8",
       "metin": "if(sf.length < 8){ hy(mod === 'kayit' ? 'Şifre en az 8 karakter olmalı.' : 'Şifreni yaz (en az 8 karakter).'); G('gkSifre').focus(); return; }"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1789,
+      "satir": 1829,
       "iddia": "en az 8",
       "metin": "if(r.error){ bitti(); hy(/weak_password|at least \\d/i.test(String(r.error.code || '') + String(r.error.message || '')) ? 'Şifre çok kısa ya da zayıf: en az 8 karakter, tahmin edilm"
     },
     {
       "sayfa": "satin-al.html",
-      "satir": 1824,
+      "satir": 1864,
       "iddia": "14 gün",
       "metin": "/* 06.11 (Cem \"alamayan kişi bir daha böyle sıkıntıyla karşılaşmasın\"): son 14 günde 80 kart siparişinin 18'inde kart geçmedi, 16'sı"
     },
