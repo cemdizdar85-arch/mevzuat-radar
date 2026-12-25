@@ -532,11 +532,17 @@ const SET_GORULEN={};
    konu konu tablo (eksik önce) · kurallı Nöbetçi yorumu (model yok, metin sabit kurallardan) · Sonraki set / Bu konuyu çalış /
    Yanlışlarım. Rapor bu cihazda kc_set_rapor'a yazılır (son 60; Hesabım ileride okur). Set geçişinde bir kez açılır (✕ ile kapanır).
    🚫 GÖRMEZ: "Bilmiyorum" ayrı sayılmaz (yanlış) · puan karşılığı yaklaşık (gerçek sınav 20 soru, set boyu farklıysa oranlanır). */
-const SET_SONUC={};
+const SET_SONUC={}, SET_BEKLER={};
+/* 26.12 (dış rapor A04-A05): rapor yalnız setin BÜTÜN soruları cevaplanınca açılır ("Bilmiyorum" da cevaptır). Önce sonraki sete her geçişte açılıyor,
+   "kolay soru dene" öbür sete atlayınca görülmemiş sorular boş sayılıp hesaba yazılıyordu. Eksikse bir kez kısa hatırlatma çıkar; kayıt yazılmaz. */
+function setBekler(no,a,b){ if(SET_BEKLER[no]) return; setTimeout(()=>{ try{ if(SET_BEKLER[no]||window.__DONUS||Math.round(akis.scrollTop/akis.clientHeight)!==b) return;
+  const L=[]; for(let j=a;j<b;j++) if(durum.ok[j]===undefined) L.push(j); if(!L.length) return; SET_BEKLER[no]=1;
+  const u=document.createElement('div'); u.className='konuSerit setBekler'; u.innerHTML='<span class="ksM"><b>Set '+(no+1)+' raporun hazır değil:</b> '+L.length+' soru cevap bekliyor</span><a href="#" class="setDon">'+(L[0]-a+1)+'. soruya dön</a><button type="button" aria-label="Kapat">✕</button>';
+  const gv=akis.children[b].querySelector('.govde'); if(!gv) return; gv.prepend(u); u.querySelector('button').addEventListener('click',()=>u.remove()); u.querySelector('.setDon').addEventListener('click',e=>{ e.preventDefault(); u.remove(); const h=akis.children[L[0]]; if(h) h.scrollIntoView({behavior:'smooth'}); }); }catch(e){} },900); }
 function setOzet(no){   /* no: biten set (0 tabanlı); hiç cevap yoksa ya da bir kez gösterildiyse açılmaz */
   if(SET_GORULEN[no]||TEK) return; const a=no*SET, b=Math.min(a+SET,SORULAR.length), boy=b-a; let c=0,ok=0;
   for(let j=a;j<b;j++){ if(durum.ok[j]!==undefined){ c++; if(durum.ok[j]) ok++; } }
-  if(!c) return; SET_GORULEN[no]=1;
+  if(!c) return; if(c<boy){ setBekler(no,a,b); return; } SET_GORULEN[no]=1;
   const yan=c-ok, bos=boy-c, oran=Math.round(100*ok/c), yet=/\/smmm\//.test(location.pathname);
   SET_SONUC[no]={ok:ok,c:c,oran:oran};
   const onc=no>0&&SET_SONUC[no-1]?SET_SONUC[no-1]:null, fark=onc?oran-onc.oran:null;

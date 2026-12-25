@@ -98,7 +98,7 @@ h2{font-size:17px;margin:30px 0 10px}
     <p class="dip">Sayılar hesabındaki cevaplarından hesaplanır; pano ve Hesabım'la aynı kayıt. Giriş yapmadıysan bu cihazdaki son 500 cevabın sayılır.</p>
   </div>
 </div>
-<script src="calisma-ozet.js?v=20261219t"></script>
+<script src="calisma-ozet.js?v=20261226a"></script>
 <!-- 07.10: yanlış kutusu hesaba bağlı (üye girişliyse); hesaptan gelen değişince sayfa yeniden çizilir -->
 <script src="uye-durumu.js?v=20261123a"></script>
 <script src="kutu-esitle.js"></script>
@@ -145,12 +145,12 @@ h2{font-size:17px;margin:30px 0 10px}
     if(o.zorKonu.length){
       $('ylZor').innerHTML=o.zorKonu.map(function(z){
         var b=C.dersBul(d,z.ders,KOD);
-        return '<div class="satir"><div><div class="ad">'+esc(z.konu)+'</div><div class="not">'+esc(z.ders)+' · son '+z.soru+' cevabın '+z.dogru+' doğru</div></div>'+(b?'<a class="btn ikinci" href="'+esc(b.sayfa)+'">Çalış</a>':'')+'</div>';
+        return '<div class="satir"><div><div class="ad">'+esc(z.konu)+'</div><div class="not">'+esc(z.ders)+' · son '+z.soru+' cevabın '+z.dogru+' doğru</div></div>'+(b?'<a class="btn ikinci" href="'+esc(b.sayfa+'?konu='+encodeURIComponent(z.konu)+'&adet=10')+'">Çalış</a>':'')+'</div>';
       }).join('');
     } else {
       $('ylZor').innerHTML='<p style="margin:0;color:var(--muted)">Bir konuda en az 3 soru çözünce burada en çok zorlandığın konular görünür.</p>';
     }
-    var g=[]; if(o.gucluDers) g.push('En güçlü dersin: <b>'+esc(o.gucluDers.ders)+'</b> (%'+Math.round(100*o.gucluDers.dogru/o.gucluDers.soru)+')');
+    var g=[]; if(o.gucluDers && o.zayifDers && o.zayifDers.ders!==o.gucluDers.ders) g.push('En güçlü dersin: <b>'+esc(o.gucluDers.ders)+'</b> (%'+Math.round(100*o.gucluDers.dogru/o.gucluDers.soru)+')');
     if(o.zayifDers && (!o.gucluDers || o.zayifDers.ders!==o.gucluDers.ders)) g.push('en çok zorlandığın: <b>'+esc(o.zayifDers.ders)+'</b> (%'+Math.round(100*o.zayifDers.dogru/o.zayifDers.soru)+')');
     $('ylGuclu').innerHTML=g.join(' · ');
   });
