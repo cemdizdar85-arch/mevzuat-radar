@@ -1,6 +1,6 @@
 {
-  "tarih": "2026-12-21 20:49:14",
-  "durum": "KIRMIZI",
+  "tarih": "2026-12-25 21:12:54",
+  "durum": "YESIL",
   "ci": true,
   "ekranlar": [
     "telefon 390x844",
@@ -16,31 +16,16 @@
     "ekip",
     "duvar"
   ],
-  "katman_sayisi": 19,
-  "kusurlu": 2,
+  "katman_sayisi": 20,
+  "kusurlu": 0,
   "kapanan_katman_cesidi": {
     "div#ttTelif": 4,
-    "div#ttNn.acik": 3,
+    "div.setOzet": 4,
+    "div#ttNn.acik": 4,
     "div#ckPerde": 4,
     "div#ttEkipBildirim": 2,
-    "div#ttDuvar": 2,
-    "div.setOzet": 2
+    "div#ttDuvar": 2
   },
-  "kusurlar": [
-    {
-      "yer": "telefon [ders-sgs] kaydir/sgs/turkce.html [22. cevap sonrası]",
-      "oge": "div.setOzet",
-      "yazi": "✕ SET 1 RAPORU · Finansal Muhasebe %20 doğru 4 doğru 16 yanlış 0 boş \ud83e",
-      "kusur": "E",
-      "neden": "✕ küçük 44×22 px (en az 40)"
-    },
-    {
-      "yer": "telefon [ders-smmm] kaydir/smmm/finansal-muhasebe.html [22. cevap sonrası]",
-      "oge": "div.setOzet",
-      "yazi": "✕ SET 1 RAPORU · Finansal Muhasebe %20 doğru 4 doğru 16 yanlış 0 boş 0",
-      "kusur": "E",
-      "neden": "✕ küçük 44×22 px (en az 40)"
-    }
-  ],
+  "kusurlar": [],
   "olculemeyenler": []
 }
