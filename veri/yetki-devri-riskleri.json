@@ -1,11 +1,11 @@
 {
-  "tarih": "25.12.2026 23:06",
+  "tarih": "25.12.2026 23:31",
   "aciklama": "Yetki-devri denetimi: KIRMIZI = sayisal iddia, yetki-devri kalibi tasiyan bir kanuna atifla ayni baglamda. Her aday ELLE okunur - kapi karar vermez. Iki yasanmis vaka bu siniftandi: 5746 esik 50->15 (2016/9093), 5510 tavan 7,5->9 kat (7566).",
   "ambar_dosya": 924,
   "riskli_madde": 1321,
   "sayfa": 87,
   "atifli_iddia": 323,
-  "dayanaksiz_iddia": 581,
+  "dayanaksiz_iddia": 583,
   "kirmizi_aday": 30,
   "yeni_aday": 2,
   "yeni": [
@@ -13,7 +13,7 @@
       "sayfa": "elci.html",
       "satir": 258,
       "iddia": "2.588 TL",
-      "kanun": "588",
+      "kanun": "400",
       "metin": "Staja Giriş (SGS) 400 TL 2.988 → 2.588 TL"
     },
     {
@@ -197,7 +197,7 @@
       "sayfa": "elci.html",
       "satir": 258,
       "iddia": "2.588 TL",
-      "kanun": "588",
+      "kanun": "400",
       "metin": "Staja Giriş (SGS) 400 TL 2.988 → 2.588 TL"
     },
     {
@@ -3515,15 +3515,27 @@
     },
     {
       "sayfa": "yanlislarim.html",
-      "satir": 132,
+      "satir": 105,
+      "iddia": "21 gün",
+      "metin": "Yanlış yaptığın soru ertesi gün yeniden gelir; bildikçe 3, 7 ve 21 gün sonra. Dördünü de bilirsen kutudan çıkar."
+    },
+    {
+      "sayfa": "yanlislarim.html",
+      "satir": 156,
       "iddia": "21 gün",
       "metin": ": 'Yanlış kutun boş. Ders sayfalarında yanlış yaptığın her soru buraya düşer; ertesi gün yeniden karşına çıkar; bildikçe 3, 7 ve 21 gün sonra yine gelir.'+oteki;"
     },
     {
       "sayfa": "yanlislarim.html",
-      "satir": 151,
+      "satir": 175,
       "iddia": "en az 3",
       "metin": "$('ylZor').innerHTML=' Bir konuda en az 3 soru çözünce burada en çok zorlandığın konular görünür. ';"
+    },
+    {
+      "sayfa": "yanlislarim.html",
+      "satir": 194,
+      "iddia": "21 gün",
+      "metin": "Tekrar kuralı kaydir-coz.ps1 cevapKaydet ile AYNI (1-3-7-21 gün; erken doğru günü değiştirmez, yanlış ertesi güne döner)."
     },
     {
       "sayfa": "yonetim.html",
