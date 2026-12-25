@@ -639,7 +639,17 @@ function yeniUst(){
   document.head.appendChild(st);
   if(ad==='satin-al.html'||document.getElementById('ttCipler')) return;
   var K=KOK||'';
-  var CIP=[['sorular.html#sgs','Staja Giriş 2027'],['sorular.html#smmm','Yeterlilik 2027'],[(function(){ var v=''; try{ v=localStorage.getItem('tt_sinav')||''; }catch(e){} return v==='yeterlilik'?'en-cok-cikan-konular-yeterlilik.html':'en-cok-cikan-konular-sgs.html'; })(),'🎯 En çok çıkan']   /* 18.12 tekrar denetimi: Yeterlilik seçen SGS listesine gidiyordu */,
+  /* 26.12 (dış rapor; Cem "ikisini de düzelt"): bağlantı sayfa açılırken bir kez hesaplanıyordu; ana sayfada Yeterlilik'e basan ya da Yeterlilik
+     sayfasına doğrudan gelen ziyaretçi SGS listesine gidiyordu. Sıra: bu sayfada basılan sınav · adres (?sinav= / #) · sayfanın kendisi · son seçim. */
+  var basilan='';
+  function cokCikan(){
+    var v=basilan, m=/[?&#](?:sinav=)?(sgs|smmm|yeterlilik)(?![\w-])/i.exec(location.hash+'&'+location.search);
+    if(!v&&m) v=m[1].toLowerCase();
+    if(!v) v=/yeterlilik|\/smmm\//.test(location.pathname)?'yeterlilik':/[-\/]sgs[-.\/]/.test(location.pathname)?'sgs':'';
+    if(!v) try{ v=localStorage.getItem('tt_sinav')||''; }catch(e){}
+    return v==='yeterlilik'||v==='smmm'?'en-cok-cikan-konular-yeterlilik.html':'en-cok-cikan-konular-sgs.html';
+  }
+  var CIP=[['sorular.html#sgs','Staja Giriş 2027'],['sorular.html#smmm','Yeterlilik 2027'],[cokCikan(),'🎯 En çok çıkan']   /* 18.12 tekrar denetimi: Yeterlilik seçen SGS listesine gidiyordu */,
            ['sinav-gibi.html','⏱️ Sınav gibi deneme'],['yanlislarim.html','🔁 Yanlışlarım'],['sinav-nobeti.html','📰 Sınav duyuruları'],['fiyat.html','Fiyatlar']];
   if(!uye) CIP.splice(4,1);
   CIP=CIP.filter(function(c){ return c[0]!=='sinav-gibi.html'; });   /* 19.12 Cem: denemeler kalktı (soruları normal bankada) */   /* ziyaretçide Yanlışlarım boş sayfa (alt menüyle aynı karar) */
@@ -651,6 +661,9 @@ function yeniUst(){
     return '<a href="'+K+x[0]+'"'+(akt?' aria-current="page"':'')+'>'+x[1]+'</a>';
   }).join('')+'</div>';
   ust.parentNode.insertBefore(c,ust.nextSibling);
+  var cokA=c.querySelector('a[href*="en-cok-cikan-konular"]'), cokTazele=function(){ if(cokA) cokA.setAttribute('href',K+cokCikan()); };
+  document.addEventListener('click',function(e){ var b=e.target&&e.target.closest&&e.target.closest('button[data-sinav]'); if(b){ basilan=b.getAttribute('data-sinav')||''; cokTazele(); } },true);
+  window.addEventListener('hashchange',function(){ basilan=''; cokTazele(); });
 }
 
 function kur(){
