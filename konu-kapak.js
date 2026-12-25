@@ -1,7 +1,7 @@
 /* konu-kapak.js — KONUYA ÖZEL KAPAKLAR (25.12.2026, Cem "35 kapağı yayına al")
  *
  * Tek kaynak: index.html (sesli ders rafı) ve konular.html (konu listesi) buradan okur. Resimler gorsel/konu/:
- *   <ad>.webp         640x360, üstünde konu adı yazılı (raf)
+ *   <ad>.webp         640x360, üstünde ders ve konu adı yazılı (raf)
  *   <ad>-kucuk.webp   480x270, yazısız (konu listesi; ad zaten yanında yazıyor)
  * Burada olmayan konu dersin ortak kapağını (gorsel/ders/) gösterir. Ad, ders havuzundaki konu adıyla birebir aynıdır.
  * 🚫 GÖRMEZ: konu adı havuzda değişirse kapak sessizce ders kapağına döner (arac/acik-ders-sinavi.js yakalar).
@@ -50,5 +50,5 @@ window.TT_KONU_KAPAK = {
 };
 /* kapak adresi ya da '' */
 window.TT_KAPAK = function (sinav, konu, kucuk) {
-  var k = window.TT_KONU_KAPAK[sinav] || {}; return Object.prototype.hasOwnProperty.call(k, konu) ? 'gorsel/konu/' + k[konu] + (kucuk ? '-kucuk' : '') + '.webp' : '';
+  /* ?v: resim aynı adla değişince artar */ var k = window.TT_KONU_KAPAK[sinav] || {}; return Object.prototype.hasOwnProperty.call(k, konu) ? 'gorsel/konu/' + k[konu] + (kucuk ? '-kucuk' : '') + '.webp?v=2' : '';
 };

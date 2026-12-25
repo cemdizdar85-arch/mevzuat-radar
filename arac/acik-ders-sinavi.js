@@ -44,6 +44,11 @@ function kapakDenetle(M) {
   return c;
 }
 h.push(...kapakDenetle(window.TT_KONU_KAPAK));
+/* ders kapakları: nesneli + sade (yazıyı sayfa yazar) + paylaşım resmi */
+function dersKapakDenetle(L) { return L.flatMap(b => ['gorsel/ders/' + b + '.webp', 'gorsel/ders/' + b + '-sade.webp', 'gorsel/ders/og/' + b + '.jpg'].filter(f => !fs.existsSync(path.join(K, f))).map(f => 'ders kapağı yok: ' + f)); }
+const DK = JSON.parse(fs.readFileSync(path.join(K, 'index.html'), 'utf8').match(/var KAPAK=(\[[^\]]+\])/)[1].replace(/'/g, '"'));
+h.push(...dersKapakDenetle(DK)); if (DK.length < 17) h.push('ders kapak listesi eksik: ' + DK.length);
+if (dersKapakDenetle(['yok']).length !== 3) h.push('ÖZ-SINAV: ders kapağı bozukluğu yakalanmadı');
 if (kapakDenetle({ smmm: { yok: 'amortisman' }, sgs: {} }).length !== 1 || kapakDenetle({ smmm: { Amortisman: 'yok' }, sgs: {} }).length !== 2) h.push('ÖZ-SINAV: kapak bozukluğu yakalanmadı');
 /* bozarak sınama: her bozukluk yakalanmalı */
 const boz = f => { const k = JSON.parse(JSON.stringify(A)); f(k); return denetle(k).length > h.length; };

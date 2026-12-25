@@ -69,7 +69,7 @@
   var cozAdr = function (x) { return x.sayfa + '?konu=' + encodeURIComponent(x.ad) + '&adet=10'; };
   /* 18.12 Cem "ekranlar kapkara olmasa": kapak = dersin kapak resmi (ana sayfa ders rafıyla aynı gorsel/ders/*.webp) */
   var KAPAK = { 'finansal-muhasebe': 1, 'maliyet-muhasebesi': 1, hukuk: 1, 'meslek-hukuku': 1, 'sermaye-piyasasi': 1 }, ESLE = { 'finansal-tablolar': 'mali-tablolar-analizi', 'muhasebe-denetimi': 'denetim', vergi: 'vergi-hukuku' };
-  var resim = function (kod) { var b = ESLE[kod] || kod; return (KAPAK[b] || ESLE[kod]) ? 'gorsel/ders/' + b + '.webp' : ''; };
+  var resim = function (kod) { var b = ESLE[kod] || kod; return (KAPAK[b] || ESLE[kod]) ? 'gorsel/ders/' + b + '-sade.webp?v=2' : ''; };
   var ETK = { g: 'Güçlü', o: 'Orta', z: 'Zayıf', a: 'Az çözdün', b: 'Başlamadın' };
 
   /* YouTube kartı: koyu kapak + konu adı + süre etiketi + altta ilerleme çizgisi; altında ders adı ve durum */

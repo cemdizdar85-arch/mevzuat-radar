@@ -177,7 +177,7 @@ html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-t
     $('kDersBas').textContent=!DERSLER.length?'Bu konunun dersi':kendi?(DERSLER.length>1?'Bu konunun dersleri ('+DERSLER.length+')':'Bu konunun dersi'):'İlgili dersler';
     $('kDersler').innerHTML=!DERSLER.length?'<p class="bos">'+(SN==='sgs'?'Bu konunun sesli dersi henüz yok.':'Bu konunun sesli dersi hazırlanıyor.')+' Şimdilik soruları çöz: her cevaptan sonra konunun özeti ve dayandığı madde açılır.</p>'
       :DERSLER.map(function(x,j){
-        var kres='gorsel/ders/'+({'finansal-tablolar':'mali-tablolar-analizi','muhasebe-denetimi':'denetim',vergi:'vergi-hukuku'}[D.kod]||D.kod)+'.webp';   /* 18.12 Cem "kapkara olmasın" */
+        var kres='gorsel/ders/'+({'finansal-tablolar':'mali-tablolar-analizi','muhasebe-denetimi':'denetim',vergi:'vergi-hukuku'}[D.kod]||D.kod)+'-sade.webp?v=2';   /* 18.12 Cem "kapkara olmasın" */
         return '<div class="ders"><button type="button" class="kapak" data-j="'+j+'" aria-label="'+esc(x.ad)+' dersini başlat"><img class="kres" src="'+kres+'" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="oyn">▶</span><span class="sure">'+(+x.dk||1)+' dk</span>'+(x.tahta&&!GIRIS?'<span class="kilit acikD">Ücretsiz</span>':GIRIS===false?'<span class="kilit" aria-hidden="true">🔒</span>':'')+(payi(x)?'<span class="izl"><i style="width:'+payi(x)+'%"></i></span>':'')+'</button>'
           +'<div><p class="ad">'+esc(buyuk(x.ad))+'</p><p class="alt">Sesli ders · Nöbetçi tahtada çizerek anlatır · '+(+x.dk||1)+' dk</p>'
           +(x.basliklar&&x.basliklar.length?'<ol>'+x.basliklar.map(function(t){ return '<li>'+esc(buyuk(t))+'</li>'; }).join('')+'</ol>':'')
