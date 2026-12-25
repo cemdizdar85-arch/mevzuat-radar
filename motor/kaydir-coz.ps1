@@ -1184,6 +1184,16 @@ function rovansSay(k,s,i,dogruMu,geri){
   d.querySelector('.rovansB').addEventListener('click',()=>{ const rv=window.__ROVANS; if(rv&&rv.from===i){ window.__ROVANS=null; rovansAc(rv); } });
   const sb=k.querySelector('.sadeSonraki'); if(sb) sb.textContent='Rövanş sorusuna geç →';
 }
+/* 26.12 DERS DİLİ (dış rapor B09): "doğru kayıt neden böyle?", "bugünün mevzuatıyla" ve "bulduğumuz değer" İngilizce/Tarih/Türkçe sorusunda da yazıyordu.
+   Muhasebe kaydı olan soruda metin eskisi gibi; kalanında derse göre. 🚫 GÖRMEZ: soru verisinin kendi içindeki anlatım metni. */
+function dersDili(s){ const d=String(s.ders||''), dil=/^Yabancı Dil/.test(d), tarih=/^Atatürk/.test(d), tr=/^Türkçe/.test(d), mat=/^Matematik/.test(d), genel=dil||tarih||tr||mat;
+  const m=dil?['doğru seçenek neden bu? İpucunu veren kelimeyi de söyle.','Örnek: although zıtlık kurar; ikinci cümle beklenenin tersini söylüyor…']
+    :tarih?['doğru cevap neden bu? Olayın nedenini ya da sonucunu da söyle.','Örnek: bu gelişme şundan kaynaklandı, sonucunda da…']
+    :tr?['doğru cevap neden bu? Dayandığın kuralı ya da ipucunu da söyle.','Örnek: bu cümlede kural şu, öteki seçeneklerde ise…']
+    :mat?['bu sonuca neden böyle ulaşılır?','Örnek: önce şunu buldum, çünkü…']
+    :(s.kayit&&s.kayit.length)?['doğru kayıt neden böyle?','Örnek: gider bu döneme ait, faturası gelmediği için…']
+    :['doğru cevap neden bu?','Örnek: kural şunu söylüyor, bu soruda da…'];
+  return {soru:m[0],ornek:m[1],cikmis:genel?'Bizim soru aynı konuyu yeni bir soruyla soruyor.':'Bizim soru aynı konuyu bugünün mevzuatıyla soruyor.',bulgu:s.teori&&!mat?'öğrendiğimiz bilgi':'bulduğumuz değer'}; }
 function rovansAc(rv){
   gcOlay('rovans/tikla/'+GC_YOL,'Rövanş sorusu: tıklandı');
   const git=n=>{ const h=akis.children[n]; if(!h) return; if(durum.cevap[n]!==undefined) kartSifirla(n);
@@ -1355,7 +1365,7 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
    +'<button class="cip2 ek cKaynak">📜 Kaynağı göster</button><button class="cip2 ek cOgret">📘 Hesaplar</button><button class="cip2 ek cKural">Kural</button><button class="cip2 ek cAnlat">🧠 Sen anlat</button><button class="cip2 ek cThesap">📒 T-hesabı</button><button class="cip2 ek cCikmis">📈 Sınavda</button><button class="cip2 ek bDiger">Diğer şıklar</button><button class="cip2 ek cHata">🚩 Hata bildir</button><button class="cip2 ek cGorunum">'+(document.documentElement.hasAttribute('data-sade')?'🔧 Ayrıntılı görünüm':'✨ Sade görünüm')+'</button></div>'
    +'<div class="sek kaynakS"><div class="et">📜 Kaynak metni</div><div class="kaynakIc"></div></div>'
    +'<div class="sek ogret"></div><div class="sek kuralK"><div class="et">Kural</div><p>'+esc(s.kural)+'</p>'+(s.olay?'<div class="et">Bu olayda</div><p>'+esc(s.olay)+'</p>':'')+((s.konuGiris&&s.konuGiris.yontemler)?'<div class="et">Yöntemler, hangisi ne zaman?</div><p>'+esc(s.konuGiris.yontemler)+'</p>':'')+'</div><div class="sek diger"></div>'
-   +'<div class="sek anlat"><div class="et">🧠 Sen anlat</div><p class="ipnot">Kendi kelimelerinle tek cümle: doğru kayıt neden böyle? Nöbetçi anahtar kavramlara bakar.</p><textarea class="anlatK" rows="3" placeholder="Örnek: gider bu döneme ait, faturası gelmediği için…"></textarea><div class="btnrow"><button class="btn mavi bAnlatGoster">Nöbetçi’ye göster</button></div><div class="anlatSonuc"></div></div>'
+   +'<div class="sek anlat"><div class="et">🧠 Sen anlat</div><p class="ipnot">Kendi kelimelerinle tek cümle: '+esc(dersDili(s).soru)+' Nöbetçi anahtar kavramlara bakar.</p><textarea class="anlatK" rows="3" placeholder="'+esc(dersDili(s).ornek)+'"></textarea><div class="btnrow"><button class="btn mavi bAnlatGoster">Nöbetçi’ye göster</button></div><div class="anlatSonuc"></div></div>'
    +'<div class="sek thesap"><div class="et">📒 T-hesabı canlansın</div><p class="ipnot">Kayıt defterde böyle görünür: sol taraf borç, sağ taraf alacak.</p><div class="tKutular"></div><div class="btnrow"><button class="btn bThesapOynat">↺ Tekrar oynat</button></div></div>'
    +'<div class="sek cikmis"><div class="et">📈 Bu konu sınavda nasıl çıktı</div><div class="cikmisIc"></div></div></div>'
    +'<div class="ders"><div class="basl"><span>🎬 Nöbetçi anlatıyor · '+esc(s.konu)+'</span><button class="btn bDersKapat" style="padding:5px 10px">✕</button></div><div class="tabloSar"></div><div class="serit"></div><div class="altc"><button class="btn bOnce">◀ Geri</button><div class="adimBar"></div><button class="btn bSonra">İleri ▶</button></div></div>'
@@ -1653,7 +1663,7 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
   k.querySelector('.cThesap').addEventListener('click',e=>{ tKur(); sekAc('thesap',e.currentTarget); if(k.querySelector('.sek.thesap').classList.contains('acik')) setTimeout(tOynat,250); });
   k.querySelector('.bThesapOynat').addEventListener('click',tOynat);
   // 📈 SINAVDA NASIL CIKTI: arsivden yillar + kisa alintilar (bedel 0)
-  k.querySelector('.cCikmis').addEventListener('click',e=>{ const ic=k.querySelector('.cikmisIc'); if(!ic.innerHTML){ const c=s.cikmis||{yillar:[],ornekler:[]}; ic.innerHTML='<p>Bu konu çıkmış sınavlarda <b>'+((c.donemler&&c.donemler.length)||s.donem)+' dönemde</b> soruldu'+(c.donemler&&c.donemler.length?': <b>'+esc(c.donemler.join(', '))+'</b>.':'.')+'</p>'+(c.ornekler||[]).map(o=>'<div class="cikmisK"><span class="yil">'+esc(o.yil)+'</span> …'+esc(o.alinti)+'…</div>').join('')+((c.ornekler&&c.ornekler.length)?'<p class="ipnot">Alıntılar gerçek kitapçık metninden, kısaltılmış. Bizim soru aynı konuyu bugünün mevzuatıyla soruyor.</p>':'<p class="ipnot">Bizim soru aynı konuyu bugünün mevzuatıyla soruyor.</p>'); } sekAc('cikmis',e.currentTarget); });
+  k.querySelector('.cCikmis').addEventListener('click',e=>{ const ic=k.querySelector('.cikmisIc'); if(!ic.innerHTML){ const c=s.cikmis||{yillar:[],ornekler:[]}; ic.innerHTML='<p>Bu konu çıkmış sınavlarda <b>'+((c.donemler&&c.donemler.length)||s.donem)+' dönemde</b> soruldu'+(c.donemler&&c.donemler.length?': <b>'+esc(c.donemler.join(', '))+'</b>.':'.')+'</p>'+(c.ornekler||[]).map(o=>'<div class="cikmisK"><span class="yil">'+esc(o.yil)+'</span> …'+esc(o.alinti)+'…</div>').join('')+((c.ornekler&&c.ornekler.length)?'<p class="ipnot">Alıntılar gerçek kitapçık metninden, kısaltılmış. '+dersDili(s).cikmis+'</p>':'<p class="ipnot">'+dersDili(s).cikmis+'</p>'); } sekAc('cikmis',e.currentTarget); });
   k.querySelector('.cKural').addEventListener('click',e=>sekAc('kuralK',e.currentTarget));
   k.querySelector('.bDiger').addEventListener('click',e=>{ const d=k.querySelector('.diger'); if(!d.innerHTML){ d.innerHTML=Object.keys(s.tuzak).sort().map(h=>'<div><b>'+h+')</b> <b style="color:var(--kirmizi)">'+esc(s.tuzak[h].ad)+':</b> '+esc(s.tuzak[h].metin)+'</div>').join(''); } sekAc('diger',e.currentTarget); });
   k.querySelector('.bSonraki').addEventListener('click',()=>{ const rv=window.__ROVANS; if(rv&&rv.from===i){ window.__ROVANS=null; return rovansAc(rv); }   /* 16.12 rövanş sorusu */ const dn=window.__DONUS; if(dn&&dn.j===i){ window.__DONUS=null; const sb=k.querySelector('.sadeSonraki'); if(sb) sb.textContent='Sonraki soru →'; const h=akis.children[dn.geri]; if(h){ h.scrollIntoView({behavior:'smooth'}); return; } }   /* 27.10 kolay benzer sorudan kaldığı yere dönüş */
@@ -2071,8 +2081,8 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
           :(verilenAdimMi&&s.verilenler&&s.verilenler.length)?'<div class="neden">Önce elimizdekileri tanıyoruz: <b>'+s.verilenler.length+' verilen</b>. Hesap bloğundaki her satır bunlardan kurulacak; hedef <b>'+esc(sonBas)+'</b>.</div>'
           :son?'<div class="neden">Hedefe ulaştık: <b>'+esc(sonBas)+'</b>. Şimdi aynı yolu sen yürü.</div>'
           :(j>=hedefIdx?'<div class="neden">Hedef bulundu (<b>'+esc(sonBas)+'</b>). '+(a.kisi?'Bu adım <b>senin seçtiğin şıkkın</b> neden yanlış olduğunu gösterir.':'Bu adım, adayların en sık düştüğü yanlış yolu gösterir.')+'</div>'
-          :(j+1===hedefIdx?'<div class="neden">Bu adım niye var? Burada bulduğumuz değer doğrudan hedefe götürür: sıradaki adım <b>'+esc(sonBas)+'</b>.</div>'
-          :'<div class="neden">Bu adım niye var? Burada bulduğumuz değer sıradaki adımda (<b>'+esc(sonrakiBas)+'</b>) kullanılacak; hedef <b>'+esc(sonBas)+'</b>.</div>')))+'</div>';
+          :(j+1===hedefIdx?'<div class="neden">Bu adım niye var? Burada '+dersDili(s).bulgu+' doğrudan hedefe götürür: sıradaki adım <b>'+esc(sonBas)+'</b>.</div>'
+          :'<div class="neden">Bu adım niye var? Burada '+dersDili(s).bulgu+' sıradaki adımda (<b>'+esc(sonrakiBas)+'</b>) kullanılacak; hedef <b>'+esc(sonBas)+'</b>.</div>')))+'</div>';
       serit.innerHTML='<div class="adimK'+(son?' sonAdim':'')+(yon<0?' geri':'')+'"><div class="say"><span>ADIM '+(j+1)+' / '+s.adimlar.length+'</span><span class="baslik">'+esc(adimBaslik(a))+'</span></div><code class="mat0">'+fH+'</code><p>'+anlatimH+'</p>'+yolH+sonBtn+'</div>';
       // Cem 04.09 "numaralara basarak sayfa değiştirsek": yol haritası yuvarlakları tıklanınca o adıma gider
       serit.querySelectorAll('.yc').forEach((el,q)=>el.addEventListener('click',()=>adimGit(q-adimNo)));
