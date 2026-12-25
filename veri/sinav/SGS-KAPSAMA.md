@@ -3,21 +3,21 @@
 > Türetilmiştir (`arac/sgs-konu-kapsama.js`), **elle düzenlenmez**. Hedef: sitede **1 kat** (son 10 yılda çıkan soru sayısı kadar × 1). Pencere: 2016+ (32 dönem).
 > Eşleme sözlüğü: `veri/sinav/sgs-konu-es.json` (aynı konunun farklı arşiv adları tek kümede). Tam liste: `veri/fabrika/sgs-konu-kapsama.csv`.
 
-Sitede sayfadan okunan soru: **4.905** (kasa modundaki sayfa seçim dosyasından) · konu kümesi: 2.450 · sözlükte olmayan arşiv etiketi: **0**
+Sitede sayfadan okunan soru: **4.901** (kasa modundaki sayfa seçim dosyasından) · konu kümesi: 2.450 · sözlükte olmayan arşiv etiketi: **0**
 
 | Ders | Çıkmış konu | Son 10 yılda çıkan soru | Sınav başı | Sitede | VAR | AZ | Hiç yok (2+ dönem) | Hiç yok (1 dönem) | 3+ dönem konularda hedefe eksik |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Finansal Muhasebe | 483 | 897 | 28,0 | 1083 | 293 | 31 | 3 | 156 | 26 |
-| Denetim | 284 | 495 | 15,5 | 716 | 210 | 6 | 0 | 68 | 0 |
+| Denetim | 284 | 495 | 15,5 | 715 | 210 | 6 | 0 | 68 | 0 |
 | Yabancı Dil | 85 | 321 | 10,0 | 374 | 63 | 1 | 0 | 21 | 1 |
 | Maliyet Muhasebesi | 139 | 266 | 8,3 | 387 | 109 | 3 | 1 | 26 | 0 |
 | Matematik | 115 | 254 | 7,9 | 474 | 61 | 3 | 1 | 50 | 3 |
 | Türkçe | 127 | 225 | 7,0 | 164 | 41 | 5 | 1 | 80 | 7 |
 | Vergi Hukuku | 162 | 206 | 6,4 | 170 | 55 | 5 | 1 | 101 | 3 |
-| Ticaret Hukuku | 120 | 205 | 6,4 | 228 | 64 | 4 | 0 | 52 | 3 |
-| Mali Tablolar Analizi | 94 | 192 | 6,0 | 209 | 60 | 9 | 3 | 22 | 2 |
+| Ticaret Hukuku | 120 | 205 | 6,4 | 227 | 63 | 5 | 0 | 52 | 4 |
+| Mali Tablolar Analizi | 94 | 192 | 6,0 | 208 | 60 | 9 | 3 | 22 | 2 |
 | Ekonomi | 137 | 190 | 5,9 | 166 | 57 | 3 | 1 | 76 | 1 |
-| İş ve Sosyal Güvenlik Hukuku | 97 | 187 | 5,8 | 197 | 55 | 4 | 0 | 38 | 1 |
+| İş ve Sosyal Güvenlik Hukuku | 97 | 187 | 5,8 | 196 | 54 | 4 | 0 | 39 | 1 |
 | Meslek Hukuku | 91 | 187 | 5,8 | 184 | 47 | 4 | 0 | 40 | 18 |
 | Borçlar Hukuku | 92 | 178 | 5,6 | 238 | 64 | 2 | 0 | 26 | 1 |
 | Maliye | 120 | 172 | 5,4 | 137 | 38 | 5 | 4 | 73 | 3 |
@@ -28,9 +28,9 @@ Sitede sayfadan okunan soru: **4.905** (kasa modundaki sayfa seçim dosyasından
 
 ## Hedefe eksik
 
-- 3+ dönem çıkmış: **38 konu / 71 soru**
+- 3+ dönem çıkmış: **39 konu / 72 soru**
 - 2 dönem çıkmış: 62 konu / 77 soru
-- 1 dönem çıkmış: 909 konu / 911 soru
+- 1 dönem çıkmış: 910 konu / 912 soru
 
 ## Birden çok dönem çıkmış, sitede hiç sorusu olmayan
 
