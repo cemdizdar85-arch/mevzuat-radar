@@ -1,8 +1,8 @@
 /* konu-kapak.js — KONUYA ÖZEL KAPAKLAR (25.12.2026, Cem "35 kapağı yayına al")
  *
- * Tek kaynak: index.html (sesli ders rafı) ve konular.html (konu listesi) buradan okur. Resimler gorsel/konu/:
+ * Tek kaynak: index.html (sesli ders rafı), konular.html (konu listesi) ve konu.html (ders kartları) buradan okur. Resimler gorsel/konu/:
  *   <ad>.webp         640x360, üstünde ders ve konu adı yazılı (raf)
- *   <ad>-kucuk.webp   480x270, yazısız (konu listesi; ad zaten yanında yazıyor)
+ *   <ad>-kucuk.webp   480x270, yazısız (konu listesi ve konu sayfası; ad zaten yanında yazıyor)
  * Burada olmayan konu dersin ortak kapağını (gorsel/ders/) gösterir. Ad, ders havuzundaki konu adıyla birebir aynıdır.
  * 🚫 GÖRMEZ: konu adı havuzda değişirse kapak sessizce ders kapağına döner (arac/acik-ders-sinavi.js yakalar).
  */
