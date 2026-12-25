@@ -1,0 +1,46 @@
+# .github/workflows/ses-dokum.yml — SESLİ DERS DÖKÜMÜ BULUTTA (25.12.2026)
+#
+# NE YAPAR: gizli `ses-is` kovasındaki okutulmuş ders seslerini (mert-v3/<is>/<ders>/<parca>.mp3) yazıya döker ve dökümü
+#   YİNE gizli kovaya koyar (mert-v3/<is>/dokum/<pay>.json). Kelime karşılaştırması ayrı adımdır (kasa betiği).
+# ⛔ DEPO HERKESE AÇIK: kayda yalnız sayı düşer; ders metni yazılmaz, artifact YOK.
+# ⛔ ELLE TETİKLENİR, cron YOK. Para harcamaz (dış okutma çağrısı yok).
+# ÇÖZMEZ: anlam ya da vurgu denetimi yapmaz.
+name: Ses Dökümü
+run-name: "Ses Dökümü | ${{ inputs.is }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      is:
+        description: "İş adı (ses-is/mert-v3/<ad>/is.json)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ses-dokum
+  cancel-in-progress: false
+
+jobs:
+  dok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - name: Döküm
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          IS: ${{ inputs.is }}
+          PAY: ${{ matrix.p }}
+          BOLUM: "12"
+        run: |
+          curl -sf -o dokum.py "https://bjrleanjpyujtajmazxn.supabase.co/storage/v1/object/ses-is/mert-v3/dokum.py" \
+            -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY"
+          pip install -q faster-whisper
+          which ffmpeg >/dev/null || sudo apt-get install -yq ffmpeg >/dev/null
+          python dokum.py
