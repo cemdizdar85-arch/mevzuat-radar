@@ -246,6 +246,7 @@
           clearInterval(t);
           try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
           window.kutuEkraniAc();
+          var liste = document.querySelector('.kutuListe'); if (liste) liste.scrollIntoView({ block: 'start' });   /* 25.12: yanlışlar skor çubuklarının altında kalıyordu */
         } else if (++n > 60) clearInterval(t);
       }, 250);
     } catch (e) {}

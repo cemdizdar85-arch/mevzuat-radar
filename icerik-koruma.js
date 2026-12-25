@@ -28,6 +28,10 @@
     'text-align:center;padding:4px 44px calc(4px + env(safe-area-inset-bottom,0px)) 10px;pointer-events:none;' +
     'color:var(--dim,var(--ink));background:color-mix(in srgb,var(--kart,var(--panel)) 85%,transparent);opacity:.85}' +
     '#ttTelif .ttTelifX{pointer-events:auto;position:absolute;top:50%;right:0;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:inherit;font:16px/1 system-ui,sans-serif;cursor:pointer}' +
+    /* 25.12: telefonda üç satırlık şerit "Sonraki soru" düğmesinin üstüne biniyordu → telefonda tek satır kısa metin (düğmenin altındaki boşluğa sığar);
+       daha uzun kalırsa (iPhone alt boşluğu) panel ve alttaki iki düğme o kadar yukarı çıkar (--telif-h, telifBoy) */
+    '#ttTelif .tlK{display:none}@media(max-width:899px){#ttTelif .tlU{display:none}#ttTelif .tlK{display:inline}#ttTelif{font-size:11px;line-height:15px;padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom,0px))}#ttTelif .ttTelifX{top:auto;bottom:0;transform:none;display:flex;align-items:flex-end;justify-content:center;padding:0 0 2px}' +
+    '.panel{padding-bottom:calc(20px + max(0px,var(--telif-h,0px) - 20px))!important}.temaB,.evB{translate:0 min(0px,10px - var(--telif-h,0px))}}' +
     '@media print{html.tt-koruma body>*{display:none!important}html.tt-koruma body:before{content:"Bu içerik telif hakkıyla korunur; yazdırılamaz. © Tetikte";display:block;padding:40px;font:16px sans-serif}}';
   (document.head || document.documentElement).appendChild(st);
   document.documentElement.classList.add('tt-koruma');
@@ -55,7 +59,8 @@
       var kt = Number(localStorage.getItem('ttTelifKapali2') || 0); if (kt && Date.now() - kt < 30 * 86400000) return;
     } catch (e) {}
     var d = document.createElement('div'); d.id = 'ttTelif'; d.setAttribute('role', 'contentinfo');
-    d.textContent = '© Tetikte · Bu sorular kişisel çalışman içindir. Kopyalanması, kaydedilmesi, ekran görüntüsü alınması ve paylaşılması sözleşmeye aykırıdır; hesap kapatılır.';
+    d.innerHTML = '<span class="tlU">© Tetikte · Bu sorular kişisel çalışman içindir. Kopyalanması, kaydedilmesi, ekran görüntüsü alınması ve paylaşılması sözleşmeye aykırıdır; hesap kapatılır.</span>' +
+      '<span class="tlK">© Tetikte · Kopyalanamaz, paylaşılamaz; hesap kapatılır.</span>';
     var x = document.createElement('button'); x.type = 'button'; x.className = 'ttTelifX'; x.textContent = '✕'; x.setAttribute('aria-label', 'Kapat');
     x.addEventListener('click', function () { d.remove(); try { sessionStorage.setItem('ttTelifKapali', '1'); localStorage.setItem('ttTelifKapali2', String(Date.now())); } catch (e) {} });
     d.appendChild(x);
@@ -68,6 +73,8 @@
      üst üste açılan "tekrar" şeritlerinden yalnız sonuncusu kalır. Filigran (cihaz koruması) şerit değil, dokunulmaz.
      🚫 GÖRMEZ: bu listede olmayan yeni şerit. */
   var ONCELIK = ['#kasaUyari', '#ttEkipBildirim', '.tekrarUyari', '#ttTelif'];
+  function telifBoy() { var t = document.getElementById('ttTelif'); document.documentElement.style.setProperty('--telif-h', (t ? t.offsetHeight : 0) + 'px'); }
+  window.addEventListener('resize', telifBoy);
   function tekSerit() {
     if (!document.body) return;
     var goren = false;
@@ -79,6 +86,7 @@
         else { if (e.hasAttribute('data-tt-bekle')) { e.style.display = e.getAttribute('data-tt-bekle'); e.removeAttribute('data-tt-bekle'); } goren = true; }
       });
     });
+    telifBoy();
   }
   function gozle() { try { tekSerit(); new MutationObserver(tekSerit).observe(document.body, { childList: true }); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gozle); else gozle();

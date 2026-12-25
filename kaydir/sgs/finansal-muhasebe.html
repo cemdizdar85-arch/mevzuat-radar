@@ -156,6 +156,8 @@
 .kutuIc .basl{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:6px}
 .skorBuyuk{font-size:3em;font-weight:900;color:var(--yesil);line-height:1}
 .dersSat{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:center;margin:8px 0;font-size:.92em}.dersSat .bar{height:8px;background:var(--cizgi);border-radius:4px;overflow:hidden}.dersSat .bar i{display:block;height:100%;background:var(--yesil)}
+.kutuListe{scroll-margin-top:66px}.kutuSat .btn{flex:none;min-height:44px}.kutuGor{border:1px solid var(--cizgi);border-radius:10px;background:var(--bg2);padding:12px;margin:-2px 0 10px;font-size:.95em;line-height:1.5}.kutuGor p{margin:0 0 10px}.kutuGor .kgS{display:block;padding:7px 10px;margin:5px 0;border:1px solid var(--cizgi);border-radius:9px;background:var(--kart)}.kutuGor .kgS.dogru{border-color:var(--yesil);font-weight:700}.kutuGor .btn{min-height:44px}
+.konuSerit{display:flex;align-items:center;gap:2px;margin:0 0 12px;padding:4px 2px 4px 10px;border:1px solid var(--cizgi);border-radius:12px;background:var(--bg2);font-size:.86em}.konuSerit .ksM{flex:1 1 0;min-width:0;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.konuSerit a{flex:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--mavi);font-weight:700;text-decoration:none}.konuSerit button{flex:none;width:44px;height:44px;border:0;background:none;color:var(--yazi);font:16px/1 system-ui,sans-serif;cursor:pointer}
 .kutuSat{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--cizgi);border-radius:10px;padding:8px 11px;margin:6px 0;font-size:.92em}
 /* kaynak metni */
 .kaynakAd{color:var(--mavi);font-weight:800;font-size:.85em;margin:8px 0 4px}.kaynakMetin{font-size:.9em;line-height:1.55;max-height:260px;overflow-y:auto;background:var(--bg);border:1px solid var(--cizgi);border-radius:10px;padding:8px 11px}.kaynakMetin mark{background:color-mix(in srgb,var(--altin) 35%,transparent);color:var(--yazi);padding:1px 2px;border-radius:3px}
@@ -531,8 +533,8 @@ function kutuEkraniAc(){
   e.innerHTML='<div class="kutuIc"><div class="basl"><span>🎯 Hazırlık skoru ve yanlış kutusu</span><button class="btn" id="kutuKapat" style="padding:5px 10px">✕</button></div>'
    +'<div class="skorBuyuk">%'+sk.toplam+'</div><div class="ipnot">Sınav DNA’sı ağırlıklı: çok çıkan konudaki yanlış daha çok düşürür. Çözülen '+sk.cozulen+' / '+sk.n+' konu · Sen çöz: '+sk.oyunTam+' ipuçsuz (tam puan) · '+sk.oyunIpuclu+' ipuçlu (yarım puan).</div>'
    +sk.ders.map(d=>'<div class="dersSat"><span>'+esc(d.ad)+'</span><div class="bar"><i style="width:'+d.yuzde+'%"></i></div><b>%'+d.yuzde+'</b></div>').join('')
-   +'<div class="et" style="margin-top:14px">📥 Bu dersin yanlış kutusu ('+buDers.length+')</div>'
-   +(buDers.length?buDers.map(({x,i})=>'<div class="kutuSat"><div><b>'+esc(x.konu)+'</b> <span class="ipnot" style="display:inline">· '+(Math.min(x.tur||1,ARALIK.length))+'. tekrar'+' · '+gunStr(x.due)+'</span></div>'+(x.due<=t?'<button class="btn mavi kutuCoz" data-i="'+i+'" data-id="'+esc(x.id)+'">Şimdi çöz</button>':'')+'</div>').join(''):'<p class="ipnot">'+(KUTU.kutu.length?'Bu derste kutuda soru yok.':'Kutu boş. Yanlış yaptığın her soru buraya düşer ve ertesi gün geri gelir.')+'</p>')
+   +'<div class="et kutuListe" style="margin-top:14px">📥 Bu dersin yanlış kutusu ('+buDers.length+')</div>'
+   +(buDers.length?buDers.map(({x,i})=>'<div class="kutuSat"><div><b>'+esc(x.konu)+'</b> <span class="ipnot" style="display:inline">· '+(Math.min(x.tur||1,ARALIK.length))+'. tekrar'+' · '+gunStr(x.due)+'</span></div>'+(x.due<=t?'<button class="btn mavi kutuCoz" data-i="'+i+'" data-id="'+esc(x.id)+'">Şimdi çöz</button>':'<button class="btn kutuBak" aria-expanded="false" data-id="'+esc(x.id)+'">Soruyu gör</button>')+'</div>').join(''):'<p class="ipnot">'+(KUTU.kutu.length?'Bu derste kutuda soru yok.':'Kutu boş. Yanlış yaptığın her soru buraya düşer ve ertesi gün geri gelir.')+'</p>')
    +(digerAd.length?'<p class="ipnot" style="margin-top:8px">Diğer dersler: '+digerAd.map(d=>esc(d)+' '+diger[d]).join(', ')+' · <a href="../../yanlislarim.html">Yanlışlarım →</a></p>':'')
    +'<p class="ipnot">Nasıl çalışır: yanlış → kutuya girer, ertesi gün geri gelir; doğru bildikçe 3, 7 ve 21 gün sonra yeniden gelir. Dördünü de bilirsen kutudan çıkar ve ustalık tam sayılır; arada yanlış yaparsan ertesi güne döner. Ders sayfasında her 4 yeni sorudan sonra sırası gelen bir soru “Rövanş sorusu” olarak araya girer.</p></div>';
   e.classList.add('acik');
@@ -541,15 +543,27 @@ function kutuEkraniAc(){
   if(!window.__kutuEsc){ window.__kutuEsc=1; document.addEventListener('keydown',ev=>{ if(ev.key==='Escape') document.querySelectorAll('.kutuEkran.acik').forEach(k=>k.classList.remove('acik')); }); }
   if(e.querySelector('#kutuIleri')) e.querySelector('#kutuIleri').addEventListener('click',()=>{ KUTU.ileri+=2*GUN; kutuKaydet(); kutuEkraniAc(); skorCiz(); });
   if(e.querySelector('#kutuSifirla')) e.querySelector('#kutuSifirla').addEventListener('click',()=>{ if(confirm('Skor, kutu ve seri sıfırlansın mı?')){ KUTU.kayit=[]; KUTU.kutu=[]; KUTU.ileri=0; kutuKaydet(); location.reload(); } });
+  /* 25.12 Cem ("yanlışlarını kolay şekilde görebilsin"): sırası gelmemiş yanlış da aynı gün açılır: soru, doğru şık, nedeni. Bakmak kayda yazılmaz, tekrar günü değişmez. */
+  e.querySelectorAll('.kutuBak').forEach(b=>b.addEventListener('click',async()=>{ const sat=b.closest('.kutuSat'), v=sat.nextElementSibling;
+    if(v&&v.classList.contains('kutuGor')){ v.remove(); b.textContent='Soruyu gör'; b.setAttribute('aria-expanded','false'); return; }
+    const bul=()=>SORULAR.findIndex(s=>s.id===b.dataset.id); let ix=bul();
+    if(ix<0&&window.__kasaIdGetir){ b.disabled=true; b.textContent='Açılıyor…'; try{ await window.__kasaIdGetir(b.dataset.id); }catch(x){} b.disabled=false; ix=bul(); }
+    const g=document.createElement('div'); g.className='kutuGor'; const s=SORULAR[ix];
+    if(!s) g.innerHTML='<p style="margin:0">Soru şu an açılamadı. Biraz sonra yeniden dene.</p>';
+    else { const td=s.teshis&&s.teshis[s.dogru], neden=(td&&td.gercek)||(s.sade&&s.sade.dogru)||s.kural||'';
+      g.innerHTML='<p><b>'+esc(s.soru)+'</b></p>'+Object.keys(s.siklar).sort().map(h=>'<span class="kgS'+(h===s.dogru?' dogru':'')+'">'+(h===s.dogru?'✓ ':'')+h+') '+esc(s.siklar[h])+'</span>').join('')
+        +(neden?'<p style="margin-top:10px"><b>Neden '+s.dogru+'?</b> '+esc(neden)+'</p>':'')+'<button type="button" class="btn mavi">Yeniden çöz</button>';
+      g.querySelector('.btn').addEventListener('click',()=>{ e.classList.remove('acik'); kartSifirla(ix); }); }
+    sat.after(g); b.textContent='Gizle'; b.setAttribute('aria-expanded','true'); }));
   e.querySelectorAll('.kutuCoz').forEach(b=>b.addEventListener('click',()=>{ e.classList.remove('acik'); const ix=parseInt(b.dataset.i);
     if(ix>=0) return kartSifirla(ix);
     if(window.__kasaIdGetir) window.__kasaIdGetir(b.dataset.id).then(n=>{ if(n>=0) kartSifirla(n); }); }));
 }
 // 03.10 (Cem, V2 madde 11): sayfa acilinca bu derste vadesi gelen kutu sorusu varsa tek satir uyari; tiklayinca kutu acilir
 /* 15.10 konu çalışması şeridi: hangi konuda olduğunu ve bütün derse dönüşü söyler; bankanın/konunun soru sayısı yazılmaz (10.10 gizlilik). */
-if(KONU_AKTIF&&!TEK) setTimeout(()=>{ try{ gcOlay('konu-calis/'+GC_YOL+'/ac','Konu çalışması açıldı'); const u=document.createElement('div'); u.className='tekrarUyari konuSerit'; u.style.bottom='auto'; u.style.top='64px';
-  u.innerHTML='<span class="tuMetin">🎯 <b>Konu çalışması:</b> '+esc(KONU_AKTIF)+' · önce çözmediklerin geliyor</span>'+(/\/kaydir\/smmm\//.test(location.pathname)?'<a class="tuAc" href="../../konu.html?ders='+location.pathname.split('/').pop().replace('.html','')+'&konu='+encodeURIComponent(KONU_AKTIF)+'">▶ Konu dersi</a>':'')+'<a class="tuAc" href="'+esc(location.pathname)+'">Tüm ders</a><button type="button" class="tuKapat" aria-label="Kapat">✕</button>';
-  document.body.appendChild(u); u.querySelector('.tuKapat').addEventListener('click',()=>u.remove()); setTimeout(()=>{ try{ u.remove(); }catch(e){} },6000); /* 19.12: soru metnini örtüyordu, 6 sn sonra kendiliğinden kapanır */ }catch(e){} },300);
+if(KONU_AKTIF&&!TEK) setTimeout(()=>{ try{ gcOlay('konu-calis/'+GC_YOL+'/ac','Konu çalışması açıldı'); /* 25.12: şerit sorunun üstünü örtüyordu; artık ilk kartın içinde, sorunun üstünde yer kaplar */ const u=document.createElement('div'); u.className='konuSerit';
+  u.innerHTML='<span class="ksM">🎯 <b>Konu çalışması:</b> '+esc(KONU_AKTIF)+' · önce çözmediklerin geliyor</span>'+(/\/kaydir\/smmm\//.test(location.pathname)?'<a href="../../konu.html?ders='+location.pathname.split('/').pop().replace('.html','')+'&konu='+encodeURIComponent(KONU_AKTIF)+'">▶ Konu dersi</a>':'')+'<a href="'+esc(location.pathname)+'">Tüm ders</a><button type="button" aria-label="Kapat">✕</button>';
+  const gv=document.querySelector('#akis .kart .govde'); if(gv){ gv.prepend(u); u.querySelector('button').addEventListener('click',()=>u.remove()); } }catch(e){} },300);
 setTimeout(()=>{ try{ if(VITRIN||KONU_AKTIF||/\/vitrin\/ornek-/.test(location.pathname)) return; /* 26.11 Cem: örnek sayfaya gelen ziyaretçiye üye uyarısı ("Bugün tekrar zamanı") çıkmaz */ const ids=new Set((window.__KASA_FIHRIST||SORULAR).map(s=>s.id)); const v=KUTU.kutu.filter(x=>x.due<=simdi()&&ids.has(x.id)).length; if(!v) return;
   const u=document.createElement('div'); u.className='tekrarUyari'; u.innerHTML='<span class="tuMetin">🔁 <b>Bugün tekrar zamanı:</b> bu derste '+v+' soru</span><button type="button" class="tuAc">Şimdi çöz</button><button type="button" class="tuKapat" aria-label="Kapat">✕</button>';
   document.body.appendChild(u); u.querySelector('.tuAc').addEventListener('click',()=>{ u.remove(); kutuEkraniAc(); }); u.querySelector('.tuKapat').addEventListener('click',()=>u.remove()); }catch(e){} },1200);
