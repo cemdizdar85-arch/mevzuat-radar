@@ -1455,6 +1455,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
 })();
 </script>
 <script src="acik-dersler.js?v=2"></script>
+<script src="konu-kapak.js?v=1"></script>
 <script>
 /* 25.12 sesli ders rafı + üye yorumları (yaklaşınca yüklenir; ilk açılışı ağırlaştırmaz) */
 (function(){
@@ -1466,10 +1467,10 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
   function yakinda(el,fn){ if(!('IntersectionObserver' in window)) return fn(); var io=new IntersectionObserver(function(g){ if(g.some(function(x){ return x.isIntersecting; })){ io.disconnect(); fn(); } },{rootMargin:'500px'}); io.observe(el); }
   function secili(){ var b=document.querySelector('.sinav[data-sinav][aria-pressed="true"]'); return b?b.getAttribute('data-sinav'):'sgs'; }
   function uyeMi(){ try{ return Object.keys(localStorage).some(function(k){ return k.indexOf('-auth-token')>-1; }); }catch(e){ return false; } }
-  function kart(k){ return '<a class="sd-kart" href="'+esc(k.yol)+'"><span class="sd-kap"><img src="gorsel/ders/'+(ESLE[k.ders]||k.ders)+'.webp" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="sd-oy" aria-hidden="true">▶</span>'
+  function kart(k){ return '<a class="sd-kart" href="'+esc(k.yol)+'"><span class="sd-kap"><img src="'+((window.TT_KAPAK&&TT_KAPAK(k.sinav||'smmm',k.konu||k.ad))||'gorsel/ders/'+(ESLE[k.ders]||k.ders)+'.webp')+'" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="sd-oy" aria-hidden="true">▶</span>'
       +(k.acik?'<span class="sd-et">Ücretsiz</span>':uyeMi()?'':'<span class="sd-et sd-ki" title="Pakette">🔒 Pakette</span>')+'<span class="sd-su">'+k.dk+' dk</span>'+(k.pay?'<span class="sd-iz"><i style="width:'+k.pay+'%"></i></span>':'')+'</span><b>'+esc(buyuk(k.ad))+'</b><small>'+esc(k.alt)+'</small></a>'; }
   function acikKart(s){ var a=AD[s], sn=a.dersler.reduce(function(t,x){ return t+x.sn; },0), g=a.dersler.reduce(function(t,x){ return t+x.sn*TT_DERS_PAY(x.tahta)/100; },0);
-    return { yol:'konu.html?'+(s==='sgs'?'sinav=sgs&':'')+'ders='+a.ders+'&konu='+encodeURIComponent(a.konu)+'&oynat=1', ders:a.ders, dk:Math.round(sn/60), acik:true, pay:Math.round(100*g/sn), ad:a.kisa||a.dersler[0].ad, alt:a.dersAd+(a.dersler.length>1?' · '+a.dersler.length+' kısa bölüm':'') }; }
+    return { yol:'konu.html?'+(s==='sgs'?'sinav=sgs&':'')+'ders='+a.ders+'&konu='+encodeURIComponent(a.konu)+'&oynat=1', ders:a.ders, sinav:s, konu:a.konu, dk:Math.round(sn/60), acik:true, pay:Math.round(100*g/sn), ad:a.kisa||a.dersler[0].ad, alt:a.dersAd+(a.dersler.length>1?' · '+a.dersler.length+' kısa bölüm':'') }; }
   function al(u){ return fetch(u).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); }
   function ciz(){
     if(!acildi) return; var s=secili(); kutu.hidden=s==='kgk'||!AD; if(kutu.hidden) return;
@@ -1477,7 +1478,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
     if(s==='sgs'){
       $('sdAlt').textContent='Nöbetçi konuyu tahtada çizerek anlatır. Hepsini üye olmadan dinle.';
       /* örnek soru sırası canlı sayfadan değil listeden: ?soru kimliği ornek-sgs.html'de çözülür (konu-ogren.js) */
-      raf.innerHTML=[acikKart('sgs')].concat(AD.sgsOrnek.map(function(x){ return { yol:'kaydir/vitrin/ornek-sgs.html?konu='+encodeURIComponent(x.soru), ders:x.ders, dk:x.dk, acik:true, ad:x.ad, alt:x.dersAd+' · 5 kısa bölüm' }; })).map(kart).join(''); raf.scrollLeft=0; return; }
+      raf.innerHTML=[acikKart('sgs')].concat(AD.sgsOrnek.map(function(x){ return { yol:'kaydir/vitrin/ornek-sgs.html?konu='+encodeURIComponent(x.soru), ders:x.ders, sinav:'sgs', dk:x.dk, acik:true, ad:x.ad, alt:x.dersAd+' · 5 kısa bölüm' }; })).map(kart).join(''); raf.scrollLeft=0; return; }
     $('sdAlt').textContent='Nöbetçi konuyu tahtada çizerek anlatır. İlkini üye olmadan dinle, kalanı pakette.';
     if(!VERI.p) VERI.p=Promise.all([al('veri/deneme/smmm-konu-dersi.json'),al('veri/deneme/smmm-konu-kanit.json'),al('veri/deneme/smmm-ders-havuz.json')]);
     raf.innerHTML=kart(acikKart('smmm'));

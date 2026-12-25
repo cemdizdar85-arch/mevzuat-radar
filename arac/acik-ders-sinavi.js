@@ -30,9 +30,24 @@ function denetle(A) {
   return h;
 }
 const h = denetle(A);
+/* konuya özel kapaklar (konu-kapak.js): resim dosyası var mı, konu adı havuzda mı */
+eval(fs.readFileSync(path.join(K, 'konu-kapak.js'), 'utf8'));
+function kapakDenetle(M) {
+  const c = [];
+  for (const s of ['smmm', 'sgs']) {
+    const D = oku('veri/deneme/' + s + '-ders-havuz.json').dersler, ad = new Set(Object.values(D).flatMap(d => d.konular)), raf = s === 'sgs' ? A.sgsOrnek.map(x => x.ad).concat(A.sgs.kisa) : [];
+    for (const [k, r] of Object.entries(M[s])) {
+      if (!ad.has(k) && !raf.includes(k)) c.push('kapak konusu yok: ' + k);
+      for (const f of [r, r + '-kucuk']) if (!fs.existsSync(path.join(K, 'gorsel/konu', f + '.webp'))) c.push('kapak resmi yok: ' + f);
+    }
+  }
+  return c;
+}
+h.push(...kapakDenetle(window.TT_KONU_KAPAK));
+if (kapakDenetle({ smmm: { yok: 'amortisman' }, sgs: {} }).length !== 1 || kapakDenetle({ smmm: { Amortisman: 'yok' }, sgs: {} }).length !== 2) h.push('ÖZ-SINAV: kapak bozukluğu yakalanmadı');
 /* bozarak sınama: her bozukluk yakalanmalı */
 const boz = f => { const k = JSON.parse(JSON.stringify(A)); f(k); return denetle(k).length > h.length; };
 const kacan = [['konu adı', k => { k.sgs.konu += 'x'; }], ['ders dosyası', k => { k.smmm.dersler[0].tahta = 'yok'; }], ['süre', k => { k.sgs.dersler[0].sn += 60; }],
   ['ders kimliği', k => { k.smmm.dersler[0].id = 'konu/yok'; }], ['örnek soru', k => { k.sgsOrnek[0].soru = 'yok/1'; }]].filter(([, f]) => !boz(f)).map(x => x[0]);
 if (kacan.length) h.push('ÖZ-SINAV: yakalanmayan bozukluk: ' + kacan.join(', '));
-console.log(h.length ? 'KIRMIZI\n - ' + h.join('\n - ') : 'YEŞİL: ücretsiz ders kayıtları tutuyor; 5 bozma denemesi yakalandı'); process.exit(h.length ? 1 : 0);
+console.log(h.length ? 'KIRMIZI\n - ' + h.join('\n - ') : 'YEŞİL: ücretsiz ders kayıtları tutuyor; konu kapakları yerinde; 5 bozma denemesi yakalandı'); process.exit(h.length ? 1 : 0);

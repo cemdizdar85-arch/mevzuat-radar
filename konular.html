@@ -80,6 +80,10 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
 @media(max-width:560px){
   .konu{grid-template-columns:132px 1fr;gap:10px;padding:6px 0}
   .konu .ad{font-size:15px}
+  /* 25.12 Cem: etiketler küçük kapağın çizimini örtmesin */
+  .konu .kapak .no{left:4px;top:4px;font-size:11.5px;line-height:1.35;padding:0 5px;border-radius:5px}
+  .konu .kapak .ucr{left:auto;right:4px}
+  .konu .kapak .sure{right:4px;bottom:6px;font-size:11px;line-height:1.4;padding:0 5px;border-radius:5px}
   .konu .sinav,.konu .durum{font-size:12.5px}
   .konu details{display:none}   /* telefonda satır kısa kalsın; sınav listesi konu sayfasında */
   .hoca .kbtn{width:100%;text-align:center}
@@ -129,6 +133,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
 </div>
 <script src="kutuphane/supabase-2.112.3.js"></script>
 <script src="acik-dersler.js?v=2"></script>
+<script src="konu-kapak.js?v=1"></script>
 <script>
 (function(){
   'use strict';
@@ -203,9 +208,10 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
         var bVar=x.b&&+x.b.cevap, dk=bVar?x.du[0]:'b';
         var kh='konu.html?'+SQ+'ders='+esc(D.kod)+'&konu='+encodeURIComponent(x.ad), kd=(KD&&KD.dersler&&KD.dersler[D.ad]&&KD.dersler[D.ad][x.ad])||[], kdk=kd.reduce(function(t,y){ return t+(+y.dk||0); },0);
         var AK=(window.TT_ACIK_DERS||{})[SN], acikD=AK&&AK.ders===D.kod&&nrm(AK.konu)===nrm(x.ad)?Math.round(AK.dersler.reduce(function(t,y){ return t+y.sn; },0)/60):0;   /* 25.12: üyeliksiz açılan ders */
+        var kpk=window.TT_KAPAK?TT_KAPAK(SN,x.ad,true):'';   /* 25.12: konuya özel kapak (konu-kapak.js) */
         var drm=!GIRIS?'':'<div class="durum">'+(bVar?'<b class="'+dk+'">%'+x.oran+' doğru</b> · '+x.du[1]+' · '+(+x.b.cevap)+' cevap':'<span>Henüz soru çözmedin</span>')+'</div>';
         var kan=x.donem?'<details><summary>Hangi sınavlarda?</summary><div class="donemler">'+x.sira.map(function(d){ return '<span>'+esc(d)+' · S'+esc(x.dm[d].join(', S'))+'</span>'; }).join('')+'</div></details>':'';
-        return '<div class="konu'+(GIRIS&&dk==='z'?' z':'')+'"><a class="kapak" href="'+kh+'" aria-hidden="true" tabindex="-1">'+(KRES?'<img src="'+KRES+'" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="ort"></span>':'')
+        return '<div class="konu'+(GIRIS&&dk==='z'?' z':'')+'"><a class="kapak" href="'+kh+'" aria-hidden="true" tabindex="-1">'+(kpk?'<img class="ozel" src="'+kpk+'" alt="" loading="lazy" decoding="async" width="480" height="270">':KRES?'<img src="'+KRES+'" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="ort"></span>':'')
           +'<span class="no">#'+(j+1)+'</span>'+(kd.length?'<span class="sure">▶ '+kdk+' dk</span>':acikD?'<span class="sure">▶ '+acikD+' dk</span>':'')+(acikD&&!GIRIS?'<span class="no ucr">Ücretsiz</span>':'')+(GIRIS&&x.gor?'<span class="cizgi"><i style="width:'+x.gor+'%"></i></span>':'')+'</a>'
           +'<div class="govde"><a class="ad" href="'+kh+'">'+esc(buyuk(x.ad))+'</a><div class="sinav">'+(x.donem?'<b>'+x.donem+' sınavda</b> soruldu · en son '+esc(x.son):'sınavda sorulmadı')+'</div>'+drm
           +'<div class="alt">'+(GIRIS===false?'<a class="kbtn kucuk" href="'+kh+'">Konuyu aç →</a>':'<a class="kbtn kucuk'+(x===hoca?' ana':'')+'" data-konu="'+esc(x.ad)+'" href="'+esc(adres(x))+'">'+(bVar?'Devam et →':'Soru çöz →')+'</a>')   /* 18.12: ziyaretçinin Soru çöz'ü başka konudan önizleme açıyordu */+kan+'</div></div></div>'; }).join('');
