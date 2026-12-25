@@ -350,8 +350,8 @@
         sonuc = { baslik:'Son günler', metin:'Yanlış kutunda bugün sırası gelen soru yok. Yeni konu açma: en sık çıkan konular listesinden ilk konulara göz at, her birinden birkaç soru çöz (toplam ' + ev.sik + ' soru).',
                   dugme:'Sık çıkan konular', adres:sikSayfa };
       } else if(kgk){
-        sonuc = kgkDers() || { baslik:'Şimdi bunu yap', metin:'Bağımsız Denetçilik soru bankasını modül modül çöz; yanlışların kutuna düşer, ertesi gün yeniden karşına çıkar.',
-                               dugme:'Soru bankasına git', adres:'sorular.html#kgk' };
+        sonuc = kgkDers() || { baslik:'Şimdi bunu yap', metin:'Bağımsız Denetçilik sorularını modül modül çöz; yanlışların kutuna düşer, ertesi gün yeniden karşına çıkar.',
+                               dugme:'Sorulara git', adres:'sorular.html#kgk' };
       } else {
         var sv = o.sonSeviye || o.sonSeviyeYet;
         var gr = sv && Array.isArray(sv.gruplar) ? sv.gruplar.filter(function(g){ return g && g.soru; }) : [];

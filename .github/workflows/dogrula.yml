@@ -671,6 +671,10 @@ jobs:
           - { ad: "Uye alarmi oz-sinavi (sahte hesap dalgasi esikleri)",
               kabuk: pwsh, komut: "./motor/uye-alarmi.ps1 -Sinav" }
 
+          # 25.12: uyeliksiz acilan sesli dersler (acik-dersler.js): dosya, sure, konu adi, ders kimligi + 5 bozma denemesi
+          - { ad: "Ucretsiz ders kayitlari",
+              kabuk: bash, komut: "node arac/acik-ders-sinavi.js" }
+
           # 25.08 - acik temaya gecerken 551 kontrast kirigi cikti; hepsinin koku
           # renklerin SABIT yazilmis olmasiydi. Iki kapi: biri SEBEBI (sabit renk
           # eklenmesini), digeri SONUCU (okunmayan metni) yakalar.

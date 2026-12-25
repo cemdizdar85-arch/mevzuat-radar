@@ -228,6 +228,8 @@
     '.ctNo{flex:0 0 auto;font:800 12.5px system-ui,sans-serif;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--mavi) 14%,transparent);color:var(--mavi);white-space:nowrap;max-width:52%;overflow:hidden;text-overflow:ellipsis}',
     '@media(max-width:480px){.ctNoAd{display:none}}',
     '.ctKonu{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;padding:10px 22px;border:0;border-radius:14px;background:#ffd54a;color:#1d2f5c;font:700 17px/1.2 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}' +
+    '.ctYer{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:10px;max-width:94%;padding:6px 6px 6px 14px;border-radius:12px;background:var(--metin);color:var(--kart);font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 6px 18px color-mix(in srgb,var(--metin) 25%,transparent);white-space:nowrap}' +
+    '.ctYer button{min-height:40px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer}.ctYer .ctYerB{text-decoration:underline}' +
     '.ctKonu small{font-weight:500;font-size:13px;opacity:.85}' +
     '.ctBasla{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:4;min-height:56px;padding:14px 26px;border-radius:999px;border:0;background:var(--altin);color:var(--kart);font:800 18px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 24px color-mix(in srgb,var(--metin) 30%,transparent)}',
     '.ctSall{animation:ctSall .35s linear}',
@@ -896,6 +898,16 @@
   }
   var HIZLAR = [0.5, 0.75, 1, 1.25, 1.5, 2];
   function hizYaz(h) { return String(h).replace('.', ',') + '×'; }
+  /* 25.12 Cem ("Netflix gibi"): ders kaldığı saniyeden açılır. ct_yer = { ders: [saniye, toplam, zaman] }, yalnız bu cihazda, en yeni 60 ders.
+     Bitince saniye = toplam yazılır (kartlarda çizgi dolu görünür) ve sonraki açılış baştan başlar. GÖRMEZ: öteki cihaz. */
+  function yerOku(k) { try { return (JSON.parse(localStorage.getItem('ct_yer') || '{}') || {})[k] || null; } catch (e) { return null; } }
+  function yerYaz(k, t, top) {
+    try {
+      var o = JSON.parse(localStorage.getItem('ct_yer') || '{}') || {}; o[k] = [Math.round(t), Math.round(top), Date.now()];
+      var kl = Object.keys(o); if (kl.length > 60) kl.sort(function (a, b) { return o[a][2] - o[b][2]; }).slice(0, kl.length - 60).forEach(function (x) { delete o[x]; });
+      localStorage.setItem('ct_yer', JSON.stringify(o));
+    } catch (e) {}
+  }
   function oynaticiAc(ad, ders, hiz, konu, kapaninca, soruN, yan, ayar) {
     stilKoy(); var ders0 = ders, hiz0 = hiz;
     var SUS = !!(ayar && ayar.sus), HIZ = (ayar && ayar.hiz) || (SUS ? 0.5 : 1);   // sessiz: ses kapalı + 0,5× · sesli: 1×
@@ -946,14 +958,16 @@
     BOL.forEach(function (b) {
       var a = new Audio(); a.preload = 'auto'; a.muted = SUS; a.defaultPlaybackRate = HIZ; a.playbackRate = HIZ; a.src = (SESYOL && SESYOL[b]) || (KOK + ad + '__' + b + '.mp3');
       a.addEventListener('loadedmetadata', function () { if (isFinite(a.duration) && a.duration > 0) { DUR[b] = Math.max(H[b].son + 0.15, a.duration); TOPLAM = ofsHesapla(); rng.max = TOPLAM.toFixed(1); } });
-      a.addEventListener('ended', function () { if (b !== cur) return; var i = BOL.indexOf(b); if (i < BOL.length - 1) { cur = BOL[i + 1]; SES[cur].currentTime = 0; if (caliyor) cal(); } else { caliyor = false; bitti = true; durumYaz(); if (ayar && ayar.bitince) ayar.bitince(); } });
+      a.addEventListener('ended', function () { if (b !== cur) return; var i = BOL.indexOf(b); if (i < BOL.length - 1) { cur = BOL[i + 1]; SES[cur].currentTime = 0; if (caliyor) cal(); } else { caliyor = false; bitti = true; yerYaz(YER, TOPLAM, TOPLAM); durumYaz(); if (ayar && ayar.bitince) ayar.bitince(); } });
       a.addEventListener('error', function () { if (kapandi) return; hataVar = true; kapat(); if (kapaninca) kapaninca('ses'); });
       SES[b] = a;
     });
     function an() { return (OFS[cur] || 0) + (SES[cur].currentTime || 0); }
     function ayarUygula() { BOL.forEach(function (b) { var a = SES[b]; a.muted = SUS; a.defaultPlaybackRate = HIZ; a.playbackRate = HIZ; }); }
     function cal() { ayarUygula(); var p = SES[cur].play(); caliyor = true; basla.style.display = 'none'; if (p && p.catch) p.catch(function () { caliyor = false; basla.style.display = ''; durumYaz(); }); durumYaz(); }
-    function dur() { caliyor = false; BOL.forEach(function (b) { SES[b].pause(); }); durumYaz(); }
+    function dur() { caliyor = false; BOL.forEach(function (b) { SES[b].pause(); }); durumYaz(); yerTut(); }
+    var YER = ad + (yan ? '~' + yan.h : ''), yerSaat = 0;
+    function yerTut() { if (kapandi || bitti) return; var t = an(); if (t >= 10) yerYaz(YER, t, TOPLAM); }
     function git(t) {
       t = Math.max(0, Math.min(TOPLAM - 0.05, t)); bitti = false;
       var b = BOL[0]; BOL.forEach(function (x) { if (t >= OFS[x]) b = x; });
@@ -1040,7 +1054,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!kapandi) yenidenOlc(); });
 
     function kapat() {
-      if (kapandi) return; kapandi = true; cancelAnimationFrame(raf);
+      if (kapandi) return; yerTut(); kapandi = true; cancelAnimationFrame(raf); clearInterval(yerSaat); window.removeEventListener('pagehide', yerTut);
       BOL.forEach(function (b) { try { SES[b].pause(); SES[b].removeAttribute('src'); SES[b].load(); } catch (e) {} });
       window.removeEventListener('resize', yenidenOlc); document.removeEventListener('keydown', tus);
       perde.remove(); document.documentElement.style.overflow = eskiTasma;
@@ -1060,7 +1074,18 @@
     rng.addEventListener('change', function () { rng.__surukle = false; });
     kaydir.addEventListener('click', function (e) { if (e.target.classList && e.target.classList.contains('ctDurB')) { dur(); } });
 
-    ciz(0, true); dongu(); cal();
+    ciz(0, true); dongu();
+    var yer = yerOku(YER), dev = yer && yer[0] >= 10 && yer[0] < TOPLAM - 10 ? yer[0] : 0;
+    if (dev) {   // YouTube/Netflix: kaldığın yerden sürer, istersen baştan
+      git(dev);
+      var bant = el('div', 'ctYer', '<span>' + sureYaz(dev) + ' · kaldığın yerden</span><button type="button" class="ctYerB">↺ Baştan başla</button><button type="button" class="ctYerX" aria-label="Kapat">✕</button>');
+      tahta.appendChild(bant);
+      bant.querySelector('.ctYerB').addEventListener('click', function () { bant.remove(); git(0); cal(); });
+      bant.querySelector('.ctYerX').addEventListener('click', function () { bant.remove(); });
+      setTimeout(function () { bant.remove(); }, 9000);
+    }
+    cal();
+    yerSaat = setInterval(function () { if (caliyor) yerTut(); }, 5000); window.addEventListener('pagehide', yerTut);
     api.acik = { git: git, an: an, dur: dur, cal: cal, kapat: kapat, ayar: function () { return { sus: SUS, hiz: HIZ, muted: SES[cur].muted, rate: SES[cur].playbackRate }; }, sahneler: S, toplam: function () { return TOPLAM; }, sahneBasi: function (i) { return i === 0 ? 0 : T(S[i]); }, olayAni: T, ciz: function (t) { ciz(t, true); } };
     return api.acik;
   }
@@ -1145,7 +1170,7 @@
   function basla() {
     if (window.__ctUye) return;   /* 17.12: üye sayfasında soru-dersi.js yükledi; örnek listesi aranmaz, yalnız api.uyeAc kullanılır */
     liste();
-    if (/\/vitrin\/ornek-sgs/.test(location.pathname)) { var ko = document.createElement('script'); ko.src = 'konu/konu-ogren.js?v=7'; ko.defer = true; document.head.appendChild(ko); }   /* 24.12 Cem: örnek soruda "Konuyu baştan öğren" */
+    if (/\/vitrin\/ornek-sgs/.test(location.pathname)) { var ko = document.createElement('script'); ko.src = 'konu/konu-ogren.js?v=8'; ko.defer = true; document.head.appendChild(ko); }   /* 24.12 Cem: örnek soruda "Konuyu baştan öğren" */
     new MutationObserver(function () { tara(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
     tara();
   }
@@ -1153,7 +1178,8 @@
     var s = soru(i); var k = document.querySelector('.kart[data-i="' + i + '"]'); return liste().then(function (L) { var ad = L[s && s.id]; if (!ad) throw new Error('listede yok'); return dersHazirla(ad).then(function (p) { return yanlisHazirla(ad, p.ders, harf && harf !== s.dogru ? harf : '').then(function (yan) { return oynaticiAc(ad, p.ders, p.hiz, s.konu, null, s, yan, ayar); }); }); }); };
   // 16.12 Cem ("konu olmayan sorulara kartlardan konu dersi yaz"): soruya bağlı OLMAYAN konu dersi (tahta/konu-*.json).
   // Soru okunmaz, şık yok; doğru halkaları dersin kendi dogru:true alanından boyanır. ornek-sesli.js video kartı çağırır.
-  api.konuAc = function (ad, konu, ayar) { return dersHazirla(ad).then(function (p) { return oynaticiAc(ad, p.ders, p.hiz, konu, null, null, null, ayar); }); };
+  api.konuAc = function (ad, konu, ayar) { if (ayar && ayar.acik) KOK = TABAN;   /* 25.12: konu.html'de ücretsiz ders (acik-dersler.js); dosyalar kaydir/vitrin/tahta/ */
+    return dersHazirla(ad).then(function (p) { return oynaticiAc(ad, p.ders, p.hiz, konu, null, null, null, ayar); }); };
   // 17.12 Cem ("hepsini aynı anda, sabaha kadar"): ÜYE SORU DERSİ. Ders verisi paralı içeriktir: soru_dersi_getir (paket kapılı RPC)
   // veri.tahta = { ders, hiz: { bolum: { t: metin, s: [başlangıç ms], e: son ms } } }; ses cizim-ses-paket kovasından imzalı adresle
   // (soru-dersi.js imzalar, buraya bölüm → adres verir). Kapanış ("Şimdi sıra sende") her derste aynı: herkese açık ortak dosya.

@@ -798,7 +798,7 @@ try{ if(window.TetikteUye&&TetikteUye.SINAVLAR.kgk&&TetikteUye.SINAVLAR.kgk.icer
        üyeliğe gönderiyordu. Teklif artık riskli ders sayısına göre: 1-4 riskli ders → o kadar derslik paket, yoksa tüm dersler.
        Rakam YALNIZ fiyat-motoru.js'ten; okunamazsa fiyatsız cümle + tüm dersler bağlantısı. */
     var rN=risk.length, tek=(rN>=1&&rN<=4), pid=tek?'yeterlilik-'+rN:'yeterlilik-tum';
-    $('svTeklifMetin').innerHTML='Yeterlilik soru bankasında her şıkkın neden doğru ya da yanlış olduğunu Nöbetçi maddesiyle anlatır'+(y.length?'; bu testteki <b>'+ybSoz(tY,tB)+'</b> sorunun anlatımı da orada.':'.')
+    $('svTeklifMetin').innerHTML='Yeterlilik paketinde her şıkkın neden doğru ya da yanlış olduğunu Nöbetçi maddesiyle anlatır'+(y.length?'; bu testteki <b>'+ybSoz(tY,tB)+'</b> sorunun anlatımı da orada.':'.')
       +(tek?' Riskli '+(rN===1?'dersin':rN+' dersin')+' için yalnız '+(rN===1?'o dersi':'o dersleri')+' alabilirsin.':' Sekiz dersin tamamı tek pakette.');
     $('svTeklifFiyat').hidden=true;
     try{

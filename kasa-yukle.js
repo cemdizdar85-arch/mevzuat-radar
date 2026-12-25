@@ -408,7 +408,7 @@
     if (k && !k.acik && k.onizleme && k.sb) { try { await onizlemeAc(k); } catch (e) {} return; }
     if (!k || !k.acik) return;             /* perde zaten çizildi */
     koruma();
-    mesaj('Sorular yükleniyor…', 'Soru bankası güvenli kasadan getiriliyor.');
+    mesaj('Sorular yükleniyor…', 'Sorular güvenli kasadan getiriliyor.');
     if (setli) {
       try { await setliAc(k); }
       catch (e) {
