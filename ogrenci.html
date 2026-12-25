@@ -474,6 +474,7 @@
     <!-- 31.10 Cem ("yanlışlarım sekmesini bulmak çok zor", "rakiplere bak"): UWorld/Becker panosunda olduğu gibi başlığın hemen
          altında sabit kısa yollar: Soru çöz · Yanlışlarım · Son 20 Gün · Deneme. Telefonda 2×2. Son 20 Gün seçili sınava göre. -->
     <nav class="op-yol" aria-label="Kısa yollar">
+      <a href="index.html?ana=1" id="opYolPano"><b>Derslerim ve konularım</b><small>Dersi seç, konusunu seç, başla</small></a>
       <a href="sorular.html"><b>Soru çöz</b><small>Ders ders, kaldığın yerden</small></a>
       <a href="yanlislarim.html"><b>Yanlışlarım</b><small>Yanlış yaptıkların, tekrar sırası</small></a>
       <a href="son-20-gun.html" id="opYolS20"><b>Son 20 Gün</b><small>Denemeler ve takvimin</small></a>
@@ -505,6 +506,7 @@
     (function(){ var g=document.getElementById('ogSinavSec'), a=document.getElementById('opYolS20'); if(!g||!a) return;
       function yaz(){ var b=g.querySelector('[aria-pressed="true"]'), s=b?b.getAttribute('data-sinav'):'sgs';
         a.href=s==='yeterlilik'?'son-20-gun.html?sinav=yeterlilik':'son-20-gun.html';
+        var pn=document.getElementById('opYolPano'); if(pn){ pn.hidden=s==='kgk'; pn.href='index.html?sinav='+s; }   /* 26.12 */
         a.hidden=s==='kgk'||Date.now()>=Date.parse(s==='yeterlilik'?'2026-11-29T00:00:00+03:00':'2026-11-22T00:00:00+03:00');   /* 19.12: Yeterlilik Son 20 Gün de kapandı (sınav 28.11) */
         var dn=document.getElementById('opYolDeneme'); if(dn) dn.hidden=true; }   /* 19.12 Cem: Yeterlilik ders denemeleri kalktı; deneme kısa yolu yalnız Staja Giriş */   /* 24.11 Cem: SGS Son 20 Gün kapandı, kısa yol kalkar */
       g.addEventListener('click',function(){ setTimeout(yaz,0); }); window.addEventListener('load',yaz); yaz(); })();
@@ -1837,7 +1839,8 @@
       try{ if(!/[?&](sonra|odeme)=/.test(location.search)&&window.TetikteUye&&TetikteUye.durumHesapla){
         var pu=await sb.from('paket_uyeler').select('paket,bitis,dersler').eq('user_id',r.data.user.id);
         var dd=!pu.error&&TetikteUye.durumHesapla(pu.data,r.data.user.email);
-        if(dd&&dd.sinavlar&&dd.sinavlar.yeterlilik&&dd.sinavlar.yeterlilik.durum==='aktif'&&!(localStorage.getItem('tt_sinav')==='sgs'&&dd.sinavlar.sgs&&dd.sinavlar.sgs.durum==='aktif')){ localStorage.setItem('tt_sinav','yeterlilik'); localStorage.setItem('tt_uye_son',JSON.stringify({sinavlar:dd.sinavlar,zaman:Date.now()})); location.replace('index.html'); return; } } }catch(x){}
+        var ak=function(k){ return !!(dd&&dd.sinavlar&&dd.sinavlar[k]&&dd.sinavlar[k].durum==='aktif'); }, hs=ak('yeterlilik')&&ak('sgs')?(localStorage.getItem('tt_sinav')==='sgs'?'sgs':'yeterlilik'):ak('yeterlilik')?'yeterlilik':ak('sgs')?'sgs':'';   /* 26.12: Staja Giriş üyesi de panoya */
+        if(hs){ localStorage.setItem('tt_sinav',hs); localStorage.setItem('tt_uye_son',JSON.stringify({sinavlar:dd.sinavlar,zaman:Date.now()})); location.replace('index.html'); return; } } }catch(x){}
       panel(r.data.user);
     } finally { mesgul(b,false,'Giriş yap'); }
   });
