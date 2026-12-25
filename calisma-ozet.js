@@ -36,7 +36,7 @@
     var u = oturumKimlik(); if(!u) return null;
     var c = oku(HC, null); if(!c || c.u !== u || !Array.isArray(c.l)) return null;
     if(!c.l.length && !paketVar()) return null;
-    return c.l.map(function(x){ return { id:x.i, ders:x.d || '', konu:x.k || '', dogru:!!x.o, t:+x.t || 0, hesap:1 }; });
+    return c.l.map(function(x){ return { id:x.i, ders:x.d || '', konu:x.k || '', dogru:!!x.o, t:+x.t || 0, sec:x.c || '', hesap:1 }; });
   }
   function kayitOku(){ var h = hesapKayit(); if(h) return h; var k = oku('kc_kayit', []); return Array.isArray(k) ? k : []; }
   var __tazele = null;

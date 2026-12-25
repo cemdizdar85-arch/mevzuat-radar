@@ -53,6 +53,22 @@ h2{font-size:17px;margin:30px 0 10px}
 #ylKutu .dip,#ylKutu .bos,#ylZor > p{grid-column:1/-1}
 #ylKutu .bos,#ylZor > p{background:var(--kagit);border:1px solid var(--line);border-radius:14px;padding:16px}
 @media(max-width:600px){ #ylKutu,#ylZor{grid-template-columns:1fr 1fr;gap:10px} #ylKutu .satir,#ylZor .satir{padding:13px} #ylKutu .satir .btn,#ylZor .satir .btn{padding:10px 8px;white-space:normal} }
+/* 26.12 YANLIŞ KUTUSU SORU SORU (Cem örneği onayladı, "sgs ve yeterlilikte aç") */
+.ykSimdi{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px}.ykSimdi b{font-size:18px}.ykSimdi p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.ykSuz{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ykSuz button,.ykSuz select{min-height:44px;border:1px solid var(--line2);background:var(--kagit);color:var(--ink);border-radius:99px;padding:0 15px;font:inherit;font-size:15px;cursor:pointer;max-width:100%}
+.ykSuz [aria-pressed=true]{background:var(--ink);color:var(--kagit);border-color:var(--ink)}
+.yk{background:var(--kagit);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;scroll-margin-top:112px}
+.ykUst{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}#ykListe h3{font-size:17px;line-height:1.4;margin:0;overflow-wrap:anywhere}.ykKonu{color:var(--muted);font-size:14.5px;margin:3px 0 0}
+.ykGun{flex:none;font-size:14px;color:var(--muted);white-space:nowrap}.ykGun.b{color:var(--amber);font-weight:700}
+.ykKiyas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ykKiyas.tek{grid-template-columns:1fr}.ykKiyas div{border-radius:10px;padding:9px 12px;background:var(--yuzey);overflow-wrap:anywhere}.ykKiyas small{display:block;font-size:13.5px;color:var(--muted)}
+.ykKiyas .y{background:color-mix(in srgb,var(--red) 9%,var(--kagit))}.ykKiyas .y b{color:var(--red)}.ykKiyas .d{background:color-mix(in srgb,var(--green) 10%,var(--kagit))}.ykKiyas .d b{color:var(--green)}
+.ykNeden{margin:12px 0 0}.ykNeden b{display:block;font-size:14.5px}.ykMetin{margin:12px 0;white-space:pre-line;overflow-wrap:anywhere}
+.ykDug{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center}.yk .btn,.ykSimdi .btn,#ykDaha{font:inherit;font-weight:700;border:1px solid transparent;cursor:pointer;padding:9px 18px}.yk .btn.ikinci,#ykDaha{border-color:var(--line2)}.ykDug a{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px}
+.ykSik{display:flex;gap:10px;width:100%;text-align:left;min-height:46px;border:1px solid var(--line2);background:var(--kagit);color:var(--ink);font:inherit;border-radius:10px;padding:10px 14px;margin-bottom:8px;cursor:pointer;overflow-wrap:anywhere}.ykSik:disabled{cursor:default;opacity:1;color:var(--ink)}.ykSik.d{background:color-mix(in srgb,var(--green) 10%,var(--kagit));border-color:var(--green)}.ykSik.y{background:color-mix(in srgb,var(--red) 9%,var(--kagit));border-color:var(--red)}
+.ykSonuc{border-radius:10px;padding:11px 14px;margin-top:12px;background:color-mix(in srgb,var(--green) 10%,var(--kagit))}.ykSonuc.y{background:color-mix(in srgb,var(--red) 9%,var(--kagit))}.ykSonuc p{margin:2px 0 0}
+#ykKap{margin-top:18px}#ykListe h2{font-size:19px;line-height:1.3;letter-spacing:0;margin:24px 0 10px}
+#ykKap [hidden]{display:none!important}
+@media(max-width:600px){.ykSimdi{flex-direction:column;align-items:stretch}.yk{padding:14px}}
 </style>
 <link rel="stylesheet" href="stil-acik.css"><!-- 07.10 baş kopyası: ilk çizim açık tema + yazı boyutları (sondaki bağ kalır, sırası değişmez) -->
 </head>
@@ -80,8 +96,16 @@ h2{font-size:17px;margin:30px 0 10px}
     <a class="btn" id="ylPaketBtn" href="fiyat.html">Paketi gör, satın al →</a>
   </div>
 
-  <h2>Tekrar bekleyenler</h2>
-  <div class="kutu" id="ylKutu"></div>
+  <!-- 26.12: SGS ve Yeterlilik'te paketli üyeye soru soru kutu; açılamazsa (KGK, paketsiz, ağ hatası) alttaki ders kartları kalır -->
+  <div id="ykKap" hidden>
+    <div class="kutu ykSimdi" id="ykSimdi"></div>
+    <div class="ykSuz" id="ykSuz"></div>
+    <div id="ykListe"></div>
+    <button type="button" class="btn ikinci" id="ykDaha" hidden>10 soru daha göster</button>
+    <p class="dip">Yanlış yaptığın soru ertesi gün yeniden gelir; bildikçe 3, 7 ve 21 gün sonra. Dördünü de bilirsen kutudan çıkar.</p>
+  </div>
+  <div id="ylEski"><h2>Tekrar bekleyenler</h2>
+  <div class="kutu" id="ylKutu"></div></div>
 
   <h2>En çok zorlandığın konular</h2>
   <div class="kutu" id="ylZor"></div>
@@ -98,7 +122,7 @@ h2{font-size:17px;margin:30px 0 10px}
     <p class="dip">Sayılar hesabındaki cevaplarından hesaplanır; pano ve Hesabım'la aynı kayıt. Giriş yapmadıysan bu cihazdaki son 500 cevabın sayılır.</p>
   </div>
 </div>
-<script src="calisma-ozet.js?v=20261226a"></script>
+<script src="calisma-ozet.js?v=20261226b"></script>
 <!-- 07.10: yanlış kutusu hesaba bağlı (üye girişliyse); hesaptan gelen değişince sayfa yeniden çizilir -->
 <script src="uye-durumu.js?v=20261123a"></script>
 <script src="kutu-esitle.js"></script>
@@ -155,10 +179,129 @@ h2{font-size:17px;margin:30px 0 10px}
     $('ylGuclu').innerHTML=g.join(' · ');
   });
   C.oneri(function(s){
-    $('ylSimdiBas').textContent=s.baslik; $('ylSimdiMetin').textContent=s.metin; $('ylSimdiBtn').textContent=s.dugme+' →'; $('ylSimdiBtn').href=s.adres; $('ylSimdi').hidden=false;
+    $('ylSimdiBas').textContent=s.baslik; $('ylSimdiMetin').textContent=s.metin; $('ylSimdiBtn').textContent=s.dugme+' →'; $('ylSimdiBtn').href=s.adres; $('ylSimdi').hidden=!!(window.__yk&&window.__yk.acik&&o.vadeli);   /* 26.12: üstte "Tekrara başla" varken ikinci tekrar düğmesi çıkmaz */
     document.documentElement.classList.remove('yl-bekle');   /* 07.10: ilk çizim tamam, alan görünür */
   }, SEC?{sinav:SEC}:undefined);
+  if(window.__yk) window.__yk.ciz();
   }
+  window.__ylCiz=ciz;
+})();
+</script>
+<script>
+/* 26.12.2026 YANLIŞ KUTUSU SORU SORU (dış rapor; Cem örneği onayladı: "sgs ve yeterlilikte aç"). Her soru kendi cümlesiyle, öğrencinin
+   verdiği şık + doğrusu + "Nerede yanıldın?" ile görünür; yerinde yeniden çözülür. Sırası gelen soruda doğru cevap baştan yazılmaz.
+   KAYNAK: kutu kc_kutu · verilen şık uye_cevaplarim() 'c' (kasa_cevap.secim, '?' = Bilmiyorum) · soru kasa_soru_idler (10'ar, tavanlı, paket şartlı).
+   Tekrar kuralı kaydir-coz.ps1 cevapKaydet ile AYNI (1-3-7-21 gün; erken doğru günü değiştirmez, yanlış ertesi güne döner).
+   🚫 GÖRMEZ: 'c' alanı gelmeyen eski cevabın şıkkı (satır yazılmaz) · açıklaması olmayan şık (yalnız doğru yol) · kasada artık olmayan soru (sayısı altta yazılır). */
+(function(){
+  var U=window.TetikteUye, C=window.ttCalisma; if(!U||!C) return;
+  var SEC=U.seciliSinav(), ON={sgs:'sgs-',yeterlilik:'smmm-'}[SEC], KOD={sgs:'sgs',yeterlilik:'smmm'}[SEC]; if(!ON) return;
+  var GUN=86400000, ARALIK=[1,3,7,21], SAYFA=10, $=function(i){ return document.getElementById(i); };
+  var esc=function(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var oku=function(k){ try{ var x=JSON.parse(localStorage.getItem(k)||'[]'); return Array.isArray(x)?x:[]; }catch(e){ return []; } };
+  var simdi=function(){ return Date.now()+(parseInt(localStorage.getItem('kc_ileri')||'0')||0); };
+  var sb=null, SORU={}, YOK={}, D={}, SON={}, F='hepsi', DERS=new URLSearchParams(location.search).get('ders')||'', goster=SAYFA, dizin=null, cekiyor=false, hata='';
+  var Y=window.__yk={acik:false,ciz:ciz};
+  function kutu(){
+    var l=oku('kc_kutu').filter(function(x){ return x&&String(x.id||'').indexOf(ON)===0; }), var_={};
+    l.forEach(function(x){ var_[x.id]=1; SON[x.id]=x; });
+    Object.keys(D).forEach(function(id){ if(!var_[id]&&D[id].coz&&SON[id]) l.push(Object.assign({cikti:1},SON[id])); });   /* az önce kutudan çıkan soru, kapatılana dek ekranda kalır */
+    return l;
+  }
+  /* sorunun SON yanlış cevabı; şık bilinmiyorsa c boş kalır */
+  function cevaplar(){ var h={}; C.kayit().forEach(function(x){ if(x&&!x.dogru&&(!h[x.id]||x.t>=h[x.id].t)) h[x.id]={t:x.t,c:x.sec||''}; }); return h; }
+  function vadeli(x){ return !x.cikti&&x.due<=simdi(); }
+  function gun(x){ if(x.cikti) return 'Kutudan çıktı'; if(vadeli(x)) return 'Bugün sırada'; var a=new Date(simdi()), b=new Date(x.due); a.setHours(0,0,0,0); b.setHours(0,0,0,0); var n=Math.round((b-a)/GUN); return n<=0?'Bugün, daha sonra':n===1?'Yarın':n+' gün sonra'; }
+  var AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  function tarih(t){ if(!t) return ''; var d=new Date(t); return ' · '+d.getDate()+' '+AYLAR[d.getMonth()]; }
+  /* soruyu ayırt eden ad: son soru cümlesi; "Aşağıdakilerden hangisi…" gibi genel kalıpta sorunun başı */
+  function ad(s){
+    var m=String(s.soru||'').replace(/\s+/g,' ').trim(), p=m.replace(/\s*\([^()]*\)\s*$/,'').split(/(?<=[a-zçğıöşü0-9)][.!?:])(?<!(?:^|[\s(])(?:[Mm]d|m|[Nn]o|vb|vs|[Bb]kz|s)\.)\s+(?=[A-ZÇĞİÖŞÜ"“‘'\d])/), son=(p[p.length-1]||m).replace(/^(Buna|Bu bilgilere|Verilere|Yukarıdaki bilgilere) göre,?\s*/i,'');
+    var g=son.length>95&&son.match(/^.{12,}?\s(?:göre|uyarınca|gereğince),?\s+(.{25,})$/); if(g) son=g[1];
+    if(p.length<2||son.length<18||/aşağıdaki|hangisi|which|choose|----|…\./i.test(son)) son=m;
+    son=son.charAt(0).toLocaleUpperCase('tr-TR')+son.slice(1);
+    return son.length>130?son.slice(0,130).replace(/\s+\S*$/,'')+'…':son;
+  }
+  function neden(s,h){ return (s.sade&&s.sade.siklar&&s.sade.siklar[h])||(s.teshis&&s.teshis[h]&&s.teshis[h].gercek)||''; }
+  function yol(s){ return (s.sade&&s.sade.dogru)||(s.teshis&&s.teshis[s.dogru]&&s.teshis[s.dogru].gercek)||s.kural||''; }
+  var par=function(b,m){ return m?'<p class="ykNeden"><b>'+b+'</b>'+esc(m)+'</p>':''; };
+  function kiyas(s,c){ var h=c&&c.c, sen=h==='?'?'<div><small>Senin cevabın</small><b>Boş bıraktın</b></div>':(h&&s.siklar[h])?'<div class="y"><small>Senin cevabın</small><b>'+h+') '+esc(s.siklar[h])+'</b></div>':'';
+    return '<div class="ykKiyas'+(sen?'':' tek')+'">'+sen+'<div class="d"><small>Doğrusu</small><b>'+esc(s.dogru)+') '+esc(s.siklar[s.dogru])+'</b></div></div>'; }
+  function ayrinti(x){ var b=dizin&&C.dersBul(dizin,x.ders,KOD); return b?'<a href="'+esc(b.sayfa+'#q='+encodeURIComponent(x.id))+'">Ayrıntılı çözüm →</a>':''; }
+  function kart(x,cv){
+    var s=SORU[x.id], z=D[x.id]||{}, c=z.once||cv[x.id], bos=c&&c.c==='?', bilir=c&&/^[A-E]$/.test(c.c), v=vadeli(x);
+    var h='<article class="yk" data-id="'+esc(x.id)+'"><div class="ykUst"><div><h3>'+esc(s?ad(s):x.konu)+'</h3><p class="ykKonu">'+esc(x.konu)+(c?tarih(c.t):'')+'</p></div><span class="ykGun'+(v?' b':'')+'">'+gun(x)+'</span></div>';
+    if(!s) return h+'<p class="ykKonu">Soru açılıyor…</p></article>';
+    if(z.coz){
+      h+='<p class="ykMetin">'+esc(s.soru)+'</p>'+Object.keys(s.siklar).sort().map(function(k){ var r=z.yeni?(k===s.dogru?' d':k===z.yeni?' y':''):''; return '<button type="button" class="ykSik'+r+'" data-k="'+k+'"'+(z.yeni?' disabled':'')+'><b>'+k+')</b><span>'+esc(s.siklar[k])+'</span></button>'; }).join('');
+      if(z.yeni){ var ok=z.yeni===s.dogru, once=bilir?'Önceki cevabın '+c.c+', şimdiki ':bos?'Önce boş bırakmıştın, şimdiki ':'Şimdiki cevabın ';
+        h+='<div class="ykSonuc'+(ok?'':' y')+'" role="status"><b>'+(ok?'Bu kez doğru.':z.yeni==='?'?'Sorun değil, yarın yeniden dene.':'Yine olmadı.')+'</b><p>'+(z.yeni==='?'?'':once+z.yeni+'. ')+(ok?(z.erken?'Erken çözdün; tekrar günü değişmedi.':x.cikti?'Dört tekrarı da bildin; soru kutudan çıktı.':'Sıradaki tekrar '+gun(x)+'.'):'Yarın yeniden karşına çıkar.')+'</p></div>'
+          +(ok||z.yeni==='?'?'':par('Nerede yanıldın?',neden(s,z.yeni)))+par('Doğru yol',yol(s)); }
+      var kalan=z.yeni&&liste(cv).some(vadeli);
+      return h+'<div class="ykDug">'+(kalan?'<button type="button" class="btn" data-is="sira">Sıradaki soru</button>':'')+(z.yeni?'':'<button type="button" class="btn ikinci" data-k="?">Bilmiyorum</button>')+'<button type="button" class="btn ikinci" data-is="kapat">Kapat</button>'+(z.yeni?ayrinti(x):'')+'</div></article>';
+    }
+    if(z.ac) h+=kiyas(s,c)+(bilir?par('Nerede yanıldın?',neden(s,c.c)):'')+par('Doğru yol',yol(s));
+    else if(v) h+=c&&c.c?'<p class="ykKonu">'+(bos?'Boş bırakmıştın.':'Önceki cevabın '+c.c+' yanlıştı.')+'</p>':'';
+    else h+=kiyas(s,c);
+    return h+'<div class="ykDug"><button type="button" class="btn'+(v?'':' ikinci')+'" data-is="coz">Yeniden çöz</button><button type="button" class="btn ikinci" data-is="ac" aria-expanded="'+!!z.ac+'">'+(z.ac?'Kapat':bilir?'Nerede yanıldım?':'Nasıl çözülür?')+'</button>'+(z.ac?ayrinti(x):'')+'</div></article>';
+  }
+  function suz(l,cv){ var bosMu=function(x){ var c=(D[x.id]&&D[x.id].once)||cv[x.id]; return !!c&&c.c==='?'; };
+    return {hepsi:['Hepsi',l],bugun:['Bugün sırada',l.filter(vadeli)],yanlis:['Yanlış',l.filter(function(x){ return !bosMu(x); })],bos:['Boş bıraktıklarım',l.filter(bosMu)]}; }
+  function liste(cv){ var l=kutu().filter(function(x){ return !YOK[x.id]; }); if(DERS&&!l.some(function(x){ return x.ders===DERS; })) DERS=''; if(DERS) l=l.filter(function(x){ return x.ders===DERS; });
+    var ilk={}; l.forEach(function(x){ var d=x.ders||''; ilk[d]=Math.min(ilk[d]||9e15,x.due); });
+    return l.sort(function(a,b){ var p=a.ders||'', q=b.ders||''; return p===q?a.due-b.due||(String(a.id)<String(b.id)?-1:1):ilk[p]-ilk[q]||p.localeCompare(q,'tr'); }); }
+  var SIRA=null;   /* çözerken kart yerinden oynamasın: sıra ilk çizimde sabitlenir, süzgeç değişince yenilenir */
+  function gorunen(cv){ var S=suz(liste(cv),cv), l=S[F][1].slice();
+    Object.keys(D).forEach(function(id){ if(D[id].coz&&!l.some(function(x){ return x.id===id; })){ var y=S.hepsi[1].find(function(x){ return x.id===id; }); if(y) l.push(y); } });
+    if(!SIRA) SIRA=l.map(function(x){ return x.id; }); var yer={}; SIRA.forEach(function(id,i){ yer[id]=i; });
+    l.sort(function(a,b){ return (yer[a.id]==null?1e6:yer[a.id])-(yer[b.id]==null?1e6:yer[b.id]); }); return {S:S,l:l}; }
+  function ciz(){
+    if(!Y.acik) return; var cv=cevaplar(), g=gorunen(cv), S=g.S, tum=kutu().filter(function(x){ return !YOK[x.id]; });
+    $('ykKap').hidden=!tum.length; $('ylEski').hidden=!!tum.length; if(!tum.length) return;
+    var b=tum.filter(vadeli).length; if(b) $('ylSimdi').hidden=true;
+    $('ykSimdi').hidden=!b; $('ykSimdi').innerHTML=b?'<div><b>Bugün '+b+' sorunun sırası</b><p>Önce kendin çöz, sonra önceki cevabınla karşılaştır.</p></div><button type="button" class="btn" id="ykBasla">Tekrara başla</button>':'';
+    var dl={}; tum.forEach(function(x){ if(x.ders) dl[x.ders]=(dl[x.ders]||0)+1; }); var da=Object.keys(dl).sort(function(p,q){ return p.localeCompare(q,'tr'); });
+    $('ykSuz').innerHTML=Object.keys(S).map(function(k){ return '<button type="button" data-f="'+k+'" aria-pressed="'+(F===k)+'">'+S[k][0]+' '+S[k][1].length+'</button>'; }).join('')+(da.length>1?'<select id="ykDers" aria-label="Ders seç"><option value="">Bütün dersler</option>'+da.map(function(x){ return '<option value="'+esc(x)+'"'+(x===DERS?' selected':'')+'>'+esc(x)+' ('+dl[x]+')</option>'; }).join('')+'</select>':'');
+    var l=g.l.slice(0,goster), h='', son=null; l.forEach(function(x){ if(x.ders!==son){ son=x.ders; h+='<h2>'+esc(x.ders||'Diğer')+'</h2>'; } h+=kart(x,cv); });
+    var y=Object.keys(YOK).length;
+    $('ykListe').innerHTML=(h||'<p class="ykKonu" style="margin:18px 0">Bu süzgeçte soru yok.</p>')+(hata?'<p class="ykKonu">'+hata+' <button type="button" class="btn ikinci" id="ykYine">Yeniden dene</button></p>':'')+(y?'<p class="dip">Kutundaki '+y+' soru şu an paketinde açılamıyor.</p>':'');
+    $('ykDaha').hidden=g.l.length<=goster;
+    if(!hata) getir(l.filter(function(x){ return !SORU[x.id]; }).map(function(x){ return x.id; }));
+  }
+  function cek(ids){ return sb.rpc('kasa_soru_idler',{p_ids:ids}).then(function(r){ if(r.error) throw r.error; var n=0; (r.data||[]).forEach(function(q){ if(q.veri&&q.veri.siklar&&q.veri.dogru&&q.veri.soru){ SORU[q.id]=q.veri; n++; } }); ids.forEach(function(id){ if(!SORU[id]) YOK[id]=1; }); return n; }); }
+  function getir(ids){ if(!ids.length||cekiyor) return; cekiyor=true; cek(ids.slice(0,40)).then(function(){ cekiyor=false; ciz(); },function(e){ cekiyor=false; hata=/KASA_TAVAN/.test(String(e&&e.message))?'Kısa sürede çok soru açıldı. Biraz sonra yeniden dene.':'Sorular şu an açılamadı.'; ciz(); }); }
+  function kaydet(x,h){   /* kaydir-coz.ps1 cevapKaydet + __kasaCevap ile aynı iş */
+    var s=SORU[x.id], ok=h===s.dogru, t=simdi(), k=oku('kc_kutu'), i=k.findIndex(function(y){ return y&&y.id===x.id; }), y=k[i];
+    if(y){ if(!ok){ y.tur=1; y.due=t+GUN; y.yanlis=(y.yanlis||0)+1; } else if(y.due<=t){ if(y.tur>=ARALIK.length) k.splice(i,1); else { y.due=t+ARALIK[y.tur]*GUN; y.tur++; } } }
+    var g=oku('kc_kayit'); g.push({id:x.id,konu:x.konu,ders:x.ders,donem:x.donem,dogru:ok,t:t});
+    try{ localStorage.setItem('kc_kutu',JSON.stringify(k)); localStorage.setItem('kc_kayit',JSON.stringify(g.slice(-500))); }catch(e){}
+    var b=dizin&&C.dersBul(dizin,x.ders,KOD);
+    if(b) sb.rpc('kasa_cevap_yaz',{p_sayfa:b.sayfa,p_id:x.id,p_secim:h}).then(function(){},function(){});
+    if(window.ttKutuEsitle) window.ttKutuEsitle.esitle();
+    try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:'yanlislarim/yeniden-coz/'+SEC,title:'Yanlışlarım: yeniden çözüldü',event:true}); }catch(e){}
+  }
+  function odak(id){ var k=[].find.call(document.querySelectorAll('.yk'),function(e){ return e.dataset.id===id; }); if(k) k.scrollIntoView({behavior:'smooth',block:'start'}); }
+  function sirada(){ F='bugun'; SIRA=null; Object.keys(D).forEach(function(k){ delete D[k]; }); goster=SAYFA; var x=gorunen(cevaplar()).l[0]; if(!x) { F='hepsi'; SIRA=null; ciz(); return; } D[x.id]={coz:1,once:cevaplar()[x.id]}; ciz(); odak(x.id); }
+  $('ykKap').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
+    if(b.id==='ykBasla') return sirada(); if(b.id==='ykYine'){ hata=''; return ciz(); } if(b.id==='ykDaha'){ goster+=SAYFA; return ciz(); }
+    if(b.dataset.f){ F=b.dataset.f; SIRA=null; goster=SAYFA; Object.keys(D).forEach(function(k){ delete D[k]; }); return ciz(); }
+    var a=b.closest('.yk'); if(!a) return; var id=a.dataset.id, x=kutu().find(function(y){ return y.id===id; }), z=D[id]; if(!x) return;
+    if(b.dataset.is==='sira') return sirada();
+    if(b.dataset.is==='ac'){ if(z&&z.ac) delete D[id]; else D[id]={ac:1}; }
+    else if(b.dataset.is==='coz') D[id]={coz:1,once:cevaplar()[id]};
+    else if(b.dataset.is==='kapat') delete D[id];
+    else if(b.dataset.k&&z&&!z.yeni){ z.yeni=b.dataset.k; z.erken=!vadeli(x); kaydet(x,z.yeni); if(window.__ylCiz) return window.__ylCiz(); }
+    ciz(); });
+  $('ykKap').addEventListener('change',function(e){ if(e.target.id==='ykDers'){ DERS=e.target.value; SIRA=null; goster=SAYFA; ciz(); } });
+  Promise.all([U.hazir,C.dizin()]).then(function(r){
+    var d=r[0]; dizin=r[1]; if(!d||!d.oturum||!kutu().length) return; var n=0;
+    (function bekle(){ sb=window.__pkSb; if(!sb){ if(++n<40) setTimeout(bekle,250); return; }
+      Promise.all([cek(liste(cevaplar()).slice(0,SAYFA).map(function(x){ return x.id; })),Promise.race([C.hesapTazele(),new Promise(function(t){ setTimeout(t,2500); })])]).then(function(a){
+        if(!a[0]) return;   /* paketsiz / kasada yok: ders kartları kalır */
+        Y.acik=true; if(!window.ttKoruma){ var k=document.createElement('script'); k.src='icerik-koruma.js'; document.head.appendChild(k); }
+        ciz(); if(location.hash==='#basla') sirada();
+      },function(){}); })();
+  },function(){});
 })();
 </script>
 <!-- 03.10 (Cem "1 yap", V2 madde 55-56): sayaç bu sayfada da - yalnız sayfa/adım adı, kişi verisi yok -->
