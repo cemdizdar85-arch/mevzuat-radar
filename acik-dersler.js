@@ -13,17 +13,17 @@ window.TT_ACIK_DERS = {
   sgs: { ders: 'finansal-muhasebe', dersAd: 'Finansal Muhasebe', konu: 'Gelecek aylara/yıllara ait gelir-gider ve gelir-gider tahakkukları',
     kisa: 'Peşin gelir, peşin gider ve tahakkuklar',
     dersler: [
-      { tahta: 'konu-sgs-gelir-1-1', ad: 'Peşin aldığım kira hangi yılın?', sn: 168 },
-      { tahta: 'konu-sgs-gelir-2-1', ad: 'Peşin ödediğim kira kimin gideri?', sn: 176 },
-      { tahta: 'konu-sgs-gelir-3-1', ad: 'Almadığım kira bu yılın geliri mi?', sn: 188 },
-      { tahta: 'konu-sgs-gelir-4-1', ad: 'Ödemediğim kira bu yılın gideri mi?', sn: 174 },
-      { tahta: 'konu-sgs-gelir-5-1', ad: 'Üç yıllık peşin kira nasıl bölünür?', sn: 185 }] },
+      { tahta: 'konu-sgs-gelir-1-1', ad: 'Peşin aldığım kira hangi yılın?', sn: 183 },
+      { tahta: 'konu-sgs-gelir-2-1', ad: 'Peşin ödediğim kira kimin gideri?', sn: 197 },
+      { tahta: 'konu-sgs-gelir-3-1', ad: 'Almadığım kira bu yılın geliri mi?', sn: 201 },
+      { tahta: 'konu-sgs-gelir-4-1', ad: 'Ödemediğim kira bu yılın gideri mi?', sn: 194 },
+      { tahta: 'konu-sgs-gelir-5-1', ad: 'Üç yıllık peşin kira nasıl bölünür?', sn: 208 }] },
   /* SGS rafının öbür kartları: örnek soruların konuları; örnek soru sayfasında açılır (?konu=<soru no>) */
   sgsOrnek: [
-    { soru: 'sgs-t3-maliyet-kolay/kp-04', ders: 'maliyet-muhasebesi', dersAd: 'Maliyet Muhasebesi', ad: 'Satılan mamul maliyeti', dk: 17 },
-    { soru: 'sgs-t1-ticaret-zor/kp-09', ders: 'borclar-hukuku', dersAd: 'Borçlar Hukuku', ad: 'Hukuka uygunluk sebepleri', dk: 15 },
+    { soru: 'sgs-t3-maliyet-kolay/kp-04', ders: 'maliyet-muhasebesi', dersAd: 'Maliyet Muhasebesi', ad: 'Satılan mamul maliyeti', dk: 18 },
+    { soru: 'sgs-t1-ticaret-zor/kp-09', ders: 'borclar-hukuku', dersAd: 'Borçlar Hukuku', ad: 'Hukuka uygunluk sebepleri', dk: 16 },
     { soru: 'sgs-k13-vergi-kolay/kp-02', ders: 'vergi-hukuku', dersAd: 'Vergi Hukuku', ad: 'Geçmiş yıl zararları', dk: 13 },
-    { soru: 'sgs-c5-ticaret-kolay-r1/kp-08', ders: 'ticaret-hukuku', dersAd: 'Ticaret Hukuku', ad: 'Poliçede ciro', dk: 16 }]
+    { soru: 'sgs-c5-ticaret-kolay-r1/kp-08', ders: 'ticaret-hukuku', dersAd: 'Ticaret Hukuku', ad: 'Poliçede ciro', dk: 17 }]
 };
 /* Kaldığın saniye (canli-tahta.js yazar, yalnız bu cihaz): 0-100 arası izlenen pay */
 window.TT_DERS_PAY = function (ad) {
