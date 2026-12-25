@@ -43,7 +43,7 @@ location.replace('ogrenci.html'+a+'#error='+encodeURIComponent(e)+'&error_code='
 <meta property="og:image" content="https://tetikte.com/og-kapak-ana.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tetikte — SMMM Staja Giriş ve Yeterlilik soru bankası">
+<meta property="og:image:alt" content="Tetikte — SMMM Staja Giriş ve Yeterlilik: konuyu anlatır, sonra sorar">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Yanlışını, sebebiyle birlikte öğren · Tetikte">
 <meta name="twitter:description" content="Soruyu çöz, konuyu öğren: SMMM Staja Giriş ve Yeterlilik. Cevaptan sonra konunun özeti, şıkkın gerekçesi ve dayandığı madde.">
@@ -253,6 +253,18 @@ html body .dr-kart:hover{border-color:var(--ink)}
 .dr-kart .dr-git{color:var(--amber);font-weight:700}
 .dr-kart.dr-tum{background:var(--bg2);justify-content:center;align-items:center;font-weight:800}
 /* 24.11 Cem (taslak onayı): Netflix kapağı - renkli kapak, üstte bölüm, altta ders adı; üyenin bu cihazdaki son Hesabım ölçümü varsa ilerleme çubuğu */
+.sd{margin:0 0 30px;min-height:250px}.sd[hidden]{display:none}.sd-alt{margin:4px 0 12px;font-size:15px;color:var(--muted)}
+.sd-raf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 -2px;scrollbar-width:thin;min-height:190px}
+html body .sd-kart{flex:0 0 min(264px,72%);scroll-snap-align:start;color:var(--ink);text-decoration:none}
+.sd-kap{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--bg2)}
+.sd-kap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.sd-oy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;display:grid;place-items:center;padding-left:3px;box-sizing:border-box;font-size:19px;background:var(--amber-dolgu);color:var(--amber-uzeri)}
+.sd-et,.sd-su{position:absolute;padding:3px 9px;border-radius:6px;font-size:13px;font-weight:800}
+.sd-et{left:8px;top:8px;background:var(--amber-dolgu);color:var(--amber-uzeri)}.sd-su{right:8px;bottom:9px}.sd-su,.sd-kap .sd-ki{background:var(--kagit);color:var(--ink)}
+.sd-iz{position:absolute;left:0;right:0;bottom:0;height:5px;background:color-mix(in srgb,var(--kagit) 40%,transparent)}.sd-iz i{display:block;height:100%;background:var(--red)}
+.sd-kart b{display:block;margin:8px 2px 2px;font-size:16px;line-height:1.3}.sd-kart small{display:block;margin:0 2px;font-size:14px;color:var(--muted);line-height:1.4}
+.sd-kart:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:12px}
+.yr .ty-liste{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 html body .dr-kart.dr-k{flex-basis:min(230px,62%);padding:0;border:0;background:none;gap:0}
 .dr-k .dr-kapak{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:128px;border-radius:12px;padding:12px 12px 16px;color:#fff;overflow:hidden}
 .dr-k .dr-kapak small{position:absolute;top:10px;left:12px;font-size:12px;font-weight:700;letter-spacing:.4px;opacity:.85;color:#fff}
@@ -805,6 +817,13 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
      (dugmeCiz ksCiz); KGK'da ücretsiz katman yok (13.10 ölçüldü) -> konu / seviye / deneme kısayolu KGK seçiliyken gizli. -->
 <section class="kisayol" aria-labelledby="araBas">
   <div class="ic">
+    <!-- 25.12 Cem ("YouTube, Netflix gibi"): sesli ders rafı. İlk kart üyeliksiz açılır (acik-dersler.js); süre, konu ve sınav sayısı
+         konu sayfasının verisinden okunur, elle rakam yazılmaz. -->
+    <div class="sd" id="sesliRaf" aria-labelledby="sdBas">
+      <div class="dr-bas"><p class="secim-bas" id="sdBas" style="margin:0">Sesli dersler</p><a id="sdTum" href="konular.html">Bütün konular →</a></div>
+      <p class="sd-alt" id="sdAlt">Nöbetçi konuyu tahtada çizerek anlatır. Ücretsiz olanı üye olmadan dinle.</p>
+      <div class="sd-raf" id="sdRaf"></div>
+    </div>
     <div class="dr" id="dersRafi" aria-labelledby="drBas">
       <div class="dr-bas"><p class="secim-bas" id="drBas" style="margin:0">Dersler</p><a id="drTum" href="sorular.html#sgs">Tümü →</a></div>
       <div class="dr-raf" id="drRaf"></div>
@@ -877,6 +896,10 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
   </div>
 </section>
 
+<!-- 25.12 Cem onayı ("Başla"): gerçek üye yorumları ana sayfada; form yalnız yorumlar.html'de (21.12 kararı durur). Yorum yoksa / inmezse bölüm hiç açılmaz. -->
+<section class="bolum yr" id="anaYorum" aria-label="Üye yorumları" hidden><div class="ic"><div id="anaYorumIc" data-baslik="Üyelerimiz ne diyor?"></div>
+<p style="margin:12px 0 0"><a href="yorumlar.html">Bütün yorumlar →</a></p></div></section>
+
 <section class="bolum katla" id="nasil" aria-labelledby="nasilBas">
   <div class="ic">
     <!-- 07.10 Cem ("Nasıl çalışır ile neler var aynı şeyleri anlatıyor" + "ölçmediğin işler var" + "Nöbetçiye sor, Nöbetçi çözsün var"):
@@ -891,7 +914,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
       <div class="ozellik"><h3>Nöbetçi çözer, adım adım anlatır</h3><p>Yalnız doğru cevabı söylemez: yanlış şıkkın seni neden çektiğini, hesabı adım adım, yevmiye kaydını ve dayandığı maddeyi anlatır.</p><a href="#ekran">Günün sorusunda izle →</a></div>
       <div class="ozellik"><h3>Nöbetçi'ye sor</h3><p>Takıldığın soruda kendi sorunu yaz, Nöbetçi o soru üzerinden cevaplasın. Yapay zekâ olduğunu açıkça söyler; yetmezse ekibimize sorarsın.</p><a href="sorular.html">Her soruda, pakette →</a></div>
       <div class="ozellik"><h3>Unuttuğun yeri hatırlatır</h3><p>Yanlış yaptığın soru kendiliğinden yanlış kutuna düşer; ertesi gün yeniden karşına çıkar, bildikçe 3, 7 ve 21 gün sonra yine gelir.</p><a href="yanlislarim.html">Yanlışlarım →</a></div>
-      <div class="ozellik"><h3>Sık çıkan konuya ağırlık</h3><p>Soru bankası son 10 yılın çıkmış sınavlarındaki konu sıklığına göre kurulur: sınavda sık sorulan konuda daha çok soru çözersin.</p><a href="sorular.html">Dersleri gör →</a></div>
+      <div class="ozellik"><h3>Sık çıkan konuya ağırlık</h3><p>Konular ve sorular son 10 yılın çıkmış sınavlarındaki konu sıklığına göre kurulur: sınavda sık sorulan konuda daha çok soru çözersin.</p><a href="sorular.html">Dersleri gör →</a></div>
       <div class="ozellik oz-bekle" id="ozDeneme"><h3>Sınav gibi deneme</h3><p id="ozDenemeP">130 soru, 165 dakika, resmî ders dağılımı. Çözerken cevap görünmez; bitince ders ders karne.</p><a href="sinav-gibi.html" id="ozDenemeA">Denemeleri gör →</a></div>
     </div>
     <p class="kutu-not" id="kutuNot" hidden></p>
@@ -1184,7 +1207,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
       if(d.durum==='aktif'){ c1.textContent='Soru çöz'; c1.href=S.gir; c2.textContent='Kaldığın yerden devam →'; c2.href=(window.TetikteUye&&TetikteUye.devamAdres)?TetikteUye.devamAdres(secili):S.devam; du.innerHTML='Paketin açık'+(bit?' · <b>'+esc(bit)+'</b> tarihine kadar':''); }
       else if(d.durum==='bitmis'){ c1.textContent='Paketini yenile'; c1.href=S.al; c2.textContent='Dersleri gör →'; c2.href=S.gir; du.innerHTML='Paketinin süresi '+(bit?'<b>'+esc(bit)+'</b> tarihinde ':'')+'bitti.'; }
       else { c1.textContent='Dersleri gör'; c1.href=S.gir||'sorular.html#kgk'; c2.textContent='Paketleri gör'; c2.href=S.fiyat||'fiyat.html?sinav=kgk';
-        du.innerHTML='Modül modül soru bankası · her sorunun dayandığı standart ya da madde yanında, yanlış şıkkın tuzağı Nöbetçi anlatımıyla.'; }
+        du.innerHTML='Modül modül konu ve soru · her sorunun dayandığı standart ya da madde yanında, yanlış şıkkın tuzağı Nöbetçi anlatımıyla.'; }
       [].forEach.call(document.querySelectorAll('.sinav[data-sinav]'),function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-sinav')===secili?'true':'false'); });
       return;
     }
@@ -1213,7 +1236,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
          Süre seviye-testi.html'de yazar; ana sayfada süre işi zahmetli gösteriyordu. */
       du.innerHTML='Ücretsiz, üye olmadan · Her cevaptan sonra doğrusunu ve dayandığı maddeyi görürsün.';
     }
-    try{ var p27=paketBul('sgs-2027'); if(p27) $('abonelikMetin').textContent='Bütün soru bankası, Nöbetçi ve deneme setleri. SGS 2027 paketi '+fiyatAna(p27.id,p27.fiyat)+' ('+fiyatDahilNot(p27.id,p27.fiyat)+').'; }catch(e){}   /* 23.11 SGS 2027 */
+    try{ var p27=paketBul('sgs-2027'); if(p27) $('abonelikMetin').textContent='Bütün konular ve sorular, Nöbetçi ve deneme setleri. SGS 2027 paketi '+fiyatAna(p27.id,p27.fiyat)+' ('+fiyatDahilNot(p27.id,p27.fiyat)+').'; }catch(e){}   /* 23.11 SGS 2027 */
     /* 07.10 Cem ("1 yap"): "neler var" kartları seçili sınava göre - Yeterlilik'te deneme = deneme.html Birebir Prova (gerçek 2026 düzeni),
        seviye ölçümü = Yeterlilik seti. Metin deneme.html'deki Birebir Prova açıklamasıyla aynı. */
     setTimeout(function(){ var z=document.getElementById('ozDeneme'); if(z) z.classList.remove('oz-bekle'); },3000);   /* 07.10 yedek */
@@ -1408,7 +1431,9 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
     var ESLE={'finansal-tablolar':'mali-tablolar-analizi','muhasebe-denetimi':'denetim','vergi':'vergi-hukuku'};
     var kapakImg=function(sayfa){ if(!/^kaydir\/(sgs|smmm)\//.test(sayfa||'')) return ''; var b=String(sayfa).split('/').pop().replace(/\.html$/,''); b=ESLE[b]||b;
       return KAPAK.indexOf(b)>-1?'<img class="kp-img" src="gorsel/ders/'+b+'.webp" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="kp-ort"></span>':''; };
-    raf.innerHTML=s.dersler.map(function(d,i){
+    /* 25.12: sınavda en çok sorulan ders önce (sorular.html ile aynı sıra: alan bilgisi, genel kültür, yabancı dil; içinde soru sayısı) */
+    var BS=['Alan Bilgisi','Genel Kültür ve Yetenek','Yabancı Dil'], bs=function(d){ var i=BS.indexOf(d.bolum); return i<0?0:i; };
+    raf.innerHTML=s.dersler.slice().sort(function(a,b){ return (bs(a)-bs(b))||((+b.sinav_soru||0)-(+a.sinav_soru||0)); }).map(function(d,i){
       var y=ilr[d.sayfa], bol=String(d.bolum||'').replace(/^Yeterlilik$/,'').toLocaleUpperCase('tr-TR');
       var kyol=/^kaydir\/smmm\//.test(d.sayfa||'')?'konular.html?ders='+String(d.sayfa).split('/').pop().replace(/\.html$/,''):/^kaydir\/sgs\/(finansal-muhasebe|borclar-hukuku|denetim|ekonomi|is-ve-sosyal-guvenlik-hukuku|maliye|maliyet-muhasebesi|meslek-hukuku|mali-tablolar-analizi|ticaret-hukuku|vergi-hukuku)\.html$/.test(d.sayfa||'')?'konular.html?sinav=sgs&ders='+String(d.sayfa).split('/').pop().replace(/\.html$/,''):d.sayfa;   /* 20.12: SGS kartlı 11 ders de konu listesine (kartsız 4 ders doğrudan) */   /* 18.12 Cem: Yeterlilik ders kartı konu listesine */
       return '<a class="dr-kart dr-k" href="'+esc(kyol)+'"><span class="dr-kapak" style="background:linear-gradient(135deg,'+REN[i%REN.length]+')">'+kapakImg(d.sayfa)+'<small>'+esc(bol)+'</small><b>'+esc(d.ad)+'</b>'
@@ -1427,6 +1452,51 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
     io.observe(raf);
   } else yukle();
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.sinav[data-sinav]')) setTimeout(ciz,0); });
+})();
+</script>
+<script src="acik-dersler.js?v=1"></script>
+<script>
+/* 25.12 sesli ders rafı + üye yorumları (yaklaşınca yüklenir; ilk açılışı ağırlaştırmaz) */
+(function(){
+  'use strict';
+  var $=function(i){ return document.getElementById(i); }, esc=function(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var buyuk=function(s){ return s.charAt(0).toLocaleUpperCase('tr-TR')+s.slice(1); };
+  var AD=window.TT_ACIK_DERS, raf=$('sdRaf'), kutu=$('sesliRaf'), VERI={}, acildi=false;
+  var ESLE={'finansal-tablolar':'mali-tablolar-analizi','muhasebe-denetimi':'denetim','vergi':'vergi-hukuku'};
+  function yakinda(el,fn){ if(!('IntersectionObserver' in window)) return fn(); var io=new IntersectionObserver(function(g){ if(g.some(function(x){ return x.isIntersecting; })){ io.disconnect(); fn(); } },{rootMargin:'500px'}); io.observe(el); }
+  function secili(){ var b=document.querySelector('.sinav[data-sinav][aria-pressed="true"]'); return b?b.getAttribute('data-sinav'):'sgs'; }
+  function uyeMi(){ try{ return Object.keys(localStorage).some(function(k){ return k.indexOf('-auth-token')>-1; }); }catch(e){ return false; } }
+  function kart(k){ return '<a class="sd-kart" href="'+esc(k.yol)+'"><span class="sd-kap"><img src="gorsel/ders/'+(ESLE[k.ders]||k.ders)+'.webp" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="sd-oy" aria-hidden="true">▶</span>'
+      +(k.acik?'<span class="sd-et">Ücretsiz</span>':uyeMi()?'':'<span class="sd-et sd-ki" title="Pakette">🔒 Pakette</span>')+'<span class="sd-su">'+k.dk+' dk</span>'+(k.pay?'<span class="sd-iz"><i style="width:'+k.pay+'%"></i></span>':'')+'</span><b>'+esc(buyuk(k.ad))+'</b><small>'+esc(k.alt)+'</small></a>'; }
+  function acikKart(s){ var a=AD[s], sn=a.dersler.reduce(function(t,x){ return t+x.sn; },0), g=a.dersler.reduce(function(t,x){ return t+x.sn*TT_DERS_PAY(x.tahta)/100; },0);
+    return { yol:'konu.html?'+(s==='sgs'?'sinav=sgs&':'')+'ders='+a.ders+'&konu='+encodeURIComponent(a.konu)+'&oynat=1', ders:a.ders, dk:Math.round(sn/60), acik:true, pay:Math.round(100*g/sn), ad:a.kisa||a.dersler[0].ad, alt:a.dersAd+(a.dersler.length>1?' · '+a.dersler.length+' kısa bölüm':'') }; }
+  function al(u){ return fetch(u).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); }
+  function ciz(){
+    if(!acildi) return; var s=secili(); kutu.hidden=s==='kgk'||!AD; if(kutu.hidden) return;
+    $('sdTum').href=s==='sgs'?'konular.html?sinav=sgs':'konular.html';
+    if(s==='sgs'){
+      $('sdAlt').textContent='Nöbetçi konuyu tahtada çizerek anlatır. Hepsini üye olmadan dinle.';
+      /* örnek soru sırası canlı sayfadan değil listeden: ?soru kimliği ornek-sgs.html'de çözülür (konu-ogren.js) */
+      raf.innerHTML=[acikKart('sgs')].concat(AD.sgsOrnek.map(function(x){ return { yol:'kaydir/vitrin/ornek-sgs.html?konu='+encodeURIComponent(x.soru), ders:x.ders, dk:x.dk, acik:true, ad:x.ad, alt:x.dersAd+' · 5 kısa bölüm' }; })).map(kart).join(''); raf.scrollLeft=0; return; }
+    $('sdAlt').textContent='Nöbetçi konuyu tahtada çizerek anlatır. İlkini üye olmadan dinle, kalanı pakette.';
+    if(!VERI.p) VERI.p=Promise.all([al('veri/deneme/smmm-konu-dersi.json'),al('veri/deneme/smmm-konu-kanit.json'),al('veri/deneme/smmm-ders-havuz.json')]);
+    raf.innerHTML=kart(acikKart('smmm'));
+    VERI.p.then(function(r){
+      if(secili()!=='yeterlilik'||!r[0]||!r[1]||!r[2]) return;
+      /* her dersten, sınavda en çok sorulmuş ve sesli dersi olan konu; sıra: kaç sınavda soruldu */
+      var L=Object.keys(r[2].dersler).map(function(dad){ var kod=String(r[2].dersler[dad].sayfa).split('/').pop().replace(/\.html$/,''), KD=r[0].dersler[dad]||{}, KN=r[1].dersler[dad]||{}, eniyi=null;
+        (r[2].dersler[dad].konular||[]).forEach(function(k){ if(!k||!KD[k]||!KD[k].length||k===AD.smmm.konu) return; var g={}; (KN[k]||[]).forEach(function(p){ g[p[0]]=1; }); var n=Object.keys(g).length;
+          if(n&&(!eniyi||n>eniyi.n)) eniyi={ n:n, ad:k, dk:KD[k].reduce(function(t,x){ return t+(+x.dk||0); },0) }; });
+        return eniyi&&{ yol:'konu.html?ders='+kod+'&konu='+encodeURIComponent(eniyi.ad), ders:kod, dk:eniyi.dk, ad:eniyi.ad, n:eniyi.n, alt:dad+' · '+eniyi.n+' sınavda soruldu' }; }).filter(Boolean).sort(function(a,b){ return b.n-a.n; });
+      raf.innerHTML=[acikKart('smmm')].concat(L).map(kart).join(''); raf.scrollLeft=0;
+    });
+  }
+  if(raf&&AD){ yakinda(raf,function(){ acildi=true; ciz(); }); document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.sinav[data-sinav]')) setTimeout(ciz,0); }); window.addEventListener('pageshow',function(e){ if(e.persisted) ciz(); }); }
+  else if(kutu) kutu.hidden=true;
+  var yk=$('gununBas');
+  if(yk) yakinda(yk,function(){ var ic=$('anaYorumIc'), bol=$('anaYorum'); ic.setAttribute('data-tetikte-yorumlar','');
+    new MutationObserver(function(k,o){ if(ic.querySelector('.ty-kart')){ bol.hidden=false; o.disconnect(); } }).observe(ic,{childList:true,subtree:true});
+    var s=document.createElement('script'); s.src='yorumlar.js?v=20261221d'; document.head.appendChild(s); });
 })();
 </script>
 <script src="menu.js" defer></script>

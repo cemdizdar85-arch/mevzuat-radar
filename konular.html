@@ -55,6 +55,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
 /* resim üstündeki etiketler okunsun: ana sayfa ders rafıyla (.kp-ort) aynı karartma */
 .konu .kapak .ort{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent 60%)}
 .konu .kapak .no{position:absolute;left:7px;top:7px;font-weight:800;font-size:13px;padding:1px 7px;border-radius:6px;background:var(--kagit);color:var(--ink);font-variant-numeric:tabular-nums}
+.konu .kapak .ucr{left:auto;right:7px;background:var(--amber-dolgu);color:var(--amber-uzeri)}
 .konu .kapak .sure{position:absolute;right:7px;bottom:9px;font-size:12px;font-weight:800;padding:1px 7px;border-radius:6px;background:var(--amber-dolgu);color:var(--amber-uzeri)}
 .konu .kapak .cizgi{position:absolute;left:0;right:0;bottom:0;height:4px;background:color-mix(in srgb,var(--kagit) 40%,transparent)}
 .konu .kapak .cizgi i{display:block;height:100%;background:var(--red)}
@@ -127,6 +128,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
   <p class="not" id="kNot"></p>
 </div>
 <script src="kutuphane/supabase-2.112.3.js"></script>
+<script src="acik-dersler.js?v=1"></script>
 <script>
 (function(){
   'use strict';
@@ -200,10 +202,11 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
            Kapağa / başlığa basınca konu sayfası (dersi + soruları); Çöz önceki gibi kaç soru penceresini açar. */
         var bVar=x.b&&+x.b.cevap, dk=bVar?x.du[0]:'b';
         var kh='konu.html?'+SQ+'ders='+esc(D.kod)+'&konu='+encodeURIComponent(x.ad), kd=(KD&&KD.dersler&&KD.dersler[D.ad]&&KD.dersler[D.ad][x.ad])||[], kdk=kd.reduce(function(t,y){ return t+(+y.dk||0); },0);
+        var AK=(window.TT_ACIK_DERS||{})[SN], acikD=AK&&AK.ders===D.kod&&nrm(AK.konu)===nrm(x.ad)?Math.round(AK.dersler.reduce(function(t,y){ return t+y.sn; },0)/60):0;   /* 25.12: üyeliksiz açılan ders */
         var drm=!GIRIS?'':'<div class="durum">'+(bVar?'<b class="'+dk+'">%'+x.oran+' doğru</b> · '+x.du[1]+' · '+(+x.b.cevap)+' cevap':'<span>Henüz soru çözmedin</span>')+'</div>';
         var kan=x.donem?'<details><summary>Hangi sınavlarda?</summary><div class="donemler">'+x.sira.map(function(d){ return '<span>'+esc(d)+' · S'+esc(x.dm[d].join(', S'))+'</span>'; }).join('')+'</div></details>':'';
         return '<div class="konu'+(GIRIS&&dk==='z'?' z':'')+'"><a class="kapak" href="'+kh+'" aria-hidden="true" tabindex="-1">'+(KRES?'<img src="'+KRES+'" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="ort"></span>':'')
-          +'<span class="no">#'+(j+1)+'</span>'+(kd.length?'<span class="sure">▶ '+kdk+' dk</span>':'')+(GIRIS&&x.gor?'<span class="cizgi"><i style="width:'+x.gor+'%"></i></span>':'')+'</a>'
+          +'<span class="no">#'+(j+1)+'</span>'+(kd.length?'<span class="sure">▶ '+kdk+' dk</span>':acikD?'<span class="sure">▶ '+acikD+' dk</span>':'')+(acikD&&!GIRIS?'<span class="no ucr">Ücretsiz</span>':'')+(GIRIS&&x.gor?'<span class="cizgi"><i style="width:'+x.gor+'%"></i></span>':'')+'</a>'
           +'<div class="govde"><a class="ad" href="'+kh+'">'+esc(buyuk(x.ad))+'</a><div class="sinav">'+(x.donem?'<b>'+x.donem+' sınavda</b> soruldu · en son '+esc(x.son):'sınavda sorulmadı')+'</div>'+drm
           +'<div class="alt">'+(GIRIS===false?'<a class="kbtn kucuk" href="'+kh+'">Konuyu aç →</a>':'<a class="kbtn kucuk'+(x===hoca?' ana':'')+'" data-konu="'+esc(x.ad)+'" href="'+esc(adres(x))+'">'+(bVar?'Devam et →':'Soru çöz →')+'</a>')   /* 18.12: ziyaretçinin Soru çöz'ü başka konudan önizleme açıyordu */+kan+'</div></div></div>'; }).join('');
     $('kNot').textContent='Sınav sayısı: '+String(KANIT.pencere||'').replace('-','–')+' arasındaki '+SAD+' sınavlarının soruları tek tek okunarak sayıldı (her konunun altında dönem ve soru no). '+(SN==='sgs'?'Konular Staja Giriş konu kartlarına göre; bir sorunun hangi karta düştüğü betikle eşlendi. ':'')

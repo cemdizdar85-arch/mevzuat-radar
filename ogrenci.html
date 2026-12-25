@@ -816,7 +816,7 @@
       return;
     }
     if(!sinavlar.length){
-      kap.innerHTML='<div class="og-paket"><b>Aktif paketin yok</b><span class="og-paket-alt">Ücretsiz hesabınla örnek sorular açık. Soru bankasının tamamı, deneme setleri ve sınav gibi mod pakette.</span>'
+      kap.innerHTML='<div class="og-paket"><b>Aktif paketin yok</b><span class="og-paket-alt">Ücretsiz hesabınla örnek sorular açık. Bütün konular ve sorular, deneme setleri ve sınav gibi mod pakette.</span>'
         +'<div class="og-btnler"><a class="og-btn ana" href="fiyat.html">Paketleri gör</a><a class="og-btn" href="kaydir/vitrin/ornek-'+((function(){ try{ return localStorage.getItem('tt_sinav'); }catch(e){ return ''; } })()==='yeterlilik'?'smmm':'sgs')+'.html">5 örnek soru çöz</a></div>'   /* 17.10 Cem: 30 soru yerine 5 örnek soru */
         +PB_HTML+'</div>';
       pbKur(user);
@@ -830,7 +830,7 @@
           +'<div class="og-btnler">'+(s.icerik?'<a class="og-btn ana" href="'+s.al+'">Paketini yenile</a>':'<a class="og-btn" href="'+s.onkayit+'">Ön kayıt</a>')+'</div>';
       } else if(s.icerik){
         h+='<b>Açık</b><span class="og-paket-alt">'+(bit?esc(bit)+' tarihine kadar':'süresiz')+'</span>'
-          +'<div class="og-btnler"><a class="og-btn ana" href="'+s.gir+'">Sınava gir</a><a class="og-btn" href="'+s.devam+'">Soru bankası</a><a class="og-btn" href="#ogIlerleme">İlerlemem</a></div>';
+          +'<div class="og-btnler"><a class="og-btn ana" href="'+s.gir+'">Sınava gir</a><a class="og-btn" href="'+s.devam+'">Soru çöz</a><a class="og-btn" href="#ogIlerleme">İlerlemem</a></div>';
       } else {
         h+='<b>Açık</b><span class="og-paket-alt">'+(bit?esc(bit)+' tarihine kadar':'süresiz')+'</span>'
           +'<p class="og-alt" style="margin:8px 0 0;font-size:13.5px">Soruları yayına hazırlıyoruz; açıldığı gün e-postana haber gelir.</p>';
@@ -1320,7 +1320,7 @@
     $('ogBosBas').textContent=kgk?'Modül modül ilerlemen':'Henüz bir ölçümün yok';
     $('ogBosMetin').textContent=kgk?'Bağımsız Denetçilik\'te seviye testi ve deneme seti yok; ilerlemen çözdüğün sorulardan ölçülür. Her modülden soru çöz, yanlışların kutuna düşsün.'
       :'5 örnek soruyla başla; her cevabından sonra doğrusu, yanlışının nedeni ve dayandığı madde açılır.';
-    $('ogBosCalis').textContent=kgk?'Soru bankası →':'Ders ders çalış';
+    $('ogBosCalis').textContent=kgk?'Soru çöz →':'Ders ders çalış';
     if(kgk) kgkDersCiz(); else $('ogKgkDersler').classList.add('og-gizli');
     var seviye=kayit.filter(function(x){return x.tur==='seviye';}).sort(function(a,b){ return String(a.veri.tarih||a.olusturma).localeCompare(String(b.veri.tarih||b.olusturma)); });
     /* 11.10: Yeterlilik'te de deneme var (ders denemesi, sinav-gibi.html?tur=ders) → "Deneme karnem" ders ders */

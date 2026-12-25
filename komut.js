@@ -99,9 +99,39 @@
             });
           });
         });
-        if (acik && girdi) ciz(girdi.value);
+        dizinHazir = true; konulariKoy(); if (acik && girdi) ciz(girdi.value);
       }).catch(function () {});
+      konulariYukle();
     } catch (e) {}
+  }
+
+  /* 25.12 Cem ("Amazon/YouTube gibi, ne yazsan bulsun"): soru dizini ders başına yalnız 3 konu taşıyor. Konu sayfalarının kendi
+     listesi (sgs/smmm-ders-havuz.json) okunur, HER konu ayrı sonuç olur ve kendi sayfasına (konu.html) gider; yeterlilikte sesli
+     dersin alt başlıkları da aranır. Listesi olmayan derslerde (Türkçe, Matematik …) dizindeki 3 konu kalır.
+     🚫 GÖRMEZ: soru metinleri (paralı içerik, tarayıcıya inmez). */
+  var dizinHazir = false, HVZ = {}, KDERS = null, konuKondu = {};
+  function konulariYukle() {
+    var al = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+    al('/veri/deneme/sgs-ders-havuz.json').then(function (h) { HVZ.sgs = h; konulariKoy(); });
+    Promise.all([al('/veri/deneme/smmm-ders-havuz.json'), al('/veri/deneme/smmm-konu-dersi.json')]).then(function (r) { KDERS = r[1]; HVZ.smmm = r[0]; konulariKoy(); });
+  }
+  function konulariKoy() {
+    if (!dizinHazir) return;
+    [['smmm', 'Yeterlilik', ''], ['sgs', 'Staja Giriş', 'sinav=sgs&']].forEach(function (S) {
+      var kod = S[0], h = HVZ[kod]; if (!h || !h.dersler || konuKondu[kod]) return; konuKondu[kod] = 1;
+      Object.keys(h.dersler).forEach(function (dad) {
+        var d = h.dersler[dad], sayfa = '/' + d.sayfa, dkod = String(d.sayfa || '').split('/').pop().replace(/\.html$/, ''), dolu = {};
+        (d.sorular || []).forEach(function (s) { dolu[s[1]] = 1; });
+        KAYIT = KAYIT.filter(function (r) { return !(r.tur === 'konu' && r.sinav === kod && r.yol.indexOf(sayfa + '?') === 0); });
+        (d.konular || []).forEach(function (ad, i) {
+          if (!ad || !dolu[i]) return;
+          var dr = (KDERS && kod === 'smmm' && KDERS.dersler && KDERS.dersler[dad] && KDERS.dersler[dad][ad]) || [];
+          var ek = dr.map(function (x) { return x.ad + ' ' + (x.basliklar || []).join(' '); }).join(' ');
+          KAYIT.push({ sinav: kod, ad: (dr.length ? '▶ ' : '') + ad.charAt(0).toLocaleUpperCase('tr-TR') + ad.slice(1), yol: '/konu.html?' + S[2] + 'ders=' + dkod + '&konu=' + encodeURIComponent(ad), konu: dad + ' · ' + S[1] + ' konusu', ara: katla(ad + ' ' + dad + ' ' + ek), tur: 'konu' });
+        });
+      });
+    });
+    if (acik && girdi) ciz(girdi.value);
   }
 
   /* ---- ESLESTIRME ----------------------------------------------------------
@@ -149,7 +179,7 @@
     });
     function puanla(tumu) {
       return KAYIT.map(function (r) {
-        var ad = katla(r.ad), puan = 0, tutan = 0;
+        var ad = katla(r.ad).replace(/^▶ /, ''), puan = 0, tutan = 0;
         parca.forEach(function (p, n) {
           var q = r.ara.indexOf(p) > -1 ? p : (r.ara.indexOf(kok[n]) > -1 ? kok[n] : '');
           if (!q) return;
@@ -158,6 +188,7 @@
           else if (ad.indexOf(q) > -1) puan += 50;
           else puan += 10;
         });
+        if (ad === t) puan += 200;   /* 25.12: yazılanın tam adı (ders ya da konu) en üstte */
         if (r.tur === 'konu' && puan >= 50) puan += 30;
         if (puan && r.sinav && r.sinav === ben) puan += 30;   /* 24.11: üyenin kendi sınavı önce */   /* adında geçen konu, aynı kelimeyi yalnız anahtar listesinde taşıyan dersten önce */
         return (tumu ? tutan === parca.length : tutan > 0) ? { r: r, puan: puan + tutan * 5 } : null;

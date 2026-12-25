@@ -620,7 +620,7 @@ function yeniUst(){
     'html.tt-yu #ttUst .navlinks,html.tt-yu #nav .navlinks{flex:1;margin-left:0;gap:10px;justify-content:flex-end}'+
     'html.tt-yu .navlinks .kp-dugme{order:-1;flex:1 1 auto;max-width:680px;margin-right:auto;height:44px;border-radius:999px;border:1.5px solid var(--line2);background:var(--kagit,var(--bg));padding:0 18px;font-size:15.5px;color:var(--muted);justify-content:flex-start;gap:10px}'+
     'html.tt-yu .navlinks .kp-dugme::before{width:17px;height:17px}'+
-    'html.tt-yu .navlinks .kp-dugme>span{font-size:0}html.tt-yu .navlinks .kp-dugme>span::after{content:"Ders, konu ya da soru ara…";font-size:15.5px}'+
+    'html.tt-yu .navlinks .kp-dugme>span{font-size:0}html.tt-yu .navlinks .kp-dugme>span::after{content:"Ders ya da konu ara…";font-size:15.5px}'+
     'html.tt-yu .navlinks a.nl-cipe{display:none!important}'+
     'html body.tt-yu-b .navlinks a.nl-hesap,html.tt-yu body .navlinks a.nl-hesap{display:inline-flex!important;align-items:center;gap:8px;height:42px;padding:0 14px 0 6px;border:1px solid var(--line2);border-radius:999px;color:var(--ink)!important;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}'+
     'html.tt-yu .navlinks a.nl-hesap::before{content:"👤";width:30px;height:30px;border-radius:50%;background:var(--bg2,var(--line));display:grid;place-items:center;font-size:15px}'+
