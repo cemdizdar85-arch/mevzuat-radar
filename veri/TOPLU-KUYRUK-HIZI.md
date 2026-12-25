@@ -1,6 +1,6 @@
 # TOPLU KUYRUK HIZI — gönderildiği saate göre bekleme
 
-> Türetilmiştir (`arac/toplu-kuyruk-hizi.ps1`), elle düzenlenmez. Ölçüm: 2026-12-25 10:57 · son 7 gün · biten parti 231 · bedel 0
+> Türetilmiştir (`arac/toplu-kuyruk-hizi.ps1`), elle düzenlenmez. Ölçüm: 2026-12-25 18:55 · son 7 gün · biten parti 233 · bedel 0
 > Kaynak: Anthropic toplu parti kaydı (created_at → ended_at). Saat = partinin gönderildiği **TR** saati.
 > 🚫 Parti büyüklüğünü ayırmaz; yalnız bizim hesabımızın partilerine bakar.
 
@@ -20,19 +20,19 @@
 | 11:00 | 10 | 192 | 1 | 2 | 2 |
 | 12:00 | 11 | 220 | 1 | 2 | 2 |
 | 13:00 | 9 | 180 | 1 | 2 | 2 |
-| 14:00 | 16 | 187 | 1 | 2 | 2 |
+| 14:00 | 17 | 207 | 1 | 2 | 2 |
 | 15:00 | 9 | 142 | 1 | 2 | 2 |
-| 16:00 | 6 | 120 | 1 | 2 | 2 |
-| 17:00 | 6 | 120 | 1 | 2 | 2 |
-| 18:00 | 6 | 120 | 2 | 2 | 2 |
-| 19:00 | 7 | 140 | 1 | 2 | 2 |
-| 20:00 | 9 | 180 | 2 | 2 | 2 |
-| 21:00 | 11 | 220 | 1 | 2 | 7 |
+| 16:00 | 8 | 160 | 1 | 2 | 2 |
+| 17:00 | 6 | 120 | 1 | 1 | 2 |
+| 18:00 | 6 | 120 | 1 | 2 | 2 |
+| 19:00 | 7 | 140 | 1 | 1 | 1 |
+| 20:00 | 8 | 160 | 1 | 2 | 2 |
+| 21:00 | 11 | 220 | 1 | 1 | 2 |
 | 22:00 | 12 | 240 | 1 | 2 | 2 |
 | 23:00 | 11 | 220 | 1 | 2 | 2 |
 
-**Son 24 saat:** biten parti 25 · medyan 1 dk · %90 2 dk · **şu an bekleyen 0 parti, en eskisi 0 dk** (liste sınırı: son 60 sayfa)
+**Son 24 saat:** biten parti 21 · medyan 1 dk · %90 1 dk · **şu an bekleyen 0 parti, en eskisi 0 dk** (liste sınırı: son 60 sayfa)
 **Kuyruk durumu: NORMAL**
-**Genel:** medyan 1 dk · %90 2 dk · parti 231
+**Genel:** medyan 1 dk · %90 2 dk · parti 233
 
 Kural koymak için: bir saat diliminin medyanı ötekilerden **belirgin ve birkaç gün üst üste** düşükse o saat "tercih" olur. Tek gecelik veri kural değildir.
