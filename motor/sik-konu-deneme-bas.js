@@ -23,7 +23,7 @@
 //  🚫 GÖRMEZ: SGS'de konu ifadesi kökte geçmeyen ama konuyu ölçen soru (havuz alt sınırdır) · ifade geçip konuyu ölçmeyen
 //    soru (%5 civarı, 40'lık okumada) · Yeterlilik eşlemesinin tek okuyucu hatası.
 //  11.10: 'smmm' ayrıca YETERLİLİK DERS DENEMESİ basar (smmm-ders-*.json, ayrıntı smmmDers() başında).
-//  Kullanım: node motor/sik-konu-deneme-bas.js [sgs|smmm|hepsi] [--kuru]
+//  Kullanım: node motor/sik-konu-deneme-bas.js [sgs|smmm|smmm-kanit|hepsi] [--kuru]
 // ============================================================================
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -349,23 +349,39 @@ function smmmDers(sik) {
     // 12.10 NÖBETÇİ NOTU KANITI (nobetci-notu.js, Cem "1.2.3"; SINAV RAKAMI KANITLI kuralı): havuzdaki her konunun okunmuş
     //   çıkmış sorulardaki kanıtı — [dönem, soru no], yeniden eskiye. Rakam öğrenciye bu listeden sayılarak gider; listesi
     //   olmayan konuda rakam yazılmaz. Kaynak smmm-konu-okuma.json (soru metni okunarak sayılmış), pencere aynen yazılır.
-    const kanit = {};
-    for (const d of Object.keys(havuzDosya)) {
-      kanit[d] = {};
-      havuzDosya[d].konular.forEach(k => {
-        const r = k && D[d] && D[d][k]; if (!r || !r.kanit.length) return;
-        kanit[d][k] = r.kanit.slice().sort((p, q) => srt(q.donem) - srt(p.donem) || (+p.soru) - (+q.soru)).map(z => [z.donem, String(z.soru)]);
-      });
-    }
-    if (yazDegisirse(path.join(KOK, 'veri', 'deneme', 'smmm-konu-kanit.json'), { uretim: new Date().toISOString().slice(0, 16).replace('T', ' '),
-      uretici: 'motor/sik-konu-deneme-bas.js', not: 'Nöbetçi notu kanıtı: ders → konu → [dönem, soru no] (okunmuş çıkmış sorular). Metin YOK.',
-      pencere, donem: sik.donemSay, dersler: kanit }, 'uretim')) console.log('  smmm-konu-kanit.json yazıldı');
+    //   25.12: yazan smmmKanit() — setlerden ayrı (aşağıda)
   }
   console.log('  özel deneme havuzu: ' + Object.keys(havuzDosya).map(d => d + ' ' + havuzDosya[d].soru).join(' · '));
 }
 
+// SINAV SAYISI KANITI (25.12.2026): konu.html, konular.html, ana sayfa ve Nöbetçi notundaki "N sınavda soruldu" buradan gelir.
+//   Setlerden AYRI yazılır: 20–25.12'de smmm-konu-puan.json eski pencerede kaldığı için betik puan kapısında duruyor, 2026/3
+//   sınavı 101 konunun sayısına girmiyordu (sitede 31, "en çok çıkan" sayfasında 32). Kasa ve puan dosyası istemez.
+//   🚫 GÖRMEZ: konu havuzunun (smmm-ders-havuz.json) kendisi eskiyse yeni konu adı.
+function smmmKanit() {
+  const ok = jsonOku(path.join(KOK, 'veri', 'sinav', 'smmm-konu-okuma.json'));
+  const hv = jsonOku(path.join(KOK, 'veri', 'deneme', 'smmm-ders-havuz.json'));
+  const D = {}, kanit = {};
+  for (const x of ok.kararlar) {
+    const L = ((D[x.ders] = D[x.ders] || {})[x.konu] = D[x.ders][x.konu] || []);
+    if (!L.some(z => z.donem === x.donem && z.soru === x.soru)) L.push(x);
+  }
+  for (const d of Object.keys(hv.dersler)) {
+    kanit[d] = {};
+    hv.dersler[d].konular.forEach(k => {
+      const r = k && D[d] && D[d][k]; if (!r) return;
+      kanit[d][k] = r.slice().sort((p, q) => srt(q.donem) - srt(p.donem) || (+p.soru) - (+q.soru)).map(z => [z.donem, String(z.soru)]);
+    });
+  }
+  if (KURU) return;
+  if (yazDegisirse(path.join(KOK, 'veri', 'deneme', 'smmm-konu-kanit.json'), { uretim: new Date().toISOString().slice(0, 16).replace('T', ' '),
+    uretici: 'motor/sik-konu-deneme-bas.js', not: 'Nöbetçi notu kanıtı: ders → konu → [dönem, soru no] (okunmuş çıkmış sorular). Metin YOK.',
+    pencere: ok.pencere, donem: ok.donem, dersler: kanit }, 'uretim')) console.log('  smmm-konu-kanit.json yazıldı');
+}
+
 (async () => {
+  if (HEDEF === 'smmm-kanit') { smmmKanit(); return; }
   if (HEDEF === 'sgs' || HEDEF === 'hepsi') await sgs();
   // 11.10: 'smmm' iki türü birlikte basar (ders denemesi, sık konu setlerinde kullanılan soruyu dışlar → aynı koşuda)
-  if (HEDEF === 'smmm' || HEDEF === 'hepsi') smmmDers(await smmm());
+  if (HEDEF === 'smmm' || HEDEF === 'hepsi') { smmmKanit(); smmmDers(await smmm()); smmmKanit(); }   // önce: setler dursa da sayı tazelenir · sonra: yeni havuzun konularıyla
 })().catch(e => { console.log('KIRMIZI - ' + e.message); process.exit(1); });
