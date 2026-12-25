@@ -328,8 +328,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2b-maliyet-cokzor",
-        "id":  "kp-16",
+        "etiket":  "sgs-t2b-maliyet-kolay",
+        "id":  "kp-13",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "ortak maliyet-katsayili yontem",
         "donem":  1,
@@ -360,8 +360,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k5-maliyet-zor",
-        "id":  "kp-04",
+        "etiket":  "sgs-t1-maliyet-cokzor",
+        "id":  "kp-17",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "ozel maliyetler bakim onarim",
         "donem":  1,
@@ -592,8 +592,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-maliyet-zor-r2",
-        "id":  "kp-07",
+        "etiket":  "sgs-k13-maliyet-zor",
+        "id":  "kp-05",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "tms 38 patent maliyeti",
         "donem":  1,
@@ -672,7 +672,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-maliyet-kolay-r1",
+        "etiket":  "sgs-c5-maliyet-kolay-r2",
         "id":  "kp-07",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "tms 2 stok maliyeti kapsami",
@@ -864,7 +864,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-maliyet-zor-r1",
+        "etiket":  "sgs-c5-maliyet-zor-r2",
         "id":  "kp-08",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "tam-normal maliyet birim farki",
@@ -904,8 +904,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2b-maliyet-kolay",
-        "id":  "kp-10",
+        "etiket":  "sgs-t2b-maliyet-zor",
+        "id":  "kp-07",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "normal maliyet-kapasite kullanim",
         "donem":  1,
@@ -1096,8 +1096,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-maliyet-kolay",
-        "id":  "kp-06",
+        "etiket":  "sgs-t1-maliyet-cokzor",
+        "id":  "kp-48",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "siparis maliyet-gug yukleme",
         "donem":  1,
@@ -1184,10 +1184,10 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d5-maliyet-kolay-r1",
-        "id":  "kp-04",
+        "etiket":  "sgs-d5-maliyet-cokzor-r1",
+        "id":  "kp-05",
         "ders":  "Maliyet Muhasebesi",
-        "konu":  "tms 2 stok maliyet yontemi",
+        "konu":  "maliyet muhasebesi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1197,14 +1197,6 @@
         "ders":  "Maliyet Muhasebesi",
         "konu":  "ortak maliyet dagitimi",
         "donem":  13,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d5-maliyet-cokzor-r1",
-        "id":  "kp-05",
-        "ders":  "Maliyet Muhasebesi",
-        "konu":  "maliyet muhasebesi",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -1236,6 +1228,14 @@
         "id":  "kp-07",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "direkt iscilik sayilmayan gider yeri",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-maliyet-kolay",
+        "id":  "kp-23",
+        "ders":  "Maliyet Muhasebesi",
+        "konu":  "maliyet giderleri karsiligi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1312,14 +1312,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-maliyet-kolay",
-        "id":  "kp-23",
-        "ders":  "Maliyet Muhasebesi",
-        "konu":  "maliyet giderleri karsiligi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-c2-fmuh-cokzor-r3",
         "id":  "kp-07",
         "ders":  "Maliyet Muhasebesi",
@@ -1328,19 +1320,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-maliyet-kolay-r2-b2",
-        "id":  "kp-03",
-        "ders":  "Maliyet Muhasebesi",
-        "konu":  "kademeli dagitim yontemi",
-        "donem":  4,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-e16-fmuh-zor",
         "id":  "kp-07",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "matematiksel dagitim yontemi",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-maliyet-kolay-r2-b2",
+        "id":  "kp-03",
+        "ders":  "Maliyet Muhasebesi",
+        "konu":  "kademeli dagitim yontemi",
+        "donem":  4,
         "kurtarma":  false
     },
     {
@@ -1376,14 +1368,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-maliyet-15",
-        "id":  "kp-05",
-        "ders":  "Maliyet Muhasebesi",
-        "konu":  "satilan mamul maliyeti",
-        "donem":  5,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t2b-maliyet-cokzor",
         "id":  "kp-08",
         "ders":  "Maliyet Muhasebesi",
@@ -1392,10 +1376,26 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-maliyet-15",
+        "id":  "kp-05",
+        "ders":  "Maliyet Muhasebesi",
+        "konu":  "satilan mamul maliyeti",
+        "donem":  5,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-c5-maliyet-kolay-r1",
         "id":  "kp-18",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "normal maliyet birim uretim maliyeti",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d5-maliyet-kolay-r1",
+        "id":  "kp-04",
+        "ders":  "Maliyet Muhasebesi",
+        "konu":  "normal maliyet yöntemi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1592,7 +1592,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d5-maliyet-cokzor-r2",
+        "etiket":  "sgs-d5-maliyet-cokzor-r1",
         "id":  "kp-03",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "tam ve degisken maliyet sistemi",
@@ -1664,8 +1664,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2b-maliyet-zor",
-        "id":  "kp-06",
+        "etiket":  "sgs-t1-maliyet-kolay",
+        "id":  "kp-21",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "normal maliyet yontemi gug hesaplama",
         "donem":  1,
@@ -1696,8 +1696,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2b-maliyet-kolay",
-        "id":  "kp-13",
+        "etiket":  "sgs-t2b-maliyet-cokzor",
+        "id":  "kp-16",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "ortak maliyet-katsayili yontem",
         "donem":  1,
@@ -1728,8 +1728,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-maliyet-zor",
-        "id":  "kp-17",
+        "etiket":  "sgs-k5-maliyet-zor",
+        "id":  "kp-04",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "ozel maliyetler bakim onarim",
         "donem":  1,
@@ -1816,7 +1816,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-maliyet-kolay",
+        "etiket":  "sgs-t1-maliyet-cokzor",
         "id":  "kp-26",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "uretim satis maliyeti hesaplama",
@@ -1928,8 +1928,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-maliyet-cokzor",
-        "id":  "kp-24",
+        "etiket":  "sgs-t2b-maliyet-kolay",
+        "id":  "kp-15",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "standart maliyet sapma kapanisi",
         "donem":  1,
@@ -1984,8 +1984,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-maliyet-cokzor",
-        "id":  "kp-29",
+        "etiket":  "sgs-t2b-maliyet-kolay",
+        "id":  "kp-14",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "standart maliyet direkt iscilik",
         "donem":  1,
@@ -2040,8 +2040,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2b-maliyet-zor",
-        "id":  "kp-10",
+        "etiket":  "sgs-t2b-maliyet-kolay",
+        "id":  "kp-17",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "safha maliyet-esdeger birim",
         "donem":  1,
@@ -2256,8 +2256,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k13-maliyet-zor",
-        "id":  "kp-05",
+        "etiket":  "sgs-c5-maliyet-zor-r2",
+        "id":  "kp-07",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "tms 38 patent maliyeti",
         "donem":  1,
@@ -2312,7 +2312,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-maliyet-kolay-r2",
+        "etiket":  "sgs-c5-maliyet-kolay-r1",
         "id":  "kp-07",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "tms 2 stok maliyeti kapsami",
@@ -2376,8 +2376,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2b-maliyet-kolay",
-        "id":  "kp-15",
+        "etiket":  "sgs-t1-maliyet-zor",
+        "id":  "kp-24",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "standart maliyet sapma kapanisi",
         "donem":  1,
@@ -2528,7 +2528,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-maliyet-zor-r2",
+        "etiket":  "sgs-c5-maliyet-zor-r1",
         "id":  "kp-08",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "tam-normal maliyet birim farki",
@@ -2560,8 +2560,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2b-maliyet-zor",
-        "id":  "kp-07",
+        "etiket":  "sgs-t2b-maliyet-kolay",
+        "id":  "kp-10",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "normal maliyet-kapasite kullanim",
         "donem":  1,
@@ -2600,8 +2600,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-maliyet-kolay",
-        "id":  "kp-21",
+        "etiket":  "sgs-t2b-maliyet-zor",
+        "id":  "kp-06",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "normal maliyet yontemi gug hesaplama",
         "donem":  1,
@@ -2648,7 +2648,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-maliyet-cokzor",
+        "etiket":  "sgs-t1-maliyet-zor",
         "id":  "kp-17",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "ozel maliyetler bakim onarim",
@@ -2760,7 +2760,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-maliyet-cokzor",
+        "etiket":  "sgs-t1-maliyet-kolay",
         "id":  "kp-26",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "uretim satis maliyeti hesaplama",
@@ -2832,8 +2832,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2b-maliyet-kolay",
-        "id":  "kp-14",
+        "etiket":  "sgs-t1-maliyet-cokzor",
+        "id":  "kp-29",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "standart maliyet direkt iscilik",
         "donem":  1,
@@ -2856,8 +2856,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-maliyet-cokzor",
-        "id":  "kp-48",
+        "etiket":  "sgs-e16-maliyet-kolay",
+        "id":  "kp-06",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "siparis maliyet-gug yukleme",
         "donem":  1,
@@ -2888,8 +2888,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2b-maliyet-kolay",
-        "id":  "kp-17",
+        "etiket":  "sgs-t2b-maliyet-zor",
+        "id":  "kp-10",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "safha maliyet-esdeger birim",
         "donem":  1,
@@ -2904,7 +2904,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d5-maliyet-cokzor-r1",
+        "etiket":  "sgs-d5-maliyet-cokzor-r2",
         "id":  "kp-03",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "tam ve degisken maliyet sistemi",
@@ -3016,7 +3016,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-maliyet-zor",
+        "etiket":  "sgs-t1-maliyet-cokzor",
         "id":  "kp-24",
         "ders":  "Maliyet Muhasebesi",
         "konu":  "standart maliyet sapma kapanisi",
