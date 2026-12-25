@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261224184153
+Start time: 20261225023935
 Username: runnervmee2he\runner
 RunAs User: runnervmee2he\runner
 Configuration Name: 
 Machine: runnervmee2he (Unix 7.0.0.1024)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/924f7716-974c-4256-9342-e9c8391f7908.ps1'
-Process ID: 3113
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/cfab7f2a-8401-4403-bcaf-79662d8df78a.ps1'
+Process ID: 2924
 PSVersion: 7.6.11
 PSEdition: Core
 GitCommitId: 7.6.11
@@ -17,8 +17,8 @@ PSRemotingProtocolVersion: 2.4
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-RG gunu      : 24-12-2026
-Kart sayisi  : 8
+RG gunu      : 25-12-2026
+Kart sayisi  : 14
 Izlenen dosya: 12
 
 ======================================================================
@@ -27,8 +27,7 @@ Izlenen dosya: 12
   veri/gtip-durum.json   (arac: gtip.html)
       dayanak: Gozetim / korunma / kayda bagli ithalat tebligleri
       hasat  : motor/tablo-hasat.ps1
-      <- Özellik arz eden binaların tasarım gözetimi yönetmeliğinde kısaltma
-      <- Türkiye Ürün İhtisas Borsası aracılık gözetim süresinin 2028 yılına uzatılması
+      <- Petrol piyasası idari para cezaları 2027'de yüzde 27,83 oranında artırıldı
 
   YAPILACAK: ilgili kaynagin GUNCEL halini indirip hasat betigini
   yeniden kosmak. Bu dosyalar otomatik beslenmiyor - elle tazelenir.
@@ -37,5 +36,5 @@ Izlenen dosya: 12
   KOSU BILEREK KIRMIZI: sessiz rapor okunmaz.
 **********************
 PowerShell transcript end
-End time: 20261224184153
+End time: 20261225023935
 **********************
