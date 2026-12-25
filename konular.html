@@ -134,7 +134,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
 </div>
 <script src="kutuphane/supabase-2.112.3.js"></script>
 <script src="acik-dersler.js?v=2"></script>
-<script src="konu-kapak.js?v=2"></script>
+<script src="konu-kapak.js?v=3"></script>
 <script>
 (function(){
   'use strict';
@@ -168,7 +168,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
     $('kAlt').textContent=SN==='sgs'?'Konular, çıkmış Staja Giriş sınavlarında kaç kez sorulduklarına göre sıralı. Konuya bas, sınavda nasıl sorulduğunu gör ve yalnız o konunun sorularını çöz.':'Konular, çıkmış Yeterlilik sınavlarında kaç kez sorulduklarına göre sıralı. Konuyu sesli derste çalış ya da doğrudan soruları çöz.';
     try{ var ts=document.querySelector('.top a[href^="sorular.html"]'); if(ts) ts.href='sorular.html#'+SN; }catch(e){}
     $('kBas').textContent=D.ad; if($('kTop')) $('kTop').textContent=D.ad+' · konular';   /* menu.js üst satırı kendi menüsüyle değiştirebiliyor */
-    var KRES=(function(k){ var E={'finansal-tablolar':'mali-tablolar-analizi','muhasebe-denetimi':'denetim',vergi:'vergi-hukuku'}; return 'gorsel/ders/'+(E[k]||k)+'.webp?v=2'; })(D.kod);   /* ana sayfa ders rafıyla aynı kapak */
+    var KRES=(function(k){ var E={'finansal-tablolar':'mali-tablolar-analizi','muhasebe-denetimi':'denetim',vergi:'vergi-hukuku'}; return 'gorsel/ders/'+(E[k]||k)+'.webp?v=3'; })(D.kod);   /* ana sayfa ders rafıyla aynı kapak */
     var H=HAVUZ.dersler[D.ad], KN=(KANIT.dersler&&KANIT.dersler[D.ad])||{};
     var say={}; (H.sorular||[]).forEach(function(s){ say[s[1]]=(say[s[1]]||0)+1; });
     var BEN=SN==='sgs'?sgsBen(H):{}; if(SN!=='sgs') ((OZET&&OZET.konular)||[]).forEach(function(x){ if(x.sinav==='smmm'&&nrm(x.ders)===nrm(D.ad)) BEN[nrm(x.konu)]=x; });

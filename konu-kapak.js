@@ -50,5 +50,5 @@ window.TT_KONU_KAPAK = {
 };
 /* kapak adresi ya da '' */
 window.TT_KAPAK = function (sinav, konu, kucuk) {
-  /* ?v: resim aynı adla değişince artar */ var k = window.TT_KONU_KAPAK[sinav] || {}; return Object.prototype.hasOwnProperty.call(k, konu) ? 'gorsel/konu/' + k[konu] + (kucuk ? '-kucuk' : '') + '.webp?v=2' : '';
+  /* ?v: resim aynı adla değişince artar */ var k = window.TT_KONU_KAPAK[sinav] || {}; return Object.prototype.hasOwnProperty.call(k, konu) ? 'gorsel/konu/' + k[konu] + (kucuk ? '-kucuk' : '') + '.webp?v=3' : '';
 };

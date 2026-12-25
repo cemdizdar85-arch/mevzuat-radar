@@ -327,7 +327,7 @@
     var ESLE={'finansal-tablolar':'mali-tablolar-analizi','muhasebe-denetimi':'denetim','vergi':'vergi-hukuku'};
     var konuYol=/^kaydir\/smmm\//.test(d.sayfa||'')?'konular.html?ders='+String(d.sayfa).split('/').pop().replace(/\.html$/,''):'';
     var kb=/^kaydir\/(sgs|smmm)\//.test(d.sayfa||'')?String(d.sayfa).split('/').pop().replace(/\.html$/,''):''; kb=ESLE[kb]||kb;
-    var kapak=KAPAK.indexOf(kb)>-1?'<span class="sc-kapak"><img src="gorsel/ders/'+kb+'.webp?v=2" alt="" loading="lazy" decoding="async" width="640" height="360"></span>':'';
+    var kapak=KAPAK.indexOf(kb)>-1?'<span class="sc-kapak"><img src="gorsel/ders/'+kb+'.webp?v=3" alt="" loading="lazy" decoding="async" width="640" height="360"></span>':'';
     var ic=kapak+'<span><span class="sc-dad">'+esc(d.ad)+'</span>'+(d.alt?'<span class="sc-dalt" style="display:block">'+esc(d.alt)+'</span>':'')+'</span>'
       /* 14.09: ders sayfaları pakete dahil (paket-kapisi.js); kartta açıkça yazılır */
       /* 18.12 Cem ("ders ders, dersin altında konu konu; konu çalışsın, soru çözsün"): Yeterlilik ders kartı konu listesine açılır

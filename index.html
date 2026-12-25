@@ -259,9 +259,9 @@ html body .sd-kart{flex:0 0 min(264px,72%);scroll-snap-align:start;color:var(--i
 .sd-kap{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--bg2)}
 .sd-kap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
 /* 25.12 Cem: kapakta ders ve konu adı okunur, ortadaki oynat düğmesi yok; konuya özel kapağı olmayan derste adı sayfa yazar */
-.sd-ad{position:absolute;left:10px;bottom:9px;width:60%;color:#fff;font-size:15.5px;font-weight:900;line-height:1.08;letter-spacing:-.2px;text-transform:uppercase;text-shadow:0 1px 5px #000}
+.sd-ad{position:absolute;left:10px;bottom:9px;width:60%;color:#fff;font-size:15.5px;font-weight:900;line-height:1.08;letter-spacing:-.2px;text-shadow:0 1px 5px #000}
 .sd-ad.uz{font-size:13px}
-.sd-ad i{display:block;margin-bottom:2px;font-style:normal;font-size:12px;font-weight:800;text-transform:none;color:var(--marka-lamba-2)}
+.sd-ad i{display:block;margin-bottom:2px;padding-left:6px;border-left:2px solid var(--marka-lamba-2);font-style:normal;font-size:11.5px;font-weight:600}
 .sd-et,.sd-su{position:absolute;padding:3px 9px;border-radius:6px;font-size:13px;font-weight:800}
 .sd-et{left:8px;top:8px;background:var(--amber-dolgu);color:var(--amber-uzeri)}.sd-su{right:8px;bottom:9px}.sd-su,.sd-kap .sd-ki{background:var(--kagit);color:var(--ink)}
 .sd-iz{position:absolute;left:0;right:0;bottom:0;height:5px;background:color-mix(in srgb,var(--kagit) 40%,transparent)}.sd-iz i{display:block;height:100%;background:var(--red)}
@@ -275,9 +275,9 @@ html body .dr-kart.dr-k{flex-basis:min(230px,62%);padding:0;border:0;background:
 .dr-k .dr-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.28)}.dr-k .dr-bar i{display:block;height:100%;background:#ffc24b}
 .dr-k .dr-git{display:block;padding:7px 2px 0}
 .dr-k .kp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
-/* 25.12 Cem "hepsini canlıya al": kapakta Nöbetçi + dersi anlatan kart; ders adı resmin üstüne büyük yazılır (resimde yazı yok: üç Yeterlilik dersi kapağı SGS ile paylaşır) */
+/* 25.12 Cem "52 kapağı canlıya al": kapak gerçek fotoğraf; ders adı resmin üstüne büyük yazılır (resimde yazı yok: üç Yeterlilik dersi kapağı SGS ile paylaşır) */
 .dr-k .dr-kapak:has(.kp-img){height:auto;aspect-ratio:16/9;padding:0 10px 10px}.dr-k .dr-kapak .kp-img~small{display:none}
-html body .dr-k .dr-kapak .kp-img~b{max-width:62%;font-size:17px;font-weight:900;line-height:1.06;letter-spacing:-.3px;text-transform:uppercase}html body .dr-k .dr-kapak .kp-img~b.uz{font-size:14px}
+html body .dr-k .dr-kapak .kp-img~b{max-width:62%;font-size:18px;font-weight:900;line-height:1.06;letter-spacing:-.3px}html body .dr-k .dr-kapak .kp-img~b.uz{font-size:15px}.dr-k .dr-kapak .kp-img~b::before{content:'';display:block;width:26px;height:3px;margin-bottom:6px;border-radius:2px;background:var(--marka-lamba-2)}
 .dr-k .kp-img{z-index:0}.dr-k .dr-kapak small,.dr-k .dr-kapak b,.dr-k .dr-bar{z-index:2}.dr-k .dr-kapak b{position:relative;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}.dr-k .dr-kapak small{position:absolute;color:#fff;opacity:1;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 /* 23.11: telefonda uzun anlatım bölümleri katlanır (metin sayfada kalır, arama motoru görür) */
 .katla-ac{display:none}
@@ -982,7 +982,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
 <script src="gkt.js?v=20261101g5"></script>
 <script src="uye-durumu.js?v=20261123a"></script>
 <script src="calisma-ozet.js?v=20261219t"></script>
-<script src="uye-pano.js?v=13" defer></script>
+<script src="uye-pano.js?v=14" defer></script>
 <script src="son20-kart.js?v=20261116b"></script>
 <script src="uygulama-indir.js?v=20261028m"></script>
 <script>
@@ -1435,7 +1435,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
     var KAPAK=['turkce','matematik','ataturk-ilkeleri-ve-inkilap-tarihi','yabanci-dil','finansal-muhasebe','maliyet-muhasebesi','mali-tablolar-analizi','denetim','ekonomi','maliye','meslek-hukuku','is-ve-sosyal-guvenlik-hukuku','vergi-hukuku','ticaret-hukuku','borclar-hukuku','hukuk','sermaye-piyasasi'];
     var ESLE={'finansal-tablolar':'mali-tablolar-analizi','muhasebe-denetimi':'denetim','vergi':'vergi-hukuku'};
     var kapakImg=function(sayfa){ if(!/^kaydir\/(sgs|smmm)\//.test(sayfa||'')) return ''; var b=String(sayfa).split('/').pop().replace(/\.html$/,''); b=ESLE[b]||b;
-      return KAPAK.indexOf(b)>-1?'<img class="kp-img" src="gorsel/ders/'+b+'.webp?v=2" alt="" loading="lazy" decoding="async" width="480" height="270">':''; };
+      return KAPAK.indexOf(b)>-1?'<img class="kp-img" src="gorsel/ders/'+b+'.webp?v=3" alt="" loading="lazy" decoding="async" width="480" height="270">':''; };
     /* 25.12: sınavda en çok sorulan ders önce (sorular.html ile aynı sıra: alan bilgisi, genel kültür, yabancı dil; içinde soru sayısı) */
     var BS=['Alan Bilgisi','Genel Kültür ve Yetenek','Yabancı Dil'], bs=function(d){ var i=BS.indexOf(d.bolum); return i<0?0:i; };
     raf.innerHTML=s.dersler.slice().sort(function(a,b){ return (bs(a)-bs(b))||((+b.sinav_soru||0)-(+a.sinav_soru||0)); }).map(function(d,i){
@@ -1460,7 +1460,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
 })();
 </script>
 <script src="acik-dersler.js?v=2"></script>
-<script src="konu-kapak.js?v=2"></script>
+<script src="konu-kapak.js?v=3"></script>
 <script>
 /* 25.12 sesli ders rafı + üye yorumları (yaklaşınca yüklenir; ilk açılışı ağırlaştırmaz) */
 (function(){
@@ -1472,7 +1472,7 @@ button.up-k.sec .up-kapak{outline:3px solid var(--amber-dolgu);outline-offset:2p
   function yakinda(el,fn){ if(!('IntersectionObserver' in window)) return fn(); var io=new IntersectionObserver(function(g){ if(g.some(function(x){ return x.isIntersecting; })){ io.disconnect(); fn(); } },{rootMargin:'500px'}); io.observe(el); }
   function secili(){ var b=document.querySelector('.sinav[data-sinav][aria-pressed="true"]'); return b?b.getAttribute('data-sinav'):'sgs'; }
   function uyeMi(){ try{ return Object.keys(localStorage).some(function(k){ return k.indexOf('-auth-token')>-1; }); }catch(e){ return false; } }
-  function kart(k){ var ozel=window.TT_KAPAK&&TT_KAPAK(k.sinav||'smmm',k.konu||k.ad); return '<a class="sd-kart" href="'+esc(k.yol)+'"><span class="sd-kap"><img src="'+(ozel||'gorsel/ders/'+(ESLE[k.ders]||k.ders)+'-sade.webp?v=2')+'" alt="" loading="lazy" decoding="async" width="480" height="270">'+(ozel?'':'<span class="sd-ad'+(k.ad.length>30?' uz':'')+'" aria-hidden="true"><i>'+esc(String(k.alt).split(' · ')[0])+'</i>'+esc(k.ad.split(' › ').pop())+'</span>')
+  function kart(k){ var ozel=window.TT_KAPAK&&TT_KAPAK(k.sinav||'smmm',k.konu||k.ad); return '<a class="sd-kart" href="'+esc(k.yol)+'"><span class="sd-kap"><img src="'+(ozel||'gorsel/ders/'+(ESLE[k.ders]||k.ders)+'-sade.webp?v=3')+'" alt="" loading="lazy" decoding="async" width="480" height="270">'+(ozel?'':'<span class="sd-ad'+(k.ad.length>30?' uz':'')+'" aria-hidden="true"><i>'+esc(String(k.alt).split(' · ')[0])+'</i>'+esc(k.ad.split(' › ').pop())+'</span>')
       +(k.acik?'<span class="sd-et">Ücretsiz</span>':uyeMi()?'':'<span class="sd-et sd-ki" title="Pakette">🔒 Pakette</span>')+'<span class="sd-su">'+k.dk+' dk</span>'+(k.pay?'<span class="sd-iz"><i style="width:'+k.pay+'%"></i></span>':'')+'</span><b>'+esc(buyuk(k.ad))+'</b><small>'+esc(k.alt)+'</small></a>'; }
   function acikKart(s){ var a=AD[s], sn=a.dersler.reduce(function(t,x){ return t+x.sn; },0), g=a.dersler.reduce(function(t,x){ return t+x.sn*TT_DERS_PAY(x.tahta)/100; },0);
     return { yol:'konu.html?'+(s==='sgs'?'sinav=sgs&':'')+'ders='+a.ders+'&konu='+encodeURIComponent(a.konu)+'&oynat=1', ders:a.ders, sinav:s, konu:a.konu, dk:Math.round(sn/60), acik:true, pay:Math.round(100*g/sn), ad:a.kisa||a.dersler[0].ad, alt:a.dersAd+(a.dersler.length>1?' · '+a.dersler.length+' kısa bölüm':'') }; }

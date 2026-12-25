@@ -142,9 +142,9 @@
   .op-rk-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.28)}.op-rk-bar i{display:block;height:100%;background:#ffc24b}
   .op-rk-alt{display:block;padding:7px 2px 0;font-size:14px;color:var(--muted)}.op-rk-alt b{color:var(--ink)}
   .op-rk-kapak .kp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
-  /* 25.12 Cem "hepsini canlıya al": kapakta Nöbetçi + dersi anlatan kart; ders adı resmin üstüne büyük yazılır (resimde yazı yok: üç Yeterlilik dersi kapağı SGS ile paylaşır) */
+  /* 25.12 Cem "52 kapağı canlıya al": kapak gerçek fotoğraf; ders adı resmin üstüne büyük yazılır (resimde yazı yok: üç Yeterlilik dersi kapağı SGS ile paylaşır) */
   .op-rk-kapak:has(.kp-img){height:auto;aspect-ratio:16/9;padding:0 10px 10px}.op-rk-kapak .kp-img~small{display:none}
-  html body .op-rk-kapak .kp-img~b{max-width:62%;font-size:17px;font-weight:900;line-height:1.06;letter-spacing:-.3px;text-transform:uppercase}html body .op-rk-kapak .kp-img~b.uz{font-size:14px}
+  html body .op-rk-kapak .kp-img~b{max-width:62%;font-size:18px;font-weight:900;line-height:1.06;letter-spacing:-.3px}html body .op-rk-kapak .kp-img~b.uz{font-size:15px}.op-rk-kapak .kp-img~b::before{content:'';display:block;width:26px;height:3px;margin-bottom:6px;border-radius:2px;background:var(--marka-lamba-2)}
   .op-rk-kapak .kp-img{z-index:0}.op-rk-kapak small,.op-rk-kapak b,.op-rk-bar{z-index:2}
   .op-rk-kapak b{position:relative;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}.op-rk-kapak small{color:#fff;opacity:1;text-shadow:0 1px 3px rgba(0,0,0,.6)}
   .og-odeme-kart{margin:0 0 16px;padding:18px 18px 16px;border-radius:14px;border:2px solid var(--green);background:color-mix(in srgb,var(--green) 7%,var(--kagit))}
@@ -1472,7 +1472,7 @@
     var KAPAK=['turkce','matematik','ataturk-ilkeleri-ve-inkilap-tarihi','yabanci-dil','finansal-muhasebe','maliyet-muhasebesi','mali-tablolar-analizi','denetim','ekonomi','maliye','meslek-hukuku','is-ve-sosyal-guvenlik-hukuku','vergi-hukuku','ticaret-hukuku','borclar-hukuku','hukuk','sermaye-piyasasi'];
     var ESLE={'finansal-tablolar':'mali-tablolar-analizi','muhasebe-denetimi':'denetim','vergi':'vergi-hukuku'};
     var kapakImg=function(sayfa){ if(!/^kaydir\/(sgs|smmm)\//.test(sayfa||'')) return ''; var b=String(sayfa).split('/').pop().replace(/\.html$/,''); b=ESLE[b]||b;
-      return KAPAK.indexOf(b)>-1?'<img class="kp-img" src="gorsel/ders/'+b+'.webp?v=2" alt="" loading="lazy" decoding="async" width="480" height="270">':''; };
+      return KAPAK.indexOf(b)>-1?'<img class="kp-img" src="gorsel/ders/'+b+'.webp?v=3" alt="" loading="lazy" decoding="async" width="480" height="270">':''; };
     var kart=function(r,i,devam){
       var coz=r.d&&r.d.cozulen?+r.d.cozulen:0, yz=r.banka?Math.min(100,Math.round(100*coz/r.banka)):0;
       if(coz>0&&yz<1) yz=1;
