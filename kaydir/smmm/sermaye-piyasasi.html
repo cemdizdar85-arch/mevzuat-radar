@@ -1120,7 +1120,7 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
     // 07.09 Cem (FMuh faaliyet kârı): "aday çöz kısmı çıkmadı" — adım hem kalem adını [r,0] hem tutarı [r,1] dolduruyordu, ilk koordinat kalem
     // sütunuydu, hedef değeri "Faaliyet Kârı (300.000-120.000)" metni oldu, 24 karakteri aşıp sayı sayılmadı → tahmin ekranı atlandı. Tutar sütunu alınır.
     const hedefDegeri=a=>{ const d=(a.doldur||[]); const hucreSayi=x=>{ const h=String(((s.tablo&&s.tablo.satirlar[x[0]])||[])[x[1]]||'').trim(); return /^[-−(]*\s*\d/.test(h)&&!/\d\s*(?:TL|₺|kg|adet)?\s*[×x÷+=−–*/%-]\s*[(%]?\s*\d/i.test(h); };   /* 25.12 hedef = sonucu taşıyan ilk sayı hücresi; işlem yazılı hücre ("100 × 5") hedef olmaz, uygun hücre yoksa eski seçim */
-      const p=d.find(x=>x&&x[1]>0&&hucreSayi(x))||d.find(x=>x&&x[1]>0)||d[0]; if(!p||!s.tablo||!s.tablo.satirlar[p[0]]) return null; const c=String(s.tablo.satirlar[p[0]][p[1]]||''); const ad=ipucuAyir(String(s.tablo.satirlar[p[0]][0]||'')).ad; return {deger:c, ad:ad}; };
+      const p=d.find(x=>x&&x[1]>0&&hucreSayi(x))||d.find(x=>x&&x[1]>0)||d[0]; if(!p||!s.tablo||!s.tablo.satirlar[p[0]]) return null; const c=String(s.tablo.satirlar[p[0]][p[1]]||''); const ad=ipucuAyir(String(s.tablo.satirlar[p[0]][0]||'')).ad; const sutun=(p[1]>1&&s.tablo.basliklar&&s.tablo.basliklar.length===s.tablo.satirlar[p[0]].length)?String(s.tablo.basliklar[p[1]]||'').trim():''; return {deger:c, ad:ad, sutun:sutun}; };
     // Cem 03.09 (3): "iptal kari verilmiyor, en sonda hesaplaniyor" - soruda VERILMEYEN hucreler '?' ile gizli
     // baslar, ilgili adim gelince acilir (birikimli). Verilenler bastan acik (mavi kenar).
     function dersKur(){
@@ -1214,7 +1214,7 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
       if(tahminGerek(a,j,son)&&!teoriMi){ const hd=hedefDegeri(a); const sayiMi=hd&&/\d/.test(hd.deger)&&String(hd.deger).trim().length<=24&&normK(hd.deger).replace(/\D/g,'').length>=2; if(sayiMi){
         const nT=s.adimlar.length; const sonrakiAd=adimBaslik(a);
         serit.innerHTML='<div class="adimK tahminK"><div class="say"><span>ADIM '+(j+1)+' / '+nT+'</span><span class="baslik">'+esc(sonrakiAd)+'</span></div>'
-          +'<div class="tahminSor"><div class="et">Önce sen dene</div><p>Bu adımda <b>'+esc(hd.ad)+'</b> bulunacak. Sence kaç çıkar? Soruda verilenler solda açık; kâğıdı kullan.</p>'
+          +'<div class="tahminSor"><div class="et">Önce sen dene</div><p>Bu adımda <b>'+esc(hd.ad)+'</b>'+(hd.sutun?' satırının <b>'+esc(hd.sutun)+'</b> sütunu':'')+' bulunacak. Sence kaç çıkar? Soruda verilenler solda açık; kâğıdı kullan.</p>'
           +'<details class="tahminSoru"><summary>Soruyu göster</summary><p>'+esc(s.soru)+'</p></details>'   // 07.09 Cem: "satış maliyetini nasıl bulacağım, soruyu göremiyorum" — soru metni tahmin kartında katlı durur
           +'<div class="tahminGir"><input class="tahminI" inputmode="decimal" placeholder="örn. 142.000"><button class="btn mavi bTahmin">Kontrol et</button><button class="btn bTahminAtla">Bilmiyorum, göster</button><button class="btn bKagitAc" title="Hesap kâğıdını Nöbetçi\'nin üstüne aç">✏️ Kâğıdı aç</button></div><div class="tahminNot">Yanlış tahmin puan düşürmez; tahta hemen açılır ve nerede saptığını gösterir.</div></div>'
           +'<div class="yol"><div class="yolCip">'+s.adimlar.map((x,q)=>'<span class="yc '+(q<j?'gecti':(q===j?'simdi':''))+'" title="'+esc(adimBaslik(x))+'">'+(q+1)+'</span>').join('<span class="ycb"></span>')+'<span class="yolAd">'+esc(sonrakiAd)+'</span></div></div></div>';
