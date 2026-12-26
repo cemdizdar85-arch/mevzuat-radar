@@ -38,12 +38,12 @@
       return window.__pkSb.rpc('uye_calisma_ozetim').then(function (x) { return (x && !x.error && x.data) ? x.data : { dersler: [], konular: [] }; }, function () { return null; });
     });
     YUKLENDI[sn] = Promise.all([uye, getir('veri/deneme/' + sn + '-ders-havuz.json'), getir('veri/deneme/' + sn + '-konu-kanit.json'),
-      sn === 'sgs' ? Promise.resolve(null) : getir('veri/deneme/smmm-konu-dersi.json'), sn === 'sgs' ? getir('veri/soru-dizini.json') : Promise.resolve(null)]);
+      getir('veri/deneme/' + sn + '-konu-dersi.json'), sn === 'sgs' ? getir('veri/soru-dizini.json') : Promise.resolve(null)]);
     return YUKLENDI[sn];
   }
   function kur(sn, r) {
     if (SEC) SEC_ESKI[SN] = SEC;
-    SN = sn; HAVUZ = r[1]; KANIT = r[2]; KD = r[3]; SEC = SEC_ESKI[sn] || null;
+    SN = sn; HAVUZ = r[1]; KANIT = r[2]; KD = r[3]; if (sn === 'sgs' && window.TT_SGS_EK) TT_SGS_EK(HAVUZ, KANIT, KD); SEC = SEC_ESKI[sn] || null;
     var o = r[0];
     if (o === 'sahte' && HAVUZ) o = sgs() ? { cev: sahteCevap() } : sahteOzet();
     if (sgs()) {
@@ -93,19 +93,19 @@
       var say = {}; (H.sorular || []).forEach(function (s) { say[s[1]] = (say[s[1]] || 0) + 1; });
       var IDL = {}; if (sgs()) (H.sorular || []).forEach(function (s) { (IDL[s[1]] = IDL[s[1]] || {})[s[0]] = 1; });
       (H.konular || []).forEach(function (ad, i) {
-        if (!ad || !say[i]) return;
+        if (!ad || (!say[i] && !(sgs() && KD && KD.dersler && KD.dersler[dAd] && KD.dersler[dAd][ad]))) return;
         var dm = {}; (KN[ad] || []).forEach(function (p) { dm[p[0]] = 1; });
         var sira = Object.keys(dm).sort(function (a, b) { return b.localeCompare(a, 'tr', { numeric: true }); });
         var b = BEN[nrm(dAd) + '|' + nrm(ad)] || null, kd = (KD && KD.dersler && KD.dersler[dAd] && KD.dersler[dAd][ad]) || [];
-        var gor = b ? Math.min(100, Math.round(100 * (+b.cozulen || 0) / say[i])) : 0; if (b && +b.cozulen > 0 && gor < 1) gor = 1;
-        var ses = sgs() ? sesli(kod, ad, IDL[i]) : null; if (ses) kd = [{ dk: ses.dk }];
-        L.push({ ids: IDL[i] || null, ses: ses, ders: dAd, kod: kod, sayfa: H.sayfa, ad: ad, soru: say[i], donem: sira.length, son: sira[0] || '', b: b, du: durum(b),
+        var gor = b ? Math.min(100, Math.round(100 * (+b.cozulen || 0) / (say[i] || 1))) : 0; if (b && +b.cozulen > 0 && gor < 1) gor = 1;
+        var ses = sgs() && !kd.length ? sesli(kod, ad, IDL[i]) : null; if (ses) kd = [{ dk: ses.dk }];
+        L.push({ ids: IDL[i] || null, ses: ses, ders: dAd, kod: kod, sayfa: H.sayfa, ad: ad, soru: say[i] || 0, bol: sgs() && !ses ? kd.length : 0, donem: sira.length, son: sira[0] || '', b: b, du: durum(b),
           oran: b && +b.cevap ? Math.round(100 * b.dogru / b.cevap) : null, gor: gor, dk: kd.reduce(function (t, y) { return t + (+y.dk || 0); }, 0), bas: (kd[0] && kd[0].basliklar) || [], sira: sira });
       });
     });
     return L;
   }
-  /* SGS'de sesli konu anlatımı şimdilik 5 konuda (acik-dersler.js): biri konu sayfasında, dördü örnek soru sayfasında açılır */
+  /* 26.12: SGS konu dersi yayındaysa sgs-konu-dersi.json'dan gelir; değilse ücretsiz 5 konu (acik-dersler.js): biri konu sayfasında, dördü örnek soru sayfasında açılır */
   function sesli(kod, ad, ids) {
     var A = window.TT_ACIK_DERS; if (!A) return null;
     if (A.sgs && A.sgs.ders === kod && nrm(A.sgs.konu) === nrm(ad)) return { ad: A.sgs.kisa || ad, dk: Math.round(A.sgs.dersler.reduce(function (t, y) { return t + y.sn; }, 0) / 60), adr: 'konu.html?sinav=sgs&ders=' + encodeURIComponent(kod) + '&konu=' + encodeURIComponent(ad) + '&oynat=1' };
@@ -191,14 +191,15 @@
     var enc = Math.max.apply(null, Object.keys(yil).map(function (k) { return yil[k]; }).concat([1]));
     var son3 = yil[y1] + yil[y1 - 1] + yil[y1 - 2];
     var u = ustalik(x);
-    var h = '<div class="up-karne"><div class="up-kb">Ustalık</div><div class="up-usta" role="img" aria-label="Ustalık: ' + USTA[u.sev] + '">'
+    var h = '<div class="up-karne">' + (!x.soru ? '' : '<div class="up-kb">Ustalık</div><div class="up-usta" role="img" aria-label="Ustalık: ' + USTA[u.sev] + '">'
       + [1, 2, 3].map(function (i) { return '<span class="' + (u.sev >= i ? 'dolu' : '') + '">' + USTA[i] + '</span>'; }).join('') + '</div>'
       + '<p class="up-kn">' + (u.sev === 3 ? '🏆 Bu konuda ustalaştın.' : 'Sıradaki basamak <b>' + USTA[u.sev + 1] + '</b>: ' + u.ger.join(' · ') + '.') + '</p>'
-      + '<div class="up-kb">Sınavda yıl yıl</div><div class="up-yil" role="img" aria-label="Yıl yıl kaç sınavda soruldu">';
+      ) + '<div class="up-kb">Sınavda yıl yıl</div><div class="up-yil" role="img" aria-label="Yıl yıl kaç sınavda soruldu">';
     for (i = y0; i <= y1; i++) h += '<span title="' + i + ': ' + yil[i] + ' sınavda"><i style="height:' + (yil[i] ? Math.round(18 + 82 * yil[i] / enc) : 4) + '%"' + (yil[i] ? '' : ' class="bos"') + '></i><small>' + String(i).slice(2) + '</small></span>';
     h += '</div><p class="up-kn">' + (son3 ? 'Son 3 yılda <b>' + son3 + ' sınavda</b> soruldu.' : 'Son 3 yılda sorulmadı.') + '</p>';
     if (x.b && +x.b.cevap) h += '<div class="up-kb">Senin durumun</div><p class="up-kn"><b class="up-buyuk up-' + x.du + '">%' + x.oran + '</b> doğru · ' + ETK[x.du] + '</p>'
       + '<span class="up-cubuk"><i class="up-' + x.du + '" style="width:' + Math.max(3, x.gor) + '%"></i></span><p class="up-kn">Konunun ' + (sgs() ? 'sorularının <b>%' : '<b>' + x.soru + '</b> sorusunun <b>%') + x.gor + '</b>\'ini gördün.</p>';
+    else if (!x.soru) h += '<div class="up-kb">Senin durumun</div><p class="up-kn">Bu konunun sesli dersi var, sorusu henüz yok.</p>';
     else h += '<div class="up-kb">Senin durumun</div><p class="up-kn">Bu konuda henüz soru çözmedin. İlk 5 sorudan sonra burada doğru oranın çıkar.</p>';
     var ss = sgs() ? null : sure(x);
     if (ss) h += '<div class="up-kb">Soru başına süren</div><p class="up-kn"><b class="' + (ss > 135 ? 'up-z' : 'up-g') + '">' + dkSn(ss) + '</b> · sınavda soru başına <b>2 dk 15 sn</b> düşer' + (ss > 135 ? '. Hızlanman gerek.' : '.') + '</p>';
@@ -226,13 +227,13 @@
     var konuAlt = function (k) { return (k.du === 'b' ? '<span class="up-et2 up-eb">Başlamadın</span>' : '<span class="up-et2 up-e' + k.du + '">' + ETK[k.du] + (k.oran != null ? ' %' + k.oran : '') + '</span>') + ' · ' + sinavYazi(k); };
     h += (sgs() ? '<div class="up-kust"><h3>' + esc(x.ders) + ' konuları</h3><a href="konular.html?sinav=sgs&ders=' + esc(x.kod) + '">' + kl.length + ' konunun hepsi →</a><p>' + (DNOT[x.ders] || '') + 'Sınavda en çok çıkan konu önde.</p></div>' : '<p class="up-ksira">Konular · sınavda en çok çıkan önce</p>') + '<div class="up-serit up-kserit" aria-label="Konular">' + kl.map(function (k) { return kart(k, konuAlt(k), k === x); }).join('') + '</div>';
     var neden = x.du === 'z' || x.du === 'o' || x.du === 'g' ? 'Doğru oranın <b class="up-' + x.du + '">%' + x.oran + '</b> · ' + ETK[x.du] + '. '
-      : x.du === 'a' ? 'Bu konuda ' + (+x.b.cevap) + ' soru çözdün, renk için en az 5 gerek. ' : 'Bu konudan henüz soru çözmedin. ';
+      : x.du === 'a' ? 'Bu konuda ' + (+x.b.cevap) + ' soru çözdün, renk için en az 5 gerek. ' : x.soru ? 'Bu konudan henüz soru çözmedin. ' : 'Bu konunun dersini dinleyebilirsin. ';
     h += '<div class="up-hero up-hero-k">' + karne(x) + '<div class="up-hero-sol">'
       + '<span class="up-et">' + (x === HOCA ? 'Nöbetçi diyor ki: sıradaki adımın · ' : '') + esc(x.ders) + '</span><h2>' + esc(buyuk(x.ad)) + '</h2>'
       + '<p>' + neden + (x.donem ? '🎯 2016\'dan bu yana ' + SAD() + '\'te <b>' + x.donem + ' sınavda</b> soruldu · en son ' + esc(x.son) + '.' : 'Sınavda henüz sorulmadı.') + '</p>'
       + (x.bas.length ? '<p class="up-bas">Anlatımda: ' + x.bas.slice(0, 5).map(esc).join(' · ') + '</p>' : '')
-      + '<div class="up-dug">' + (x.ses ? '<a class="up-b" href="' + esc(x.ses.adr) + '">▶ Dinle: ' + esc(x.ses.ad) + ' · ' + x.dk + ' dk</a>' : x.dk ? '<a class="up-b ana" href="' + esc(konuAdr(x)) + '">▶ Konu anlatımı · ' + x.dk + ' dk</a>' : '')
-      + '<a class="up-b' + (x.dk && !sgs() ? '' : ' ana') + '" href="' + esc(cozAdr(x)) + '">✏️ ' + Math.min(10, x.soru) + ' soru çöz</a>'
+      + '<div class="up-dug">' + (x.bol ? '<a class="up-b ana" href="' + esc(konuAdr(x)) + '">▶ Konuyu baştan öğren · ' + (x.bol > 1 ? x.bol + ' bölüm · ' : '') + x.dk + ' dk</a>' : x.ses ? '<a class="up-b" href="' + esc(x.ses.adr) + '">▶ Dinle: ' + esc(x.ses.ad) + ' · ' + x.dk + ' dk</a>' : x.dk ? '<a class="up-b ana" href="' + esc(konuAdr(x)) + '">▶ Konu anlatımı · ' + x.dk + ' dk</a>' : '')
+      + (x.soru ? '<a class="up-b' + (x.dk && (!sgs() || x.bol) ? '' : ' ana') + '" href="' + esc(cozAdr(x)) + '">✏️ ' + Math.min(10, x.soru) + ' soru çöz</a>' : '')
       + (kutuKonu(x).length ? '<a class="up-b" href="' + esc(sgs() ? 'yanlislarim.html' : sgAdr(x, '&yanlis=1')) + '">🔁 Yanlışlarını tekrar çöz (' + kutuKonu(x).length + ')</a>' : '')
       + (x.soru >= 5 && !sgs() ? '<a class="up-b" href="' + esc(sgAdr(x, '&adet=5')) + '">⏱️ 5 soruluk konu sınavı · 11 dk</a>' : '')
       + (x.donem ? '<a class="up-b" href="' + esc(konuAdr(x)) + '#sinavda">🎯 Sınavda nasıl soruldu</a>' : '') + '</div></div></div>';
@@ -265,11 +266,11 @@
     var bugun = new Date(); bugun.setHours(0, 0, 0, 0);
     var s = (sgs() ? SINAV_SGS : SINAVLAR).filter(function (z) { return new Date(z[0] + 'T00:00:00') >= bugun; })[0]; if (!s) return '';
     var gun = Math.round((new Date(s[0] + 'T00:00:00') - bugun) / 864e5);
-    var kalan = L.filter(function (x) { return x.donem > 0 && ustalik(x).sev < 3; });
+    var kalan = L.filter(function (x) { return x.soru && x.donem > 0 && ustalik(x).sev < 3; });
     var gunluk = Math.max(1, Math.min(4, Math.ceil(kalan.length / Math.max(1, gun))));
     var gd = {}, bugunL = kalan.filter(function (x) { return puan(x) > 0 && x !== KAL; }).sort(function (a, b) { return puan(b) - puan(a); })
       .filter(function (x) { if (gd[x.ders]) return false; gd[x.ders] = 1; return true; }).slice(0, gunluk);   /* 19.12: Bugün'ün konuları farklı derslerden (hepsi tek dersten geliyordu) */
-    var usta = L.filter(function (x) { return x.donem > 0; }).length - kalan.length;
+    var usta = L.filter(function (x) { return x.soru && x.donem > 0; }).length - kalan.length;
     return '<section class="up-plan" aria-label="Günlük plan"><div class="up-pgun"><b>' + gun + '</b><span>gün</span></div><div class="up-pic">'
       + '<div class="up-pbas">' + SAD() + ' ' + s[2] + ' · ' + s[1] + '</div>'
       + '<p>' + (sgs() ? 'Sınavda sorulmuş <b>' + (kalan.length + usta) + ' konu</b> var' + (usta ? ', <b>' + usta + ' tanesinde</b> ustalaştın' : '') + '.' : 'Sınavda sorulmuş <b>' + (kalan.length + usta) + '</b> konunun <b>' + usta + '</b>\'inde ustalaştın.') + ' Yetişmek için her gün <b>' + gunluk + ' konu</b>.</p>'
@@ -281,7 +282,7 @@
     var L = konular();
     var cevapli = L.filter(function (x) { return x.b && +x.b.cevap; });
     /* 1. sıradaki adım — konular.html "Nöbetçi diyor ki" ile aynı ağırlık: sınav sayısı × eksiklik */
-    var puan = function (x) { if (x.du === 'z') return x.donem * (1 - (x.oran || 0) / 100) * 1.5; if (x.du === 'b') return x.donem * 0.9; if (x.du === 'a') return x.donem * 0.7; if (x.du === 'o') return x.donem * 0.5; return 0; };
+    var puan = function (x) { if (!x.soru) return 0; if (x.du === 'z') return x.donem * (1 - (x.oran || 0) / 100) * 1.5; if (x.du === 'b') return x.donem * 0.9; if (x.du === 'a') return x.donem * 0.7; if (x.du === 'o') return x.donem * 0.5; return 0; };
     var hoca = L.filter(function (x) { return x.donem > 0 && puan(x) > 0; }).sort(function (a, b) { return puan(b) - puan(a); })[0];
     /* 1. 18.12 Cem "yukarıdan niye seçtirmiyoruz: hangi ders, hangi konu, konu anlatımı mı soru çözümü mü, yanında sınavda en çok çıkan":
        SEÇİCİ (Netflix/YouTube çip satırı) — üstte ders çipleri, altında o dersin konuları (sınavda en çok çıkan önce, renk = senin durumun),

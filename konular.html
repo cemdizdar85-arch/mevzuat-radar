@@ -133,7 +133,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
   <p class="not" id="kNot"></p>
 </div>
 <script src="kutuphane/supabase-2.112.3.js"></script>
-<script src="acik-dersler.js?v=2"></script>
+<script src="acik-dersler.js?v=3"></script>
 <script src="konu-kapak.js?v=3"></script>
 <script>
 (function(){
@@ -173,16 +173,16 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
     var say={}; (H.sorular||[]).forEach(function(s){ say[s[1]]=(say[s[1]]||0)+1; });
     var BEN=SN==='sgs'?sgsBen(H):{}; if(SN!=='sgs') ((OZET&&OZET.konular)||[]).forEach(function(x){ if(x.sinav==='smmm'&&nrm(x.ders)===nrm(D.ad)) BEN[nrm(x.konu)]=x; });
     var pencereBas=String(KANIT.pencere||'2016/1').split('/')[0];
-    var L=(H.konular||[]).map(function(ad,i){ if(!ad||!say[i]) return null;
+    var L=(H.konular||[]).map(function(ad,i){ if(!ad||(!say[i]&&!(SN==='sgs'&&KD&&KD.dersler&&KD.dersler[D.ad]&&KD.dersler[D.ad][ad]))) return null;
       var kn=KN[ad]||[], dm={}, sira=[]; kn.forEach(function(p){ if(!dm[p[0]]){ dm[p[0]]=[]; sira.push(p[0]); } dm[p[0]].push(p[1]); });
       sira.sort(function(a,b){ return b.localeCompare(a,'tr',{numeric:true}); });
-      var b=BEN[nrm(ad)]||null, du=durum(b), oran=b&&+b.cevap?Math.round(100*b.dogru/b.cevap):null, gor=b?Math.min(100,Math.round(100*(+b.cozulen||0)/say[i])):0;
+      var b=BEN[nrm(ad)]||null, du=durum(b), oran=b&&+b.cevap?Math.round(100*b.dogru/b.cevap):null, gor=b?Math.min(100,Math.round(100*(+b.cozulen||0)/(say[i]||1))):0;
       if(b&&+b.cozulen>0&&gor<1) gor=1;
-      return { ad:ad, i:i, donem:sira.length, son:sira[0]||'', dm:dm, sira:sira, b:b, du:du, oran:oran, gor:gor }; }).filter(Boolean);
+      return { ad:ad, i:i, soru:say[i]||0, donem:sira.length, son:sira[0]||'', dm:dm, sira:sira, b:b, du:du, oran:oran, gor:gor }; }).filter(Boolean);
     /* hoca önerisi: sınavda çok çıkan ve senin zayıf (ya da hiç başlamadığın) konu — ağırlık: dönem sayısı × eksiklik */
     var hoca=null;
     if(GIRIS){ var puan=function(x){ if(x.du[0]==='z') return x.donem*(1-(x.oran||0)/100)*1.5; if(x.du[0]==='b'&&!(x.b&&+x.b.cevap)) return x.donem*0.9; if(x.du[0]==='o') return x.donem*0.5; return 0; };
-      hoca=L.filter(function(x){ return x.donem>0&&puan(x)>0; }).sort(function(a,b){ return puan(b)-puan(a); })[0]||null; }
+      hoca=L.filter(function(x){ return x.soru&&x.donem>0&&puan(x)>0; }).sort(function(a,b){ return puan(b)-puan(a); })[0]||null; }
     var adres=function(x){ return D.sayfa+'?konu='+encodeURIComponent(x.ad); };
     var sinavYazi=function(x){ return x.donem?pencereBas+'\'dan bu yana '+SAD+'\'te <b>'+x.donem+' sınavda</b> soruldu · en son '+esc(x.son):pencereBas+'\'dan bu yana sınavda sorulmadı'; };
     if(hoca){
@@ -210,12 +210,12 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
         var kh='konu.html?'+SQ+'ders='+esc(D.kod)+'&konu='+encodeURIComponent(x.ad), kd=(KD&&KD.dersler&&KD.dersler[D.ad]&&KD.dersler[D.ad][x.ad])||[], kdk=kd.reduce(function(t,y){ return t+(+y.dk||0); },0);
         var AK=(window.TT_ACIK_DERS||{})[SN], acikD=AK&&AK.ders===D.kod&&nrm(AK.konu)===nrm(x.ad)?Math.round(AK.dersler.reduce(function(t,y){ return t+y.sn; },0)/60):0;   /* 25.12: üyeliksiz açılan ders */
         var kpk=window.TT_KAPAK?TT_KAPAK(SN,x.ad,true):'';   /* 25.12: konuya özel kapak (konu-kapak.js) */
-        var drm=!GIRIS?'':'<div class="durum">'+(bVar?'<b class="'+dk+'">%'+x.oran+' doğru</b> · '+x.du[1]+' · '+(+x.b.cevap)+' cevap':'<span>Henüz soru çözmedin</span>')+'</div>';
+        var drm=!GIRIS?'':'<div class="durum">'+(bVar?'<b class="'+dk+'">%'+x.oran+' doğru</b> · '+x.du[1]+' · '+(+x.b.cevap)+' cevap':x.soru?'<span>Henüz soru çözmedin</span>':'<span>Sesli dersi var, sorusu henüz yok</span>')+'</div>';
         var kan=x.donem?'<details><summary>Hangi sınavlarda?</summary><div class="donemler">'+x.sira.map(function(d){ return '<span>'+esc(d)+' · S'+esc(x.dm[d].join(', S'))+'</span>'; }).join('')+'</div></details>':'';
         return '<div class="konu'+(GIRIS&&dk==='z'?' z':'')+'"><a class="kapak" href="'+kh+'" aria-hidden="true" tabindex="-1">'+(kpk?'<img class="ozel" src="'+kpk+'" alt="" loading="lazy" decoding="async" width="480" height="270">':KRES?'<img src="'+KRES+'" alt="" loading="lazy" decoding="async" width="480" height="270"><span class="ort"></span>':'')
           +'<span class="no">#'+(j+1)+'</span>'+(kd.length?'<span class="sure">▶ '+kdk+' dk</span>':acikD?'<span class="sure">▶ '+acikD+' dk</span>':'')+(acikD&&!GIRIS?'<span class="no ucr">Ücretsiz</span>':'')+(GIRIS&&x.gor?'<span class="cizgi"><i style="width:'+x.gor+'%"></i></span>':'')+'</a>'
           +'<div class="govde"><a class="ad" href="'+kh+'">'+esc(buyuk(x.ad))+'</a><div class="sinav">'+(x.donem?'<b>'+x.donem+' sınavda</b> soruldu · en son '+esc(x.son):'sınavda sorulmadı')+'</div>'+drm
-          +'<div class="alt">'+(GIRIS===false?'<a class="kbtn kucuk" href="'+kh+'">Konuyu aç →</a>':'<a class="kbtn kucuk'+(x===hoca?' ana':'')+'" data-konu="'+esc(x.ad)+'" href="'+esc(adres(x))+'">'+(bVar?'Devam et →':'Soru çöz →')+'</a>')   /* 18.12: ziyaretçinin Soru çöz'ü başka konudan önizleme açıyordu */+kan+'</div></div></div>'; }).join('');
+          +'<div class="alt">'+(GIRIS===false||!x.soru?'<a class="kbtn kucuk" href="'+kh+'">Konuyu aç →</a>':'<a class="kbtn kucuk'+(x===hoca?' ana':'')+'" data-konu="'+esc(x.ad)+'" href="'+esc(adres(x))+'">'+(bVar?'Devam et →':'Soru çöz →')+'</a>')   /* 18.12: ziyaretçinin Soru çöz'ü başka konudan önizleme açıyordu */+kan+'</div></div></div>'; }).join('');
     $('kNot').textContent='Sınav sayısı: '+String(KANIT.pencere||'').replace('-','–')+' arasındaki '+SAD+' sınavlarının soruları tek tek okunarak sayıldı (her konunun altında dönem ve soru no). '+(SN==='sgs'?'Konular Staja Giriş konu kartlarına göre; bir sorunun hangi karta düştüğü betikle eşlendi. ':'')
       +(GIRIS?'Durum: hesabındaki bütün cevaplar, telefon ve bilgisayar birlikte. Güçlü: doğru ≥ %70 · Orta: %55–69 · Zayıf: %55 altı (konuda en az 5 cevap). Çöz düğmesi yalnız o konunun sorularını açar, önce çözmediklerin gelir.':'Çöz düğmesi yalnız o konunun sorularını açar.');
   }
@@ -252,7 +252,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
     :!sb?Promise.resolve(false):sb.auth.getSession().then(function(r){ var s=r&&r.data&&r.data.session; if(!s) return false;
     if(SN==='sgs') return sb.rpc('uye_cevaplarim').then(function(x){ CEV=(x&&!x.error&&Array.isArray(x.data))?x.data:[]; return true; },function(){ return true; });
     return sb.rpc('uye_calisma_ozetim').then(function(x){ OZET=(x&&!x.error&&x.data)?x.data:null; return true; },function(){ return true; }); },function(){ return false; });
-  Promise.all([getir('veri/deneme/'+SN+'-ders-havuz.json'),getir('veri/deneme/'+SN+'-konu-kanit.json'),SN==='sgs'?Promise.resolve(null):getir('veri/deneme/smmm-konu-dersi.json')]).then(function(r){ HAVUZ=r[0]; KANIT=r[1]; KD=r[2]; ciz();
+  Promise.all([getir('veri/deneme/'+SN+'-ders-havuz.json'),getir('veri/deneme/'+SN+'-konu-kanit.json'),getir('veri/deneme/'+SN+'-konu-dersi.json')]).then(function(r){ HAVUZ=r[0]; KANIT=r[1]; KD=r[2]; if(SN==='sgs'&&window.TT_SGS_EK) TT_SGS_EK(HAVUZ,KANIT,KD); ciz();
     uye.then(function(g){ GIRIS=g; ciz(); }); });
 })();
 </script>

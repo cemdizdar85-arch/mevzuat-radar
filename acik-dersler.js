@@ -25,6 +25,14 @@ window.TT_ACIK_DERS = {
     { soru: 'sgs-k13-vergi-kolay/kp-02', ders: 'vergi-hukuku', dersAd: 'Vergi Hukuku', ad: 'Geçmiş yıl zararları', dk: 13 },
     { soru: 'sgs-c5-ticaret-kolay-r1/kp-08', ders: 'ticaret-hukuku', dersAd: 'Ticaret Hukuku', ad: 'Poliçede ciro', dk: 17 }]
 };
+/* 26.12 SGS KONU DERSLERİ: sitede sorusu olmayan ama sesli dersi yayında olan konular (veri/deneme/sgs-konu-dersi.json "ek") konu
+   listesine eklenir; soru düğmesi çıkmaz (konunun sorusu 0). konu.html, konular.html ve uye-pano.js veriyi okuyunca çağırır. */
+window.TT_SGS_EK = function (havuz, kanit, kd) {
+  if (!havuz || !kd || !kd.ek) return;
+  Object.keys(kd.ek).forEach(function (d) { var H = havuz.dersler[d]; if (!H) return;
+    Object.keys(kd.ek[d]).forEach(function (k) { if (H.konular.indexOf(k) > -1) return; H.konular.push(k);
+      if (kanit && kanit.dersler) (kanit.dersler[d] = kanit.dersler[d] || {})[k] = kd.ek[d][k]; }); });
+};
 /* Kaldığın saniye (canli-tahta.js yazar, yalnız bu cihaz): 0-100 arası izlenen pay */
 window.TT_DERS_PAY = function (ad) {
   try { var y = (JSON.parse(localStorage.getItem('ct_yer') || '{}') || {})[ad]; return y && y[1] > 0 ? Math.min(100, Math.round(100 * y[0] / y[1])) : 0; } catch (e) { return 0; }

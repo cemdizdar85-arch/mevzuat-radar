@@ -898,13 +898,13 @@
   }
   var HIZLAR = [0.5, 0.75, 1, 1.25, 1.5, 2];
   function hizYaz(h) { return String(h).replace('.', ',') + '×'; }
-  /* 25.12 Cem ("Netflix gibi"): ders kaldığı saniyeden açılır. ct_yer = { ders: [saniye, toplam, zaman] }, yalnız bu cihazda, en yeni 60 ders.
+  /* 25.12 Cem ("Netflix gibi"): ders kaldığı saniyeden açılır. ct_yer = { ders: [saniye, toplam, zaman] }, yalnız bu cihazda, en yeni 600 ders (26.12: Staja Giriş'te bir konu 14 bölüme kadar çıkıyor).
      Bitince saniye = toplam yazılır (kartlarda çizgi dolu görünür) ve sonraki açılış baştan başlar. GÖRMEZ: öteki cihaz. */
   function yerOku(k) { try { return (JSON.parse(localStorage.getItem('ct_yer') || '{}') || {})[k] || null; } catch (e) { return null; } }
   function yerYaz(k, t, top) {
     try {
       var o = JSON.parse(localStorage.getItem('ct_yer') || '{}') || {}; o[k] = [Math.round(t), Math.round(top), Date.now()];
-      var kl = Object.keys(o); if (kl.length > 60) kl.sort(function (a, b) { return o[a][2] - o[b][2]; }).slice(0, kl.length - 60).forEach(function (x) { delete o[x]; });
+      var kl = Object.keys(o); if (kl.length > 600) kl.sort(function (a, b) { return o[a][2] - o[b][2]; }).slice(0, kl.length - 600).forEach(function (x) { delete o[x]; });
       localStorage.setItem('ct_yer', JSON.stringify(o));
     } catch (e) {}
   }
