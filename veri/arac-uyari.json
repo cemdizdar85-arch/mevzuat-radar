@@ -1,20 +1,20 @@
 {
-  "tarih": "25.12.2026 18:41",
-  "rg_gun": "25-12-2026",
-  "kart": 14,
+  "tarih": "26.12.2026 02:21",
+  "rg_gun": "26-12-2026",
+  "kart": 7,
   "etkilenen_dosya": 1,
   "not": "TRIPWIRE - anahtar kelime eslesmesi. Yanlis alarm verebilir, farkli yazilmis basligi kacirabilir. GM her satiri tek tek okur.",
   "uyarilar": [
     {
-      "dosya": "veri/gtip-durum.json",
-      "arac": "gtip.html",
-      "kaynak_ad": "Gozetim / korunma / kayda bagli ithalat tebligleri",
-      "hasat": "motor/tablo-hasat.ps1",
+      "dosya": "veri/vergi-sabitleri.json",
+      "arac": "coklu (asgari ucret, kidem tavani, SGK esikleri)",
+      "kaynak_ad": "Asgari ucret tespit komisyonu karari + SGK genelgeleri + kidem tavani",
+      "hasat": "elle kurulmus",
       "eslesme_sayisi": 1,
       "eslesmeler": [
         {
-          "anahtar": "gozetim",
-          "kart_basligi": "Petrol piyasası idari para cezaları 2027'de yüzde 27,83 oranında artırıldı"
+          "anahtar": "asgari ucret",
+          "kart_basligi": "2027 bilirkişilik asgari ücret tarifesi yayımlandı"
         }
       ]
     }
