@@ -1186,6 +1186,21 @@ function davetKodOku(){
   rozetCiz();
 })();
 
+/* 26.12: seçim adrese yazılır (?paket= &dersler= &donem=); yenileyince ve geri gelince aynı seçim durur. Eskiden adres ilk
+   pakette kalıyordu: tek ders seçen kişi yenileyince "tüm dersler"e dönüyordu. Adresin öteki bilgileri (t, e, d, ekle) korunur. */
+function secimAdrese(){
+  if(!secili) return;
+  try{
+    var u = new URL(location.href), q = u.searchParams, once = u.toString(), n = dersSayisi(secili), d = secilenDersler();
+    q.set('paket', secili.id);
+    if(n){ if(d.length) q.set('dersler', d.join('|')); else q.delete('dersler'); }
+    if(secili.donemSec && secilenDonem()) q.set('donem', secilenDonem());
+    if(u.toString() !== once) history.replaceState(history.state, '', u.toString());
+  }catch(e){}
+}
+document.addEventListener('change', function(e){
+  if(e.target && e.target.closest && e.target.closest('#paketler, #dersKutu, #donemKutu')) secimAdrese();
+});
 /* ---- 03.10 AKORDİYON + MOBİL ÇUBUK ----
    1 Paket · 2 Bilgilerin: aynı anda tek adım açık; "Devam" adımı doğrular, tamamlanan adım tek satırlık özete döner.
    ?paket= ile gelindiyse (ya da tek paket varsa) 1. adım baştan özet hâlinde, 2. adım açık gelir; geri dönüşte dolu
@@ -1848,12 +1863,11 @@ if(!KURULUM_TAMAM){ btn.disabled = true; }
       try{ gkKur(); }catch(e){}   /* 24.11: sayfa içi üyelik / giriş */
       try{ if(window.akdOzetCiz) window.akdOzetCiz(); }catch(e){}
       /* 23.11: Google ile devam et doğrudan bu sayfada; dönüş ogrenci.html?sonra=<bu sayfa> */
-      try{ if(window.ttGoogle) window.ttGoogle.kur({ sb: window.sb, kap: document.getElementById('girisGoogle'), donusSayfa: 'ogrenci.html', donusArama: '?sonra=' + geri }); }catch(e){}
+      try{ if(window.ttGoogle) window.ttGoogle.kur({ sb: window.sb, kap: document.getElementById('girisGoogle'), donusSayfa: 'ogrenci.html', get donusArama(){ secimAdrese(); return '?sonra=' + encodeURIComponent((location.pathname.split('/').pop() || 'satin-al.html') + location.search); } }); }catch(e){}
       /* 23.11 (bulgu 4): seçilen SGS dönemi dönüş adresine eklenir; dönen alıcı dönemi yeniden seçmez */
       ['girisKapiUye', 'girisKapiGiris'].forEach(function(id){ var a = document.getElementById(id); a.addEventListener('click', function(){
-        var dn = secilenDonem(); if(!dn) return;
-        var q = new URLSearchParams(location.search); q.set('donem', dn);
-        var g2 = encodeURIComponent((location.pathname.split('/').pop() || 'satin-al.html') + '?' + q.toString());
+        secimAdrese();   /* 26.12: paket, ders ve dönem adreste; dönüş hepsini geri getirir */
+        var g2 = encodeURIComponent((location.pathname.split('/').pop() || 'satin-al.html') + location.search);
         a.href = 'ogrenci.html?sonra=' + g2 + (id === 'girisKapiUye' ? '#uye-ol' : '');
       }); });
       return;

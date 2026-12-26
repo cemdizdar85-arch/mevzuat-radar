@@ -56,6 +56,8 @@
 .sadeSonraki{display:none}
 :root[data-sade] .panel.acik>.sadeSonraki{display:block;position:sticky;bottom:0;margin:12px -2px 0 40px;width:calc(100% - 38px);min-height:52px;border:0;border-radius:14px;background:var(--mavi);color:var(--ustYazi);font:inherit;font-size:1.05em;font-weight:800;cursor:pointer}
 :root[data-sade][data-tek] .panel.acik>.sadeSonraki{display:none}
+/* 26.12: "Cevaba dön" ile "Sonraki soru" aynı yere yapışıyordu, basınca öteki soruya geçiyordu; yukarıda durur */
+:root[data-sade]:not([data-tek]) .panel.acik>.panelBas{bottom:64px}
 .moralNot{margin-top:8px}.moralB{font:inherit;font-weight:700;color:var(--yesil);background:color-mix(in srgb,var(--yesil) 10%,transparent);border:1px solid color-mix(in srgb,var(--yesil) 40%,transparent);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 /* 27.10 canlı ölçüm (375 px): tema düğmesi bottom:76px'e alınınca açıklama metninin üstüne bindi; düğme sol altta kalır,
    "Sonraki soru" soldan 40px boşluk bırakır (tema düğmesi 10+34 px). */
@@ -240,6 +242,7 @@
 .tabloSarO{overflow-x:auto;margin:8px 0}.tt.oyunT td.bosH{padding:3px 4px}.tt.oyunT td.bosH input{width:96px;max-width:100%;font:inherit;font-size:.95em;padding:6px 8px;border-radius:8px;border:1px solid var(--mavi);background:var(--bg2);color:var(--metin);text-align:right}
 .hucreSar{display:inline-flex;align-items:center;gap:4px}.ipucuB{font:inherit;font-size:.8em;width:22px;height:22px;border-radius:999px;border:1px solid var(--cizgi);background:transparent;color:var(--dim);cursor:pointer}.ipucuB:hover{border-color:var(--altin);color:var(--altin)}.ipucuB:disabled{opacity:.4;cursor:default}
 .ipucuM{font-size:.8em;color:var(--altin);margin-top:4px;text-align:right}
+.ders.ikizden .basl{flex-wrap:wrap}.ikizBant{order:3;flex:1 0 100%;margin-top:8px;color:var(--yazi);padding:8px 12px;border-radius:10px;border:1px solid var(--mavi);background:color-mix(in srgb,var(--mavi) 10%,transparent);font-size:.92em;line-height:1.4}.ikizBant small{display:block;color:var(--dim)}
 .sorB{font:inherit;font-size:.85em;width:24px;height:22px;border-radius:6px;border:1px solid var(--kirmizi);background:transparent;cursor:pointer;padding:0}.sorB:hover{background:color-mix(in srgb,var(--kirmizi) 18%,transparent)}
 .tt.oyunT td.dog input{border-color:var(--yesil);background:color-mix(in srgb,var(--yesil) 15%,transparent)}.tt.oyunT td.yan input{border-color:var(--kirmizi);background:color-mix(in srgb,var(--kirmizi) 15%,transparent)}.tt.oyunT td.goster input{border-color:var(--altin);background:color-mix(in srgb,var(--altin) 18%,transparent)}
 .yol .neden{margin-top:8px;font-size:.88em;color:var(--metin);background:color-mix(in srgb,var(--altin) 10%,transparent);border-left:3px solid var(--altin);padding:5px 10px;border-radius:0 8px 8px 0}
@@ -1039,7 +1042,21 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
         else { m.className='msj ok'; m.textContent='Tablo tamam, ama doğruları açtığın için seri ve skor sayılmadı. ↺ Tekrar ile kendin çöz.'; oyunKaydet(s,'gosterildi'); } }
       else { durum.seri=0; try{ localStorage.setItem('kc_seri','0'); }catch(e){} m.className='msj hata'; m.textContent=d+' doğru · '+(n-d-bosN)+' yanlış · '+bosN+' boş. Kırmızı hücrede 🎬 ile o adımı Nöbetçi anlatır; takılırsan "?" ipucu ya da "Doğruları göster".';
         // 05.09 Cem "2 yap" — Nöbetçi'ye sor: yanlış hücrede tek tık, o hücreyi dolduran ADIM açılır (ipucu ile tam çözüm arası kademe)
-        satirlar.querySelectorAll('td.bosH.yan').forEach(td=>{ if(td.querySelector('.sorB')) return; const r=parseInt(td.dataset.r), c=parseInt(td.dataset.c); const b=document.createElement('button'); b.className='sorB'; b.title='Bu adımı Nöbetçi anlatsın'; b.textContent='🎬'; b.addEventListener('click',()=>{ let idx=s.adimlar.findIndex(a=>(a.doldur||[]).some(p=>p[0]===r&&p[1]===c)); if(idx<0){ idx=Math.min(s.adimlar.length-1,Math.max(0,r)); } gosterildi=true; oyun.classList.remove('acik'); dersKur(); adimGoster(idx,1); ders.classList.add('acik'); }); td.querySelector('.hucreSar').appendChild(b); }); } };
+        satirlar.querySelectorAll('td.bosH.yan').forEach(td=>{ if(td.querySelector('.sorB')) return; const r=parseInt(td.dataset.r), c=parseInt(td.dataset.c); const b=document.createElement('button'); b.className='sorB'; b.title='Bu adımı Nöbetçi anlatsın'; b.textContent='🎬'; b.addEventListener('click',()=>{ gosterildi=true; ikizAdimAc(r,c,td); }); td.querySelector('.hucreSar').appendChild(b); }); } };
+    // 26.12: 🎬 ikizin satır numarasını asıl sorunun adımı sanıyordu (yanlış adım) ve kapatınca ikiz kapalı kalıyordu. Artık önce İKİZİN
+    // kendi hücresi yazılır; asıl sorudaki aynı ADLI satırın adımı bulunursa o adım, bulunamazsa anlatımın başı açılır; kapanınca ikize dönülür.
+    function ikizAdimAc(r,c,td){
+      const ad=t=>ipucuAyir(t).ad.replace(/\([^()]*\)/g,' ').toLocaleLowerCase('tr-TR').replace(/[^a-zçğıöşüâîû ]/g,' ').replace(/\s+/g,' ').trim();
+      const ay=ipucuAyir(o.tablo.satirlar[r][0]), ar=ad(o.tablo.satirlar[r][0]); oyun.classList.remove('acik'); dersKur();
+      const T=(s.tablo&&s.tablo.satirlar)||[], hr=ar.length>2?T.findIndex(x=>ad(x[0])===ar):-1; let idx=-1;
+      if(hr>=0){ idx=s.adimlar.findIndex(a=>(a.doldur||[]).some(p=>p[0]===hr&&p[1]===c)); if(idx<0) idx=s.adimlar.findIndex(a=>(a.doldur||[]).some(p=>p[0]===hr));
+        if(idx<0){ const v=normS(T[hr][c]), u=s.adimlar.map((a,q)=>q).filter(q=>{ const f=String(s.adimlar[q].formul||''); return v&&f.includes('=')&&normS(f.split('=').pop())===v; }); if(u.length===1) idx=u[0]; } }
+      const bul=idx>=0; adimGoster(bul?idx:0,1); if(bul&&ders.querySelector('.serit .tahminK')) ders.querySelector('.bSonra').click();
+      const sut=o.tablo.satirlar[r].length>2&&o.tablo.basliklar&&o.tablo.basliklar[c]?' · '+o.tablo.basliklar[c]:'';
+      const bant=document.createElement('div'); bant.className='ikizBant'; bant.innerHTML='<b>İkiz soruda: '+esc(ay.ad+sut)+'</b> → '+(ay.ipucu&&o.tablo.satirlar[r].length===2?esc(ay.ipucu)+' → ':'')+'<b>'+esc(o.tablo.satirlar[r][c])+'</b><small>'+(bul?'Aşağıda asıl sorudaki aynı adım var; rakamları farklı.':'Aşağıda asıl sorunun anlatımı var; rakamları farklı.')+' Kapatınca tablona dönersin.</small>';
+      ders.querySelector('.basl').appendChild(bant); ders.classList.add('ikizden','acik');
+      const goz=new MutationObserver(()=>{ if(ders.classList.contains('acik')) return; goz.disconnect(); bant.remove(); ders.classList.remove('ikizden'); if(!document.body.contains(td)) return; oyun.classList.add('acik'); const g=td.querySelector('input'); if(g) g.focus(); });
+      goz.observe(ders,{attributes:true,attributeFilter:['class']}); }
     satirlar.querySelector('.bKontrol').addEventListener('click',olcT);
     // 05.09 Cem "Doğruları göster sıralı dolsun": hücreler çözüm sırasıyla 350 ms arayla yazılır, Nöbetçi akışıyla aynı ritim
     satirlar.querySelector('.bGoster').addEventListener('click',()=>{ if(bitti) return; gosterildi=true; const tds=[...satirlar.querySelectorAll('td.bosH')].filter(td=>!td.classList.contains('dog')); tds.forEach((td,q)=>setTimeout(()=>{ if(!document.body.contains(td)) return; const inp=td.querySelector('input'); inp.value=td.dataset.v; td.classList.add('goster','indi'); setTimeout(()=>td.classList.remove('indi'),700); },q*350)); oyun.querySelector('.msj').className='msj'; oyun.querySelector('.msj').textContent='Doğrular sırayla yazılıyor (sarı). Nöbetçi anlatımında hangi adımdan geldiğini görebilirsin. Bu deneme seriye sayılmaz.'; });
@@ -1410,7 +1427,7 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
       // 28.10 NÖBETÇİ SAYACI (Cem "sayaç ekle"): açılış (bDers) · sona ulaşma · saklı bölüm açma — kısaltma işe yaradı mı ~10.11 ölçülecek
       if(son&&!ders.__sonSay){ ders.__sonSay=1; try{ gcOlay('nobetci/son','Nöbetçi anlatımı sona ulaştı ('+s.adimlar.length+' adım)'); }catch(e){} }
       serit.querySelectorAll('details.konuTani,details.soruGoster').forEach(dt=>dt.addEventListener('toggle',()=>{ if(dt.open){ try{ gcOlay('nobetci/'+(dt.classList.contains('konuTani')?'konu-tani':'soru-goster'),'Nöbetçi: '+(dt.classList.contains('konuTani')?'Konuyu tanı':'Soruyu göster')+' açıldı'); }catch(e){} } }));
-      const bo=serit.querySelector('.bDersOyun'); if(bo){ bo.addEventListener('click',()=>{ ders.classList.remove('acik'); oyunKur(); oyun.classList.add('acik'); }); }
+      const bo=serit.querySelector('.bDersOyun'); if(bo){ bo.addEventListener('click',()=>{ const ikizden=ders.classList.contains('ikizden'); ders.classList.remove('acik'); if(ikizden) return; oyunKur(); oyun.classList.add('acik'); }); }
       const bb=serit.querySelector('.bDersBitti'); if(bb){ bb.addEventListener('click',()=>{ ders.classList.remove('acik'); const cA=k.querySelector('.cAnlat'); if(cA){ if(cA.offsetParent===null){ const bd=k.querySelector('.bDaha'); if(bd) bd.click(); } cA.click(); const ta=k.querySelector('.anlatK'); if(ta) setTimeout(()=>ta.focus(),200); } }); }
       // tablo: bu adimin hucreleri acilir ve yanar; onceki adimlarda acilanlar acik kalir
       tabloSar.querySelectorAll('td.vurgu,td.kaynakH').forEach(td=>{ td.classList.remove('vurgu'); td.classList.remove('kaynakH'); }); tabloSar.querySelectorAll('tr.kayit.vurguS').forEach(tr=>tr.classList.remove('vurguS'));
