@@ -227,7 +227,7 @@ h2{font-size:17px;margin:30px 0 10px}
   var par=function(b,m){ return m?'<p class="ykNeden"><b>'+b+'</b>'+esc(m)+'</p>':''; };
   function kiyas(s,c){ var h=c&&c.c, sen=h==='?'?'<div><small>Senin cevabın</small><b>Boş bıraktın</b></div>':(h&&s.siklar[h])?'<div class="y"><small>Senin cevabın</small><b>'+h+') '+esc(s.siklar[h])+'</b></div>':'';
     return '<div class="ykKiyas'+(sen?'':' tek')+'">'+sen+'<div class="d"><small>Doğrusu</small><b>'+esc(s.dogru)+') '+esc(s.siklar[s.dogru])+'</b></div></div>'; }
-  function ayrinti(x){ var b=dizin&&C.dersBul(dizin,x.ders,KOD); return b?'<a href="'+esc(b.sayfa+'#q='+encodeURIComponent(x.id))+'">Ayrıntılı çözüm →</a>':''; }
+  function ayrinti(x,h){ var b=dizin&&C.dersBul(dizin,x.ders,KOD); return b?'<a href="'+esc(b.sayfa+'#q='+encodeURIComponent(x.id)+'&incele='+(h==='?'?'bos':h||'yok'))+'">Ayrıntılı çözüm →</a>':''; }
   function kart(x,cv){
     var s=SORU[x.id], z=D[x.id]||{}, c=z.once||cv[x.id], bos=c&&c.c==='?', bilir=c&&/^[A-E]$/.test(c.c), v=vadeli(x);
     var h='<article class="yk" data-id="'+esc(x.id)+'"><div class="ykUst"><div><h3>'+esc(s?ad(s):x.konu)+'</h3><p class="ykKonu">'+esc(x.konu)+(c?tarih(c.t):'')+'</p></div><span class="ykGun'+(v?' b':'')+'">'+gun(x)+'</span></div>';
@@ -238,15 +238,18 @@ h2{font-size:17px;margin:30px 0 10px}
         h+='<div class="ykSonuc'+(ok?'':' y')+'" role="status"><b>'+(ok?'Bu kez doğru.':z.yeni==='?'?'Sorun değil, yarın yeniden dene.':'Yine olmadı.')+'</b><p>'+(z.yeni==='?'?'':once+z.yeni+'. ')+(ok?(z.erken?'Erken çözdün; tekrar günü değişmedi.':x.cikti?'Dört tekrarı da bildin; soru kutudan çıktı.':'Sıradaki tekrar '+gun(x)+'.'):'Yarın yeniden karşına çıkar.')+'</p></div>'
           +(ok||z.yeni==='?'?'':par('Nerede yanıldın?',neden(s,z.yeni)))+par('Doğru yol',yol(s)); }
       var kalan=z.yeni&&liste(cv).some(vadeli);
-      return h+'<div class="ykDug">'+(kalan?'<button type="button" class="btn" data-is="sira">Sıradaki soru</button>':'')+(z.yeni?'':'<button type="button" class="btn ikinci" data-k="?">Bilmiyorum</button>')+'<button type="button" class="btn ikinci" data-is="kapat">Kapat</button>'+(z.yeni?ayrinti(x):'')+'</div></article>';
+      return h+'<div class="ykDug">'+(kalan?'<button type="button" class="btn" data-is="sira">Sıradaki soru</button>':'')+(z.yeni?'':'<button type="button" class="btn ikinci" data-k="?">Bilmiyorum</button>')+'<button type="button" class="btn ikinci" data-is="kapat">Kapat</button>'+(z.yeni?ayrinti(x,z.yeni):'')+'</div></article>';
     }
     if(z.ac) h+=kiyas(s,c)+(bilir?par('Nerede yanıldın?',neden(s,c.c)):'')+par('Doğru yol',yol(s));
     else if(v) h+=c&&c.c?'<p class="ykKonu">'+(bos?'Boş bırakmıştın.':'Önceki cevabın '+c.c+' yanlıştı.')+'</p>':'';
     else h+=kiyas(s,c);
-    return h+'<div class="ykDug"><button type="button" class="btn'+(v?'':' ikinci')+'" data-is="coz">Yeniden çöz</button><button type="button" class="btn ikinci" data-is="ac" aria-expanded="'+!!z.ac+'">'+(z.ac?'Kapat':bilir?'Nerede yanıldım?':'Nasıl çözülür?')+'</button>'+(z.ac?ayrinti(x):'')+'</div></article>';
+    return h+'<div class="ykDug"><button type="button" class="btn'+(v?'':' ikinci')+'" data-is="coz">Yeniden çöz</button><button type="button" class="btn ikinci" data-is="ac" aria-expanded="'+!!z.ac+'">'+(z.ac?'Kapat':bilir?'Nerede yanıldım?':'Nasıl çözülür?')+'</button>'+(z.ac?ayrinti(x,c&&c.c):'')+'</div></article>';
   }
-  function suz(l,cv){ var bosMu=function(x){ var c=(D[x.id]&&D[x.id].once)||cv[x.id]; return !!c&&c.c==='?'; };
-    return {hepsi:['Hepsi',l],bugun:['Bugün sırada',l.filter(vadeli)],yanlis:['Yanlış',l.filter(function(x){ return !bosMu(x); })],bos:['Boş bıraktıklarım',l.filter(bosMu)]}; }
+  /* 26.12: cevabın kaydı gelmeden boş bırakılan soru "Yanlış"ta sayılıyordu. Kayıt gelene kadar iki sayı yazılmaz; kaydı hiç olmayan soru ayrı durur. */
+  var KAYIT_GELDI=false;
+  function suz(l,cv){ var har=function(x){ var c=(D[x.id]&&D[x.id].once)||cv[x.id]; return (c&&c.c)||''; }, bosMu=function(x){ return har(x)==='?'; }, yok=l.filter(function(x){ return !har(x); });
+    var S={hepsi:['Hepsi',l],bugun:['Bugün sırada',l.filter(vadeli)],yanlis:['Yanlış',l.filter(function(x){ return har(x)&&!bosMu(x); })],bos:['Boş bıraktıklarım',l.filter(bosMu)]};
+    if(KAYIT_GELDI&&(yok.length||F==='kayitsiz')) S.kayitsiz=['Şıkkı bilinmeyen',yok]; return S; }
   function liste(cv){ var l=kutu().filter(function(x){ return !YOK[x.id]; }); if(DERS&&!l.some(function(x){ return x.ders===DERS; })) DERS=''; if(DERS) l=l.filter(function(x){ return x.ders===DERS; });
     var ilk={}; l.forEach(function(x){ var d=x.ders||''; ilk[d]=Math.min(ilk[d]||9e15,x.due); });
     return l.sort(function(a,b){ var p=a.ders||'', q=b.ders||''; return p===q?a.due-b.due||(String(a.id)<String(b.id)?-1:1):ilk[p]-ilk[q]||p.localeCompare(q,'tr'); }); }
@@ -261,7 +264,7 @@ h2{font-size:17px;margin:30px 0 10px}
     var b=tum.filter(vadeli).length; if(b) $('ylSimdi').hidden=true;
     $('ykSimdi').hidden=!b; $('ykSimdi').innerHTML=b?'<div><b>Bugün '+b+' sorunun sırası</b><p>Önce kendin çöz, sonra önceki cevabınla karşılaştır.</p></div><button type="button" class="btn" id="ykBasla">Tekrara başla</button>':'';
     var dl={}; tum.forEach(function(x){ if(x.ders) dl[x.ders]=(dl[x.ders]||0)+1; }); var da=Object.keys(dl).sort(function(p,q){ return p.localeCompare(q,'tr'); });
-    $('ykSuz').innerHTML=Object.keys(S).map(function(k){ return '<button type="button" data-f="'+k+'" aria-pressed="'+(F===k)+'">'+S[k][0]+' '+S[k][1].length+'</button>'; }).join('')+(da.length>1?'<select id="ykDers" aria-label="Ders seç"><option value="">Bütün dersler</option>'+da.map(function(x){ return '<option value="'+esc(x)+'"'+(x===DERS?' selected':'')+'>'+esc(x)+' ('+dl[x]+')</option>'; }).join('')+'</select>':'');
+    $('ykSuz').innerHTML=Object.keys(S).map(function(k){ return '<button type="button" data-f="'+k+'" aria-pressed="'+(F===k)+'">'+S[k][0]+' '+(!KAYIT_GELDI&&(k==='yanlis'||k==='bos')?'…':S[k][1].length)+'</button>'; }).join('')+(da.length>1?'<select id="ykDers" aria-label="Ders seç"><option value="">Bütün dersler</option>'+da.map(function(x){ return '<option value="'+esc(x)+'"'+(x===DERS?' selected':'')+'>'+esc(x)+' ('+dl[x]+')</option>'; }).join('')+'</select>':'');
     var l=g.l.slice(0,goster), h='', son=null; l.forEach(function(x){ if(x.ders!==son){ son=x.ders; h+='<h2>'+esc(x.ders||'Diğer')+'</h2>'; } h+=kart(x,cv); });
     var y=Object.keys(YOK).length;
     $('ykListe').innerHTML=(h||'<p class="ykKonu" style="margin:18px 0">Bu süzgeçte soru yok.</p>')+(hata?'<p class="ykKonu">'+hata+' <button type="button" class="btn ikinci" id="ykYine">Yeniden dene</button></p>':'')+(y?'<p class="dip">Kutundaki '+y+' soru şu an paketinde açılamıyor.</p>':'');
@@ -293,6 +296,7 @@ h2{font-size:17px;margin:30px 0 10px}
     else if(b.dataset.k&&z&&!z.yeni){ z.yeni=b.dataset.k; z.erken=!vadeli(x); kaydet(x,z.yeni); if(window.__ylCiz) return window.__ylCiz(); }
     ciz(); });
   $('ykKap').addEventListener('change',function(e){ if(e.target.id==='ykDers'){ DERS=e.target.value; SIRA=null; goster=SAYFA; ciz(); } });
+  C.hesapTazele().then(function(){ KAYIT_GELDI=true; ciz(); },function(){ KAYIT_GELDI=true; ciz(); });
   Promise.all([U.hazir,C.dizin()]).then(function(r){
     var d=r[0]; dizin=r[1]; if(!d||!d.oturum||!kutu().length) return; var n=0;
     (function bekle(){ sb=window.__pkSb; if(!sb){ if(++n<40) setTimeout(bekle,250); return; }

@@ -54,7 +54,7 @@
 :root[data-sade] .panel.acik{display:flex;flex-direction:column}
 :root[data-sade] .panel>.tutamac{order:0}:root[data-sade] .panel>.geri{order:1}:root[data-sade] .panel>.ozet{order:2}:root[data-sade] .panel>.cipler{order:3}:root[data-sade] .panel>.konuK{order:4}:root[data-sade] .panel>.hap{order:5}:root[data-sade] .panel>.sek{order:6}:root[data-sade] .panel>.panelBas{order:7}:root[data-sade] .panel>.sadeSonraki{order:9}
 .sadeSonraki{display:none}
-:root[data-sade] .panel.acik>.sadeSonraki{display:block;position:sticky;bottom:0;margin:12px -2px 0 40px;width:calc(100% - 38px);min-height:52px;border:0;border-radius:14px;background:var(--mavi);color:var(--ustYazi);font:inherit;font-size:1.05em;font-weight:800;cursor:pointer}
+:root[data-sade] .panel.acik>.sadeSonraki{display:block;position:sticky;bottom:0;margin:12px -2px 0 var(--sonSol,40px);width:calc(100% + 2px - var(--sonSol,40px));min-height:52px;border:0;border-radius:14px;background:var(--mavi);color:var(--ustYazi);font:inherit;font-size:1.05em;font-weight:800;cursor:pointer}
 :root[data-sade][data-tek] .panel.acik>.sadeSonraki{display:none}
 /* 26.12: "Cevaba dön" ile "Sonraki soru" aynı yere yapışıyordu, basınca öteki soruya geçiyordu; yukarıda durur */
 :root[data-sade]:not([data-tek]) .panel.acik>.panelBas{bottom:64px}
@@ -145,6 +145,7 @@
 .kavramL{margin:4px 0 8px;padding-left:18px}.kavramL li{margin:3px 0}.kavramL i{color:var(--dim);font-style:normal;font-size:.85em}
 .panelBas{position:sticky;bottom:4px;display:block;margin:10px 0 0 auto;padding:7px 13px;border-radius:999px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);font:inherit;font-size:.84em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px color-mix(in srgb,var(--bg) 70%,transparent)}
 .panelBas.gor{opacity:1;pointer-events:auto}
+.inceleNot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--cizgi);border-radius:10px;background:var(--bg2);color:var(--yazi);font-size:.94em;line-height:1.4}.inceleNot span{flex:1 1 180px}.inceleNot button{font:inherit;font-weight:700;min-height:44px;padding:0 14px;border:1px solid var(--mavi);border-radius:10px;background:transparent;color:var(--mavi);cursor:pointer}
 .diger{font-size:.88em;color:var(--dim)}.diger div{margin:6px 0}
 /* yanlis kutusu + hazirlik skoru */
 .ustSag{display:flex;align-items:center;gap:6px}
@@ -349,7 +350,7 @@ details.konuTani,details.soruGoster{margin:12px 0 0;border:1px solid var(--cizgi
 .son{justify-content:center;text-align:center}.son .buyuk{font-size:2.6em;font-weight:900;margin:8px 0}.son .seri{font-size:1.1em;color:var(--altin);font-weight:800}
 .paylas{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:14px;margin:14px auto;max-width:320px;text-align:left;font-size:.9em}
 </style><script src="../../paket-kapisi.js"></script><script src="../../cizerek-coz.js?v=10" defer></script></head><body>
-<div id="akis"></div><button id="temaB" class="temaB" type="button" aria-label="Koyu temaya geç">☾</button><a id="evB" class="evB" href="../../sorular.html" aria-label="Derslere dön">← Dersler</a><script>/* 24.11 Cem "çok kolay girilen çok kolay çıkılan site": ders sayfasında menü yoktu, tarayıcının geri tuşundan başka çıkış yoktu (✕ denetimi). Konu çalışmasında konu ekranına, yoksa sınavın ders listesine döner. */try{var evm=location.pathname.match(/\/kaydir\/(sgs|smmm|kgk)\/([a-z0-9-]+)\.html/),evB=document.getElementById('evB');if(/\/vitrin\/ornek-/.test(location.pathname)){evB.href='../../index.html?ana=1';evB.innerHTML='⌂ <b>tetikte</b>';evB.setAttribute('aria-label','Tetikte ana sayfa');}/* 26.11: 5 örnek soru sayfası ana sayfaya döner (24.11 C22 elle sayfaya yazılmıştı, şablona taşındı) */if(evm){if(evm[1]==='smmm'){evB.href='../../konular.html?ders='+evm[2];evB.textContent='← Konular';evB.setAttribute('aria-label','Konulara dön');}else evB.href='../../sorular.html#'+evm[1];}}catch(e){}</script>
+<div id="akis"></div><button id="temaB" class="temaB" type="button" aria-label="Koyu temaya geç">☾</button><a id="evB" class="evB" href="../../sorular.html" aria-label="Derslere dön">← Dersler</a><script>/* 24.11 Cem "çok kolay girilen çok kolay çıkılan site": ders sayfasında menü yoktu, tarayıcının geri tuşundan başka çıkış yoktu (✕ denetimi). Konu çalışmasında konu ekranına, yoksa sınavın ders listesine döner. */try{var evm=location.pathname.match(/\/kaydir\/(sgs|smmm|kgk)\/([a-z0-9-]+)\.html/),evB=document.getElementById('evB');if(/\/vitrin\/ornek-/.test(location.pathname)){evB.href='../../index.html?ana=1';evB.innerHTML='⌂ <b>tetikte</b>';evB.setAttribute('aria-label','Tetikte ana sayfa');}/* 26.11: 5 örnek soru sayfası ana sayfaya döner (24.11 C22 elle sayfaya yazılmıştı, şablona taşındı) */if(evm){if(evm[1]==='smmm'){evB.href='../../konular.html?ders='+evm[2];evB.textContent='← Konular';evB.setAttribute('aria-label','Konulara dön');}else evB.href='../../sorular.html#'+evm[1];}/* 26.12: telefonda bu düğme "Sonraki soru"nun sol ucuna biniyordu; Sonraki, düğmenin bittiği yerden başlar */var evO=function(){var r=evB.getBoundingClientRect(),d=document.documentElement.style;if(r.width&&innerWidth<900)d.setProperty('--sonSol',Math.ceil(r.right+2)+'px');else d.removeProperty('--sonSol');};evO();addEventListener('resize',evO);addEventListener('load',evO);if(window.ResizeObserver)new ResizeObserver(evO).observe(evB);}catch(e){}</script>
 <script>
 // 09.09 tema + vitrin: varsayılan açık (site), koyu yalnız düğmeyle; ?tema=koyu|acik zorlar; ?vitrin=1 = ana sayfa vitrini
 // (düğme gizli, kasaya cevap/kâğıt YAZMAZ ki "en çok yanıltan soru" ölçümü vitrin tıklamasıyla kirlenmesin).
@@ -711,7 +712,8 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
   if(!durum.t0) durum.t0={}; if(!durum.sn) durum.sn={};
   // 03.10 (Cem, V2 madde 8): cevap isleyicisi tek fonksiyon - sik tiklamasi cevapla(b,harf), "Bilmiyorum" cevapla(null,'').
   // Bos dize = bos birakildi: yanlis sayilir, kutuya duser, dogrusu ve aciklama gosterilir.
-  const cevapla=(b,h)=>{
+  // 26.12: incele = Yanlışlarım'dan "Ayrıntılı çözüm" ile gelindi: çözüm cevaplanmış hâliyle açılır, HİÇBİR ŞEY kaydedilmez (kutu, skor, set, kasa).
+  const cevapla=(b,h,incele)=>{
     if(durum.cevap[i]!==undefined) return; durum.cevap[i]=h;
     { const bm=k.querySelector('.bilmiyorum'); if(bm) bm.style.display='none'; }
     if(durum.t0[i]){ durum.sn[i]=Math.round((Date.now()-durum.t0[i])/1000); }
@@ -729,7 +731,7 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
     // 07.09 Ö54 PANEL = TEŞHİS: konu iki cümle + gencin örneği (konuGiris.panel_ornek) · "senin seçimin: ne sanıyorsun → aslında → nereden anlarsın" (teshis) · doğrusu
     const thAll=s.teshis||null; const thS=thAll?thAll[h]:null; const thD=thAll?thAll[s.dogru]:null;
     const kk=k.querySelector('.konuK'); if(kk&&s.konuGiris&&s.konuGiris.panel_ornek){ kk.innerHTML='<b>📌 Konu:</b> '+esc(s.konuGiris.nedir||'')+' <span class="ornekK">'+esc(s.konuGiris.panel_ornek)+'</span>'; kk.style.display='block'; }
-    if(dogruMu){ durum.dogru++; geri.className='geri ok'; geri.innerHTML='✅ <b>Doğru.</b> '+esc(thD&&thD.gercek?thD.gercek:(sd&&sd.dogru?sd.dogru:ilkCumle(s.kural)))+sureH; }
+    if(dogruMu){ if(!incele) durum.dogru++; geri.className='geri ok'; geri.innerHTML='✅ <b>Doğru.</b> '+esc(thD&&thD.gercek?thD.gercek:(sd&&sd.dogru?sd.dogru:ilkCumle(s.kural)))+sureH; }
     else if(!h){ geri.className='geri'; geri.innerHTML='🤷 <b>Bilmiyorum dedin.</b> Tahmin etmekten iyidir; doğrusu ve nedeni aşağıda.'+sureH; }
     else { if(b) b.classList.add('yanlis'); geri.className='geri'; geri.innerHTML=(thS&&thS.yanilgi)?('❌ <b>Senin seçimin '+h+'.</b> Ne sanıyorsun: '+esc(thS.yanilgi)+sureH):('❌ <b>'+esc(t.ad||'Tuzak')+':</b> '+esc(sdSik?sdSik:ilkCumle(t.metin))+sureH); }
     // dogruda tekrar satiri yok (sik zaten yesil); yanlista tek satir "Dogrusu"
@@ -810,12 +812,12 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
     let sikH=''; if(thAll){ const eleme=/yanlıştır|yanlış olan|değildir|söylenemez|olamaz|uygun değildir/i.test(String(s.soru||'')); sikH='<div class="et">📋 Beş şık, beş cümle</div>'+['A','B','C','D','E'].filter(x=>s.siklar[x]).map(x=>{ const tt=thAll[x]||{}; const st=(s.adimlar||[]).find(a=>a.sik===x); const kr=st?String(st.karar||''):(eleme?(x===s.dogru?'yanlış':'doğru'):(x===s.dogru?'doğru':'yanlış')); const dogruIf=!/^y/i.test(kr); const teoriSoru=!!(s.teori||st); const etD=teoriSoru?'doğru ifade ✓':'doğru cevap ✓', etY=teoriSoru?'yanlış ifade ✗':'yanlış cevap ✗'; const yol=(!dogruIf&&s.celdiriciYol&&s.celdiriciYol[x])?s.celdiriciYol[x]:''; return '<div class="hesapK '+(dogruIf?'dog':'yan')+'"><b>'+x+') '+(dogruIf?etD:etY)+'</b>'+(tt.paragraf?' <span class="rol">'+esc(tt.paragraf)+'</span>':'')+(yol?'<div class="yanlisYol">← '+esc(yol)+'</div>':'')+'<div>'+esc(tt.gercek||'')+'</div></div>'; }).join(''); }
     if(og||kvH||sikH){ const nedenT=(t.metin||'').split(/Doğrusu:|Dogrusu:/)[1]; k.querySelector('.ogret').innerHTML=sikH+kvH+(og?'<div class="et">📘 Hesapları tanı</div>'+og+(nedenT&&!dogruMu?'<p class="neden"><b>Neden bu hesap?</b> '+esc(sdSik?sdSik:nedenT.trim().replace(/THP'de özel olarak /,''))+'</p>':''):''); const cO=k.querySelector('.cOgret'); if(cO&&!og){ cO.textContent=sikH?'📋 Şıklar':'📘 Kavramlar'; } }
     else { const cO=k.querySelector('.cOgret'); if(cO) cO.style.display='none'; }
-    durum.ok[i]=dogruMu; document.querySelectorAll('.noktalar i[data-j="'+i+'"]').forEach(n=>n.classList.add(dogruMu?'ok':(h===''?'bos':'yan')));   /* 21.12 Bilmiyorum = boş: gri nokta */
+    if(!incele) durum.ok[i]=dogruMu; if(!incele) document.querySelectorAll('.noktalar i[data-j="'+i+'"]').forEach(n=>n.classList.add(dogruMu?'ok':(h===''?'bos':'yan')));   /* 21.12 Bilmiyorum = boş: gri nokta */
     const kutuOnce=KUTU.kutu.find(x=>x.id===s.id), kutudaydi=!!kutuOnce, vadeliydi=!!(kutuOnce&&kutuOnce.due<=simdi());
-    cevapKaydet(s,dogruMu);   // yanlis kutusu + hazirlik skoru
-    try{ rovansSay(k,s,i,dogruMu,geri); }catch(e){}   // 16.12 aralıklı tekrar: rövanş sorusu araya girer
+    if(!incele) cevapKaydet(s,dogruMu);   // yanlis kutusu + hazirlik skoru
+    try{ if(!incele) rovansSay(k,s,i,dogruMu,geri); }catch(e){}   // 16.12 aralıklı tekrar: rövanş sorusu araya girer
     // 03.10 (Cem, V2 madde 11): tekrar sistemi gorunur - cevaptan hemen sonra kutunun ne yaptigi tek satirla yazar
-    if(!VITRIN){ const kk=KUTU.kutu.find(x=>x.id===s.id); let kn='';
+    if(!VITRIN&&!incele){ const kk=KUTU.kutu.find(x=>x.id===s.id); let kn='';
       if(!dogruMu) kn='📥 Bu soru yanlış kutuna düştü; <b>yarın</b> yeniden karşına çıkacak.';
       else if(vadeliydi&&kk) kn='🔁 Tekrarı bildin; <b>'+ARALIK[kk.tur-1]+' gün sonra</b> bir kez daha gelecek.';
       else if(kutudaydi&&!kk) kn='🎓 Dört tekrarı da bildin; soru kutudan çıktı.';
@@ -839,13 +841,13 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
     k.querySelector('.ipucu').style.display='none'; panel.classList.add('acik');
     k.classList.add('cevaplandi'); const kg=k.querySelector('.kagit'); if(kg) kg.classList.remove('acik');   // 06.09: kâğıt kapanır, cevap paneli yerini alır; "✏️ Kâğıdım" ile geri açılır
     // 06.09: kâğıt eşlemesi cevaptan hemen sonra kâğıdın altına + kasaya kayıt (Cem "1 ve 3 yap")
-    try{ cevapKasayaYaz(h,dogruMu,durum.sn[i],elenen); akranYuzdesi(); }catch(e){}   // 06.09 R1: cevap kaydı + akran yüzdesi
-    try{ const es=kagitEsle(); if(es){ const kn=k.querySelector('.kagitNot'); kn.innerHTML='Tablodan '+es.tabloda.length+'/'+es.tabloN+' değeri bulmuşsun'+(es.eksikTablo.length?'; eksik: <b>'+esc(es.eksikTablo.join(', '))+'</b>':'')+(es.tabloDisi.length?'; tabloda olmayan: <span class="kagitYanlis">'+esc(es.tabloDisi.join(', '))+'</span>':'')+'. Nöbetçi anlatımında ✏️ işaretli hücreler senin bulduklarındır.'; } kagitKasayaYaz(h,dogruMu); }catch(e){}
+    try{ if(!incele) cevapKasayaYaz(h,dogruMu,durum.sn[i],elenen); akranYuzdesi(); }catch(e){}   // 06.09 R1: cevap kaydı + akran yüzdesi
+    try{ const es=kagitEsle(); if(es){ const kn=k.querySelector('.kagitNot'); kn.innerHTML='Tablodan '+es.tabloda.length+'/'+es.tabloN+' değeri bulmuşsun'+(es.eksikTablo.length?'; eksik: <b>'+esc(es.eksikTablo.join(', '))+'</b>':'')+(es.tabloDisi.length?'; tabloda olmayan: <span class="kagitYanlis">'+esc(es.tabloDisi.join(', '))+'</span>':'')+'. Nöbetçi anlatımında ✏️ işaretli hücreler senin bulduklarındır.'; } if(!incele) kagitKasayaYaz(h,dogruMu); }catch(e){}
     // 27.10 KOLAY BENZER SORU (Cem "yanlıştan sonra 'kolay benzer soru' adımını kur"). ÖLÇÜLDÜ 27.10 (kasa_cevap 1.934 cevap): bir cevaptan
     //   sonra 30 dk içinde yeni cevap gelmeme oranı YANLIŞTAN sonra telefonda %14 / bilgisayarda %13 / ikisinde %8, DOĞRUDAN sonra %5 / %7 / %4.
     //   Yanlışta aynı konudan (yoksa aynı dersten) henüz çözülmemiş KOLAY soru varsa tek düğme; o soru çözülünce "Sonraki" kaldığı yere döner.
     //   Örnek/vitrin setinde ve tek kartta yok (havuz yok). Teklif ve tıklama gcOlay ile sayılır. 🚫 GÖRMEZ: henüz yüklenmemiş parçadaki sorular.
-    try{ if(!dogruMu&&!TEK&&!VITRIN&&!/\/vitrin\//.test(location.pathname)){
+    try{ if(!incele&&!dogruMu&&!TEK&&!VITRIN&&!/\/vitrin\//.test(location.pathname)){
       const kn_=t=>kat(String(t||'')).trim(), kolayMi=x=>/-kolay(-|\/|$)/.test(String(x&&x.id||''));
       const aday=(ayni)=>{ for(let j=i+1;j<SORULAR.length&&j<i+400;j++){ const q=SORULAR[j]; if(!q||durum.cevap[j]!==undefined||!akis.children[j]||!kolayMi(q)) continue; if(ayni(q)) return j; } return -1; };
       let j=aday(q=>kn_(q.konu)&&kn_(q.konu)===kn_(s.konu)), tur='konu'; if(j<0){ j=aday(q=>String(q.ders||'')===String(s.ders||'')); tur='ders'; }
@@ -859,6 +861,10 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
           const hk=akis.children[j]; if(hk){ hk.scrollIntoView({behavior:'smooth'}); const sb=hk.querySelector('.sadeSonraki'); if(sb&&j>i+1) sb.textContent='Kaldığın yere dön →'; } }); } } }catch(e){}
   };
   k.querySelectorAll('.sik').forEach(b=>b.addEventListener('click',()=>cevapla(b,b.dataset.h)));
+  k.__incele=x=>{ const b=k.querySelector('.sik[data-h="'+x+'"]'); cevapla(b,b?x:'',true); const g=k.querySelector('.geri');
+    if(x==='yok') g.innerHTML='Doğru cevap <b class="dogruSik">'+s.dogru+') '+esc(String(s.siklar[s.dogru]||''))+'</b>';
+    const d=document.createElement('div'); d.className='inceleNot'; d.innerHTML='<span>'+(b?'Senin cevabın: <b>'+x+'</b> · ':x==='bos'?'Bu soruyu boş bırakmıştın. ':'Hangi şıkkı seçtiğin kayıtlı değil. ')+'Çözüme bakıyorsun, cevap sayılmaz.</span><button type="button">Yeniden çöz</button>'; g.prepend(d);
+    d.querySelector('button').addEventListener('click',()=>{ d.remove(); kartSifirla(i); k.classList.remove('cevaplandi'); const bm=k.querySelector('.bilmiyorum'); if(bm) bm.style.display=''; k.querySelectorAll('.sikYuzde').forEach(y=>y.remove()); k.querySelectorAll('.sik.yuzdeli').forEach(y=>y.classList.remove('yuzdeli')); durum.t0[i]=Date.now(); delete durum.sn[i]; try{ history.replaceState(null,'',location.pathname+location.search+'#s='+i); }catch(e){} }); };
   { const bm=k.querySelector('.bilmiyorum'); if(bm) bm.addEventListener('click',()=>cevapla(null,'')); }
   // cipler: tek seferde tek bolum acik (akordeon); panel ancak dokununca uzar
   const sekAc=(sinif,cipEl)=>{ const hedef=k.querySelector('.sek.'+sinif); const acikti=hedef.classList.contains('acik'); k.querySelectorAll('.sek').forEach(x=>x.classList.remove('acik')); k.querySelectorAll('.cip2').forEach(x=>x.classList.remove('acik')); if(!acikti){ hedef.classList.add('acik'); cipEl.classList.add('acik'); setTimeout(()=>panelKaydir(hedef),30); } };
@@ -1506,7 +1512,7 @@ akis.addEventListener('scroll',()=>{ const i=Math.round(akis.scrollTop/akis.clie
   if(window.__KASA_DEVAM&&window.__kasaSonraki&&i>=SORULAR.length-10) window.__kasaSonraki();   /* 11.10: son 10 karta gelince sıradaki 20 arkadan iner */
   if(i>=SORULAR.length&&window.__KASA_DEVAM){ document.getElementById('sonSkor').innerHTML='<p style="color:var(--dim)">Kalan sorular geliyor…</p>'; return; }   /* 07.10 parça yükleme */
   /* 10.10: son kart da bankanın toplamını yazmaz; çözdüğü soru üzerinden (durum.ok) sayar. */
-  if(i>=SORULAR.length){ const okL=Object.values(durum.ok), c=okL.length, dg=okL.filter(Boolean).length, bl=Object.keys(durum.ok).filter(j=>durum.ok[j]===false&&durum.cevap[j]==='').length; document.getElementById('sonSkor').innerHTML='<div class="buyuk">'+dg+' / '+c+'</div><div style="color:var(--dim);font-size:.85em">çözdüğün sorularda doğru</div><div class="seri">🔥 Denk serisi: '+durum.seri+'</div><p style="color:var(--dim);font-size:.9em">'+(c-dg)+' soru kutuya girdi ('+((c-dg-bl)?(c-dg-bl)+' yanlış':'')+((c-dg-bl)&&bl?', ':'')+(bl?bl+' boş':'')+'), yarın yeniden gelir.</p><div class="skorBuyuk" style="font-size:2.2em">🎯 Hazırlık %'+skorHesapla().toplam+'</div><button class="btn mavi" onclick="kutuEkraniAc()">📥 Yanlış kutusu ('+KUTU.kutu.length+')</button><div class="paylas">Tetikte · Kaydır-Çöz<br><b>'+dg+'/'+c+' doğru · seri '+durum.seri+'</b><br><span style="color:var(--dim)">Yanlışını böyle öğrenirsin.</span></div><button class="btn ana" onclick="akis.scrollTo({top:0,behavior:\'smooth\'})">Baştan ▲</button>'; } });
+  if(i>=SORULAR.length){ const okL=Object.values(durum.ok), c=okL.length, dg=okL.filter(Boolean).length, bl=Object.keys(durum.ok).filter(j=>durum.ok[j]===false&&durum.cevap[j]==='').length; document.getElementById('sonSkor').innerHTML='<div class="buyuk">'+dg+' / '+c+'</div><div style="color:var(--dim);font-size:.85em">çözdüğün sorularda doğru</div><div class="seri">🔥 Denk serisi: '+durum.seri+'</div><p style="color:var(--dim);font-size:.9em">'+((c-dg)?(c-dg)+' soru kutuya girdi ('+((c-dg-bl)?(c-dg-bl)+' yanlış':'')+((c-dg-bl)&&bl?', ':'')+(bl?bl+' boş':'')+'), yarın yeniden gelir.':(c?'Hepsini doğru bildin; tekrar kutusuna yeni soru girmedi.':'Bu açılışta henüz soru çözmedin.'))+'</p><div class="skorBuyuk" style="font-size:2.2em">🎯 Hazırlık %'+skorHesapla().toplam+'</div><button class="btn mavi" onclick="kutuEkraniAc()">📥 Yanlış kutusu ('+KUTU.kutu.length+')</button><div class="paylas">Tetikte · Kaydır-Çöz<br><b>'+dg+'/'+c+' doğru · seri '+durum.seri+'</b><br><span style="color:var(--dim)">Yanlışını böyle öğrenirsin.</span></div><button class="btn ana" onclick="akis.scrollTo({top:0,behavior:\'smooth\'})">Baştan ▲</button>'; } });
 document.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='PageDown'){ akis.scrollBy({top:akis.clientHeight,behavior:'smooth'}); } if(e.key==='ArrowUp'||e.key==='PageUp'){ akis.scrollBy({top:-akis.clientHeight,behavior:'smooth'}); } });
 /* 16.12: bilgisayarda sağ kenar ▲▼ (yalnız fareli geniş ekranda görünür; CSS .akisOk) */
 (function(){ const o=document.createElement('div'); o.className='akisOk'; o.innerHTML='<button type="button" aria-label="Önceki soru" title="Önceki soru (klavye ↑)">▲<small>Önceki</small></button><button type="button" class="akisSon" aria-label="Sonraki soru" title="Sonraki soru (klavye ↓)">▼<small>Sonraki<br>soru</small></button>'; document.body.appendChild(o);
@@ -1516,5 +1522,6 @@ document.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='PageDo
 window.addEventListener('load',function(){ try{ var m=location.hash.match(/#s=(\d+)/); var a=document.getElementById('akis'); if(!a) return;
   /* ?tek=1: hedef kart işaretlenir, gerisi CSS ile gizli. Sıra yoksa/aralık dışıysa ilk kart - boş çerçeve kalmaz. */
   if(TEK){ var n=(m&&a.children[+m[1]])?+m[1]:0; if(a.children[n]) a.children[n].classList.add('tekKart'); a.scrollTop=0; return; }
-  if(m&&a.children[+m[1]]) a.scrollTo({top:a.children[+m[1]].offsetTop,behavior:'instant'}); }catch(e){} });
+  if(m&&a.children[+m[1]]) a.scrollTo({top:a.children[+m[1]].offsetTop,behavior:'instant'});
+  var ic=location.hash.match(/&incele=([A-E]|bos|yok)\b/); if(ic&&m&&a.children[+m[1]]&&a.children[+m[1]].__incele) a.children[+m[1]].__incele(ic[1]); }catch(e){} });
 </script></body></html>

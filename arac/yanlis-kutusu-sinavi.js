@@ -23,7 +23,7 @@ const stub = (v, sinav, mod) => `window.__yaz=[];
  if(!localStorage.getItem('__kur')){ localStorage.setItem('__kur','1'); localStorage.setItem('kc_kutu',${JSON.stringify(JSON.stringify(v.kutu))}); localStorage.setItem('tt_uye_son',JSON.stringify({sinavlar:{${sinav}:{durum:'aktif'}}})); }
  (function(){ var S=${JSON.stringify(v.S).replace(/</g, '\\u003c')}, C=${JSON.stringify(v.cev)};
  window.__pkSb={auth:{getSession:function(){return Promise.resolve({data:{session:null}})}},rpc:function(ad,p){ window.__yaz.push([ad,p]);
-  if(ad==='uye_cevaplarim') return Promise.resolve({data:C,error:null});
+  if(ad==='uye_cevaplarim') return new Promise(function(ok){ setTimeout(function(){ ok({data:C,error:null}); },${mod === 'gec' ? 9000 : 0}); });
   if(ad==='kasa_soru_idler') return ${mod === 'ag' ? "Promise.reject(new Error('ag'))" : mod === 'paketsiz' ? 'Promise.resolve({data:[],error:null})' : 'Promise.resolve({data:p.p_ids.filter(function(i){return S[i]}).map(function(i){return {id:i,veri:S[i]}}),error:null})'};
   return Promise.resolve({data:null,error:null}); }};
  window.TetikteUye={SIRA:['sgs','yeterlilik','kgk'],SINAVLAR:{},seciliSinav:function(){return '${sinav}'},hazir:Promise.resolve({oturum:{},sinavlar:{${sinav}:{durum:'aktif'}}})}; })();`;
@@ -37,6 +37,14 @@ async function ac(b, sinav, w, mod, ek) {
 }
 const kutuda = (p, id) => p.evaluate(i => JSON.parse(localStorage.getItem('kc_kutu')).find(x => x.id === i) || null, id);
 const K = id => '.yk[data-id="' + id + '"] ';
+// 26.12: cevap kaydı geç gelince boş bırakılan soru "Yanlış"ta sayılmaz; gelince sayılar oturur
+async function gec(b, sinav, w) {
+  const ad = sinav + ' ' + w + ' geç kayıt', { p, v, h, c } = await ac(b, sinav, w, 'gec'), say = async () => (await p.innerText('#ykSuz')).replace(/\s+/g, ' ');
+  await p.waitForSelector('.yk .btn', { timeout: 15000 }); const o = await say(); T(ad + ': beklerken sayı yazılmaz', /Yanlış …/.test(o) && /Boş bıraktıklarım …/.test(o), o.split('Bütün')[0]);
+  await p.waitForFunction(() => !/…/.test(document.getElementById('ykSuz').innerText), null, { timeout: 15000 }); const s = await say(); T(ad + ': gelince boş soru boşta', /Yanlış 1\d /.test(s) && /Boş bıraktıklarım 1 /.test(s) && /Şıkkı bilinmeyen 2/.test(s), s.split('Bütün')[0]);
+  await p.click('[data-f=bos]'); T(ad + ': süzgeç yalnız boşu gösterir', await p.locator('.yk').count() === 1 && /incele=bos/.test(await (async () => { await p.click('.yk [data-is=ac]'); return p.getAttribute('.yk .ykDug a', 'href'); })()));
+  T(ad + ': sayfa hatası yok', !h.length, h.join(' | ')); await c.close();
+}
 async function ana(b, sinav, w) {
   const ad = sinav + ' ' + w, { p, v, h, c } = await ac(b, sinav, w), id = n => v.on + 't' + n + '/kp-1';
   await p.waitForSelector('.yk .ykKiyas, .yk .btn', { timeout: 15000 });
@@ -81,6 +89,6 @@ async function dersSayfasi(b, yol, beklenen) { const c = await b.newContext({ vi
   await p.goto(A + yol); await p.waitForSelector('#akis > .kart', { timeout: 20000 }); await p.evaluate(() => kutuEkraniAc()); const a = await p.locator('.kutuIc a[href*="yanlislarim.html?sinav"]').getAttribute('href').catch(() => null, { timeout: 2000 });
   T(yol + ': kutu Yanlışlarım\'a götürür', !!a && a.includes('sinav=' + beklenen) && /#basla$/.test(a) && await p.locator('.kutuBak,.kutuCoz').count() === 0, a);
   await p.screenshot({ path: cikti + '/yk-ders-' + beklenen + '.png' }); T(yol + ': sayfa hatası yok', !h.length, h.join(' | ')); await c.close(); }
-srv.listen(0, async () => { const b = await chromium.launch(); const is = [ana(b, 'yeterlilik', 390), ana(b, 'sgs', 390), ana(b, 'yeterlilik', 1363), ana(b, 'sgs', 1363), eski(b, 'kgk'), eski(b, 'sgs', 'paketsiz'), eski(b, 'yeterlilik', 'ag'), dersten(b), dersSayfasi(b, 'kaydir/sgs/turkce.html', 'sgs'), dersSayfasi(b, 'kaydir/smmm/vergi.html', 'yeterlilik')];
+srv.listen(0, async () => { const b = await chromium.launch(); const is = [gec(b, 'yeterlilik', 390), gec(b, 'sgs', 1363), ana(b, 'yeterlilik', 390), ana(b, 'sgs', 390), ana(b, 'yeterlilik', 1363), ana(b, 'sgs', 1363), eski(b, 'kgk'), eski(b, 'sgs', 'paketsiz'), eski(b, 'yeterlilik', 'ag'), dersten(b), dersSayfasi(b, 'kaydir/sgs/turkce.html', 'sgs'), dersSayfasi(b, 'kaydir/smmm/vergi.html', 'yeterlilik')];
   (await Promise.allSettled(is)).forEach(r => { if (r.status === 'rejected') T('çöktü', false, String(r.reason && r.reason.message).split('\n').slice(0, 3).join(' ')); });
   await b.close(); srv.close(); console.log(kirmizi ? 'SONUÇ: KIRMIZI (' + kirmizi + ')' : 'SONUÇ: YEŞİL'); process.exit(kirmizi ? 1 : 0); });

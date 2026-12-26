@@ -22,8 +22,8 @@ window.TT_ACIK_DERS = {
   sgsOrnek: [
     { soru: 'sgs-t3-maliyet-kolay/kp-04', ders: 'maliyet-muhasebesi', dersAd: 'Maliyet Muhasebesi', ad: 'Satılan mamul maliyeti', dk: 18 },
     { soru: 'sgs-t1-ticaret-zor/kp-09', ders: 'borclar-hukuku', dersAd: 'Borçlar Hukuku', ad: 'Hukuka uygunluk sebepleri', dk: 16 },
-    { soru: 'sgs-k13-vergi-kolay/kp-02', ders: 'vergi-hukuku', dersAd: 'Vergi Hukuku', ad: 'Geçmiş yıl zararları', dk: 13 },
-    { soru: 'sgs-c5-ticaret-kolay-r1/kp-08', ders: 'ticaret-hukuku', dersAd: 'Ticaret Hukuku', ad: 'Poliçede ciro', dk: 17 }]
+    { soru: 'sgs-k13-vergi-kolay/kp-02', ders: 'vergi-hukuku', dersAd: 'Vergi Hukuku', ad: 'Geçmiş yıl zararları', dk: 14 },
+    { soru: 'sgs-c5-ticaret-kolay-r1/kp-08', ders: 'ticaret-hukuku', dersAd: 'Ticaret Hukuku', ad: 'Poliçede ciro', dk: 18 }]
 };
 /* 26.12 SGS KONU DERSLERİ: sitede sorusu olmayan ama sesli dersi yayında olan konular (veri/deneme/sgs-konu-dersi.json "ek") konu
    listesine eklenir; soru düğmesi çıkmaz (konunun sorusu 0). konu.html, konular.html ve uye-pano.js veriyi okuyunca çağırır. */
