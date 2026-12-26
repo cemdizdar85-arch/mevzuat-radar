@@ -28,16 +28,16 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 16
       matrix:
-        p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - name: Döküm
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           IS: ${{ inputs.is }}
           PAY: ${{ matrix.p }}
-          BOLUM: "12"
+          BOLUM: "16"
         run: |
           curl -sf -o dokum.py "https://bjrleanjpyujtajmazxn.supabase.co/storage/v1/object/ses-is/mert-v3/dokum.py" \
             -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY"
