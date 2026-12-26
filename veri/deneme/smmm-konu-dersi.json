@@ -252,19 +252,6 @@
       "faiz verilmemişse",
       "hesaba geçti mi"
      ]
-    },
-    {
-     "id": "konu/vergi-degerleme",
-     "ad": "Değerleme",
-     "dk": 6,
-     "basliklar": [
-      "değerleme ve emsal bedeli",
-      "emsal bedelinin üç sırası",
-      "dokuz değerleme ölçüsü",
-      "ölçülerin tanımı",
-      "hangi kıymet hangi ölçüyle değerlenir",
-      "şüpheli alacak"
-     ]
     }
    ],
    "Maddi duran varlık edinimi ve sonradan yapılan harcamalar": [
@@ -628,12 +615,6 @@
    ],
    "Tekdüzen hesap planı ve bilanço sınıflaması": [
     {
-     "id": "konu/fm-avanslar",
-     "ad": "Verilen ve alınan avanslar",
-     "dk": 5,
-     "basliklar": []
-    },
-    {
      "id": "konu/fm-bilanco-gelir",
      "ad": "Bilanço ve gelir tablosu",
      "dk": 5,
@@ -694,17 +675,20 @@
      "ad": "Menkul sermaye iradı",
      "dk": 6,
      "basliklar": []
-    },
+    }
+   ],
+   "VUK › Değerleme": [
     {
-     "id": "konu/fm-kar-dagitimi",
-     "ad": "Kâr dağıtımı",
-     "dk": 5,
+     "id": "konu/vergi-degerleme",
+     "ad": "Değerleme",
+     "dk": 6,
      "basliklar": [
-      "dağıtılan kâr nereden çıkar",
-      "önce geçmiş yıl zararı",
-      "yedekler",
-      "ortak ve çalışan payı",
-      "kesinti ve ödeme"
+      "değerleme ve emsal bedeli",
+      "emsal bedelinin üç sırası",
+      "dokuz değerleme ölçüsü",
+      "ölçülerin tanımı",
+      "hangi kıymet hangi ölçüyle değerlenir",
+      "şüpheli alacak"
      ]
     }
    ]
@@ -852,19 +836,6 @@
       "gelir tablosu",
       "iki tablonun bağı"
      ]
-    },
-    {
-     "id": "konu/fm-ticari-mal",
-     "ad": "Ticari mal alış ve satışı",
-     "dk": 5,
-     "basliklar": [
-      "mal alışı",
-      "ödemenin birkaç araçla yapılması",
-      "alış nakliyesi",
-      "mal satışı",
-      "satılan malın maliyeti",
-      "satış nakliyesi"
-     ]
     }
    ],
    "Faaliyet döngüsü ve nakit döngüsü": [
@@ -1010,6 +981,21 @@
       "toplamlar ve eksik kalem",
       "gelir tablosu",
       "iki tablonun bağı"
+     ]
+    }
+   ],
+   "Du Pont analizi": [
+    {
+     "id": "konu/fta-karlilik",
+     "ad": "Kârlılık oranları",
+     "dk": 5,
+     "basliklar": [
+      "beş kâr satırı",
+      "satışların kârlılığı",
+      "faaliyet ve net kârlılık",
+      "varlıkların kârlılığı",
+      "öz kaynak kârlılığı",
+      "ara dönem"
      ]
     }
    ]
@@ -2111,19 +2097,6 @@
       "iki özel hâl",
       "ceza kesmede zamanaşımı"
      ]
-    },
-    {
-     "id": "konu/vergi-vuk-sureler",
-     "ad": "Süreler, mühlet ve mücbir sebep",
-     "dk": 5,
-     "basliklar": [
-      "zor durumda mühlet",
-      "mühletin üç şartı",
-      "ölümde üç ay",
-      "mücbir sebepler",
-      "mücbir sebebin sonucu ve toplu ilan",
-      "süreler ve hesabı"
-     ]
     }
    ],
    "VUK › Pişmanlık ve ıslah": [
@@ -2252,18 +2225,6 @@
       "teminat ne zaman istenir",
       "değer kaybı ve değiştirme",
       "paraya çevirme ve kefilin takibi"
-     ]
-    },
-    {
-     "id": "konu/vergi-6183-tecil",
-     "ad": "Tecil",
-     "dk": 6,
-     "basliklar": [
-      "tecil nedir, şartları neler",
-      "süre ve faiz",
-      "teminat ne zaman aranmaz",
-      "talep reddedilirse, yetki kimde",
-      "tecil bozulursa"
      ]
     }
    ],

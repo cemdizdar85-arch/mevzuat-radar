@@ -133,7 +133,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
   <p class="not" id="kNot"></p>
 </div>
 <script src="kutuphane/supabase-2.112.3.js"></script>
-<script src="acik-dersler.js?v=3"></script>
+<script src="acik-dersler.js?v=4"></script>
 <script src="konu-kapak.js?v=3"></script>
 <script>
 (function(){
@@ -146,7 +146,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
   var SN=q.get('sinav')==='sgs'?'sgs':'smmm', SAD=SN==='sgs'?'Staja Giriş':'Yeterlilik', SQ=SN==='sgs'?'sinav=sgs&':'', CEV=null;   /* 20.12 Cem "sgs aynı şekilde konu konu ders ders": ?sinav=sgs → veri/deneme/sgs-*.json */
   /* SGS'de hesaptaki konu adı (kasa) kart konusundan ince → durum soru kimliğinden sayılır (uye_cevaplarim, hesaptaki son 3.000 cevap) */
   function sgsBen(H){ var ix={}, B={}; (H.sorular||[]).forEach(function(s){ ix[s[0]]=s[1]; });
-    var gor={}; (CEV||[]).forEach(function(x){ if(!x||x.s!=='sgs'||ix[x.i]==null) return; var k=nrm(H.konular[ix[x.i]]), b=B[k]||(B[k]={cevap:0,dogru:0,cozulen:0});
+    var gor={}; (CEV||[]).forEach(function(x){ if(!x||ix[x.i]==null) return; var k=nrm(H.konular[ix[x.i]]), b=B[k]||(B[k]={cevap:0,dogru:0,cozulen:0});
       b.cevap++; if(x.o) b.dogru++; if(!gor[x.i]){ gor[x.i]=1; b.cozulen++; } }); return B; }
   var SIRA='sinav'; try{ var ks=localStorage.getItem('kn_sira'); if(/^(sinav|zayif|baslamadi)$/.test(ks||'')) SIRA=ks; }catch(e){}
   var getir=function(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); };
@@ -171,7 +171,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
     var KRES=(function(k){ var E={'finansal-tablolar':'mali-tablolar-analizi','muhasebe-denetimi':'denetim',vergi:'vergi-hukuku'}; return 'gorsel/ders/'+(E[k]||k)+'.webp?v=3'; })(D.kod);   /* ana sayfa ders rafıyla aynı kapak */
     var H=HAVUZ.dersler[D.ad], KN=(KANIT.dersler&&KANIT.dersler[D.ad])||{};
     var say={}; (H.sorular||[]).forEach(function(s){ say[s[1]]=(say[s[1]]||0)+1; });
-    var BEN=SN==='sgs'?sgsBen(H):{}; if(SN!=='sgs') ((OZET&&OZET.konular)||[]).forEach(function(x){ if(x.sinav==='smmm'&&nrm(x.ders)===nrm(D.ad)) BEN[nrm(x.konu)]=x; });
+    var BEN=sgsBen(H); if(!CEV&&SN!=='sgs') ((OZET&&OZET.konular)||[]).forEach(function(x){ if(x.sinav==='smmm'&&nrm(x.ders)===nrm(D.ad)) BEN[nrm(x.konu)]=x; });
     var pencereBas=String(KANIT.pencere||'2016/1').split('/')[0];
     var L=(H.konular||[]).map(function(ad,i){ if(!ad||(!say[i]&&!(SN==='sgs'&&KD&&KD.dersler&&KD.dersler[D.ad]&&KD.dersler[D.ad][ad]))) return null;
       var kn=KN[ad]||[], dm={}, sira=[]; kn.forEach(function(p){ if(!dm[p[0]]){ dm[p[0]]=[]; sira.push(p[0]); } dm[p[0]].push(p[1]); });
@@ -217,7 +217,7 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
           +'<div class="govde"><a class="ad" href="'+kh+'">'+esc(buyuk(x.ad))+'</a><div class="sinav">'+(x.donem?'<b>'+x.donem+' sınavda</b> soruldu · en son '+esc(x.son):'sınavda sorulmadı')+'</div>'+drm
           +'<div class="alt">'+(GIRIS===false||!x.soru?'<a class="kbtn kucuk" href="'+kh+'">Konuyu aç →</a>':'<a class="kbtn kucuk'+(x===hoca?' ana':'')+'" data-konu="'+esc(x.ad)+'" href="'+esc(adres(x))+'">'+(bVar?'Devam et →':'Soru çöz →')+'</a>')   /* 18.12: ziyaretçinin Soru çöz'ü başka konudan önizleme açıyordu */+kan+'</div></div></div>'; }).join('');
     var uc=[]; Object.keys(KANIT.dersler||{}).forEach(function(a){ Object.keys(KANIT.dersler[a]).forEach(function(k){ KANIT.dersler[a][k].forEach(function(p){ uc.push(p[0]); }); }); }); uc.sort();   /* 26.12: aralık verinin kendisinden; SGS dosyasında yalnız başlangıç yazıyor */
-    $('kNot').textContent='Sınav sayısı: '+(uc.length?uc[0]+'–'+uc[uc.length-1]:String(KANIT.pencere||'').replace('-','–'))+' arasındaki '+SAD+' sınavlarının soruları tek tek okunarak sayıldı (her konunun altında dönem ve soru no). '+(SN==='sgs'?'Konular Staja Giriş konu kartlarına göre; her soru, içeriğine göre bir konu kartıyla otomatik eşleştirildi. ':'')
+    $('kNot').textContent='Sınav sayısı: '+(uc.length?uc[0]+'–'+uc[uc.length-1]:String(KANIT.pencere||'').replace('-','–'))+' arasındaki '+SAD+' sınavlarının soruları tek tek okunarak sayıldı (her konunun altında dönem ve soru no). '+(SN==='sgs'?'Konular Staja Giriş konu kartlarına göre; her soru okunarak konusuna yerleştirildi. ':'')
       +(GIRIS?'Durum: hesabındaki bütün cevaplar, telefon ve bilgisayar birlikte. Güçlü: doğru ≥ %70 · Orta: %55–69 · Zayıf: %55 altı (konuda en az 5 cevap). "Soru çöz" yalnız o konunun sorularını açar, önce çözmediklerin gelir.':'"Konuyu aç" o konunun sayfasını açar.');
   }
   /* 24.11 Cem ("bir anda 20 soru değil, kişiye soruyoruz 5 mi 10 mu; sıkılmadan cevapları ve puanı görsün"): Çöz düğmesi önce
@@ -251,9 +251,8 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
   var SAHTE=/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&q.get('sahte')==='1';
   var uye=SAHTE?new Promise(function(ok){ var bekle=function(){ if(!HAVUZ) return setTimeout(bekle,100); var L=[]; Object.keys(HAVUZ.dersler).forEach(function(d){ HAVUZ.dersler[d].konular.forEach(function(k,i){ if(!k||i%3===2) return; var c=3+((i*7)%15), dg=Math.round(c*[0.3,0.5,0.62,0.8,0.9][i%5]); L.push({sinav:SN,ders:d,konu:k,cevap:c,dogru:dg,cozulen:c-1}); }); }); OZET={konular:L}; ok(true); }; bekle(); })
     :!sb?Promise.resolve(false):sb.auth.getSession().then(function(r){ var s=r&&r.data&&r.data.session; if(!s) return false;
-    if(SN==='sgs') return sb.rpc('uye_cevaplarim').then(function(x){ CEV=(x&&!x.error&&Array.isArray(x.data))?x.data:[]; return true; },function(){ return true; });
-    return sb.rpc('uye_calisma_ozetim').then(function(x){ OZET=(x&&!x.error&&x.data)?x.data:null; return true; },function(){ return true; }); },function(){ return false; });
-  Promise.all([getir('veri/deneme/'+SN+'-ders-havuz.json'),getir('veri/deneme/'+SN+'-konu-kanit.json'),getir('veri/deneme/'+SN+'-konu-dersi.json')]).then(function(r){ HAVUZ=r[0]; KANIT=r[1]; KD=r[2]; if(SN==='sgs'&&window.TT_SGS_EK) TT_SGS_EK(HAVUZ,KANIT,KD); ciz();
+    return sb.rpc('uye_cevaplarim').then(function(x){ CEV=(x&&!x.error&&Array.isArray(x.data))?x.data:[]; return true; },function(){ return true; }); },function(){ return false; });
+  Promise.all([getir('veri/deneme/'+SN+'-ders-havuz.json'),getir('veri/deneme/'+SN+'-konu-kanit.json'),getir('veri/deneme/'+SN+'-konu-dersi.json')]).then(function(r){ HAVUZ=r[0]; KANIT=r[1]; KD=r[2]; if(window.TT_SGS_EK) TT_SGS_EK(HAVUZ,KANIT,KD); ciz();
     uye.then(function(g){ GIRIS=g; ciz(); }); });
 })();
 </script>
