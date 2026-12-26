@@ -1,9 +1,16 @@
 {
-  "tarih": "26.12.2026 06:59",
+  "tarih": "26.12.2026 08:27",
   "deneme": false,
-  "denetlenen": 1,
-  "gecen": 1,
-  "red": 0,
-  "reddedilenler": [],
+  "denetlenen": 7,
+  "gecen": 6,
+  "red": 1,
+  "reddedilenler": [
+    {
+      "dosya": "veri/marka-yeni-basvurular.json",
+      "sebepler": [
+        "kayit 8 < asgari 20000"
+      ]
+    }
+  ],
   "not": "RED olan dosya COMMIT EDILMEZ; HEAD'deki son saglam surum geri konur. Site bozuk veri gormez, en kotu ihtimalle bir tur eski veri gorur."
 }
