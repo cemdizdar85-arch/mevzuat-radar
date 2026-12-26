@@ -64,9 +64,9 @@ const port = sunucu.address().port, ADRES = 'http://127.0.0.1:' + port + '/kaydi
     }
     await sayfa.evaluate(() => { const a = document.getElementById('akis'); a.scrollTop = a.clientHeight * 20; a.dispatchEvent(new Event('scroll')); });
     await sayfa.waitForSelector('.setOzet', { timeout: 5000 }).catch(() => {});
-    const kutu = await sayfa.evaluate(() => { const d = document.querySelector('.setOzet'); return d ? { metin: d.innerText, konuB: !!d.querySelector('.setKonuB'), konuSatir: (d.querySelector('.setKonu') || {}).innerText || '' } : null; });
+    const kutu = await sayfa.evaluate(() => { const d = document.querySelector('.setOzet'); return d ? { metin: d.innerText, konuB: !!d.querySelector('.setKonuB'), konuSatir: (d.querySelector('.srYorum') || {}).innerText || '' } : null; });
     kontrol(cihaz + ': set kutusu açıldı', !!kutu);
-    kontrol(cihaz + ': zayıf konu satırı X', kutu && kutu.konuSatir.includes(X) && /3 yanlış/.test(kutu.konuSatir), kutu && kutu.konuSatir);
+    kontrol(cihaz + ': zayıf konu satırı X', kutu && kutu.konuSatir.includes(X) && /3 soruyu/.test(kutu.konuSatir), kutu && kutu.konuSatir);
     kontrol(cihaz + ': "Bu konuyu çalış" düğmesi', kutu && kutu.konuB);
     await sayfa.screenshot({ path: path.join(cikti, 'set-kutusu-' + cihaz + '.png') });
     await sayfa.waitForTimeout(300);
@@ -79,7 +79,7 @@ const port = sunucu.address().port, ADRES = 'http://127.0.0.1:' + port + '/kaydi
     const cozulmus = sira.slice(0, 20).filter(s => s.konu === X).map(s => s.id);
     kontrol(cihaz + ': çözülmemişler önde, çözülenler sonda', km.sira.slice(-cozulmus.length).every(id => cozulmus.includes(id)) && !km.sira.slice(0, x.length - cozulmus.length).some(id => cozulmus.includes(id)));
     kontrol(cihaz + ': konu şeridi', km.serit.includes(X) && km.serit.includes('Tüm ders'), km.serit);
-    kontrol(cihaz + ': sayaç konu sayısına göre', km.sayac === '1/' + Math.min(20, x.length) || km.sayac === 'Set 1 · 1/' + Math.min(20, x.length), km.sayac);
+    kontrol(cihaz + ': sayaç konu sayısına göre', km.sayac === 'Soru 1/' + Math.min(20, x.length) || km.sayac === 'Set 1 · Soru 1/' + Math.min(20, x.length), km.sayac);
     kontrol(cihaz + ': olay konu-calis/ac', gc.some(p => p === 'konu-calis/sgs/turkce/ac'), gc.join(' | '));
     await sayfa.screenshot({ path: path.join(cikti, 'konu-calisma-' + cihaz + '.png') });
     // yanlış ad: bütün ders açılır, şerit yok

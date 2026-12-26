@@ -122,6 +122,7 @@ h2{font-size:17px;margin:30px 0 10px}
     <p class="dip">Sayılar hesabındaki cevaplarından hesaplanır; pano ve Hesabım'la aynı kayıt. Giriş yapmadıysan bu cihazdaki son 500 cevabın sayılır.</p>
   </div>
 </div>
+<script src="konu-adi.js"></script>
 <script src="calisma-ozet.js?v=20261226b"></script>
 <!-- 07.10: yanlış kutusu hesaba bağlı (üye girişliyse); hesaptan gelen değişince sayfa yeniden çizilir -->
 <script src="uye-durumu.js?v=20261123a"></script>
@@ -169,7 +170,7 @@ h2{font-size:17px;margin:30px 0 10px}
     if(o.zorKonu.length){
       $('ylZor').innerHTML=o.zorKonu.map(function(z){
         var b=C.dersBul(d,z.ders,KOD);
-        return '<div class="satir"><div><div class="ad">'+esc(z.konu)+'</div><div class="not">'+esc(z.ders)+' · son '+z.soru+' cevabın '+z.dogru+' doğru</div></div>'+(b?'<a class="btn ikinci" href="'+esc(b.sayfa+'?konu='+encodeURIComponent(z.konu)+'&adet=10')+'">Çalış</a>':'')+'</div>';
+        return '<div class="satir"><div><div class="ad">'+esc((window.ttKonuAdi?ttKonuAdi(z.konu):z.konu))+'</div><div class="not">'+esc(z.ders)+' · son '+z.soru+' cevabın '+z.dogru+' doğru</div></div>'+(b?'<a class="btn ikinci" href="'+esc(b.sayfa+'?konu='+encodeURIComponent(z.konu)+'&adet=10')+'">Çalış</a>':'')+'</div>';
       }).join('');
     } else {
       $('ylZor').innerHTML='<p style="margin:0;color:var(--muted)">Bir konuda en az 3 soru çözünce burada en çok zorlandığın konular görünür.</p>';
@@ -230,7 +231,7 @@ h2{font-size:17px;margin:30px 0 10px}
   function ayrinti(x,h){ var b=dizin&&C.dersBul(dizin,x.ders,KOD); return b?'<a href="'+esc(b.sayfa+'#q='+encodeURIComponent(x.id)+'&incele='+(h==='?'?'bos':h||'yok'))+'">Ayrıntılı çözüm →</a>':''; }
   function kart(x,cv){
     var s=SORU[x.id], z=D[x.id]||{}, c=z.once||cv[x.id], bos=c&&c.c==='?', bilir=c&&/^[A-E]$/.test(c.c), v=vadeli(x);
-    var h='<article class="yk" data-id="'+esc(x.id)+'"><div class="ykUst"><div><h3>'+esc(s?ad(s):x.konu)+'</h3><p class="ykKonu">'+esc(x.konu)+(c?tarih(c.t):'')+'</p></div><span class="ykGun'+(v?' b':'')+'">'+gun(x)+'</span></div>';
+    var h='<article class="yk" data-id="'+esc(x.id)+'"><div class="ykUst"><div><h3>'+esc(s?ad(s):(window.ttKonuAdi?ttKonuAdi(x.konu):x.konu))+'</h3><p class="ykKonu">'+esc((window.ttKonuAdi?ttKonuAdi(x.konu):x.konu))+(c?tarih(c.t):'')+'</p></div><span class="ykGun'+(v?' b':'')+'">'+gun(x)+'</span></div>';
     if(!s) return h+'<p class="ykKonu">Soru açılıyor…</p></article>';
     if(z.coz){
       h+='<p class="ykMetin">'+esc(s.soru)+'</p>'+Object.keys(s.siklar).sort().map(function(k){ var r=z.yeni?(k===s.dogru?' d':k===z.yeni?' y':''):''; return '<button type="button" class="ykSik'+r+'" data-k="'+k+'"'+(z.yeni?' disabled':'')+'><b>'+k+')</b><span>'+esc(s.siklar[k])+'</span></button>'; }).join('');

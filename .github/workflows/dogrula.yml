@@ -811,6 +811,9 @@ jobs:
               kabuk: bash, komut: "node arac/nobetci-notu-sinavi.js" }
           - { ad: "Nobetci notu MUTASYON (3 kural bozulunca sinav duser mi)",
               kabuk: bash, komut: "node arac/nobetci-notu-sinavi.js --mutasyon" }
+          # 26.12 (dis rapor 123): konu adinin ekranda gorunen hali (konu-adi.js). GORMEZ: 26.12 sonrasi kasaya giren harfsiz kelime.
+          - { ad: "Konu adi gorunumu OZ-SINAVI (denklem cozme -> Denklem cozme, Turkce harfle)",
+              kabuk: bash, komut: "node arac/konu-adi-sinavi.js" }
           # 07.10 (Cem "yanlis kutusu da hesaba bagla" + "1.2.3"): site yanlis kutusu + cozulen kaydi hesap esitlemesi
           # (kutu-esitle.js: uc yonlu kutu, soru basina son cevap). GORMEZ: tablo/RLS/ag, sayfalarin yeniden cizmesi.
           - { ad: "Site kutu/kayit esitleme OZ-SINAVI (cihazlar arasi kutu ve cozulen kaydi)",

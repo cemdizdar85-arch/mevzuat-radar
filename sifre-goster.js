@@ -36,9 +36,11 @@
       b.setAttribute('aria-label', ac ? 'Şifreyi gizle' : 'Şifreyi göster');
     });
     sar.appendChild(b);
-    if (inp.form) inp.form.addEventListener('submit', function () {
-      if (inp.type === 'text') { inp.type = 'password'; b.textContent = 'Göster'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Şifreyi göster'); }
-    }, true);
+    function gizle() { if (inp.type === 'text') { inp.type = 'password'; b.textContent = 'Göster'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Şifreyi göster'); } }
+    if (inp.form) inp.form.addEventListener('submit', gizle, true);
+    /* 26.12 (dış rapor 128): "Göster" açıkken başka ekrana (giriş / kayıt / şifremi unuttum) geçip dönünce şifre açık duruyordu. Alan
+       ekrandan kalkınca (display:none) yeniden gizlenir; yalnız sayfa kaydırılınca gizlenmez. */
+    if (window.IntersectionObserver) new IntersectionObserver(function () { if (!inp.getClientRects().length) gizle(); }).observe(inp);
   }
   function tara(kok) { (kok.querySelectorAll ? kok : document).querySelectorAll('input[type=password]').forEach(kur); }
   function basla() {

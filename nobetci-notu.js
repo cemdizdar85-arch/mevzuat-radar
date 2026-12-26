@@ -124,11 +124,11 @@
     veriAl().then(function (v) {
       var o = ozet(d.son, v.idKonu, v.kanit), z = o.zayif, h = '';
       var deneme = A.kok + 'sinav-gibi.html?tur=ders&sinav=smmm&ders=' + encodeURIComponent(v.ders);
-      h += '<div class="etk">🧭 Nöbetçi notu · ' + d.n + '. soru</div>';
+      h += '<div class="etk">🧭 Nöbetçi notu · bu derste ' + d.n + ' cevap</div>';
       h += '<div class="buyuk">' + o.toplam + '\'da ' + o.dogru + ' doğru</div>';
       if (z) {
         var kl = v.kanit[z.konu], ds = donemSay(kl);
-        h += '<p>Bu ' + o.toplam + ' soruda en çok <b>' + esc(z.konu) + '</b> konusunda zorlandın (' + z.yanlis + ' yanlış).</p>';
+        h += '<p>Bu ' + o.toplam + ' soruda en çok <b>' + esc(window.ttKonuAdi ? window.ttKonuAdi(z.konu) : z.konu) + '</b> konusunda zorlandın (' + z.yanlis + ' yanlış).</p>';
         if (ds && v.pencere && v.donem) {
           h += '<p>Bu konu ' + esc(v.pencere.replace('-', '–')) + ' arasındaki ' + v.donem + ' sınavın <b>' + ds + '</b>\'' + ek(ds) + ' soruldu.</p>';
           h += '<details><summary>Kanıt: hangi sınav, kaçıncı soru</summary>' + esc(kanitMetni(kl)) + '</details>';

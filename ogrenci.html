@@ -705,6 +705,7 @@
 <script src="uye-durumu.js?v=20261123a"></script>
 <script src="uygulama-indir.js?v=20261028m"></script>
 <script src="sifre-goster.js"></script>
+<script src="konu-adi.js"></script>
 <script src="calisma-ozet.js?v=20261226b"></script>
 <script src="son20-kart.js?v=20261107a"></script>
 <!-- 07.10: yanlış kutusu hesaba bağlı (ücretsiz üye dahil); değişince 'tetikte-kutu' olayıyla kartlar yeniden çizilir -->
@@ -965,7 +966,7 @@
       : 'Sınavda en sık çıkan '+L.length+' konunun '+hic.length+' tanesine henüz hiç dokunmadın. Hepsinin sorusu bizde var; en sık çıkandan başla.';
     $('ogHataKListe').innerHTML=liste.slice(0,3).map(function(z,j){ var x=z.x;
       var durum=zayif.length?(x.olc+' soruda '+(x.dog||0)+' doğru · '):'';
-      return '<div class="hx-satir"><div><b>'+esc(x.konu)+'</b><small>'+(ys&&x.ders?esc(x.ders)+' · ':'')+esc(durum+kanit(x))+'</small></div>'
+      return '<div class="hx-satir"><div><b>'+esc((window.ttKonuAdi?ttKonuAdi(x.konu):x.konu))+'</b><small>'+(ys&&x.ders?esc(x.ders)+' · ':'')+esc(durum+kanit(x))+'</small></div>'
         +'<a class="og-btn og-kucuk'+(j===0?' ana':'')+'" href="'+esc(String(x.sayfa).indexOf('kaydir/')===0?x.sayfa+'?konu='+encodeURIComponent(String(x.konu).replace(/ — /g,' › ')):x.sayfa)+'">'+(zayif.length?'Çöz →':'Başla →')+'</a></div>'; }).join('')
       +(liste.length>3?'<p class="og-alt" style="margin:8px 0 0;font-size:13px"><a class="og-link" id="ogKalanK" href="#ogHedefK">Kalan '+(liste.length-3)+' konu →</a></p>':'');
     kap.classList.remove('og-gizli');
@@ -987,7 +988,7 @@
     var cubuk=function(y,isaret,renk){ return '<span class="hk-cubuk"><i style="width:'+Math.max(0,Math.min(100,y))+'%;background:'+renk+'"></i>'+(isaret!=null?'<b style="left:'+isaret+'%"></b>':'')+'</span>'; };
     var satir=function(z,ilk){ var x=z.x, sy=Math.round(100*Math.min(1,x.coz/z.hs));
       var durum=z.tamam?'<span class="hk-et iyi">✓ Hedefte</span>':x.coz===0?'<span class="hk-et">Başlamadın</span>':(z.oran!==null&&z.oran<HEDEF_ORAN)?'<span class="hk-et kotu">Doğru oranı düşük</span>':'<span class="hk-et orta">Devam</span>';
-      return '<div class="hk-satir'+(z.tamam?' hk-tamam':'')+'" data-k="'+esc((x.ders||'')+'|'+x.konu)+'"><div class="hk-bas"><b>'+esc(x.konu)+'</b>'+durum+'</div>'
+      return '<div class="hk-satir'+(z.tamam?' hk-tamam':'')+'" data-k="'+esc((x.ders||'')+'|'+x.konu)+'"><div class="hk-bas"><b>'+esc((window.ttKonuAdi?ttKonuAdi(x.konu):x.konu))+'</b>'+durum+'</div>'
         +(ys?'<small class="hk-ders">'+esc(x.ders)+'</small>':'')
         +'<div class="hk-olcu"><span>Soru <b>'+x.coz+' / '+z.hs+'</b></span>'+cubuk(sy,null,'var(--amber-dolgu)')+'</div>'
         +'<div class="hk-olcu"><span>Doğru '+(z.oran===null?'<b>—</b> <small>(5 soru sonra)</small>':'<b>%'+z.oran+'</b> / %'+HEDEF_ORAN)+'</span>'+cubuk(z.oran===null?0:z.oran,HEDEF_ORAN,z.oran!==null&&z.oran>=HEDEF_ORAN?'var(--yesil,#2e7d32)':'var(--kirmizi,#c62828)')+'</div>'
@@ -1034,7 +1035,7 @@
           var enCok=g.k.reduce(function(m,x){ return Math.max(m,+x.donSay||0); },0);
           return '<details class="op-dk"'+(j?'':' open')+'><summary><span class="op-dk-ad"><b>'+esc(g.ders)+'</b><small>'+g.k.length+' sık konuya hiç dokunmadın · en sık olanı '+r.donem+' dönemin '+enCok+' tanesinde soruldu</small></span><span class="op-et z">'+g.k.length+' konu</span></summary>'
             +g.k.map(function(x){
-              return '<div class="og-satir" style="align-items:flex-start"><div><b>'+esc(x.konu)+'</b><br><span style="font-size:13px;color:var(--muted)">'+esc(r.pencere.slice(0,4))+"'dan bu yana "+x.donSay+' sınavda soruldu, en son '+esc(x.son)+'</span>'
+              return '<div class="og-satir" style="align-items:flex-start"><div><b>'+esc((window.ttKonuAdi?ttKonuAdi(x.konu):x.konu))+'</b><br><span style="font-size:13px;color:var(--muted)">'+esc(r.pencere.slice(0,4))+"'dan bu yana "+x.donSay+' sınavda soruldu, en son '+esc(x.son)+'</span>'
                 +'<details style="font-size:12.5px;color:var(--muted);margin-top:2px"><summary style="cursor:pointer;color:var(--link)">Kanıt: hangi sınav, kaçıncı soru</summary>'+esc(x.kanit.map(function(z){ return z.donem+' s.'+z.soru; }).join(' · '))+'</details></div>'
                 +'<a class="og-btn og-kucuk" href="'+esc(x.sayfa)+'">Çöz →</a></div>'; }).join('')+'</details>'; }).join('');
       } else {
@@ -1628,7 +1629,7 @@
            dönem sayısı çıkmış soru metni okunarak, kanıtı "Sık çıkıp…" bölümünde). */
         var DK=(window.OP_DOK&&OP_DOK.tur==='konu'&&OP_DOK.sinav===s?OP_DOK.liste||[]:[]).filter(function(x){ return ad(x.ders)===ad(r.ad); });
         var dkHtml=!DK.length?'':'<div class="op-dt-dk"><b>Sık çıkıp hiç dokunmadığın konular · '+DK.length+'</b>'
-          +DK.map(function(x){ return '<div class="op-dt-dks"><span>'+esc(x.konu)+'<small class="op-dt-alt">'+OP_DOK.donem+' dönemin '+x.donSay+' tanesinde soruldu · en son '+esc(x.son)+'</small></span>'
+          +DK.map(function(x){ return '<div class="op-dt-dks"><span>'+esc((window.ttKonuAdi?ttKonuAdi(x.konu):x.konu))+'<small class="op-dt-alt">'+OP_DOK.donem+' dönemin '+x.donSay+' tanesinde soruldu · en son '+esc(x.son)+'</small></span>'
             +'<a class="og-btn op-coz" href="'+esc(x.sayfa||r.sayfa||'#')+'">Çöz</a></div>'; }).join('')+'</div>';
         /* 18.10 (Cem "1.2.3" madde 1): SET GELİŞİMİ - ders sayfasındaki 20 soruluk set raporları (hesap: OP_SET, ogrenci_sonuc tur='set';
            hesap boşsa bu cihazdaki kc_set_rapor). Son 8 set sütun grafiği + ilk sete göre değişim. 🚫 GÖRMEZ: 18.10 öncesi setler (kayıt yoktu). */

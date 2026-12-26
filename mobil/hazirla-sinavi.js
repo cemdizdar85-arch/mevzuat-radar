@@ -101,6 +101,7 @@ function kur(degisiklik) {
     'icerik-koruma.js': '/* koruma (09.10) */',
     'captcha.js': '/* captcha */',
     'cizerek-coz.js': '/* çizerek çöz (27.10) */',
+    'konu-adi.js': '/* konu adı görünümü (26.12) */',
     'kutuphane/caveat-600-latin.woff2': 'f',
     'kutuphane/caveat-600-latin-ext.woff2': 'f',
     'ses/cizim/x__kp-01/r1.mp3': 'm',
