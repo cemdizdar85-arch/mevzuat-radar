@@ -2,8 +2,8 @@
  "uretici": "arac/sgs-konu-dersi-esle.js",
  "not": "Staja Giriş: sitedeki konu → yayındaki sesli konu dersinin bölümleri (sırayla). Ders metni YOK; ders verisi ve ses paket kapılı (konu_dersi_getir, cizim-ses-paket). ek = sorusu olmayan konu, yanında sınav kanıtı.",
  "olcum": {
-  "yayinda_konu": 3,
-  "yayinda_bolum": 19
+  "yayinda_konu": 5,
+  "yayinda_bolum": 33
  },
  "dersler": {
   "Finansal Muhasebe": {
@@ -38,9 +38,97 @@
      "kisa": "Üç yıllık peşin kira nasıl bölünür?",
      "dk": 3
     }
+   ],
+   "Muhasebenin temel kavramları": [
+    {
+     "id": "konu/sgs-fm01-1",
+     "ad": "Kişilik kavramı",
+     "kisa": "Bu masraf dükkânın mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm01-2",
+     "ad": "Süreklilik ve dönemsellik",
+     "kisa": "Bu kira hangi yılın gideri?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm01-3",
+     "ad": "Nakit esası ve tahakkuk esası",
+     "kisa": "Satış hangi ayın geliri?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm01-4",
+     "ad": "Parayla ölçülme, maliyet esası, belge",
+     "kisa": "Makineyi kaç liraya yazayım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm01-5",
+     "ad": "İhtiyatlılık kavramı",
+     "kisa": "Beklediğim zararı yazayım mı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm01-6",
+     "ad": "Özün önceliği ve sosyal sorumluluk",
+     "kisa": "Kâğıtta yazan mı, gerçekte olan mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm01-7",
+     "ad": "Tutarlılık, tam açıklama, önemlilik",
+     "kisa": "Tabloyu okuyan neyi görmeli?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm01-8",
+     "ad": "On iki kavram bir arada",
+     "kisa": "Bu olay hangi kavram?",
+     "dk": 4
+    }
    ]
   },
   "Maliyet Muhasebesi": {
+   "Tam, değişken ve normal maliyet yöntemleri": [
+    {
+     "id": "konu/sgs-maliyet02-1",
+     "ad": "Asal, değişken ve tam maliyet",
+     "kisa": "Bir mum bana kaça mal oldu?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-maliyet02-2",
+     "ad": "Normal maliyet ve kapasite",
+     "kisa": "Boş duran yerin kirasını kim öder?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliyet02-3",
+     "ad": "Yöntemlerin farkından geri hesap",
+     "kisa": "Fark bana hangi gideri söyler?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliyet02-4",
+     "ad": "Yöntem değişince birim maliyet",
+     "kisa": "Bir mum kaç lira artar ya da azalır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliyet02-5",
+     "ad": "Katkı payı",
+     "kisa": "Satılan mum kiraya ne bırakır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-maliyet02-6",
+     "ad": "Yönteme göre kâr",
+     "kisa": "Hangi yöntem kârı yüksek gösterir?",
+     "dk": 4
+    }
+   ],
    "Satışların maliyeti tablosu": [
     {
      "id": "konu/sgs-maliyet-1",
