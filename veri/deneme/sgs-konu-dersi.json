@@ -2853,44 +2853,6 @@
      "dk": 3
     }
    ],
-   "Denetimin planlanması (BDS 300)": [
-    {
-     "id": "konu/sgs-denetim14-1",
-     "ad": "Strateji, plan ve sıraları",
-     "kisa": "Denetime nereden başlanır?",
-     "dk": 4
-    },
-    {
-     "id": "konu/sgs-denetim14-2",
-     "ad": "Stratejide dikkate alınanlar",
-     "kisa": "Strateji kurulurken ne düşünülür?",
-     "dk": 4
-    },
-    {
-     "id": "konu/sgs-denetim14-3",
-     "ad": "Denetim planının içeriği",
-     "kisa": "Denetim planında ne yazar?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-denetim14-4",
-     "ad": "Strateji ve planın değişmesi",
-     "kisa": "Plan yolda değişir mi?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-denetim14-5",
-     "ad": "Planlamanın denetime katkıları",
-     "kisa": "Planlama ne kazandırır?",
-     "dk": 4
-    },
-    {
-     "id": "konu/sgs-denetim14-6",
-     "ad": "Planlamada yapılan ve yapılmayan işler",
-     "kisa": "Bu iş planlamada mı yapılır?",
-     "dk": 3
-    }
-   ],
    "İlişkili taraflar (BDS 550)": [
     {
      "id": "konu/sgs-denetim19-1",
@@ -2926,6 +2888,44 @@
      "id": "konu/sgs-denetim19-6",
      "ad": "Görüşten önce son bakış",
      "kisa": "Kayıtta var mı, açıklaması anlaşılır mı?",
+     "dk": 3
+    }
+   ],
+   "Denetimin planlanması (BDS 300)": [
+    {
+     "id": "konu/sgs-denetim14-1",
+     "ad": "Strateji, plan ve sıraları",
+     "kisa": "Denetime nereden başlanır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim14-2",
+     "ad": "Stratejide dikkate alınanlar",
+     "kisa": "Strateji kurulurken ne düşünülür?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim14-3",
+     "ad": "Denetim planının içeriği",
+     "kisa": "Denetim planında ne yazar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim14-4",
+     "ad": "Strateji ve planın değişmesi",
+     "kisa": "Plan yolda değişir mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim14-5",
+     "ad": "Planlamanın denetime katkıları",
+     "kisa": "Planlama ne kazandırır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim14-6",
+     "ad": "Planlamada yapılan ve yapılmayan işler",
+     "kisa": "Bu iş planlamada mı yapılır?",
      "dk": 3
     }
    ],
@@ -3907,38 +3907,6 @@
      "dk": 4
     }
    ],
-   "Enflasyon ve işsizlik": [
-    {
-     "id": "konu/sgs-ekonomi10-1",
-     "ad": "İşgücü hesabı",
-     "kisa": "Kasabada kaç kişi işsiz?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-ekonomi10-2",
-     "ad": "İşsizlik türleri",
-     "kisa": "Bu kişi neden işsiz kaldı?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-ekonomi10-3",
-     "ad": "Dezenflasyon ve deflasyon",
-     "kisa": "Enflasyon düştü, fiyat da düştü mü?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-ekonomi10-4",
-     "ad": "Maliyet itişli enflasyon, Phillips eğrisi",
-     "kisa": "Fiyatı ne itti?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-ekonomi10-5",
-     "ad": "Enflasyonu ölçmek",
-     "kisa": "Bu ölçü hangi fiyatlara bakıyor?",
-     "dk": 4
-    }
-   ],
    "Dış ticaret teorileri ve dış ticaret politikası": [
     {
      "id": "konu/sgs-ekonomi05-1",
@@ -3986,6 +3954,38 @@
      "id": "konu/sgs-ekonomi05-8",
      "ad": "Etkin tarife haddi ve iktisadi birleşme",
      "kisa": "Yüzde yirmi vergi kaç korur?",
+     "dk": 4
+    }
+   ],
+   "Enflasyon ve işsizlik": [
+    {
+     "id": "konu/sgs-ekonomi10-1",
+     "ad": "İşgücü hesabı",
+     "kisa": "Kasabada kaç kişi işsiz?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ekonomi10-2",
+     "ad": "İşsizlik türleri",
+     "kisa": "Bu kişi neden işsiz kaldı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ekonomi10-3",
+     "ad": "Dezenflasyon ve deflasyon",
+     "kisa": "Enflasyon düştü, fiyat da düştü mü?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ekonomi10-4",
+     "ad": "Maliyet itişli enflasyon, Phillips eğrisi",
+     "kisa": "Fiyatı ne itti?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ekonomi10-5",
+     "ad": "Enflasyonu ölçmek",
+     "kisa": "Bu ölçü hangi fiyatlara bakıyor?",
      "dk": 4
     }
    ],
