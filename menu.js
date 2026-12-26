@@ -645,6 +645,7 @@ function yeniUst(){
   function cokCikan(){
     var v=basilan, m=/[?&#](?:sinav=)?(sgs|smmm|yeterlilik)(?![\w-])/i.exec(location.hash+'&'+location.search);
     if(!v&&m) v=m[1].toLowerCase();
+    if(!v&&/\/konu(lar)?(\.html)?$/.test(location.pathname)) v='yeterlilik';   /* 26.12: ?sinav=sgs yazmayan konu sayfası Yeterlilik'tir; son seçim SGS ise menü SGS'ye gidiyordu */
     if(!v) v=/yeterlilik|\/smmm\//.test(location.pathname)?'yeterlilik':/[-\/]sgs[-.\/]/.test(location.pathname)?'sgs':'';
     if(!v) try{ v=localStorage.getItem('tt_sinav')||''; }catch(e){}
     return v==='yeterlilik'||v==='smmm'?'en-cok-cikan-konular-yeterlilik.html':'en-cok-cikan-konular-sgs.html';
@@ -706,7 +707,7 @@ function kur(){
             kisi:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', oynat:'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM10 8.5v7l6-3.5z',
             etiket:'M3 12V4h8l10 10-8 8zM7.5 7.5h.01' };
     var OGELER=uyeAlt
-      ? [['index.html','Derslerim',I.ev],['sorular.html','Soru çöz',I.sinav],['yanlislarim.html','Yanlışlar',I.yanlis],[(function(){ var v=''; try{ v=localStorage.getItem('tt_sinav')||''; }catch(e){} return (v==='sgs'&&!/[?&]sinav=smmm/.test(location.search))||/[?&]sinav=sgs/.test(location.search)?'konular.html?sinav=sgs':'konular.html'; })(),'Konular',I.oynat],['ogrenci.html','Hesabım',I.kisi]]   /* 20.12: Staja Giriş üyesi kendi konularına · 19.12 Cem: denemeler kalktı; Deneme yerine Konular */
+      ? [['index.html','Derslerim',I.ev],['sorular.html','Soru çöz',I.sinav],['yanlislarim.html','Yanlışlar',I.yanlis],[(function(){ var v=''; try{ v=localStorage.getItem('tt_sinav')||''; }catch(e){} return (v==='sgs'&&!/[?&]sinav=smmm/.test(location.search)&&!/\/konu(lar)?(\.html)?$/.test(location.pathname))||/[?&]sinav=sgs/.test(location.search)?'konular.html?sinav=sgs':'konular.html'; })(),'Konular',I.oynat],['ogrenci.html','Hesabım',I.kisi]]   /* 20.12: Staja Giriş üyesi kendi konularına · 19.12 Cem: denemeler kalktı; Deneme yerine Konular */
       : [['index.html','Ana sayfa',I.ev],['sorular.html','Sınavlar',I.sinav],[ornekYol,'Örnek sorular',I.oynat],['fiyat.html','Fiyatlar',I.etiket],['ogrenci.html','Giriş yap',I.kisi]];
     var aktif=yol===''?'index.html':yol;
     var st2=document.createElement('style');

@@ -334,6 +334,7 @@ kopyala(kutuphane);
    kopyalanmayınca betik 404 olur, düğme hiç çıkmazdı. Kalem yazısı + herkese açık sesler (ses/cizim, ~2,7 MB) pakete girer.
    Kasa sesleri (KGK, imzalı adres) uygulamada yok: KGK uygulamaya alınmıyor (yukarıda 27.09 notu). */
 kopyala('cizerek-coz.js');
+kopyala('konu-adi.js');   /* 26.12 konu adının ekranda görünen hâli (ders sayfaları) */
 for (const f of ['caveat-600-latin.woff2', 'caveat-600-latin-ext.woff2']) kopyala('kutuphane/' + f);
 let sesSay = 0;
 if (var_('ses/cizim')) for (const d of fs.readdirSync(path.join(KOK, 'ses', 'cizim'))) {

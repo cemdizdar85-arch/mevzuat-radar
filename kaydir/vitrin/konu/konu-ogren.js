@@ -71,7 +71,7 @@
     LISTE = l; ustKart(); tara();
     new MutationObserver(function () { ustKart(); tara(); }).observe(document.getElementById('akis'), { subtree: true, attributes: true, attributeFilter: ['class'] });
     var kq = new URLSearchParams(location.search).get('konu') || '', kn = kq.indexOf('/') > 0 ? SORULAR.findIndex(function (x) { return x.id === kq; }) : -1; // eslint-disable-line no-undef
-    var q = kn >= 0 ? ['', String(kn + 1), '1'] : /[?&]konu=(\d+)(?:\.(\d+))?/.exec(location.search), s = q && SORULAR[q[1] - 1], m = s && LISTE[s.id]; // eslint-disable-line no-undef
-    if (m) { var c = document.querySelector('section.kart[data-i="' + (q[1] - 1) + '"]'); if (c) c.scrollIntoView(); ac(m, Math.min((q[2] || 1) - 1, m.bolumler.length - 1)); }
+    var q = kn >= 0 ? ['', String(kn + 1)] : /[?&]konu=(\d+)(?:\.(\d+))?/.exec(location.search), s = q && SORULAR[q[1] - 1], m = s && LISTE[s.id]; // eslint-disable-line no-undef
+    if (m) { var c = document.querySelector('section.kart[data-i="' + (q[1] - 1) + '"]'); if (c) c.scrollIntoView(); ac(m, q[2] ? Math.min(q[2] - 1, m.bolumler.length - 1) : siradaki(m));   /* 26.12: bölüm yazılmamış bağlantı da karttaki gibi kaldığın bölümü açar */ }
   }).catch(function () {});
 })();

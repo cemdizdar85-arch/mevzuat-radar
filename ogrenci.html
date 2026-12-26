@@ -705,6 +705,7 @@
 <script src="uye-durumu.js?v=20261123a"></script>
 <script src="uygulama-indir.js?v=20261028m"></script>
 <script src="sifre-goster.js"></script>
+<script src="konu-adi.js"></script>
 <script src="calisma-ozet.js?v=20261226b"></script>
 <script src="son20-kart.js?v=20261107a"></script>
 <!-- 07.10: yanlış kutusu hesaba bağlı (ücretsiz üye dahil); değişince 'tetikte-kutu' olayıyla kartlar yeniden çizilir -->
@@ -837,8 +838,9 @@
         h+='<b>Açık</b><span class="og-paket-alt">'+(bit?esc(bit)+' tarihine kadar':'süresiz')+'</span>'
           +'<div class="og-btnler"><a class="og-btn ana" href="'+s.gir+'">Sınava gir</a><a class="og-btn" href="'+s.devam+'">Soru çöz</a><a class="og-btn" href="#ogIlerleme">İlerlemem</a></div>';
       } else {
-        h+='<b>Açık</b><span class="og-paket-alt">'+(bit?esc(bit)+' tarihine kadar':'süresiz')+'</span>'
-          +'<p class="og-alt" style="margin:8px 0 0;font-size:13.5px">Soruları yayına hazırlıyoruz; açıldığı gün e-postana haber gelir.</p>';
+        /* 26.12: "Açık" ile "hazırlıyoruz" yan yanaydı; paket hakkı ile içeriğin durumu ayrı yazılır */
+        h+='<b>İçerik hazırlanıyor</b><span class="og-paket-alt">Paketin tanımlı: '+(bit?esc(bit)+' tarihine kadar':'süresiz')+'</span>'
+          +'<p class="og-alt" style="margin:8px 0 0;font-size:13.5px">Sorular henüz açılmadı; açıldığı gün e-postana haber gelir.</p>';
       }
       if(o.dersler&&o.dersler.length) h+='<p class="og-alt" style="margin:8px 0 0;font-size:13px">Dersler: '+o.dersler.map(esc).join(' · ')+'</p>';
       return h+'</div>';
@@ -964,10 +966,15 @@
       : 'Sınavda en sık çıkan '+L.length+' konunun '+hic.length+' tanesine henüz hiç dokunmadın. Hepsinin sorusu bizde var; en sık çıkandan başla.';
     $('ogHataKListe').innerHTML=liste.slice(0,3).map(function(z,j){ var x=z.x;
       var durum=zayif.length?(x.olc+' soruda '+(x.dog||0)+' doğru · '):'';
-      return '<div class="hx-satir"><div><b>'+esc(x.konu)+'</b><small>'+(ys&&x.ders?esc(x.ders)+' · ':'')+esc(durum+kanit(x))+'</small></div>'
+      return '<div class="hx-satir"><div><b>'+esc((window.ttKonuAdi?ttKonuAdi(x.konu):x.konu))+'</b><small>'+(ys&&x.ders?esc(x.ders)+' · ':'')+esc(durum+kanit(x))+'</small></div>'
         +'<a class="og-btn og-kucuk'+(j===0?' ana':'')+'" href="'+esc(String(x.sayfa).indexOf('kaydir/')===0?x.sayfa+'?konu='+encodeURIComponent(String(x.konu).replace(/ — /g,' › ')):x.sayfa)+'">'+(zayif.length?'Çöz →':'Başla →')+'</a></div>'; }).join('')
-      +(liste.length>3?'<p class="og-alt" style="margin:8px 0 0;font-size:13px"><a class="og-link" href="#ogHedefK">Kalan '+(liste.length-3)+' konu →</a></p>':'');
+      +(liste.length>3?'<p class="og-alt" style="margin:8px 0 0;font-size:13px"><a class="og-link" id="ogKalanK" href="#ogHedefK">Kalan '+(liste.length-3)+' konu →</a></p>':'');
     kap.classList.remove('og-gizli');
+    /* 26.12: bağlantı kapalı listenin başına gidiyor, kalan konular görünmüyordu → liste açılır, sıradaki konunun satırı ortaya gelir */
+    var kln=$('ogKalanK'); if(kln) kln.addEventListener('click',function(e){
+      var ara=(liste[3].x.ders||'')+'|'+liste[3].x.konu, st=[].find.call(document.querySelectorAll('#ogHedefKListe .hk-satir'),function(n){ return n.getAttribute('data-k')===ara; });
+      if(!st) return; e.preventDefault(); var dt=document.querySelector('#ogHedefKListe details'); if(dt) dt.open=true;
+      st.setAttribute('tabindex','-1'); st.scrollIntoView({block:'center'}); st.focus({preventScroll:true}); });
   }
   function hedefKonuCiz(r){
     var kap=$('ogHedefK'); if(!kap) return;
@@ -981,7 +988,7 @@
     var cubuk=function(y,isaret,renk){ return '<span class="hk-cubuk"><i style="width:'+Math.max(0,Math.min(100,y))+'%;background:'+renk+'"></i>'+(isaret!=null?'<b style="left:'+isaret+'%"></b>':'')+'</span>'; };
     var satir=function(z,ilk){ var x=z.x, sy=Math.round(100*Math.min(1,x.coz/z.hs));
       var durum=z.tamam?'<span class="hk-et iyi">✓ Hedefte</span>':x.coz===0?'<span class="hk-et">Başlamadın</span>':(z.oran!==null&&z.oran<HEDEF_ORAN)?'<span class="hk-et kotu">Doğru oranı düşük</span>':'<span class="hk-et orta">Devam</span>';
-      return '<div class="hk-satir'+(z.tamam?' hk-tamam':'')+'"><div class="hk-bas"><b>'+esc(x.konu)+'</b>'+durum+'</div>'
+      return '<div class="hk-satir'+(z.tamam?' hk-tamam':'')+'" data-k="'+esc((x.ders||'')+'|'+x.konu)+'"><div class="hk-bas"><b>'+esc((window.ttKonuAdi?ttKonuAdi(x.konu):x.konu))+'</b>'+durum+'</div>'
         +(ys?'<small class="hk-ders">'+esc(x.ders)+'</small>':'')
         +'<div class="hk-olcu"><span>Soru <b>'+x.coz+' / '+z.hs+'</b></span>'+cubuk(sy,null,'var(--amber-dolgu)')+'</div>'
         +'<div class="hk-olcu"><span>Doğru '+(z.oran===null?'<b>—</b> <small>(5 soru sonra)</small>':'<b>%'+z.oran+'</b> / %'+HEDEF_ORAN)+'</span>'+cubuk(z.oran===null?0:z.oran,HEDEF_ORAN,z.oran!==null&&z.oran>=HEDEF_ORAN?'var(--yesil,#2e7d32)':'var(--kirmizi,#c62828)')+'</div>'
@@ -1028,7 +1035,7 @@
           var enCok=g.k.reduce(function(m,x){ return Math.max(m,+x.donSay||0); },0);
           return '<details class="op-dk"'+(j?'':' open')+'><summary><span class="op-dk-ad"><b>'+esc(g.ders)+'</b><small>'+g.k.length+' sık konuya hiç dokunmadın · en sık olanı '+r.donem+' dönemin '+enCok+' tanesinde soruldu</small></span><span class="op-et z">'+g.k.length+' konu</span></summary>'
             +g.k.map(function(x){
-              return '<div class="og-satir" style="align-items:flex-start"><div><b>'+esc(x.konu)+'</b><br><span style="font-size:13px;color:var(--muted)">'+esc(r.pencere.slice(0,4))+"'dan bu yana "+x.donSay+' sınavda soruldu, en son '+esc(x.son)+'</span>'
+              return '<div class="og-satir" style="align-items:flex-start"><div><b>'+esc((window.ttKonuAdi?ttKonuAdi(x.konu):x.konu))+'</b><br><span style="font-size:13px;color:var(--muted)">'+esc(r.pencere.slice(0,4))+"'dan bu yana "+x.donSay+' sınavda soruldu, en son '+esc(x.son)+'</span>'
                 +'<details style="font-size:12.5px;color:var(--muted);margin-top:2px"><summary style="cursor:pointer;color:var(--link)">Kanıt: hangi sınav, kaçıncı soru</summary>'+esc(x.kanit.map(function(z){ return z.donem+' s.'+z.soru; }).join(' · '))+'</details></div>'
                 +'<a class="og-btn og-kucuk" href="'+esc(x.sayfa)+'">Çöz →</a></div>'; }).join('')+'</details>'; }).join('');
       } else {
@@ -1088,6 +1095,9 @@
   var KASA_KOD={ sgs:'sgs', yeterlilik:'smmm', kgk:'kgk' };   /* 13.10: kgk eklendi (kasada henüz KGK seviye/deneme kaydı üretilmiyor; ilerleme ders düzeyinde) */
   /* 13.10: KGK içeriği açık mı (uye-durumu.js SINAVLAR.kgk.icerik — fiyat-motoru.js ICERIK_HAZIR.kgk ile aynı anahtar) */
   /* 26.12: set bitmeden yazılmış rapor mu (açıklama ve 🚫 GÖRMEZ: "Set gelişimi"nde). Grafik, "N set bitirdin" ve "Hoş geldin" aynı ölçüyü kullanır; KGK'de hep hayır. */
+  /* 26.12: set karnesi "Bilmiyorum"u da sayıyordu (18/20 = %90), Hesabım saymıyordu (18/19 = %95); artık ikisi de setin bütün soruları üzerinden.
+     Eski KGK kaydında boş, görülmemiş soru da olabilir; orada eski hesap kalır. */
+  function setOran(x,kod){ var eski=kod==='kgk'&&(+x.t||Date.parse(x.tarih)||0)<Date.UTC(2026,11,25,23,30), c=(+x.dogru||0)+(+x.yanlis||0)+(eski?0:(+x.bos||0)); return c?Math.round(100*(+x.dogru||0)/c):0; }
   function yarimSet(x,kod){ return kod!=='kgk'&&(+x.bos||0)>0&&(+x.t||Date.parse(x.tarih)||0)<Date.UTC(2026,11,25,23,30); }
   function kgkAcik(){ try{ return !!(window.TetikteUye&&TetikteUye.SINAVLAR&&TetikteUye.SINAVLAR.kgk&&TetikteUye.SINAVLAR.kgk.icerik); }catch(e){ return false; } }
   function cihazSonuclari(){
@@ -1534,9 +1544,9 @@
           .filter(function(x){ return x&&kc(x.ders)===kc(d.ad)&&(!x.sinav||x.sinav===kod)&&((+x.dogru||0)+(+x.yanlis||0))>0; })
           .sort(function(a,b){ return (+b.t||Date.parse(b.tarih)||0)-(+a.t||Date.parse(a.tarih)||0); }), sonHam=SRL[0];
         SRL=SRL.filter(function(x){ return !yarimSet(x,kod); })[0];   /* 26.12 Cem "Tam setleri say" */
-        var setY=SRL?' · son '+(SRL!==sonHam?'tam ':'')+'setin <b>Set '+(+SRL.set||'')+' %'+Math.round(100*(+SRL.dogru||0)/((+SRL.dogru||0)+(+SRL.yanlis||0)))+'</b>':'';
+        var setY=SRL?' · son '+(SRL!==sonHam?'tam ':'')+'setin <b>Set '+(+SRL.set||'')+' %'+setOran(SRL,kod)+'</b>':'';
         $('opHosMetin').innerHTML='👋 <b>Hoş geldin.</b> En son <b>'+esc(d.ad)+'</b> çalışıyordun'+setY+'. Devam edince önce henüz çözmediğin sorular gelir.';
-        try{ localStorage.setItem('sc_son_ozet_'+kod, JSON.stringify({ad:d.ad,sayfa:d.sayfa,set:SRL?(+SRL.set||null):null,oran:SRL?Math.round(100*(+SRL.dogru||0)/((+SRL.dogru||0)+(+SRL.yanlis||0))):null,t:Date.now()})); }catch(e){}   /* 18.10: ana sayfa üye şeridi okur */
+        try{ localStorage.setItem('sc_son_ozet_'+kod, JSON.stringify({ad:d.ad,sayfa:d.sayfa,set:SRL?(+SRL.set||null):null,oran:SRL?setOran(SRL,kod):null,t:Date.now()})); }catch(e){}   /* 18.10: ana sayfa üye şeridi okur */
         $('opHosBtn').href=d.sayfa; $('opHos').classList.remove('og-gizli'); },function(){}); }catch(e){}
     /* sekme: verisi YA DA paketi olan sınavlar (ilerlemeCiz yalnız veriye bakıyordu; paketli ama henüz testi olmayan sınav görünmüyordu) */
     try{ var var_={}; ['sgs','yeterlilik','kgk'].forEach(function(k){ var pk=P&&P.sinavlar&&P.sinavlar[k];
@@ -1599,7 +1609,7 @@
          kc_set_rapor). Bankanın büyüklüğü / toplam set sayısı YAZILMAZ (10.10 kararı: soru sayısı gizli). */
       var SETK={}; try{ (Array.isArray(window.OP_SET)&&window.OP_SET.length?window.OP_SET:(function(){ var l=yerel('kc_set_rapor',[]); return Array.isArray(l)?l:[]; })())
         .forEach(function(x){ if(!x||(x.sinav&&x.sinav!==kod)||yarimSet(x,kod)) return; var k=ad(x.ders), t=+x.t||Date.parse(x.tarih)||0, c=(+x.dogru||0)+(+x.yanlis||0); if(!c) return;
-          var g=SETK[k]||(SETK[k]={n:0,t:0,o:0}); g.n++; if(t>=g.t){ g.t=t; g.o=Math.round(100*(+x.dogru||0)/c); } }); }catch(e){}
+          var g=SETK[k]||(SETK[k]={n:0,t:0,o:0}); g.n++; if(t>=g.t){ g.t=t; g.o=setOran(x,kod); } }); }catch(e){}
       var sinavYazi=function(r){ var g=SETK[ad(r.ad)];
         return (r.ss?'Sınavda '+r.ss+' soru'+(ssTop?' · %'+Math.round(100*r.ss/ssTop):''):yet?'Sınavda ayrı oturum':'')
           +(g?(r.ss||yet?' · ':'')+g.n+' set bitirdin, son set %'+g.o:'')
@@ -1619,7 +1629,7 @@
            dönem sayısı çıkmış soru metni okunarak, kanıtı "Sık çıkıp…" bölümünde). */
         var DK=(window.OP_DOK&&OP_DOK.tur==='konu'&&OP_DOK.sinav===s?OP_DOK.liste||[]:[]).filter(function(x){ return ad(x.ders)===ad(r.ad); });
         var dkHtml=!DK.length?'':'<div class="op-dt-dk"><b>Sık çıkıp hiç dokunmadığın konular · '+DK.length+'</b>'
-          +DK.map(function(x){ return '<div class="op-dt-dks"><span>'+esc(x.konu)+'<small class="op-dt-alt">'+OP_DOK.donem+' dönemin '+x.donSay+' tanesinde soruldu · en son '+esc(x.son)+'</small></span>'
+          +DK.map(function(x){ return '<div class="op-dt-dks"><span>'+esc((window.ttKonuAdi?ttKonuAdi(x.konu):x.konu))+'<small class="op-dt-alt">'+OP_DOK.donem+' dönemin '+x.donSay+' tanesinde soruldu · en son '+esc(x.son)+'</small></span>'
             +'<a class="og-btn op-coz" href="'+esc(x.sayfa||r.sayfa||'#')+'">Çöz</a></div>'; }).join('')+'</div>';
         /* 18.10 (Cem "1.2.3" madde 1): SET GELİŞİMİ - ders sayfasındaki 20 soruluk set raporları (hesap: OP_SET, ogrenci_sonuc tur='set';
            hesap boşsa bu cihazdaki kc_set_rapor). Son 8 set sütun grafiği + ilk sete göre değişim. 🚫 GÖRMEZ: 18.10 öncesi setler (kayıt yoktu). */
@@ -1631,13 +1641,13 @@
            yarım gösterilir, ilk set-son set kıyasına girmez; kayıt değişmez. KGK'de görünüm eskisi gibi. Sonraki boş = "Bilmiyorum", set tamdır.
            🚫 GÖRMEZ: 21-26.12 arasında "Bilmiyorum" ile bitirilmiş tam set de yarım görünür (kayıttan ayrılamıyor; 26.12 sayımında 492 boşlu setin 19'u belirsiz). */
         var yarim=function(x){ return yarimSet(x,kod); };
-        if(SR.length){ var orn=function(x){ var c=(+x.dogru||0)+(+x.yanlis||0); return c?Math.round(100*(+x.dogru||0)/c):0; }, TAM=SR.filter(function(x){ return !yarim(x); }), yN=SR.length-TAM.length, tm=yN?'tam ':'',
+        if(SR.length){ var orn=function(x){ return setOran(x,kod); }, TAM=SR.filter(function(x){ return !yarim(x); }), yN=SR.length-TAM.length, tm=yN?'tam ':'',
             ilk=TAM.length?orn(TAM[0]):0, sonO=TAM.length?orn(TAM[TAM.length-1]):0;
           setHtml='<div class="op-dt-set"><div class="op-dt-set-ust"><b>Set gelişimi</b><span>'+(yN?(TAM.length?TAM.length+' tam set · ':'')+yN+' yarım set'+(TAM.length?'':' · henüz tam set yok'):SR.length+' set')+(TAM.length?' · son '+tm+'set %'+sonO:'')+(TAM.length>1?' · ilk '+tm+'sete göre '+(sonO-ilk>=0?'+':'−')+Math.abs(sonO-ilk)+' puan':'')+'</span></div>'
             +'<div class="op-sutunlar">'+SR.map(function(x){
               if(yarim(x)){ var cv=(+x.dogru||0)+(+x.yanlis||0); return '<div class="op-sutun op-yarim" title="Set '+(+x.set||'')+' yarım kaldı · '+(+x.boy)+' sorunun '+cv+' tanesini cevapladın"><span class="op-sb"><i style="height:'+Math.max(4,Math.round(100*cv/(+x.boy)))+'%"></i></span><small>'+cv+'/'+(+x.boy)+'</small><em>S'+(+x.set||'')+'</em></div>'; }
               var o=orn(x), rk=o>=70?'var(--green)':o>=55?'var(--amber-dolgu)':'var(--red)';
-              return '<div class="op-sutun" title="Set '+(+x.set||'')+' · '+(+x.dogru||0)+' doğru / '+(+x.yanlis||0)+' yanlış'+(x.puan!=null?' · '+x.puan+' puan':'')+'"><span class="op-sb"><i style="height:'+Math.max(4,o)+'%;background:'+rk+'"></i></span><small>%'+o+'</small><em>S'+(+x.set||'')+'</em></div>'; }).join('')+'</div>'
+              return '<div class="op-sutun" title="Set '+(+x.set||'')+' · '+(+x.dogru||0)+' doğru / '+(+x.yanlis||0)+' yanlış'+(+x.bos?' / '+(+x.bos)+' boş':'')+(x.puan!=null?' · '+x.puan+' puan':'')+'"><span class="op-sb"><i style="height:'+Math.max(4,o)+'%;background:'+rk+'"></i></span><small>%'+o+'</small><em>S'+(+x.set||'')+'</em></div>'; }).join('')+'</div>'
             +(yN?'<p class="op-yarim-not">Kesikli sütun yarım bırakılan settir: kaç soruyu cevapladığını gösterir, kıyasa girmez.</p>':'')+'</div>'; }
         dkHtml=setHtml+dkHtml;
         /* 05.12 Cem "burdan göster burdan bulayım": sesli Nöbetçi dersi olan sorular (soru_dersi_liste, paket kapılı) → ders sayfası

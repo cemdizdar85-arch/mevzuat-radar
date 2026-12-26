@@ -453,7 +453,7 @@
         window.__KASA_SIRALI = true;
         var qi = -1;
         if (qHedef) for (var n = 0; n < sorular.length; n++) if (String(sorular[n].id) === qHedef) { qi = n; break; }
-        if (qi > -1) try { history.replaceState(null, '', location.pathname + location.search + '#s=' + qi); } catch (e) {}
+        if (qi > -1) try { history.replaceState(null, '', location.pathname + location.search + '#s=' + qi + ((location.hash.match(/&incele=(?:[A-E]|bos|yok)\b/) || [])[0] || '')); } catch (e) {}   /* 26.12: Yanlışlarım → Ayrıntılı çözüm */
       }
       document.getElementById('akis').innerHTML = '';
       calistir(sorular);

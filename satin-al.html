@@ -9,7 +9,8 @@
 <!-- 07.10 (Cem "görünüp kaybolan istemiyorum"; canlı ölçüm: "—" yer tutucular + boş paket kutusunun dolması, masaüstü yerleşim kayması
      0,24-0,30): sipariş alanı fiyat-motoru.js + sayfa betiği doldurana dek görünmez (3 sn yedek). -->
 <script>try{ document.documentElement.classList.add('sa-bekle'); setTimeout(function(){ document.documentElement.classList.remove('sa-bekle'); },5000); }catch(e){}</script>
-<style>html.sa-bekle #duzen,html.sa-bekle #mbar{visibility:hidden}</style>
+<style>html.sa-bekle #duzen,html.sa-bekle #mbar{visibility:hidden}.ders-azaldi{position:relative;margin:0 0 12px;padding:12px 52px 12px 14px;border:1px solid var(--amber);border-radius:12px;background:color-mix(in srgb,var(--amber) 10%,transparent);line-height:1.45}.ders-azaldi p{margin:4px 0 8px}.ders-azaldi button{font:inherit;cursor:pointer;min-height:44px;color:var(--ink)}.ders-azaldi .da-x{position:absolute;top:2px;right:2px;width:44px;border:0;background:none;font-size:18px}.ders-azaldi .da-geri{padding:0 14px;border:1px solid var(--ink);border-radius:10px;background:transparent;font-weight:700}
+</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -316,7 +317,7 @@ html body .akd.tamam:not(.acik) .akd-no{font-size:0!important}/* 25.12: ✓ işa
        e-postaya bağlanıyor, alıcı başka adresle/hiç girmeyince paket açıkta kalıyordu (31.10–01.11 üç vaka). Girişsiz
        alıcıya bilgi formu yerine bu kapı görünür; giriş/üyelikten sonra ?sonra= ile bu sayfaya döner, e-posta hesaptan gelir. -->
   <div id="girisKapi" hidden style="text-align:center;padding:6px 0 4px">
-    <p style="margin:0 0 6px;font-weight:800;font-size:17px">Önce hesabına gir</p>
+    <p id="gkBaslik" style="margin:0 0 6px;font-weight:800;font-size:17px">Önce hesabına gir</p>
     <p class="kucuk" style="margin:0 0 14px">Paketin hesabına açılır; ödeme bitince doğrudan soru çözmeye başlarsın.</p>
     <!-- 23.11 (Cem "Amazon gibi kolay", denetim: "Google ile tek dokunuş" yazıyordu ama düğme bu sayfada yoktu): Google düğmesi burada;
          dönüş ogrenci.html?sonra=<bu sayfa> (izin listesinde), giriş bitince bu sayfaya döner. E-posta yolu ikincil. -->
@@ -364,7 +365,7 @@ html body .akd.tamam:not(.acik) .akd-no{font-size:0!important}/* 25.12: ✓ işa
 
   <!-- 24.11 (Netflix/Amazon + Baymard: isteğe bağlı alan bağlantı arkasında): fatura tipi + T.C. kimlik / kurumsal alanlar kapalı gelir.
        Varsayılan aynen "Bireysel", T.C. kimlik aynen isteğe bağlı; alanlar, doğrulama ve sipariş kaydı DEĞİŞMEDİ. Kurumsal seçilince açık durur. -->
-  <details id="faturaEk" class="fatura-ek"><summary>Kurumsal fatura ya da T.C. kimlik no ekle <span style="font-weight:500">(isteğe bağlı)</span></summary>
+  <details id="faturaEk" class="fatura-ek"><summary><span id="faturaBas">Kurumsal fatura ya da T.C. kimlik no ekle</span> <span id="faturaBasEk" style="font-weight:500">(isteğe bağlı)</span></summary>
   <label class="et">Fatura tipi *</label>
   <div class="tip">
     <label><input type="radio" name="ftip" value="bireysel" checked> Bireysel</label>
@@ -422,6 +423,7 @@ html body .akd.tamam:not(.acik) .akd-no{font-size:0!important}/* 25.12: ✓ işa
     <tr id="ozIndSatir" style="display:none"><td id="ozIndAd">Kod indirimi</td><td class="sag" id="ozInd">—</td></tr>
     <tr id="ozTeklifSatir" style="display:none"><td>Anlık teklif (sana özel)</td><td class="sag" id="ozTeklif">—</td></tr>
     <tr><td>Ödenecek tutar (KDV dahil)</td><td class="sag" id="ozTop">—</td></tr>
+    <tr id="ozFaturaSatir" style="display:none"><td class="kucuk" colspan="2" id="ozFatura"></td></tr>
     <tr id="ozTaksitSatir" style="display:none"><td class="kucuk" colspan="2" id="ozTaksit" style="color:var(--ink);font-weight:700"></td></tr><!-- 23.11 denetim: taksit ödeme anında görünmüyordu -->
     <tr id="ozFatSatir" style="display:none"><td class="kucuk" colspan="2" id="ozFat"></td></tr>
   </table>
@@ -760,9 +762,11 @@ function dersCiz(){
   /* 03.10: ozetCiz her elçi kodu denetiminde de çağrılır; aynı paket için listeyi yeniden çizmek
      alıcının seçtiği dersleri siliyordu. Paket değişmediyse yalnız sayaç güncellenir. */
   if(document.getElementById('dersListe').getAttribute('data-pk') === secili.id){ dersSayacGuncelle(); return; }
-  var onceki = secilenDersler();   /* 18.10: ders sayısı değişince önceden işaretlenen dersler korunur (yeni tavana kadar) */
-  document.getElementById('dersListe').setAttribute('data-pk', secili.id);
   var havuz = dersHavuzu(secili), kgk = secili.id.indexOf('kgk-') === 0;
+  if(!SON_DERS.every(function(d){ return havuz.indexOf(d) > -1; })) SON_DERS = [];   /* öbür sınavın dersleri */
+  var eskiPk = SON_PAKET, fazla = SON_DERS.length > n ? SON_DERS.slice() : null;
+  var onceki = SON_DERS.slice();   /* 18.10: ders sayısı değişince önceden işaretlenen dersler korunur (yeni tavana kadar) */
+  document.getElementById('dersListe').setAttribute('data-pk', secili.id);
   /* 18.10 Cem ("tek ders diye giriyoruz, iki ders üç ders diye almam lazım, niye alamıyorum"): aynı ailenin ders/modül sayısı
      seçicisi (yeterlilik-1..4 · kgk-1..3). Düğme ilgili paket düğmesini işaretler; fiyat ve özet olağan değişim olayıyla güncellenir. */
   (function(){
@@ -797,15 +801,35 @@ function dersCiz(){
       .map(function(x){ x = x.trim().toLocaleLowerCase('tr-TR'); return x === 'temel hukuk' ? 'hukuk' : x; })   /* 12.10: 10.10'dan beri ders adı "Hukuk" (DERSLER); eski bağlantıdaki "Temel Hukuk" de eşleşsin. Önceki eşleme ters kalmıştı: ?dersler=Hukuk hiç işaretlenmiyordu */
       .filter(Boolean), isaret = 0;
     Array.prototype.forEach.call(document.querySelectorAll('#dersListe input'), function(i){
-      if(isaret < n && on.indexOf(i.value.toLocaleLowerCase('tr-TR')) > -1){ i.checked = true; isaret++; }
+      if(!fazla && isaret < n && on.indexOf(i.value.toLocaleLowerCase('tr-TR')) > -1){ i.checked = true; isaret++; }
     });
-    if(!isaret && onceki.length){ Array.prototype.forEach.call(document.querySelectorAll('#dersListe input'), function(i){
+    if(!fazla && !isaret && onceki.length){ Array.prototype.forEach.call(document.querySelectorAll('#dersListe input'), function(i){
       if(isaret < n && onceki.indexOf(i.value) > -1){ i.checked = true; isaret++; }
     }); }
   }catch(e){}
+  dersAzaldi(fazla, eskiPk, n, kgk);
+  if(!fazla){ SON_DERS = secilenDersler(); SON_PAKET = secili.id; }   /* seçim beklerken eski dersler unutulmaz */
   kutu.style.display = 'block';
   dersSayacGuncelle();
 }
+/* 26.12: 4 dersten 2'ye inince ilk iki ders kalıyor, öbür ikisi habersiz düşüyordu. Artık hiçbiri kendiliğinden seçilmez:
+   önceki dersler yazılır, kalacakları kişi işaretler ya da tek düğmeyle eski seçimine döner. */
+function dersAzaldi(fazla, eskiPk, n, kgk){
+  var e = document.getElementById('dersAzaldi'); if(e) e.remove();
+  if(!fazla) return;
+  var ne = kgk ? 'modül' : 'ders', d = document.createElement('div'); d.id = 'dersAzaldi'; d.className = 'ders-azaldi'; d.setAttribute('role', 'status');
+  d.innerHTML = '<button type="button" class="da-x" aria-label="Kapat">✕</button><b>' + n + ' ' + ne + ' kalacak, hangisi olsun?</b><p></p><button type="button" class="da-geri">' + fazla.length + ' ' + ne + ' seçimine geri dön</button>';
+  d.querySelector('p').textContent = 'Az önce seçtiklerin: ' + fazla.join(', ') + '. Kalacak ' + (n === 1 ? 'olanı' : 'olanları') + ' aşağıdan işaretle.';
+  d.querySelector('.da-x').addEventListener('click', function(){ d.remove(); });
+  var r = document.querySelector('input[name=paket][value="' + eskiPk + '"]'); if(!r) d.querySelector('.da-geri').remove();
+  else d.querySelector('.da-geri').addEventListener('click', function(){
+    r.checked = true; r.dispatchEvent(new Event('change', { bubbles:true }));
+    Array.prototype.forEach.call(document.querySelectorAll('#dersListe input'), function(i){ i.checked = fazla.indexOf(i.value) > -1; });
+    document.getElementById('dersListe').dispatchEvent(new Event('change', { bubbles:true }));
+  });
+  document.getElementById('dersListe').insertAdjacentElement('beforebegin', d);
+}
+var SON_DERS = [], SON_PAKET = '';   /* 26.12: ders sayısı azalınca hangi derslerin kalacağını kişi seçer */
 var ACIK_DERS = [];   /* 03.11: girişli üyenin hesabında süren Yeterlilik dersleri (oturum okununca dolar) */
 function dersSayacGuncelle(){
   var n = dersSayisi(secili), kgk = !!(secili && secili.id.indexOf('kgk-') === 0);
@@ -832,7 +856,7 @@ function dersSayacGuncelle(){
                            : '<b style="color:var(--amber)">' + s + '/' + n + ' seçildi</b>';
   }
 }
-document.getElementById('dersListe').addEventListener('change', dersSayacGuncelle);
+document.getElementById('dersListe').addEventListener('change', function(){ dersSayacGuncelle(); SON_DERS = secilenDersler(); SON_PAKET = secili ? secili.id : ''; });
 /* 18.10: ders sayısı seçicisi → ilgili paket düğmesi (olağan change olayı: özet, elçi denetimi, ölçüm aynı yoldan) */
 document.getElementById('dersSayi').addEventListener('click', function(e){
   var b = e.target.closest('button[data-pk]'); if(!b || b.getAttribute('aria-pressed') === 'true') return;
@@ -1186,6 +1210,21 @@ function davetKodOku(){
   rozetCiz();
 })();
 
+/* 26.12: seçim adrese yazılır (?paket= &dersler= &donem=); yenileyince ve geri gelince aynı seçim durur. Eskiden adres ilk
+   pakette kalıyordu: tek ders seçen kişi yenileyince "tüm dersler"e dönüyordu. Adresin öteki bilgileri (t, e, d, ekle) korunur. */
+function secimAdrese(){
+  if(!secili) return;
+  try{
+    var u = new URL(location.href), q = u.searchParams, once = u.toString(), n = dersSayisi(secili), d = secilenDersler();
+    q.set('paket', secili.id);
+    if(n){ if(d.length) q.set('dersler', d.join('|')); else q.delete('dersler'); }
+    if(secili.donemSec && secilenDonem()) q.set('donem', secilenDonem());
+    if(u.toString() !== once) history.replaceState(history.state, '', u.toString());
+  }catch(e){}
+}
+document.addEventListener('change', function(e){
+  if(e.target && e.target.closest && e.target.closest('#paketler, #dersKutu, #donemKutu')) secimAdrese();
+});
 /* ---- 03.10 AKORDİYON + MOBİL ÇUBUK ----
    1 Paket · 2 Bilgilerin: aynı anda tek adım açık; "Devam" adımı doğrular, tamamlanan adım tek satırlık özete döner.
    ?paket= ile gelindiyse (ya da tek paket varsa) 1. adım baştan özet hâlinde, 2. adım açık gelir; geri dönüşte dolu
@@ -1217,7 +1256,8 @@ function davetKodOku(){
     return '';
   }
   function hataYaz(n, m){ var h = $('akd' + n + 'h'); h.textContent = m || ''; h.style.display = m ? 'block' : 'none';
-    if(n === 2 && m && /Kurumsal|kimlik/.test(m)){ var fe = $('faturaEk'); if(fe) fe.open = true; } }   /* 24.11: hata katlı bölümdeyse açılır */
+    if(n === 2 && m && /Kurumsal|kimlik/.test(m)){ var fe = $('faturaEk'); if(fe) fe.open = true;
+      var fa = $(/Kurumsal/.test(m) ? (faturaEksik() || 'unvan') : 'tckn'); setTimeout(function(){ fa.focus({ preventScroll:true }); fa.scrollIntoView({ block:'center' }); }, 450); } }   /* 26.12: ilk eksik alana gider · 24.11: hata katlı bölümdeyse açılır */
   function ac(n, kaydir){
     for(var i = 1; i <= 2; i++){
       var a = adimlar[i], acik = (i === n), g = a.querySelector('.akd-govde');
@@ -1237,6 +1277,17 @@ function davetKodOku(){
     var bos = $('onTek').checked ? null : $('onTek');   /* 24.11: tek onay kutusu */
     if(bos){ setTimeout(function(){ bos.focus({ preventScroll:true }); }, mobil.matches ? 450 : 0); }
   }
+  /* 26.12 (dış rapor 131): fatura bölümü kapanınca seçilen fatura tipi hiçbir yerde görünmüyordu; artık başlıkta ve özette yazar */
+  function faturaEksik(){ return !deger('unvan') ? 'unvan' : !/^\d{10,11}$/.test(deger('vkn')) ? 'vkn' : !deger('vd') ? 'vd' : ''; }
+  function faturaCiz(){
+    var k = document.querySelector('input[name=ftip]:checked').value === 'kurumsal', tc = deger('tckn'), eksik = k && faturaEksik();
+    var y = k ? 'Kurumsal' + (deger('unvan') ? ' · ' + deger('unvan') : '') + (eksik ? ' · bilgiler eksik' : '') : 'Bireysel' + (/^\d{11}$/.test(tc) ? ' · T.C. kimlik no eklendi' : '');
+    $('faturaBas').textContent = (k || tc) ? 'Fatura: ' + y : 'Kurumsal fatura ya da T.C. kimlik no ekle';
+    $('faturaBasEk').textContent = (k || tc) ? '(değiştir)' : '(isteğe bağlı)';
+    $('ozFatura').textContent = 'Fatura: ' + y;
+    $('ozFaturaSatir').style.display = secili && !document.body.classList.contains('giris-yok') ? '' : 'none';
+    ['unvan','vkn','vd'].forEach(function(i){ if(k) $(i).setAttribute('aria-required', 'true'); else $(i).removeAttribute('aria-required'); });
+  }
   window.akdOzetCiz = function(){
     try{ var ern = !secili ? '' : /sgs/.test(secili.id) ? 'sgs' : /yet/.test(secili.id) ? 'yet' : 'yok';   /* 24.11: erişim cümlesi seçili sınava göre */
       Array.prototype.forEach.call(document.querySelectorAll('[data-ern]'), function(e){ e.hidden = !!ern && e.getAttribute('data-ern') !== ern; }); }catch(e){}
@@ -1245,6 +1296,7 @@ function davetKodOku(){
       $('akd1o').textContent = secili.ad + (dnm ? ' · ' + dnm.ad : '') + ' — ' + tl(odenecekTutar()) + ' TL (KDV dahil)';   /* paket adı ders sayısını zaten taşır */
     } else { $('akd1o').textContent = ''; }
     $('akd2o').textContent = [deger('ad'), deger('mail')].filter(Boolean).join(' · ');
+    faturaCiz();
     $('mbTop').textContent = secili ? tl(odenecekTutar()) + ' TL' : '—';
     mbEtiket();
     adimlar[1].classList.toggle('tamam', !adim1Hata());
@@ -1299,7 +1351,8 @@ function davetKodOku(){
   }
   if(mobil.addEventListener){ mobil.addEventListener('change', barGuncelle); } else if(mobil.addListener){ mobil.addListener(barGuncelle); }
   /* 23.11 (denetim: girişsizde alt "Devam" hiçbir şey yapmıyordu — hata gizli alana yazılıyordu) */
-  function giriseGit(){ if(adim1Hata()){ akdHata(1, adim1Hata()); return; } ac(2, true); }
+  /* 26.12 (dış rapor 129): "Hesabına gir" kayıt formunu açıyordu; artık giriş formu gelir, "yeni hesap oluştur" hemen altında */
+  function giriseGit(){ if(adim1Hata()){ akdHata(1, adim1Hata()); return; } window.gkIstenen = 'giris'; if(window.gkModYap) window.gkModYap('giris'); ac(2, true); }
   var ozgb = $('ozGirisBtn'); if(ozgb) ozgb.addEventListener('click', giriseGit);
   $('mbGit').addEventListener('click', function(){
     if(document.body.classList.contains('giris-yok')){ giriseGit(); return; }
@@ -1797,8 +1850,11 @@ if(!KURULUM_TAMAM){ btn.disabled = true; }
       G('gkSifreEt').textContent = k ? 'Şifre belirle' : 'Şifre'; G('gkSifreIpucu').hidden = !k; G('gkKosulSatir').style.display = k ? '' : 'none';
       G('gkSifre').setAttribute('autocomplete', k ? 'new-password' : 'current-password'); G('gkSifre').name = k ? 'new-password' : 'password';
       G('gkGonder').textContent = k ? 'Hesabımı aç ve devam et' : 'Giriş yap ve devam et';
-      G('gkDegis').textContent = k ? 'Zaten hesabım var: giriş yap' : 'Hesabım yok: üye ol';
+      G('gkDegis').textContent = k ? 'Zaten hesabım var: giriş yap' : 'Hesabım yok: yeni hesap oluştur';
+      G('gkBaslik').textContent = k ? 'Önce hesabını aç' : 'Hesabına gir';
     }
+    window.gkModYap = function(m){ if(mod !== m){ hy(''); modYap(m); } };
+    modYap(window.gkIstenen || 'kayit');
     G('gkDegis').addEventListener('click', function(e){ e.preventDefault(); hy(''); modYap(mod === 'kayit' ? 'giris' : 'kayit'); });
     G('gkKosul').addEventListener('change', function(){ this.parentNode.classList.remove('onay-eksik'); hy(''); });
     f.addEventListener('submit', function(ev){
@@ -1848,12 +1904,11 @@ if(!KURULUM_TAMAM){ btn.disabled = true; }
       try{ gkKur(); }catch(e){}   /* 24.11: sayfa içi üyelik / giriş */
       try{ if(window.akdOzetCiz) window.akdOzetCiz(); }catch(e){}
       /* 23.11: Google ile devam et doğrudan bu sayfada; dönüş ogrenci.html?sonra=<bu sayfa> */
-      try{ if(window.ttGoogle) window.ttGoogle.kur({ sb: window.sb, kap: document.getElementById('girisGoogle'), donusSayfa: 'ogrenci.html', donusArama: '?sonra=' + geri }); }catch(e){}
+      try{ if(window.ttGoogle) window.ttGoogle.kur({ sb: window.sb, kap: document.getElementById('girisGoogle'), donusSayfa: 'ogrenci.html', get donusArama(){ secimAdrese(); return '?sonra=' + encodeURIComponent((location.pathname.split('/').pop() || 'satin-al.html') + location.search); } }); }catch(e){}
       /* 23.11 (bulgu 4): seçilen SGS dönemi dönüş adresine eklenir; dönen alıcı dönemi yeniden seçmez */
       ['girisKapiUye', 'girisKapiGiris'].forEach(function(id){ var a = document.getElementById(id); a.addEventListener('click', function(){
-        var dn = secilenDonem(); if(!dn) return;
-        var q = new URLSearchParams(location.search); q.set('donem', dn);
-        var g2 = encodeURIComponent((location.pathname.split('/').pop() || 'satin-al.html') + '?' + q.toString());
+        secimAdrese();   /* 26.12: paket, ders ve dönem adreste; dönüş hepsini geri getirir */
+        var g2 = encodeURIComponent((location.pathname.split('/').pop() || 'satin-al.html') + location.search);
         a.href = 'ogrenci.html?sonra=' + g2 + (id === 'girisKapiUye' ? '#uye-ol' : '');
       }); });
       return;

@@ -168,7 +168,7 @@
       return tutan === parca.length ? { r: r, puan: puan + (r.tur === 'konu' ? 30 : 0) + (r.sinav && r.sinav === ben ? 60 : 0) } : null;
     }).filter(Boolean).sort(function (a, b) { return b.puan - a.puan; }).map(function (x) { return x.r; });
   }
-  function ara(q) {
+  function ara(q, suzulu) {
     var t = katla(q).trim(), ben = benimSinav();
     if (!t) return KAYIT.filter(function (r) { return !r.sinav || !ben || r.sinav === ben; }).concat(KAYIT.filter(function (r) { return r.sinav && ben && r.sinav !== ben; }));
     var parca = t.split(/\s+/);
@@ -196,6 +196,19 @@
         return (tumu ? tutan === parca.length : tutan > 0) ? { r: r, puan: puan + tutan * 5 } : null;
       }).filter(Boolean).sort(function (a, b) { return b.puan - a.puan; })
         .map(function (x) { return x.r; });
+    }
+    /* 26.12 (dış rapor): "sgs vergi hukuku" 204 sonuç veriyordu; sınav adı konu adlarında geçmediği için "en az bir kelime" aramasına düşüyordu.
+       Sınav adı artık süzgeçtir: o sınavın kayıtları ile sınavsız sayfalar kalır, geri kalan kelimeler aranır. */
+    if (!suzulu) {
+      var sn = '', kalan = ' ' + t + ' ';
+      [['sgs', /\b(smmm )?staja giris\b|\bsgs\b/g], ['kgk', /\bkgk\b/g], ['smmm', /\b(smmm )?(yeterlilik|yeterlik|bitirme)\b|\bsmmm\b/g]].forEach(function (x) {
+        if (sn) return; var y = kalan.replace(x[1], ' '); if (y !== kalan) { sn = x[0]; kalan = y; } });
+      kalan = kalan.replace(/\s+/g, ' ').trim();
+      if (sn && kalan) {
+        var hepsi = KAYIT, l; KAYIT = KAYIT.filter(function (r) { return !r.sinav || r.sinav === sn; });
+        try { l = ara(kalan, true); } finally { KAYIT = hepsi; }
+        if (l.length) return l;
+      }
     }
     var tam = puanla(true);
     /* hiçbir sonuç bütün kelimeleri taşımıyorsa en az birini taşıyanlar ("kdv iadesi" -> KDV geçen dersler) */
