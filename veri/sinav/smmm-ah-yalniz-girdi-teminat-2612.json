@@ -1,0 +1,26 @@
+{
+ "ad": "teminat-2612",
+ "olusturma": "2026-12-26T20:59:17.662Z",
+ "kaynak_klasor": "onarim-teminat-2612",
+ "not": "smmm-ah-yalniz girdisi: kimlik + taslak parmak izi (sha256, model alanları hariç) + dayanak adı/resmî alıntı. Soru metni YOK.",
+ "kimlikler": [
+  {
+   "soru_id": "smmm-4k-a-fmuh-zor-r8/kp-02",
+   "taslak_sha": "2c0d5372772437d7d5ed10ba5e29848bb6e8c04873dc338d14437ba806c9761d",
+   "dayanaklar": [
+    {
+     "kaynak_ad": "THP 129 - ŞÜPHELİ TİCARİ ALACAKLAR KARŞILIĞI (-)",
+     "alinti": "Teminatlı alacaklarda karşılık, teminatı aşan kısım için ayrılır."
+    },
+    {
+     "kaynak_ad": "VUK (213 s.K.) m.323 - Şüpheli alacaklar [1/2]",
+     "alinti": "Teminatlı alacaklarda bu karşılık teminattan geri kalan miktara inhisar eder."
+    },
+    {
+     "kaynak_ad": "THP 122 - ALACAK SENETLERİ REESKONTU (-)",
+     "alinti": "senetli alacakların tasarruf değeri ile değerlenmesini sağlamak üzere alacak senetleri için ayrılan reeskont tutarlarının izlenmesinde kullanılır"
+    }
+   ]
+  }
+ ]
+}
