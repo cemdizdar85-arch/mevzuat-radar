@@ -3216,19 +3216,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-denetim-kolay",
-    "id": "kp-03",
-    "ders": "Denetim",
-    "konu": "analitik prosedurler",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-p-denetim-zor-r3-b2",
     "id": "kp-01",
     "ders": "Denetim",
     "konu": "denetim kaniti guvenilirligi",
     "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-denetim-kolay",
+    "id": "kp-03",
+    "ders": "Denetim",
+    "konu": "analitik prosedurler",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -3336,6 +3336,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-c2-denetim-kolay-r2",
+    "id": "kp-02",
+    "ders": "Denetim",
+    "konu": "denetim kanitlari",
+    "donem": 5,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t1-denetim-cokzor",
     "id": "kp-07",
     "ders": "Denetim",
@@ -3384,6 +3392,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-k5-denetim-zor",
+    "id": "kp-07",
+    "ders": "Denetim",
+    "konu": "denetim kalite kontrolu",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t5-denetim-kolay",
     "id": "kp-15",
     "ders": "Denetim",
@@ -3428,14 +3444,6 @@
     "id": "kp-02",
     "ders": "Denetim",
     "konu": "kasa denetimi",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c2-denetim-kolay-r2",
-    "id": "kp-02",
-    "ders": "Denetim",
-    "konu": "denetim kanitlari",
     "donem": 5,
     "kurtarma": false
   },
@@ -3517,14 +3525,6 @@
     "ders": "Denetim",
     "konu": "kasa denetimi var olma hedefi",
     "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k5-denetim-zor",
-    "id": "kp-07",
-    "ders": "Denetim",
-    "konu": "denetim kalite kontrolu",
-    "donem": 2,
     "kurtarma": false
   },
   {
@@ -3680,6 +3680,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t2-denetim-kolay",
+    "id": "kp-06",
+    "ders": "Denetim",
+    "konu": "bds 265 ic kontrol eksikligi",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-p-denetim-kolay-r3",
     "id": "kp-14",
     "ders": "Denetim",
@@ -3696,10 +3704,10 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2-denetim-kolay",
-    "id": "kp-06",
+    "etiket": "sgs-d3-denetim-kolay-r1",
+    "id": "kp-05",
     "ders": "Denetim",
-    "konu": "bds 265 ic kontrol eksikligi",
+    "konu": "bds 510 acilis bakiyeleri gorusu",
     "donem": 3,
     "kurtarma": false
   },
@@ -3776,11 +3784,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2-denetim-zor",
-    "id": "kp-09",
+    "etiket": "sgs-p-denetim-zor-r3",
+    "id": "kp-01",
     "ders": "Denetim",
-    "konu": "bds 230 calisma kagitlari",
-    "donem": 2,
+    "konu": "denetim kaniti guvenilirligi",
+    "donem": 7,
     "kurtarma": false
   },
   {
@@ -3789,6 +3797,14 @@
     "ders": "Denetim",
     "konu": "analitik prosedurler",
     "donem": 5,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-denetim-zor",
+    "id": "kp-09",
+    "ders": "Denetim",
+    "konu": "bds 230 calisma kagitlari",
+    "donem": 2,
     "kurtarma": false
   },
   {
@@ -3853,14 +3869,6 @@
     "ders": "Denetim",
     "konu": "onemli yanlislik riski",
     "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-denetim-zor-r3",
-    "id": "kp-01",
-    "ders": "Denetim",
-    "konu": "denetim kaniti guvenilirligi",
-    "donem": 7,
     "kurtarma": false
   },
   {
@@ -4040,14 +4048,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d3-denetim-kolay-r1",
-    "id": "kp-05",
-    "ders": "Denetim",
-    "konu": "bds 510 acilis bakiyeleri gorusu",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-p-denetim-cokzor-r3-b2",
     "id": "kp-10",
     "ders": "Denetim",
@@ -4152,19 +4152,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-denetim-zor3",
-    "id": "kp-01",
-    "ders": "Denetim",
-    "konu": "denetim kaniti yeterliligi",
-    "donem": 9,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-c2-denetim-kolay-r1",
     "id": "kp-06",
     "ders": "Denetim",
     "konu": "Belirli kalemler için özel hususlar (BDS 501)",
     "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-denetim-zor3",
+    "id": "kp-01",
+    "ders": "Denetim",
+    "konu": "denetim kaniti yeterliligi",
+    "donem": 9,
     "kurtarma": false
   },
   {
@@ -4248,6 +4248,22 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-d3-denetim-kolay-r1",
+    "id": "kp-10",
+    "ders": "Denetim",
+    "konu": "maddi olmayan duran varlik denetimi",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-denetim-zor-r4",
+    "id": "kp-01",
+    "ders": "Denetim",
+    "konu": "denetim kaniti guvenilirligi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-p-denetim-cokzor-r3",
     "id": "kp-02",
     "ders": "Denetim",
@@ -4280,18 +4296,18 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d3-denetim-kolay-r1",
-    "id": "kp-10",
-    "ders": "Denetim",
-    "konu": "maddi olmayan duran varlik denetimi",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-c5-denetim-cokzor-r1",
     "id": "kp-10",
     "ders": "Denetim",
     "konu": "yonetim kontrol ihlali hile turleri",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c5-denetim-cokzor-r1-2",
+    "id": "kp-02",
+    "ders": "Denetim",
+    "konu": "bds 230 calisma kagitlari ilave amaclar",
     "donem": 1,
     "kurtarma": false
   },
@@ -4368,14 +4384,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-denetim-zor-r4",
-    "id": "kp-01",
-    "ders": "Denetim",
-    "konu": "denetim kaniti guvenilirligi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-p-denetim-kolay-r4",
     "id": "kp-04",
     "ders": "Denetim",
@@ -4413,6 +4421,14 @@
     "ders": "Denetim",
     "konu": "bds 300 genel denetim stratejisi",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-bosluk-denetim",
+    "id": "kp-09",
+    "ders": "Denetim",
+    "konu": "bds 265 ic kontrol eksikligi",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -4512,14 +4528,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-bosluk-denetim",
-    "id": "kp-09",
-    "ders": "Denetim",
-    "konu": "bds 265 ic kontrol eksikligi",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-c2-denetim-cokzor-r1",
     "id": "kp-07",
     "ders": "Denetim",
@@ -4565,6 +4573,14 @@
     "ders": "Denetim",
     "konu": "dikkat cekilen hususlar paragrafi",
     "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-denetim-zor-r4",
+    "id": "kp-02",
+    "ders": "Denetim",
+    "konu": "denetim kanitlari",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -4688,6 +4704,30 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-p-denetim-zor-r1",
+    "id": "kp-12",
+    "ders": "Denetim",
+    "konu": "denetim kalite kontrolu",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c2-denetim-zor-r2",
+    "id": "kp-01",
+    "ders": "Denetim",
+    "konu": "denetim kaniti guvenilirligi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-denetim-cokzor",
+    "id": "kp-03",
+    "ders": "Denetim",
+    "konu": "analitik prosedurler",
+    "donem": 5,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t5-denetim-zor",
     "id": "kp-15",
     "ders": "Denetim",
@@ -4701,14 +4741,6 @@
     "ders": "Denetim",
     "konu": "denetim prosedurleri",
     "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-denetim-cokzor",
-    "id": "kp-03",
-    "ders": "Denetim",
-    "konu": "analitik prosedurler",
-    "donem": 5,
     "kurtarma": false
   },
   {
@@ -4744,14 +4776,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-denetim-zor-r4",
-    "id": "kp-02",
-    "ders": "Denetim",
-    "konu": "denetim kanitlari",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-c5-denetim-cokzor-r1",
     "id": "kp-18",
     "ders": "Denetim",
@@ -4765,6 +4789,14 @@
     "ders": "Denetim",
     "konu": "denetim riski",
     "donem": 5,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-bosluk-denetim",
+    "id": "kp-10",
+    "ders": "Denetim",
+    "konu": "bds 265 ic kontrol eksikligi",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -4853,22 +4885,6 @@
     "ders": "Denetim",
     "konu": "denetim calisma kagitlari",
     "donem": 5,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d3-denetim-zor-r1",
-    "id": "kp-01",
-    "ders": "Denetim",
-    "konu": "denetim kaniti guvenilirligi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-bosluk-denetim",
-    "id": "kp-10",
-    "ders": "Denetim",
-    "konu": "bds 265 ic kontrol eksikligi",
-    "donem": 3,
     "kurtarma": false
   },
   {
@@ -4992,14 +5008,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-denetim-kolay",
-    "id": "kp-03",
-    "ders": "Denetim",
-    "konu": "denetim kalite kontrolu",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-denetim-zor",
     "id": "kp-50",
     "ders": "Denetim",
@@ -5120,6 +5128,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-p-denetim-kolay-r1",
+    "id": "kp-05",
+    "ders": "Denetim",
+    "konu": "bds 265 ic kontrol eksikligi",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-d2-denetim-kolay-r2",
     "id": "kp-04",
     "ders": "Denetim",
@@ -5165,6 +5181,22 @@
     "ders": "Denetim",
     "konu": "gkgds calisma alani standartlari",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-denetim-zor",
+    "id": "kp-29",
+    "ders": "Denetim",
+    "konu": "bds 510 acilis bakiyeleri gorusu",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d3-denetim-zor-r1",
+    "id": "kp-01",
+    "ders": "Denetim",
+    "konu": "denetim kaniti guvenilirligi",
+    "donem": 7,
     "kurtarma": false
   },
   {
@@ -5221,14 +5253,6 @@
     "ders": "Denetim",
     "konu": "istatistiksel orneklem ozellikleri",
     "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d3-denetim-kolay-r3",
-    "id": "kp-02",
-    "ders": "Denetim",
-    "konu": "bds 265 ic kontrol eksikligi",
-    "donem": 3,
     "kurtarma": false
   },
   {
@@ -5296,22 +5320,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-denetim-cokzor-r1",
-    "id": "kp-11",
-    "ders": "Denetim",
-    "konu": "onceki denetciden alinacak bilgiler",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-denetim-zor-r4-b2",
-    "id": "kp-01",
-    "ders": "Denetim",
-    "konu": "denetim kaniti guvenilirligi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-denetim-kolay",
     "id": "kp-09",
     "ders": "Denetim",
@@ -5360,6 +5368,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-c2-denetim-kolay-r1",
+    "id": "kp-02",
+    "ders": "Denetim",
+    "konu": "denetim kanitlari",
+    "donem": 5,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t1-denetim-zor",
     "id": "kp-07",
     "ders": "Denetim",
@@ -5388,6 +5404,14 @@
     "id": "kp-79",
     "ders": "Denetim",
     "konu": "bds 230 denetim belgelendirme",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c5-denetim-cokzor-r1",
+    "id": "kp-11",
+    "ders": "Denetim",
+    "konu": "onceki denetciden alinacak bilgiler",
     "donem": 1,
     "kurtarma": false
   },
@@ -5440,19 +5464,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-denetim-cokzor-r2-2",
-    "id": "kp-02",
-    "ders": "Denetim",
-    "konu": "bds 230 calisma kagitlari ilave amaclar",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-k2-denetim-zor",
     "id": "kp-10",
     "ders": "Denetim",
     "konu": "sistematik secim (orneklem)",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d3-denetim-kolay-r3",
+    "id": "kp-02",
+    "ders": "Denetim",
+    "konu": "bds 265 ic kontrol eksikligi",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -5592,6 +5616,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-p-denetim-zor-r4-b2",
+    "id": "kp-01",
+    "ders": "Denetim",
+    "konu": "denetim kaniti guvenilirligi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-denetim-parti2",
     "id": "kp-04",
     "ders": "Denetim",
@@ -5621,14 +5653,6 @@
     "ders": "Denetim",
     "konu": "bagimsiz denetim",
     "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-denetim-zor-r4",
-    "id": "kp-04",
-    "ders": "Denetim",
-    "konu": "bds 265 ic kontrol eksikligi",
-    "donem": 3,
     "kurtarma": false
   },
   {
@@ -5700,6 +5724,14 @@
     "id": "kp-04",
     "ders": "Denetim",
     "konu": "kanit uygunluk-yeterlilik degerlendirmesi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-e16-denetim-kolay",
+    "id": "kp-05",
+    "ders": "Denetim",
+    "konu": "bds 530 orneklem buyuklugu faktorleri",
     "donem": 1,
     "kurtarma": false
   },
@@ -5824,11 +5856,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-denetim-zor-r2",
-    "id": "kp-01",
+    "etiket": "sgs-p-denetim-zor-r4",
+    "id": "kp-04",
     "ders": "Denetim",
-    "konu": "denetim kaniti guvenilirligi",
-    "donem": 7,
+    "konu": "bds 265 ic kontrol eksikligi",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -5880,6 +5912,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-k5-denetim-kolay",
+    "id": "kp-03",
+    "ders": "Denetim",
+    "konu": "denetim kalite kontrolu",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t2-denetim-zor",
     "id": "kp-22",
     "ders": "Denetim",
@@ -5924,14 +5964,6 @@
     "id": "kp-01",
     "ders": "Denetim",
     "konu": "kasa denetimi",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c2-denetim-kolay-r1",
-    "id": "kp-02",
-    "ders": "Denetim",
-    "konu": "denetim kanitlari",
     "donem": 5,
     "kurtarma": false
   },
@@ -6064,14 +6096,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d5-denetim-zor-r1",
-    "id": "kp-03",
-    "ders": "Denetim",
-    "konu": "bds 265 ic kontrol eksikligi",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-denetim-kolay",
     "id": "kp-28",
     "ders": "Denetim",
@@ -6120,19 +6144,27 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-e16-denetim-zor",
-    "id": "kp-01",
-    "ders": "Denetim",
-    "konu": "analitik prosedurler",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t5-denetim-zor",
     "id": "kp-03",
     "ders": "Denetim",
     "konu": "kanit guvenilirligi",
     "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-denetim-zor-r2",
+    "id": "kp-01",
+    "ders": "Denetim",
+    "konu": "denetim kaniti guvenilirligi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-e16-denetim-zor",
+    "id": "kp-01",
+    "ders": "Denetim",
+    "konu": "analitik prosedurler",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -6264,6 +6296,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-d5-denetim-zor-r1",
+    "id": "kp-03",
+    "ders": "Denetim",
+    "konu": "bds 265 ic kontrol eksikligi",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-c2-denetim-zor-r1",
     "id": "kp-09",
     "ders": "Denetim",
@@ -6336,14 +6376,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-denetim-kolay",
-    "id": "kp-80",
-    "ders": "Denetim",
-    "konu": "bds 510 acilis bakiyeleri gorusu",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-p-denetim-kolay-r1",
     "id": "kp-09",
     "ders": "Denetim",
@@ -6408,14 +6440,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-denetim-zor-r2",
-    "id": "kp-01",
-    "ders": "Denetim",
-    "konu": "denetim kaniti guvenilirligi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-denetim-zor",
     "id": "kp-09",
     "ders": "Denetim",
@@ -6464,6 +6488,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-d5-denetim-kolay-r2",
+    "id": "kp-02",
+    "ders": "Denetim",
+    "konu": "denetim kanitlari",
+    "donem": 5,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t1-denetim-kolay",
     "id": "kp-07",
     "ders": "Denetim",
@@ -6484,14 +6516,6 @@
     "id": "kp-26",
     "ders": "Denetim",
     "konu": "fiziki stok sayimi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-denetim-zor",
-    "id": "kp-68",
-    "ders": "Denetim",
-    "konu": "bds 265 ic kontrol eksikligi",
     "donem": 1,
     "kurtarma": false
   },
@@ -6544,14 +6568,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-a6-denetim-cokzor-r1",
-    "id": "kp-03",
-    "ders": "Denetim",
-    "konu": "analitik prosedurler",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t5-denetim-zor",
     "id": "kp-28",
     "ders": "Denetim",
@@ -6568,6 +6584,22 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-d2-denetim-zor-r2",
+    "id": "kp-01",
+    "ders": "Denetim",
+    "konu": "denetim kaniti guvenilirligi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-a6-denetim-cokzor-r1",
+    "id": "kp-03",
+    "ders": "Denetim",
+    "konu": "analitik prosedurler",
+    "donem": 5,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-c5-denetim-zor-r1",
     "id": "kp-17",
     "ders": "Denetim",
@@ -6577,18 +6609,18 @@
   },
   {
     "etiket": "sgs-t1-denetim-zor",
-    "id": "kp-53",
+    "id": "kp-68",
     "ders": "Denetim",
-    "konu": "kasa denetimi var olma hedefi",
+    "konu": "bds 265 ic kontrol eksikligi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-denetim-cokzor",
-    "id": "kp-07",
+    "etiket": "sgs-t1-denetim-zor",
+    "id": "kp-53",
     "ders": "Denetim",
-    "konu": "denetim kalite kontrolu",
-    "donem": 2,
+    "konu": "kasa denetimi var olma hedefi",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -6704,6 +6736,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t1-denetim-zor",
+    "id": "kp-20",
+    "ders": "Denetim",
+    "konu": "bds 260 ust yonetimle iletisim",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-denetim-kalip6",
     "id": "kp-01",
     "ders": "Denetim",
@@ -6733,14 +6773,6 @@
     "ders": "Denetim",
     "konu": "bds 220 kalite yonetimi sorumlulugu",
     "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-denetim-zor",
-    "id": "kp-20",
-    "ders": "Denetim",
-    "konu": "bds 260 ust yonetimle iletisim",
-    "donem": 2,
     "kurtarma": false
   },
   {
@@ -6793,18 +6825,10 @@
   },
   {
     "etiket": "sgs-t1-denetim-kolay",
-    "id": "kp-68",
+    "id": "kp-80",
     "ders": "Denetim",
-    "konu": "bds 265 ic kontrol eksikligi",
+    "konu": "bds 510 acilis bakiyeleri gorusu",
     "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d2-denetim-zor-r4",
-    "id": "kp-01",
-    "ders": "Denetim",
-    "konu": "denetim kaniti guvenilirligi",
-    "donem": 7,
     "kurtarma": false
   },
   {
@@ -6856,6 +6880,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-k5-denetim-cokzor",
+    "id": "kp-07",
+    "ders": "Denetim",
+    "konu": "denetim kalite kontrolu",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t1-denetim-zor",
     "id": "kp-43",
     "ders": "Denetim",
@@ -6888,6 +6920,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t1-denetim-kolay",
+    "id": "kp-68",
+    "ders": "Denetim",
+    "konu": "bds 265 ic kontrol eksikligi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-p-denetim-cokzor-r3-b2",
     "id": "kp-04",
     "ders": "Denetim",
@@ -6900,14 +6940,6 @@
     "id": "kp-02",
     "ders": "Denetim",
     "konu": "kasa denetimi",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d5-denetim-kolay-r2",
-    "id": "kp-02",
-    "ders": "Denetim",
-    "konu": "denetim kanitlari",
     "donem": 5,
     "kurtarma": false
   },
@@ -6952,19 +6984,27 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-denetim-zor",
-    "id": "kp-03",
-    "ders": "Denetim",
-    "konu": "analitik prosedurler",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-d2-denetim-zor-r3",
     "id": "kp-03",
     "ders": "Denetim",
     "konu": "yonetim beyanlari",
     "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d2-denetim-zor-r4",
+    "id": "kp-01",
+    "ders": "Denetim",
+    "konu": "denetim kaniti guvenilirligi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-denetim-zor",
+    "id": "kp-03",
+    "ders": "Denetim",
+    "konu": "analitik prosedurler",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -7144,14 +7184,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-denetim-cokzor",
-    "id": "kp-68",
-    "ders": "Denetim",
-    "konu": "bds 265 ic kontrol eksikligi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-k5-denetim-kolay",
     "id": "kp-01",
     "ders": "Denetim",
@@ -7200,6 +7232,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-p-denetim-zor-r1",
+    "id": "kp-02",
+    "ders": "Denetim",
+    "konu": "denetim kanitlari",
+    "donem": 5,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-c2-denetim-kolay-r1",
     "id": "kp-05",
     "ders": "Denetim",
@@ -7232,10 +7272,26 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-c5-denetim-cokzor-r2-2",
+    "id": "kp-02",
+    "ders": "Denetim",
+    "konu": "bds 230 calisma kagitlari ilave amaclar",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-c5-denetim-cokzor-r2",
     "id": "kp-05",
     "ders": "Denetim",
     "konu": "kanit guvenilirligi unsurlari",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-denetim-cokzor",
+    "id": "kp-68",
+    "ders": "Denetim",
+    "konu": "bds 265 ic kontrol eksikligi",
     "donem": 1,
     "kurtarma": false
   },
@@ -7285,14 +7341,6 @@
     "ders": "Denetim",
     "konu": "yapisal risk faktorleri",
     "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-denetim-zor-r1",
-    "id": "kp-01",
-    "ders": "Denetim",
-    "konu": "denetim kaniti guvenilirligi",
-    "donem": 7,
     "kurtarma": false
   },
   {
@@ -7400,11 +7448,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k13-denetim-zor",
-    "id": "kp-02",
+    "etiket": "sgs-p-denetim-zor-r1",
+    "id": "kp-01",
     "ders": "Denetim",
-    "konu": "toplulastirma riski",
-    "donem": 2,
+    "konu": "denetim kaniti guvenilirligi",
+    "donem": 7,
     "kurtarma": false
   },
   {
@@ -7437,6 +7485,14 @@
     "ders": "Denetim",
     "konu": "bds 220 kalite yonetimi sorumlulugu",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k13-denetim-zor",
+    "id": "kp-02",
+    "ders": "Denetim",
+    "konu": "toplulastirma riski",
+    "donem": 2,
     "kurtarma": false
   },
   {
@@ -7496,19 +7552,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-denetim-kolay-r2",
-    "id": "kp-18",
-    "ders": "Denetim",
-    "konu": "hile riskine karsi islemler",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-denetim-k10d",
     "id": "kp-01",
     "ders": "Denetim",
     "konu": "denetim kaniti yeterliligi",
     "donem": 9,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c5-denetim-kolay-r2",
+    "id": "kp-18",
+    "ders": "Denetim",
+    "konu": "hile riskine karsi islemler",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -7800,14 +7856,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-denetim-zor-r1",
-    "id": "kp-01",
-    "ders": "Denetim",
-    "konu": "denetim kaniti guvenilirligi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-d5-denetim-kolay-r2",
     "id": "kp-04",
     "ders": "Denetim",
@@ -7872,19 +7920,27 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d3-denetim-kolay-r1",
-    "id": "kp-07",
-    "ders": "Denetim",
-    "konu": "analitik prosedurler",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-d5-denetim-zor-r2",
     "id": "kp-06",
     "ders": "Denetim",
     "konu": "onceki denetciyle gorusme",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d2-denetim-zor-r1",
+    "id": "kp-01",
+    "ders": "Denetim",
+    "konu": "denetim kaniti guvenilirligi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d3-denetim-kolay-r1",
+    "id": "kp-07",
+    "ders": "Denetim",
+    "konu": "analitik prosedurler",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -7920,14 +7976,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-denetim-cokzor",
-    "id": "kp-80",
-    "ders": "Denetim",
-    "konu": "bds 510 acilis bakiyeleri gorusu",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-p-denetim-kolay-r2",
     "id": "kp-09",
     "ders": "Denetim",
@@ -7960,27 +8008,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-denetim-cokzor-r3-b2",
-    "id": "kp-16",
-    "ders": "Denetim",
-    "konu": "bds 265 ic kontrol eksikligi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-denetim-cokzor",
     "id": "kp-53",
     "ders": "Denetim",
     "konu": "kasa denetimi var olma hedefi",
     "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k2-denetim-zor",
-    "id": "kp-09",
-    "ders": "Denetim",
-    "konu": "denetim kalite kontrolu",
-    "donem": 2,
     "kurtarma": false
   },
   {
@@ -7996,6 +8028,14 @@
     "id": "kp-48",
     "ders": "Denetim",
     "konu": "hileye iliskin sorumluluk",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-denetim-cokzor-r3-b2",
+    "id": "kp-16",
+    "ders": "Denetim",
+    "konu": "bds 265 ic kontrol eksikligi",
     "donem": 1,
     "kurtarma": false
   },
@@ -8152,6 +8192,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t1-denetim-cokzor",
+    "id": "kp-80",
+    "ders": "Denetim",
+    "konu": "bds 510 acilis bakiyeleri gorusu",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-p-denetim-cokzor-r1-b2",
     "id": "kp-07",
     "ders": "Denetim",
@@ -8165,6 +8213,14 @@
     "ders": "Denetim",
     "konu": "dis teyit denetim kaniti",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k2-denetim-zor",
+    "id": "kp-09",
+    "ders": "Denetim",
+    "konu": "denetim kalite kontrolu",
+    "donem": 2,
     "kurtarma": false
   },
   {
@@ -8213,14 +8269,6 @@
     "ders": "Denetim",
     "konu": "kasa denetimi",
     "donem": 5,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-denetim-zor-r2",
-    "id": "kp-09",
-    "ders": "Denetim",
-    "konu": "denetim kanitlari",
-    "donem": 2,
     "kurtarma": false
   },
   {
@@ -8344,6 +8392,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-p-denetim-zor-r2",
+    "id": "kp-09",
+    "ders": "Denetim",
+    "konu": "denetim kanitlari",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-p-denetim-kolay-r3",
     "id": "kp-10",
     "ders": "Denetim",
@@ -8464,8 +8520,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-genel-ekonomi-zor",
-    "id": "kp-02",
+    "etiket": "sgs-d2-ekonomi-zor-r2",
+    "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "taylor prensibi",
     "donem": 3,
@@ -8504,7 +8560,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ekonomi-zor-r4-a",
+    "etiket": "sgs-k5-ekonomi-kolay",
     "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "is-lm para politikasi etkinligi",
@@ -8528,8 +8584,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k12-ekonomi-cokzor",
-    "id": "kp-01",
+    "etiket": "sgs-k5-ekonomi-cokzor",
+    "id": "kp-02",
     "ders": "Ekonomi",
     "konu": "keynesyen tuketim fonksiyonu",
     "donem": 2,
@@ -8568,8 +8624,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-genel-ekonomi-zor",
-    "id": "kp-25",
+    "etiket": "sgs-e16-ekonomi-kolay",
+    "id": "kp-12",
     "ders": "Ekonomi",
     "konu": "fiyat farklilastirmasi",
     "donem": 1,
@@ -8584,7 +8640,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-genel-ekonomi-kolay",
+    "etiket": "sgs-t1-genel-ekonomi-cokzor",
     "id": "kp-27",
     "ders": "Ekonomi",
     "konu": "devaluasyon dis ticaret esnekligi",
@@ -8592,7 +8648,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-genel-ekonomi-kolay",
+    "etiket": "sgs-t1-genel-ekonomi-cokzor",
     "id": "kp-33",
     "ders": "Ekonomi",
     "konu": "ikame ve tamamlayici mallar",
@@ -8640,8 +8696,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-genel-ekonomi-zor",
-    "id": "kp-28",
+    "etiket": "sgs-e16-ekonomi-kolay",
+    "id": "kp-14",
     "ders": "Ekonomi",
     "konu": "dezenflasyon kavrami",
     "donem": 1,
@@ -8696,8 +8752,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-ekonomi-zor-r3",
-    "id": "kp-04",
+    "etiket": "sgs-d2-ekonomi-zor-r2",
+    "id": "kp-05",
     "ders": "Ekonomi",
     "konu": "denge geliri carpan etkisi",
     "donem": 2,
@@ -8712,7 +8768,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-ekonomi-cokzor-r1",
+    "etiket": "sgs-d2-ekonomi-cokzor-r2",
     "id": "kp-05",
     "ders": "Ekonomi",
     "konu": "stolper-samuelson teoremi",
@@ -8728,8 +8784,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-ekonomi-kolay-r1",
-    "id": "kp-02",
+    "etiket": "sgs-c2-ekonomi-zor-r1",
+    "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "para politikasi araclari",
     "donem": 3,
@@ -8768,15 +8824,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-ekonomi-kolay-r3",
-    "id": "kp-01",
-    "ders": "Ekonomi",
-    "konu": "taylor prensibi",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-ekonomi-kolay-r1",
+    "etiket": "sgs-c2-ekonomi-kolay-r1",
     "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "is lm maliye politikasi",
@@ -8784,10 +8832,26 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-c5-ekonomi-kolay-r1",
+    "id": "kp-01",
+    "ders": "Ekonomi",
+    "konu": "taylor prensibi",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-d5-ekonomi-zor-r2",
     "id": "kp-03",
     "ders": "Ekonomi",
     "konu": "uretim fonksiyonu ikame esnekligi (dogrusal)",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-e16-ekonomi-kolay",
+    "id": "kp-20",
+    "ders": "Ekonomi",
+    "konu": "gsyih hesaplama",
     "donem": 1,
     "kurtarma": false
   },
@@ -8848,7 +8912,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-genel-ekonomi-zor",
+    "etiket": "sgs-t1-genel-ekonomi-kolay",
     "id": "kp-07",
     "ders": "Ekonomi",
     "konu": "genisletici para politikasi araclari",
@@ -8872,7 +8936,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ekonomi-zor-r1-a",
+    "etiket": "sgs-c2-ekonomi-kolay-r3",
     "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "likidite tuzagi",
@@ -8904,7 +8968,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-ekonomi-cokzor",
+    "etiket": "sgs-k5-ekonomi-zor",
     "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "is-lm para politikasi etkinligi",
@@ -8912,7 +8976,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-e16-ekonomi-kolay",
+    "etiket": "sgs-p-ekonomi-kolay-r1-a",
     "id": "kp-03",
     "ders": "Ekonomi",
     "konu": "talep fiyat esnekligi",
@@ -8920,7 +8984,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-genel-ekonomi-zor",
+    "etiket": "sgs-t1-genel-ekonomi-kolay",
     "id": "kp-05",
     "ders": "Ekonomi",
     "konu": "j egrisi",
@@ -8952,19 +9016,19 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-c5-ekonomi-kolay-r3",
+    "id": "kp-01",
+    "ders": "Ekonomi",
+    "konu": "taylor prensibi",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t1-genel-ekonomi-kolay",
     "id": "kp-34",
     "ders": "Ekonomi",
     "konu": "is-lm para politikasi carpani",
     "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-bosluk-ekonomi",
-    "id": "kp-02",
-    "ders": "Ekonomi",
-    "konu": "taylor prensibi",
-    "donem": 3,
     "kurtarma": false
   },
   {
@@ -9008,14 +9072,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-e16-ekonomi-kolay",
-    "id": "kp-20",
-    "ders": "Ekonomi",
-    "konu": "gsyih hesaplama",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-c5-ekonomi-kolay-r1",
     "id": "kp-06",
     "ders": "Ekonomi",
@@ -9056,7 +9112,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ekonomi-kolay-r1-a",
+    "etiket": "sgs-d2-ekonomi-cokzor-r1",
     "id": "kp-04",
     "ders": "Ekonomi",
     "konu": "mukayeseli ustunluk firsat maliyeti",
@@ -9080,7 +9136,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-ekonomi-kolay-r3",
+    "etiket": "sgs-t1-genel-ekonomi-kolay",
+    "id": "kp-10",
+    "ders": "Ekonomi",
+    "konu": "tekelci rekabet piyasasi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-ekonomi-zor-r1-a",
     "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "likidite tuzagi",
@@ -9100,14 +9164,6 @@
     "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "tam rekabet kisa donem denge",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-genel-ekonomi-kolay",
-    "id": "kp-10",
-    "ders": "Ekonomi",
-    "konu": "tekelci rekabet piyasasi",
     "donem": 1,
     "kurtarma": false
   },
@@ -9136,7 +9192,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-genel-ekonomi-cokzor",
+    "etiket": "sgs-t1-genel-ekonomi-kolay",
     "id": "kp-33",
     "ders": "Ekonomi",
     "konu": "ikame ve tamamlayici mallar",
@@ -9168,7 +9224,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ekonomi-zor-r2",
+    "etiket": "sgs-p-ekonomi-cokzor-r4-a",
     "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "Para teorisi ve para politikası",
@@ -9232,8 +9288,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-ekonomi-kolay-r1",
-    "id": "kp-01",
+    "etiket": "sgs-t1-genel-ekonomi-zor",
+    "id": "kp-02",
     "ders": "Ekonomi",
     "konu": "taylor prensibi",
     "donem": 3,
@@ -9248,7 +9304,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-ekonomi-kolay",
+    "etiket": "sgs-p-ekonomi-zor-r4-a",
     "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "is-lm para politikasi etkinligi",
@@ -9256,7 +9312,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-genel-ekonomi-kolay",
+    "etiket": "sgs-e16-ekonomi-kolay",
     "id": "kp-03",
     "ders": "Ekonomi",
     "konu": "talep fiyat esnekligi",
@@ -9264,7 +9320,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-genel-ekonomi-kolay",
+    "etiket": "sgs-t1-genel-ekonomi-zor",
     "id": "kp-05",
     "ders": "Ekonomi",
     "konu": "j egrisi",
@@ -9288,15 +9344,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-ekonomi-zor-r2",
-    "id": "kp-05",
+    "etiket": "sgs-d2-ekonomi-zor-r3",
+    "id": "kp-04",
     "ders": "Ekonomi",
     "konu": "denge geliri carpan etkisi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-ekonomi-zor-r1",
+    "etiket": "sgs-d3-ekonomi-cokzor-r2",
     "id": "kp-03",
     "ders": "Ekonomi",
     "konu": "likidite tuzagi",
@@ -9328,7 +9384,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-ekonomi-cokzor-r2",
+    "etiket": "sgs-d2-ekonomi-cokzor-r1",
     "id": "kp-05",
     "ders": "Ekonomi",
     "konu": "stolper-samuelson teoremi",
@@ -9344,8 +9400,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-ekonomi-zor-r1",
-    "id": "kp-01",
+    "etiket": "sgs-d2-ekonomi-kolay-r1",
+    "id": "kp-02",
     "ders": "Ekonomi",
     "konu": "para politikasi araclari",
     "donem": 3,
@@ -9384,7 +9440,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-ekonomi-kolay-r1",
+    "etiket": "sgs-p-ekonomi-kolay-r1",
     "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "is lm maliye politikasi",
@@ -9392,18 +9448,26 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-ekonomi-zor-r2",
-    "id": "kp-01",
+    "etiket": "sgs-k13-ekonomi-zor",
+    "id": "kp-04",
+    "ders": "Ekonomi",
+    "konu": "uretim fonksiyonu ikame esnekligi (dogrusal)",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-bosluk-ekonomi",
+    "id": "kp-02",
     "ders": "Ekonomi",
     "konu": "taylor prensibi",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k13-ekonomi-zor",
-    "id": "kp-04",
+    "etiket": "sgs-t1-genel-ekonomi-kolay",
+    "id": "kp-24",
     "ders": "Ekonomi",
-    "konu": "uretim fonksiyonu ikame esnekligi (dogrusal)",
+    "konu": "gsyih hesaplama",
     "donem": 1,
     "kurtarma": false
   },
@@ -9464,7 +9528,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-genel-ekonomi-kolay",
+    "etiket": "sgs-t1-genel-ekonomi-zor",
     "id": "kp-07",
     "ders": "Ekonomi",
     "konu": "genisletici para politikasi araclari",
@@ -9488,7 +9552,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-ekonomi-cokzor-r1",
+    "etiket": "sgs-p-ekonomi-kolay-r1-a",
     "id": "kp-04",
     "ders": "Ekonomi",
     "konu": "mukayeseli ustunluk firsat maliyeti",
@@ -9520,8 +9584,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-e16-ekonomi-kolay",
-    "id": "kp-12",
+    "etiket": "sgs-t1-genel-ekonomi-zor",
+    "id": "kp-25",
     "ders": "Ekonomi",
     "konu": "fiyat farklilastirmasi",
     "donem": 1,
@@ -9536,7 +9600,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-genel-ekonomi-cokzor",
+    "etiket": "sgs-t1-genel-ekonomi-kolay",
     "id": "kp-27",
     "ders": "Ekonomi",
     "konu": "devaluasyon dis ticaret esnekligi",
@@ -9576,7 +9640,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ekonomi-cokzor-r4-a",
+    "etiket": "sgs-p-ekonomi-zor-r2",
     "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "Para teorisi ve para politikası",
@@ -9592,8 +9656,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-e16-ekonomi-kolay",
-    "id": "kp-14",
+    "etiket": "sgs-t1-genel-ekonomi-zor",
+    "id": "kp-28",
     "ders": "Ekonomi",
     "konu": "dezenflasyon kavrami",
     "donem": 1,
@@ -9648,7 +9712,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-ekonomi-zor",
+    "etiket": "sgs-k5-ekonomi-cokzor",
     "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "is-lm para politikasi etkinligi",
@@ -9656,7 +9720,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ekonomi-kolay-r1-a",
+    "etiket": "sgs-t1-genel-ekonomi-kolay",
     "id": "kp-03",
     "ders": "Ekonomi",
     "konu": "talep fiyat esnekligi",
@@ -9672,15 +9736,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-ekonomi-cokzor",
-    "id": "kp-02",
+    "etiket": "sgs-k12-ekonomi-cokzor",
+    "id": "kp-01",
     "ders": "Ekonomi",
     "konu": "keynesyen tuketim fonksiyonu",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d3-ekonomi-cokzor-r2",
+    "etiket": "sgs-d2-ekonomi-zor-r1",
     "id": "kp-03",
     "ders": "Ekonomi",
     "konu": "likidite tuzagi",
@@ -9736,6 +9800,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-p-fmuh-zor-r1",
+    "id": "kp-06",
+    "ders": "Finansal Muhasebe",
+    "konu": "supheli alacak karsiligi",
+    "donem": 4,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-k1-fmuh-zor",
     "id": "kp-03",
     "ders": "Finansal Muhasebe",
@@ -9752,11 +9824,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-fmuh-zor-r1",
-    "id": "kp-06",
+    "etiket": "sgs-t2-fmuh-zor",
+    "id": "kp-02",
     "ders": "Finansal Muhasebe",
-    "konu": "supheli alacak karsiligi",
-    "donem": 4,
+    "konu": "tms 12 ertelenmis vergi",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -9797,14 +9869,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "gider tahakkuku",
     "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-fmuh-zor",
-    "id": "kp-02",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 12 ertelenmis vergi",
-    "donem": 5,
     "kurtarma": false
   },
   {
@@ -10120,6 +10184,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-p-fmuh-kolay-r3",
+    "id": "kp-06",
+    "ders": "Finansal Muhasebe",
+    "konu": "tahvil ihraci",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-d2-fmuh-kolay-r1",
     "id": "kp-08",
     "ders": "Finansal Muhasebe",
@@ -10197,6 +10269,14 @@
     "ders": "Finansal Muhasebe",
     "konu": "azalan bakiyeler amortisman",
     "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-fmuh-zor",
+    "id": "kp-49",
+    "ders": "Finansal Muhasebe",
+    "konu": "tms 29 yuksek enflasyon",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -10317,14 +10397,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "hisse senedi iptali",
     "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-fmuh-kolay-r3",
-    "id": "kp-06",
-    "ders": "Finansal Muhasebe",
-    "konu": "tahvil ihraci",
-    "donem": 3,
     "kurtarma": false
   },
   {
@@ -10536,14 +10608,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-fmuh-zor-b",
-    "id": "kp-105",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 29 yuksek enflasyon",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-p-fmuh-cokzor-r1",
     "id": "kp-32",
     "ders": "Finansal Muhasebe",
@@ -10624,19 +10688,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-e16-fmuh-kolay",
-    "id": "kp-01",
-    "ders": "Finansal Muhasebe",
-    "konu": "donemsellik kavrami",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-k1-fmuh-cokzor",
     "id": "kp-11",
     "ders": "Finansal Muhasebe",
     "konu": "ozkaynak hesaplari",
     "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-e16-fmuh-kolay",
+    "id": "kp-01",
+    "ders": "Finansal Muhasebe",
+    "konu": "donemsellik kavrami",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -10880,6 +10944,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-e16c-fmuh-kolay",
+    "id": "kp-02",
+    "ders": "Finansal Muhasebe",
+    "konu": "tasit aktiflestirme bakim",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-d2-fmuh-cokzor-r3",
     "id": "kp-01",
     "ders": "Finansal Muhasebe",
@@ -10888,19 +10960,19 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-c2-fmuh-zor-r2",
+    "id": "kp-04",
+    "ders": "Finansal Muhasebe",
+    "konu": "supheli alacak karsiligi",
+    "donem": 4,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-p-fmuh-zor-r2",
     "id": "kp-02",
     "ders": "Finansal Muhasebe",
     "konu": "nakit akis tablosu",
     "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-e16c-fmuh-kolay",
-    "id": "kp-02",
-    "ders": "Finansal Muhasebe",
-    "konu": "tasit aktiflestirme bakim",
-    "donem": 1,
     "kurtarma": false
   },
   {
@@ -11088,11 +11160,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-fmuh-zor-r2",
-    "id": "kp-04",
+    "etiket": "sgs-a6-fmuh-cokzor-r1",
+    "id": "kp-07",
     "ders": "Finansal Muhasebe",
-    "konu": "supheli alacak karsiligi",
-    "donem": 4,
+    "konu": "tms 12 ertelenmis vergi",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -11133,14 +11205,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "gider tahakkuku",
     "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-a6-fmuh-cokzor-r1",
-    "id": "kp-07",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 12 ertelenmis vergi",
-    "donem": 5,
     "kurtarma": false
   },
   {
@@ -11205,6 +11269,14 @@
     "ders": "Finansal Muhasebe",
     "konu": "sermaye artirimi-ic kaynaklar",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-fmuh-zor-r1",
+    "id": "kp-10",
+    "ders": "Finansal Muhasebe",
+    "konu": "ara donem raporlama",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -11352,6 +11424,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-e16-fmuh-zor",
+    "id": "kp-10",
+    "ders": "Finansal Muhasebe",
+    "konu": "oda gelirleri",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t1-fmuh-kolay",
     "id": "kp-10",
     "ders": "Finansal Muhasebe",
@@ -11392,18 +11472,18 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-e16-fmuh-zor",
-    "id": "kp-10",
-    "ders": "Finansal Muhasebe",
-    "konu": "oda gelirleri",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-e16-fmuh-kolay",
     "id": "kp-06",
     "ders": "Finansal Muhasebe",
     "konu": "satistan iade stok girisi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c5-fmuh-zor-r1-2",
+    "id": "kp-07",
+    "ders": "Finansal Muhasebe",
+    "konu": "tms 7 esas faaliyet nakit akislari",
     "donem": 1,
     "kurtarma": false
   },
@@ -11464,19 +11544,27 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-fmuh-zor",
-    "id": "kp-88",
-    "ders": "Finansal Muhasebe",
-    "konu": "muhasebe bilgi sistemi girdi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-p-fmuh-kolay-r2",
     "id": "kp-12",
     "ders": "Finansal Muhasebe",
     "konu": "duran varlik takasi",
     "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-fmuh-cokzor-r1",
+    "id": "kp-22",
+    "ders": "Finansal Muhasebe",
+    "konu": "karsilik gideri kaydi ikramiye",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-fmuh-zor",
+    "id": "kp-88",
+    "ders": "Finansal Muhasebe",
+    "konu": "muhasebe bilgi sistemi girdi",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -11752,22 +11840,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t4-fmuh-kolay",
-    "id": "kp-23",
-    "ders": "Finansal Muhasebe",
-    "konu": "surdurulebilirlik standartlari issb",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c2-fmuh-kolay-r1",
-    "id": "kp-08",
-    "ders": "Finansal Muhasebe",
-    "konu": "amortisman ayirma",
-    "donem": 4,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-k1-fmuh-zor",
     "id": "kp-02",
     "ders": "Finansal Muhasebe",
@@ -11776,11 +11848,27 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-p-fmuh-zor-r4",
+    "id": "kp-07",
+    "ders": "Finansal Muhasebe",
+    "konu": "supheli alacak karsiligi",
+    "donem": 4,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-a6-fmuh-cokzor-r1",
     "id": "kp-05",
     "ders": "Finansal Muhasebe",
     "konu": "nakit akis tablosu",
     "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c2-fmuh-kolay-r1",
+    "id": "kp-08",
+    "ders": "Finansal Muhasebe",
+    "konu": "amortisman ayirma",
+    "donem": 4,
     "kurtarma": false
   },
   {
@@ -11920,6 +12008,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t4-fmuh-kolay",
+    "id": "kp-23",
+    "ders": "Finansal Muhasebe",
+    "konu": "surdurulebilirlik standartlari issb",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t2-fmuh-zor",
     "id": "kp-90",
     "ders": "Finansal Muhasebe",
@@ -12000,11 +12096,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-fmuh-zor-r4",
+    "etiket": "sgs-t1-fmuh-kolay",
     "id": "kp-07",
     "ders": "Finansal Muhasebe",
-    "konu": "supheli alacak karsiligi",
-    "donem": 4,
+    "konu": "tms 12 ertelenmis vergi",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -12048,19 +12144,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-fmuh-zor",
-    "id": "kp-10",
-    "ders": "Finansal Muhasebe",
-    "konu": "TFRS 16 Kiralamalar",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-e16-fmuh-zor",
     "id": "kp-01",
     "ders": "Finansal Muhasebe",
     "konu": "donemsellik kavrami",
     "donem": 5,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k5-fmuh-zor",
+    "id": "kp-10",
+    "ders": "Finansal Muhasebe",
+    "konu": "TFRS 16 Kiralamalar",
+    "donem": 2,
     "kurtarma": false
   },
   {
@@ -12168,6 +12264,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-d3-fmuh-cokzor-r1",
+    "id": "kp-08",
+    "ders": "Finansal Muhasebe",
+    "konu": "tahvil ihraci",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-p-fmuh-kolay-r4",
     "id": "kp-09",
     "ders": "Finansal Muhasebe",
@@ -12197,14 +12301,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "gider tahakkuku",
     "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-fmuh-kolay",
-    "id": "kp-07",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 12 ertelenmis vergi",
-    "donem": 5,
     "kurtarma": false
   },
   {
@@ -12277,14 +12373,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "tms 41 tarimsal faaliyetler",
     "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-fmuh-zor-r3",
-    "id": "kp-15",
-    "ders": "Finansal Muhasebe",
-    "konu": "ara donem raporlama",
-    "donem": 3,
     "kurtarma": false
   },
   {
@@ -12440,10 +12528,10 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-fmuh-zor-r2",
-    "id": "kp-10",
+    "etiket": "sgs-t1-fmuh-zor-b",
+    "id": "kp-184",
     "ders": "Finansal Muhasebe",
-    "konu": "sermaye artirimi ihrac primi kayitlari",
+    "konu": "gelir tahakkuku kaydi",
     "donem": 1,
     "kurtarma": false
   },
@@ -12461,6 +12549,14 @@
     "ders": "Finansal Muhasebe",
     "konu": "hisse senedi satisi",
     "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c2-fmuh-zor-r1",
+    "id": "kp-06",
+    "ders": "Finansal Muhasebe",
+    "konu": "supheli alacak karsiligi",
+    "donem": 4,
     "kurtarma": false
   },
   {
@@ -12501,14 +12597,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "tms 21 kur cevrimi",
     "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-fmuh-zor-b",
-    "id": "kp-184",
-    "ders": "Finansal Muhasebe",
-    "konu": "gelir tahakkuku kaydi",
-    "donem": 1,
     "kurtarma": false
   },
   {
@@ -12557,6 +12645,14 @@
     "ders": "Finansal Muhasebe",
     "konu": "azalan bakiyeler amortisman",
     "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-fmuh-zor-b",
+    "id": "kp-105",
+    "ders": "Finansal Muhasebe",
+    "konu": "tms 29 yuksek enflasyon",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -12680,14 +12776,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d3-fmuh-cokzor-r1",
-    "id": "kp-08",
-    "ders": "Finansal Muhasebe",
-    "konu": "tahvil ihraci",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-fmuh-kolay",
     "id": "kp-55",
     "ders": "Finansal Muhasebe",
@@ -12760,6 +12848,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-c5-fmuh-zor-r2",
+    "id": "kp-10",
+    "ders": "Finansal Muhasebe",
+    "konu": "sermaye artirimi ihrac primi kayitlari",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-k11-fmuh-kolay",
     "id": "kp-01",
     "ders": "Finansal Muhasebe",
@@ -12784,14 +12880,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2-fmuh-zor",
-    "id": "kp-95",
-    "ders": "Finansal Muhasebe",
-    "konu": "maddi duran varlik harcamasi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-fmuh-cokzor",
     "id": "kp-02",
     "ders": "Finansal Muhasebe",
@@ -12801,10 +12889,10 @@
   },
   {
     "etiket": "sgs-c2-fmuh-zor-r1",
-    "id": "kp-06",
+    "id": "kp-04",
     "ders": "Finansal Muhasebe",
-    "konu": "supheli alacak karsiligi",
-    "donem": 4,
+    "konu": "tms 12 ertelenmis vergi",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -12837,6 +12925,14 @@
     "ders": "Finansal Muhasebe",
     "konu": "tms 2 stoklar",
     "donem": 5,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-fmuh-zor",
+    "id": "kp-95",
+    "ders": "Finansal Muhasebe",
+    "konu": "maddi duran varlik harcamasi",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -12876,14 +12972,6 @@
     "id": "kp-07",
     "ders": "Finansal Muhasebe",
     "konu": "deger dusuklugu testi (geri kazanilabilir deger)",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c5-fmuh-zor-r2-2",
-    "id": "kp-07",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 7 esas faaliyet nakit akislari",
     "donem": 1,
     "kurtarma": false
   },
@@ -12933,14 +13021,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "ciro edilmis bono alinmasi kaydi",
     "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-fmuh-cokzor-r1",
-    "id": "kp-22",
-    "ders": "Finansal Muhasebe",
-    "konu": "karsilik gideri kaydi ikramiye",
-    "donem": 2,
     "kurtarma": false
   },
   {
@@ -13000,19 +13080,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d3-fmuh-kolay-r1",
-    "id": "kp-12",
-    "ders": "Finansal Muhasebe",
-    "konu": "duran varlik takasi",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-fmuh-cokzor",
     "id": "kp-16",
     "ders": "Finansal Muhasebe",
     "konu": "amortisman ayirma",
     "donem": 4,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d3-fmuh-kolay-r1",
+    "id": "kp-12",
+    "ders": "Finansal Muhasebe",
+    "konu": "duran varlik takasi",
+    "donem": 2,
     "kurtarma": false
   },
   {
@@ -13232,19 +13312,19 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t2-fmuh-cokzor",
+    "id": "kp-78",
+    "ders": "Finansal Muhasebe",
+    "konu": "elden cikarilacak maddi duran varlik",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-d2-fmuh-zor-r3",
     "id": "kp-02",
     "ders": "Finansal Muhasebe",
     "konu": "gider tahakkuku",
     "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c2-fmuh-zor-r1",
-    "id": "kp-04",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 12 ertelenmis vergi",
-    "donem": 5,
     "kurtarma": false
   },
   {
@@ -13269,14 +13349,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "tms 37 karsiliklar",
     "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-fmuh-cokzor",
-    "id": "kp-78",
-    "ders": "Finansal Muhasebe",
-    "konu": "elden cikarilacak maddi duran varlik",
-    "donem": 1,
     "kurtarma": false
   },
   {
@@ -13360,22 +13432,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-fmuh-zor-r4",
-    "id": "kp-03",
-    "ders": "Finansal Muhasebe",
-    "konu": "hisse senedi satisi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-fmuh-cokzor",
-    "id": "kp-05",
-    "ders": "Finansal Muhasebe",
-    "konu": "nakit akis tablosu",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-fmuh-cokzor-b",
     "id": "kp-180",
     "ders": "Finansal Muhasebe",
@@ -13389,6 +13445,30 @@
     "ders": "Finansal Muhasebe",
     "konu": "normal amortisman yontemi",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-fmuh-zor-r4",
+    "id": "kp-03",
+    "ders": "Finansal Muhasebe",
+    "konu": "hisse senedi satisi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-bc-fmuh-zor-r1",
+    "id": "kp-03",
+    "ders": "Finansal Muhasebe",
+    "konu": "supheli alacak karsiligi",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-fmuh-cokzor",
+    "id": "kp-05",
+    "ders": "Finansal Muhasebe",
+    "konu": "nakit akis tablosu",
+    "donem": 7,
     "kurtarma": false
   },
   {
@@ -13448,19 +13528,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-fmuh-cokzor-r2",
-    "id": "kp-05",
-    "ders": "Finansal Muhasebe",
-    "konu": "donemsellik kavrami",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-d5-fmuh-zor-r2",
     "id": "kp-25",
     "ders": "Finansal Muhasebe",
     "konu": "istirakler-bagli ortakliklar",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c2-fmuh-cokzor-r2",
+    "id": "kp-05",
+    "ders": "Finansal Muhasebe",
+    "konu": "donemsellik kavrami",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -13544,14 +13624,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d3-fmuh-zor-r1",
-    "id": "kp-19",
-    "ders": "Finansal Muhasebe",
-    "konu": "duran varlik takasi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-c5-fmuh-cokzor-r2",
     "id": "kp-05",
     "ders": "Finansal Muhasebe",
@@ -13564,6 +13636,14 @@
     "id": "kp-09",
     "ders": "Finansal Muhasebe",
     "konu": "kredili tasit alimi kaydi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d3-fmuh-zor-r1",
+    "id": "kp-19",
+    "ders": "Finansal Muhasebe",
+    "konu": "duran varlik takasi",
     "donem": 1,
     "kurtarma": false
   },
@@ -13816,6 +13896,22 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t1-fmuh-cokzor-b",
+    "id": "kp-173",
+    "ders": "Finansal Muhasebe",
+    "konu": "Arama giderleri (özel tükenmeye tabi varlık)",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d5-fmuh-cokzor-r1",
+    "id": "kp-17",
+    "ders": "Finansal Muhasebe",
+    "konu": "gelir tablosu kalem etkileşimi (faaliyet kârı)",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t2-fmuh-zor",
     "id": "kp-01",
     "ders": "Finansal Muhasebe",
@@ -13824,11 +13920,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-fmuh-cokzor",
-    "id": "kp-52",
+    "etiket": "sgs-t3-fmuh-zor",
+    "id": "kp-01",
     "ders": "Finansal Muhasebe",
-    "konu": "supheli alacak karsiligi",
-    "donem": 2,
+    "konu": "tms 12 ertelenmis vergi",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -14008,6 +14104,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-p-fmuh-kolay-r1",
+    "id": "kp-11",
+    "ders": "Finansal Muhasebe",
+    "konu": "tahvil ihraci",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-fmuh-30",
     "id": "kp-16",
     "ders": "Finansal Muhasebe",
@@ -14128,18 +14232,18 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-fmuh-cokzor-b",
-    "id": "kp-103",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 24 iliskili taraflar",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t4-fmuh-kolay",
     "id": "kp-26",
     "ders": "Finansal Muhasebe",
     "konu": "duran varlik takasi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-fmuh-cokzor-b",
+    "id": "kp-103",
+    "ders": "Finansal Muhasebe",
+    "konu": "tms 24 iliskili taraflar",
     "donem": 1,
     "kurtarma": false
   },
@@ -14173,14 +14277,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "kapasite artirici harcama amortismani",
     "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-fmuh-kolay-b",
-    "id": "kp-105",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 29 yuksek enflasyon",
-    "donem": 1,
     "kurtarma": false
   },
   {
@@ -14416,6 +14512,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t1-fmuh-cokzor",
+    "id": "kp-52",
+    "ders": "Finansal Muhasebe",
+    "konu": "supheli alacak karsiligi",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-d2-fmuh-zor-r4",
     "id": "kp-02",
     "ders": "Finansal Muhasebe",
@@ -14632,27 +14736,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-fmuh-kolay-r1",
-    "id": "kp-21",
-    "ders": "Finansal Muhasebe",
-    "konu": "bilanco toplami degisimi",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-d2-fmuh-zor-r1",
     "id": "kp-01",
     "ders": "Finansal Muhasebe",
     "konu": "gider tahakkuku",
     "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t3-fmuh-zor",
-    "id": "kp-01",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 12 ertelenmis vergi",
-    "donem": 5,
     "kurtarma": false
   },
   {
@@ -14677,6 +14765,14 @@
     "ders": "Finansal Muhasebe",
     "konu": "tms 37 karsiliklar",
     "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d2-fmuh-kolay-r1",
+    "id": "kp-21",
+    "ders": "Finansal Muhasebe",
+    "konu": "bilanco toplami degisimi",
+    "donem": 2,
     "kurtarma": false
   },
   {
@@ -14912,11 +15008,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d3-fmuh-zor-r1",
-    "id": "kp-12",
+    "etiket": "sgs-fmuh-ek15",
+    "id": "kp-04",
     "ders": "Finansal Muhasebe",
-    "konu": "supheli alacak karsiligi",
-    "donem": 2,
+    "konu": "tms 12 ertelenmis vergi",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -14957,22 +15053,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "donemsellik kavrami",
     "donem": 5,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-fmuh-cokzor-b",
-    "id": "kp-173",
-    "ders": "Finansal Muhasebe",
-    "konu": "Arama giderleri (özel tükenmeye tabi varlık)",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d5-fmuh-cokzor-r1",
-    "id": "kp-17",
-    "ders": "Finansal Muhasebe",
-    "konu": "gelir tablosu kalem etkileşimi (faaliyet kârı)",
-    "donem": 1,
     "kurtarma": false
   },
   {
@@ -15168,6 +15248,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t1-fmuh-kolay-b",
+    "id": "kp-105",
+    "ders": "Finansal Muhasebe",
+    "konu": "tms 29 yuksek enflasyon",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-e16-fmuh-kolay",
     "id": "kp-07",
     "ders": "Finansal Muhasebe",
@@ -15192,11 +15280,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-e16-fmuh-kolay",
-    "id": "kp-11",
+    "etiket": "sgs-t2-fmuh-cokzor",
+    "id": "kp-19",
     "ders": "Finansal Muhasebe",
-    "konu": "duran varlik takasi",
-    "donem": 1,
+    "konu": "kredi faiz tahakkuku",
+    "donem": 2,
     "kurtarma": false
   },
   {
@@ -15205,6 +15293,22 @@
     "ders": "Finansal Muhasebe",
     "konu": "hisse senedi satisi",
     "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-e16-fmuh-kolay",
+    "id": "kp-11",
+    "ders": "Finansal Muhasebe",
+    "konu": "duran varlik takasi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d3-fmuh-zor-r1",
+    "id": "kp-12",
+    "ders": "Finansal Muhasebe",
+    "konu": "supheli alacak karsiligi",
+    "donem": 2,
     "kurtarma": false
   },
   {
@@ -15245,14 +15349,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "tms 21 kur cevrimi",
     "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-fmuh-cokzor",
-    "id": "kp-19",
-    "ders": "Finansal Muhasebe",
-    "konu": "kredi faiz tahakkuku",
-    "donem": 2,
     "kurtarma": false
   },
   {
@@ -15344,14 +15440,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-fmuh-kolay-r1",
-    "id": "kp-11",
-    "ders": "Finansal Muhasebe",
-    "konu": "tahvil ihraci",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t2-fmuh-zor",
     "id": "kp-29",
     "ders": "Finansal Muhasebe",
@@ -15421,14 +15509,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "gider tahakkuku",
     "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-fmuh-ek15",
-    "id": "kp-04",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 12 ertelenmis vergi",
-    "donem": 5,
     "kurtarma": false
   },
   {
@@ -15568,6 +15648,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-c2-fmuh-kolay-r1",
+    "id": "kp-12",
+    "ders": "Finansal Muhasebe",
+    "konu": "tahvil ihraci",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-p-fmuh-cokzor-r3",
     "id": "kp-07",
     "ders": "Finansal Muhasebe",
@@ -15584,19 +15672,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-a6-fmuh-cokzor-r1",
-    "id": "kp-10",
-    "ders": "Finansal Muhasebe",
-    "konu": "donemsellik kavrami",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-d2-fmuh-kolay-r1",
     "id": "kp-06",
     "ders": "Finansal Muhasebe",
     "konu": "kollektif sirket kar dagitimi",
     "donem": 4,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-a6-fmuh-cokzor-r1",
+    "id": "kp-10",
+    "ders": "Finansal Muhasebe",
+    "konu": "donemsellik kavrami",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -15616,11 +15704,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-fmuh-zor-b",
-    "id": "kp-130",
+    "etiket": "sgs-t3-fmuh-kolay",
+    "id": "kp-01",
     "ders": "Finansal Muhasebe",
-    "konu": "supheli alacak karsiligi",
-    "donem": 1,
+    "konu": "tms 12 ertelenmis vergi",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -15693,6 +15781,14 @@
     "ders": "Finansal Muhasebe",
     "konu": "sermaye artirimi-ic kaynaklar",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-fmuh-zor-r3",
+    "id": "kp-15",
+    "ders": "Finansal Muhasebe",
+    "konu": "ara donem raporlama",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -15856,6 +15952,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-c5-fmuh-zor-r2-2",
+    "id": "kp-07",
+    "ders": "Finansal Muhasebe",
+    "konu": "tms 7 esas faaliyet nakit akislari",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-c5-fmuh-kolay-r1-2",
     "id": "kp-14",
     "ders": "Finansal Muhasebe",
@@ -15872,11 +15976,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-fmuh-kolay",
-    "id": "kp-16",
+    "etiket": "sgs-k5-fmuh-kolay",
+    "id": "kp-04",
     "ders": "Finansal Muhasebe",
-    "konu": "amortisman ayirma",
-    "donem": 4,
+    "konu": "amortisman yontemi degisimi",
+    "donem": 2,
     "kurtarma": false
   },
   {
@@ -15888,11 +15992,27 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t1-fmuh-zor-b",
+    "id": "kp-130",
+    "ders": "Finansal Muhasebe",
+    "konu": "supheli alacak karsiligi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-d2-fmuh-zor-r3",
     "id": "kp-01",
     "ders": "Finansal Muhasebe",
     "konu": "nakit akis tablosu",
     "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-fmuh-kolay",
+    "id": "kp-16",
+    "ders": "Finansal Muhasebe",
+    "konu": "amortisman ayirma",
+    "donem": 4,
     "kurtarma": false
   },
   {
@@ -16032,14 +16152,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-fmuh-kolay",
-    "id": "kp-04",
-    "ders": "Finansal Muhasebe",
-    "konu": "amortisman yontemi degisimi",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-e16-fmuh-kolay",
     "id": "kp-43",
     "ders": "Finansal Muhasebe",
@@ -16068,6 +16180,14 @@
     "id": "kp-78",
     "ders": "Finansal Muhasebe",
     "konu": "tahvil faiz tahakkuku",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c5-fmuh-cokzor-r1-3",
+    "id": "kp-06",
+    "ders": "Finansal Muhasebe",
+    "konu": "karsilik gideri kaydi ikramiye",
     "donem": 1,
     "kurtarma": false
   },
@@ -16160,19 +16280,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-fmuh-cokzor-r1",
-    "id": "kp-16",
-    "ders": "Finansal Muhasebe",
-    "konu": "ticari mallar hesabi",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-c2-fmuh-zor-r2",
     "id": "kp-17",
     "ders": "Finansal Muhasebe",
     "konu": "duran varlik takasi",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d2-fmuh-cokzor-r1",
+    "id": "kp-16",
+    "ders": "Finansal Muhasebe",
+    "konu": "ticari mallar hesabi",
+    "donem": 2,
     "kurtarma": false
   },
   {
@@ -16272,19 +16392,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d3-fmuh-zor-r1",
-    "id": "kp-17",
+    "etiket": "sgs-d2-fmuh-kolay-r4",
+    "id": "kp-04",
     "ders": "Finansal Muhasebe",
-    "konu": "iliskili taraf tanimi",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t4-fmuh-kolay",
-    "id": "kp-24",
-    "ders": "Finansal Muhasebe",
-    "konu": "tahvil ihraci-iskonto",
-    "donem": 1,
+    "konu": "tms 38 maddi olmayan duran varlik",
+    "donem": 6,
     "kurtarma": false
   },
   {
@@ -16293,14 +16405,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "donemsellik kavrami",
     "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d2-fmuh-kolay-r4",
-    "id": "kp-04",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 38 maddi olmayan duran varlik",
-    "donem": 6,
     "kurtarma": false
   },
   {
@@ -16325,6 +16429,22 @@
     "ders": "Finansal Muhasebe",
     "konu": "tms 21 kur cevrimi",
     "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d3-fmuh-zor-r1",
+    "id": "kp-17",
+    "ders": "Finansal Muhasebe",
+    "konu": "iliskili taraf tanimi",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t4-fmuh-kolay",
+    "id": "kp-24",
+    "ders": "Finansal Muhasebe",
+    "konu": "tahvil ihraci-iskonto",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -16488,14 +16608,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t3-fmuh-kolay",
-    "id": "kp-01",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 12 ertelenmis vergi",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-c2-fmuh-kolay-r1",
     "id": "kp-06",
     "ders": "Finansal Muhasebe",
@@ -16568,11 +16680,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-fmuh-cokzor-b",
-    "id": "kp-130",
+    "etiket": "sgs-p-fmuh-zor-r1",
+    "id": "kp-05",
     "ders": "Finansal Muhasebe",
-    "konu": "supheli alacak karsiligi",
-    "donem": 1,
+    "konu": "tms 12 ertelenmis vergi",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -16712,14 +16824,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-fmuh-cokzor-b",
-    "id": "kp-105",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 29 yuksek enflasyon",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-fmuh-kolay",
     "id": "kp-57",
     "ders": "Finansal Muhasebe",
@@ -16760,10 +16864,26 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t4-fmuh-zor",
+    "id": "kp-06",
+    "ders": "Finansal Muhasebe",
+    "konu": "borc senedi yenileme",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-c5-fmuh-cokzor-r2-2",
     "id": "kp-05",
     "ders": "Finansal Muhasebe",
     "konu": "hisse senedi satisi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-fmuh-cokzor-b",
+    "id": "kp-130",
+    "ders": "Finansal Muhasebe",
+    "konu": "supheli alacak karsiligi",
     "donem": 1,
     "kurtarma": false
   },
@@ -16773,14 +16893,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "nakit akis tablosu",
     "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t4-fmuh-zor",
-    "id": "kp-06",
-    "ders": "Finansal Muhasebe",
-    "konu": "borc senedi yenileme",
-    "donem": 2,
     "kurtarma": false
   },
   {
@@ -17016,19 +17128,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-fmuh-zor-r2",
-    "id": "kp-14",
-    "ders": "Finansal Muhasebe",
-    "konu": "donemsellik kavrami",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t3-fmuh-kolay",
     "id": "kp-13",
     "ders": "Finansal Muhasebe",
     "konu": "aktiflesen gider",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c2-fmuh-zor-r2",
+    "id": "kp-14",
+    "ders": "Finansal Muhasebe",
+    "konu": "donemsellik kavrami",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -17313,6 +17425,14 @@
   },
   {
     "etiket": "sgs-t1-fmuh-cokzor-b",
+    "id": "kp-105",
+    "ders": "Finansal Muhasebe",
+    "konu": "tms 29 yuksek enflasyon",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-fmuh-cokzor-b",
     "id": "kp-98",
     "ders": "Finansal Muhasebe",
     "konu": "ozkaynak tutari hesaplama",
@@ -17429,14 +17549,6 @@
     "ders": "Finansal Muhasebe",
     "konu": "hisse senedi iptali",
     "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-fmuh-kolay-r4",
-    "id": "kp-06",
-    "ders": "Finansal Muhasebe",
-    "konu": "tahvil ihraci",
-    "donem": 3,
     "kurtarma": false
   },
   {
@@ -17613,6 +17725,14 @@
     "ders": "Finansal Muhasebe",
     "konu": "donem ayirici hesaplar",
     "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-fmuh-kolay-r4",
+    "id": "kp-06",
+    "ders": "Finansal Muhasebe",
+    "konu": "tahvil ihraci",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -17824,14 +17944,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-fmuh-zor",
-    "id": "kp-07",
-    "ders": "Finansal Muhasebe",
-    "konu": "tms 12 ertelenmis vergi",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-fmuh-cokzor",
     "id": "kp-09",
     "ders": "Finansal Muhasebe",
@@ -17864,11 +17976,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-fmuh-kolay-b",
-    "id": "kp-147",
+    "etiket": "sgs-t1-fmuh-zor",
+    "id": "kp-07",
     "ders": "Finansal Muhasebe",
-    "konu": "supheli alacak karsiligi",
-    "donem": 1,
+    "konu": "tms 12 ertelenmis vergi",
+    "donem": 5,
     "kurtarma": false
   },
   {
@@ -17908,6 +18020,14 @@
     "id": "kp-02",
     "ders": "Finansal Muhasebe",
     "konu": "hisse senedi satisi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-fmuh-kolay-b",
+    "id": "kp-147",
+    "ders": "Finansal Muhasebe",
+    "konu": "supheli alacak karsiligi",
     "donem": 1,
     "kurtarma": false
   },
@@ -18088,6 +18208,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-e16-issgk-kolay",
+    "id": "kp-05",
+    "ders": "İş ve Sosyal Güvenlik Hukuku",
+    "konu": "gecici is goremezlik sigorta kollari",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-k2-issgk-zor",
     "id": "kp-09",
     "ders": "İş ve Sosyal Güvenlik Hukuku",
@@ -18105,18 +18233,18 @@
   },
   {
     "etiket": "sgs-t1-issgk-kolay",
-    "id": "kp-30",
-    "ders": "İş ve Sosyal Güvenlik Hukuku",
-    "konu": "fiili hizmet suresi zammi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-issgk-kolay",
     "id": "kp-01",
     "ders": "İş ve Sosyal Güvenlik Hukuku",
     "konu": "toplu is sozlesmesi",
     "donem": 6,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-issgk-kolay",
+    "id": "kp-30",
+    "ders": "İş ve Sosyal Güvenlik Hukuku",
+    "konu": "fiili hizmet suresi zammi",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -18132,6 +18260,14 @@
     "id": "kp-04",
     "ders": "İş ve Sosyal Güvenlik Hukuku",
     "konu": "is kazasi meslek hastaligi",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-issgk-kolay-r2-a",
+    "id": "kp-06",
+    "ders": "İş ve Sosyal Güvenlik Hukuku",
+    "konu": "kisa uzun vadeli sigorta kollari",
     "donem": 2,
     "kurtarma": false
   },
@@ -18224,14 +18360,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-e16-issgk-kolay",
-    "id": "kp-05",
-    "ders": "İş ve Sosyal Güvenlik Hukuku",
-    "konu": "gecici is goremezlik sigorta kollari",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-issgk-kolay",
     "id": "kp-09",
     "ders": "İş ve Sosyal Güvenlik Hukuku",
@@ -18272,19 +18400,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-issgk-kolay-r2-a",
-    "id": "kp-06",
-    "ders": "İş ve Sosyal Güvenlik Hukuku",
-    "konu": "kisa uzun vadeli sigorta kollari",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-d2-borclar-zor-r2",
     "id": "kp-03",
     "ders": "İş ve Sosyal Güvenlik Hukuku",
     "konu": "hizmet borclanmasi",
     "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-issgk-cokzor",
+    "id": "kp-10",
+    "ders": "İş ve Sosyal Güvenlik Hukuku",
+    "konu": "uzun vadeli sigorta kollari",
+    "donem": 2,
     "kurtarma": false
   },
   {
@@ -18301,14 +18429,6 @@
     "ders": "İş ve Sosyal Güvenlik Hukuku",
     "konu": "sigortali sayilma",
     "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-issgk-cokzor",
-    "id": "kp-10",
-    "ders": "İş ve Sosyal Güvenlik Hukuku",
-    "konu": "uzun vadeli sigorta kollari",
-    "donem": 2,
     "kurtarma": false
   },
   {
@@ -18648,11 +18768,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-issgk-kolay-r3-a",
-    "id": "kp-03",
+    "etiket": "sgs-k13-issgk-zor",
+    "id": "kp-02",
     "ders": "İş ve Sosyal Güvenlik Hukuku",
-    "konu": "sureli fesih",
-    "donem": 3,
+    "konu": "is kanunu calisma sureleri",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-issgk-cokzor",
+    "id": "kp-28",
+    "ders": "İş ve Sosyal Güvenlik Hukuku",
+    "konu": "gecici is goremezlik sigorta kollari",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -18661,6 +18789,14 @@
     "ders": "İş ve Sosyal Güvenlik Hukuku",
     "konu": "toplu is sozlesmesi",
     "donem": 6,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-issgk-kolay-r3-a",
+    "id": "kp-03",
+    "ders": "İş ve Sosyal Güvenlik Hukuku",
+    "konu": "sureli fesih",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -18724,6 +18860,14 @@
     "id": "kp-05",
     "ders": "İş ve Sosyal Güvenlik Hukuku",
     "konu": "is kazasi meslek hastaligi",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d3-issgk-zor-r1",
+    "id": "kp-06",
+    "ders": "İş ve Sosyal Güvenlik Hukuku",
+    "konu": "kisa uzun vadeli sigorta kollari",
     "donem": 2,
     "kurtarma": false
   },
@@ -18821,14 +18965,6 @@
     "ders": "İş ve Sosyal Güvenlik Hukuku",
     "konu": "sigortali sayilma",
     "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k13-issgk-zor",
-    "id": "kp-02",
-    "ders": "İş ve Sosyal Güvenlik Hukuku",
-    "konu": "is kanunu calisma sureleri",
-    "donem": 1,
     "kurtarma": false
   },
   {
@@ -18984,14 +19120,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-issgk-kolay",
-    "id": "kp-28",
-    "ders": "İş ve Sosyal Güvenlik Hukuku",
-    "konu": "gecici is goremezlik sigorta kollari",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-issgk-cokzor",
     "id": "kp-20",
     "ders": "İş ve Sosyal Güvenlik Hukuku",
@@ -19040,22 +19168,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d3-issgk-zor-r1",
-    "id": "kp-06",
-    "ders": "İş ve Sosyal Güvenlik Hukuku",
-    "konu": "kisa uzun vadeli sigorta kollari",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-e16-issgk-cokzor",
-    "id": "kp-01",
-    "ders": "İş ve Sosyal Güvenlik Hukuku",
-    "konu": "toplu is sozlesmesi",
-    "donem": 6,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-issgk-kolay",
     "id": "kp-07",
     "ders": "İş ve Sosyal Güvenlik Hukuku",
@@ -19069,6 +19181,14 @@
     "ders": "İş ve Sosyal Güvenlik Hukuku",
     "konu": "uzun vadeli sigorta kollari",
     "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-e16-issgk-cokzor",
+    "id": "kp-01",
+    "ders": "İş ve Sosyal Güvenlik Hukuku",
+    "konu": "toplu is sozlesmesi",
+    "donem": 6,
     "kurtarma": false
   },
   {
@@ -19120,6 +19240,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t1-issgk-kolay",
+    "id": "kp-28",
+    "ders": "İş ve Sosyal Güvenlik Hukuku",
+    "konu": "gecici is goremezlik sigorta kollari",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-p-issgk-kolay-r1-a",
     "id": "kp-07",
     "ders": "İş ve Sosyal Güvenlik Hukuku",
@@ -19156,6 +19284,14 @@
     "id": "kp-10",
     "ders": "İş ve Sosyal Güvenlik Hukuku",
     "konu": "is kazasi meslek hastaligi",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k2-issgk-zor",
+    "id": "kp-08",
+    "ders": "İş ve Sosyal Güvenlik Hukuku",
+    "konu": "kisa uzun vadeli sigorta kollari",
     "donem": 2,
     "kurtarma": false
   },
@@ -19624,6 +19760,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-k5-mta-cokzor",
+    "id": "kp-01",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "standart oranlar",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t2b-mta-kolay",
     "id": "kp-08",
     "ders": "Mali Tablolar Analizi",
@@ -19640,19 +19784,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-mta-zor-r2",
-    "id": "kp-04",
-    "ders": "Mali Tablolar Analizi",
-    "konu": "yatay analiz duran varlik yuzdesi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-p-mta-kolay-r2-a",
     "id": "kp-01",
     "ders": "Mali Tablolar Analizi",
     "konu": "dikey yuzde analizi",
     "donem": 11,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c5-mta-zor-r2",
+    "id": "kp-04",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "yatay analiz duran varlik yuzdesi",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -19696,19 +19840,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-mta-kolay",
-    "id": "kp-13",
-    "ders": "Mali Tablolar Analizi",
-    "konu": "sektor oranlari analizi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-k11-mta-zor",
     "id": "kp-01",
     "ders": "Mali Tablolar Analizi",
     "konu": "net isletme sermayesi",
     "donem": 8,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2b-mta-kolay",
+    "id": "kp-13",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "sektor oranlari analizi",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -19776,11 +19920,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-mta-kolay",
-    "id": "kp-10",
+    "etiket": "sgs-d2-mta-kolay-r3",
+    "id": "kp-03",
     "ders": "Mali Tablolar Analizi",
-    "konu": "ozsermaye karlilik orani",
-    "donem": 1,
+    "konu": "cari oran hesaplama",
+    "donem": 4,
     "kurtarma": false
   },
   {
@@ -19792,19 +19936,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-mta-kolay-r3",
-    "id": "kp-03",
-    "ders": "Mali Tablolar Analizi",
-    "konu": "cari oran hesaplama",
-    "donem": 4,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-c2-mta-kolay-r3",
     "id": "kp-02",
     "ders": "Mali Tablolar Analizi",
     "konu": "stok devir hizi",
     "donem": 6,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2b-mta-kolay",
+    "id": "kp-10",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "ozsermaye karlilik orani",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -19864,18 +20008,18 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-mta-zor",
-    "id": "kp-03",
-    "ders": "Mali Tablolar Analizi",
-    "konu": "Net işletme sermayesi",
-    "donem": 8,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-p-mta-cokzor-r1-a",
     "id": "kp-01",
     "ders": "Mali Tablolar Analizi",
     "konu": "yatay analiz",
+    "donem": 8,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-mta-zor",
+    "id": "kp-03",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "Net işletme sermayesi",
     "donem": 8,
     "kurtarma": false
   },
@@ -19893,14 +20037,6 @@
     "ders": "Mali Tablolar Analizi",
     "konu": "nakit akis tablosu nakit giris ve cikislari",
     "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k5-mta-cokzor",
-    "id": "kp-01",
-    "ders": "Mali Tablolar Analizi",
-    "konu": "standart oranlar",
-    "donem": 2,
     "kurtarma": false
   },
   {
@@ -19992,6 +20128,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-c5-mta-kolay-r2",
+    "id": "kp-04",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "cari oran ve surekli sermaye orani ile bilanco tamamlama",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t1-mta-kolay",
     "id": "kp-03",
     "ders": "Mali Tablolar Analizi",
@@ -20000,10 +20144,10 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-mta-kolay-r2",
+    "etiket": "sgs-c5-mta-cokzor-r1",
     "id": "kp-04",
     "ders": "Mali Tablolar Analizi",
-    "konu": "cari oran ve surekli sermaye orani ile bilanco tamamlama",
+    "konu": "yatay analiz kurallari",
     "donem": 1,
     "kurtarma": false
   },
@@ -20016,18 +20160,18 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-mta-cokzor-r1",
-    "id": "kp-04",
-    "ders": "Mali Tablolar Analizi",
-    "konu": "yatay analiz kurallari",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-d5-mta-cokzor-r2",
     "id": "kp-05",
     "ders": "Mali Tablolar Analizi",
     "konu": "dikey yuzde ile pasif tutar hesabi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c5-mta-cokzor-r2",
+    "id": "kp-09",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "dikey yuzdelerle net isletme sermayesi",
     "donem": 1,
     "kurtarma": false
   },
@@ -20053,14 +20197,6 @@
     "ders": "Mali Tablolar Analizi",
     "konu": "stok devir hizi",
     "donem": 6,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c5-mta-cokzor-r2",
-    "id": "kp-09",
-    "ders": "Mali Tablolar Analizi",
-    "konu": "dikey yuzdelerle net isletme sermayesi",
-    "donem": 1,
     "kurtarma": false
   },
   {
@@ -20136,19 +20272,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-mta-kolay-r3",
-    "id": "kp-01",
-    "ders": "Mali Tablolar Analizi",
-    "konu": "dikey yuzde analizi",
-    "donem": 11,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-kb-mta-nakit-zor",
     "id": "kp-04",
     "ders": "Mali Tablolar Analizi",
     "konu": "nakit akis tablosu icin gereken tablolar",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d2-mta-kolay-r3",
+    "id": "kp-01",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "dikey yuzde analizi",
+    "donem": 11,
     "kurtarma": false
   },
   {
@@ -20200,6 +20336,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-d3-mta-zor-r1",
+    "id": "kp-06",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "dikey yuzdelerden oz kaynak-aktif",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-d2-mta-kolay-r2",
     "id": "kp-02",
     "ders": "Mali Tablolar Analizi",
@@ -20229,14 +20373,6 @@
     "ders": "Mali Tablolar Analizi",
     "konu": "cari oran analizi",
     "donem": 6,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d3-mta-zor-r1",
-    "id": "kp-06",
-    "ders": "Mali Tablolar Analizi",
-    "konu": "dikey yuzdelerden oz kaynak-aktif",
-    "donem": 2,
     "kurtarma": false
   },
   {
@@ -20272,19 +20408,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-mta-kolay-r3",
-    "id": "kp-01",
-    "ders": "Mali Tablolar Analizi",
-    "konu": "dikey yuzde analizi",
-    "donem": 11,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-mta-cokzor",
     "id": "kp-27",
     "ders": "Mali Tablolar Analizi",
     "konu": "kâr marji analizi",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c2-mta-kolay-r3",
+    "id": "kp-01",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "dikey yuzde analizi",
+    "donem": 11,
     "kurtarma": false
   },
   {
@@ -20392,14 +20528,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-mta-kolay-r1",
-    "id": "kp-01",
-    "ders": "Mali Tablolar Analizi",
-    "konu": "dikey yuzde analizi",
-    "donem": 11,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-p-mta-zor-r4",
     "id": "kp-02",
     "ders": "Mali Tablolar Analizi",
@@ -20408,11 +20536,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-mta-kolay-r1-a",
-    "id": "kp-02",
+    "etiket": "sgs-d2-mta-kolay-r1",
+    "id": "kp-01",
     "ders": "Mali Tablolar Analizi",
-    "konu": "aktif devir hizi",
-    "donem": 8,
+    "konu": "dikey yuzde analizi",
+    "donem": 11,
     "kurtarma": false
   },
   {
@@ -20421,6 +20549,14 @@
     "ders": "Mali Tablolar Analizi",
     "konu": "Kârlılık oranları",
     "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-mta-kolay-r1-a",
+    "id": "kp-02",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "aktif devir hizi",
+    "donem": 8,
     "kurtarma": false
   },
   {
@@ -20472,10 +20608,10 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k2-mta-zor",
-    "id": "kp-04",
+    "etiket": "sgs-kb-mta-nakit-zor",
+    "id": "kp-03",
     "ders": "Mali Tablolar Analizi",
-    "konu": "bilanco kaldirac orani",
+    "konu": "nakit akis tablosu net nakit degisimi",
     "donem": 1,
     "kurtarma": false
   },
@@ -20485,6 +20621,14 @@
     "ders": "Mali Tablolar Analizi",
     "konu": "net isletme sermayesi",
     "donem": 8,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k2-mta-zor",
+    "id": "kp-04",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "bilanco kaldirac orani",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -20536,14 +20680,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-kb-mta-nakit-zor",
-    "id": "kp-03",
-    "ders": "Mali Tablolar Analizi",
-    "konu": "nakit akis tablosu net nakit degisimi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-c5-mta-kolay-r2",
     "id": "kp-05",
     "ders": "Mali Tablolar Analizi",
@@ -20580,6 +20716,14 @@
     "id": "kp-06",
     "ders": "Mali Tablolar Analizi",
     "konu": "net calisma sermayesi",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d3-mta-kolay-r1",
+    "id": "kp-07",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "standart oranlar",
     "donem": 2,
     "kurtarma": false
   },
@@ -20656,19 +20800,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-mta-zor",
-    "id": "kp-26",
-    "ders": "Mali Tablolar Analizi",
-    "konu": "dikey yuzde-aktif analizi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-c2-mta-zor-r1",
     "id": "kp-01",
     "ders": "Mali Tablolar Analizi",
     "konu": "yatay analiz",
     "donem": 8,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2b-mta-zor",
+    "id": "kp-26",
+    "ders": "Mali Tablolar Analizi",
+    "konu": "dikey yuzde-aktif analizi",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -22064,16 +22208,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-kolay",
-    "id": "kp-04",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "genel uretim gideri dagitimi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-maliyet-kolay-r2-b2",
-    "id": "kp-02",
+    "etiket": "sgs-p-maliyet-cokzor-r3",
+    "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "normal maliyet yontemi",
     "donem": 7,
@@ -22081,7 +22217,15 @@
   },
   {
     "etiket": "sgs-p-maliyet-cokzor-r4-b2",
-    "id": "kp-04",
+    "id": "kp-01",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "genel uretim gideri dagitimi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d2-maliyet-zor-r1",
+    "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "uretim maliyeti hesaplama",
     "donem": 3,
@@ -22104,7 +22248,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r1-b2",
+    "etiket": "sgs-p-maliyet-kolay-r2",
     "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "kademeli dagitim yontemi",
@@ -22112,32 +22256,48 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-cokzor-r3",
+    "etiket": "sgs-t2b-maliyet-kolay",
     "id": "kp-02",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "ortak urun maliyet dagitimi",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c2-maliyet-cokzor-r3",
+    "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "evre maliyet sistemi",
     "donem": 5,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
-    "id": "kp-34",
+    "etiket": "sgs-t1-maliyet-cokzor",
+    "id": "kp-35",
     "ders": "Maliyet Muhasebesi",
     "konu": "direkt iscilik sure farki",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-maliyet-cokzor-r1",
-    "id": "kp-03",
+    "etiket": "sgs-p-maliyet-zor-r1",
+    "id": "kp-05",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "standart maliyet farklari",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-maliyet-zor-r2-b2",
+    "id": "kp-05",
     "ders": "Maliyet Muhasebesi",
     "konu": "birlesik maliyet dagitimi",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-cokzor-r1-b2",
-    "id": "kp-05",
+    "etiket": "sgs-p-maliyet-zor-r3",
+    "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sapmasi",
     "donem": 3,
@@ -22152,7 +22312,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-zor-r1-b2",
+    "etiket": "sgs-p-maliyet-zor-r2-b2",
     "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sapma kapanisi",
@@ -22168,14 +22328,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-02",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "ortak urun maliyet dagitimi",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-d5-maliyet-cokzor-r2",
     "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
@@ -22184,8 +22336,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-22",
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-20",
     "ders": "Maliyet Muhasebesi",
     "konu": "agirlikli ortalama maliyet",
     "donem": 1,
@@ -22208,24 +22360,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-maliyet-kolay-r1",
-    "id": "kp-03",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "standart maliyet farklari",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-maliyet-kolay",
-    "id": "kp-19",
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
     "konu": "katsayili maliyet dagitimi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-kolay",
-    "id": "kp-07",
+    "etiket": "sgs-p-maliyet-zor-r1-b2",
+    "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "genel uretim gideri yukleme",
     "donem": 3,
@@ -22256,16 +22400,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
-    "id": "kp-11",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-08",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet iscilik farklari",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-13",
+    "etiket": "sgs-t1-maliyet-cokzor",
+    "id": "kp-29",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet direkt iscilik",
     "donem": 1,
@@ -22280,8 +22424,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r2",
-    "id": "kp-07",
+    "etiket": "sgs-p-maliyet-cokzor-r3-b2",
+    "id": "kp-06",
     "ders": "Maliyet Muhasebesi",
     "konu": "ardisik donem satilan mamul maliyeti",
     "donem": 2,
@@ -22312,8 +22456,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-10",
+    "etiket": "sgs-e16-maliyet-cokzor",
+    "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "safha maliyet-esdeger birim",
     "donem": 1,
@@ -22328,8 +22472,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-maliyet-zor",
-    "id": "kp-06",
+    "etiket": "sgs-k2-maliyet-cokzor",
+    "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "direkt ilk madde malzeme",
     "donem": 1,
@@ -22352,7 +22496,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-kolay",
+    "etiket": "sgs-t1-maliyet-cokzor",
     "id": "kp-46",
     "ders": "Maliyet Muhasebesi",
     "konu": "fifo yontemi maliyet",
@@ -22360,7 +22504,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-cokzor",
+    "etiket": "sgs-t1-maliyet-kolay",
     "id": "kp-21",
     "ders": "Maliyet Muhasebesi",
     "konu": "normal maliyet yontemi gug hesaplama",
@@ -22368,16 +22512,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-03",
+    "etiket": "sgs-t1-maliyet-zor",
+    "id": "kp-08",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet miktar sapmasi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-24",
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-17",
     "ders": "Maliyet Muhasebesi",
     "konu": "gug dagitimi makine saati",
     "donem": 1,
@@ -22392,16 +22536,24 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k11-maliyet-zor",
-    "id": "kp-01",
+    "etiket": "sgs-p-maliyet-kolay-r2-b2",
+    "id": "kp-02",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "normal maliyet yontemi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k5-maliyet-zor",
+    "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "ekonomik siparis miktari",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-cokzor",
-    "id": "kp-17",
+    "etiket": "sgs-k5-maliyet-zor",
+    "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "ozel maliyetler bakim onarim",
     "donem": 1,
@@ -22416,8 +22568,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-18",
+    "etiket": "sgs-t1-maliyet-zor",
+    "id": "kp-38",
     "ders": "Maliyet Muhasebesi",
     "konu": "birlesik urun katsayi yontemi",
     "donem": 1,
@@ -22432,39 +22584,31 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-cokzor-r3",
-    "id": "kp-01",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "normal maliyet yontemi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-maliyet-cokzor",
-    "id": "kp-43",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-25",
     "ders": "Maliyet Muhasebesi",
     "konu": "gug kademeli dagitim tablosu",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-05",
+    "etiket": "sgs-t1-maliyet-cokzor",
+    "id": "kp-12",
     "ders": "Maliyet Muhasebesi",
     "konu": "direkt iscilik farklari",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-cokzor",
-    "id": "kp-14",
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-06",
     "ders": "Maliyet Muhasebesi",
     "konu": "satislarin maliyeti tablosu",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r3-b2",
+    "etiket": "sgs-p-maliyet-kolay-r1",
     "id": "kp-06",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sapma analizi",
@@ -22472,7 +22616,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
+    "etiket": "sgs-t1-maliyet-kolay",
     "id": "kp-44",
     "ders": "Maliyet Muhasebesi",
     "konu": "esdeger birim maliyeti",
@@ -22488,7 +22632,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-mta-cokzor-r3-a",
+    "etiket": "sgs-p-mta-cokzor-r1-a",
     "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
     "konu": "basit (dogrudan) dagitim yontemi",
@@ -22496,7 +22640,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-kolay",
+    "etiket": "sgs-t1-maliyet-cokzor",
     "id": "kp-30",
     "ders": "Maliyet Muhasebesi",
     "konu": "siparis maliyet-gug hesaplama",
@@ -22504,15 +22648,23 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-11",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "uretim satis maliyeti hesaplama",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-27",
+    "id": "kp-16",
     "ders": "Maliyet Muhasebesi",
     "konu": "genel uretim giderleri",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-zor-r2",
+    "etiket": "sgs-c5-maliyet-zor-r1",
     "id": "kp-05",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet miktar farki",
@@ -22520,8 +22672,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-24",
+    "etiket": "sgs-t1-maliyet-kolay",
+    "id": "kp-47",
     "ders": "Maliyet Muhasebesi",
     "konu": "esdeger birim tamamlanma derecesi",
     "donem": 1,
@@ -22536,24 +22688,24 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-23",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-26",
     "ders": "Maliyet Muhasebesi",
     "konu": "esdeger birim fifo yontemi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-maliyet-zor-r1",
-    "id": "kp-03",
+    "etiket": "sgs-p-maliyet-cokzor-r4-b2",
+    "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "uretim maliyeti hesaplama",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-maliyet-kolay-r1",
-    "id": "kp-02",
+    "etiket": "sgs-maliyet-15",
+    "id": "kp-05",
     "ders": "Maliyet Muhasebesi",
     "konu": "satilan mamul maliyeti",
     "donem": 5,
@@ -22576,7 +22728,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-zor-r2",
+    "etiket": "sgs-c5-maliyet-zor-r1",
     "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet fiyat sapmasi",
@@ -22584,8 +22736,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r1",
-    "id": "kp-10",
+    "etiket": "sgs-p-maliyet-kolay-r2-b2",
+    "id": "kp-11",
     "ders": "Maliyet Muhasebesi",
     "konu": "maliyet fonksiyonu",
     "donem": 2,
@@ -22600,15 +22752,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-cokzor-r2",
-    "id": "kp-09",
+    "etiket": "sgs-c5-maliyet-cokzor-r1",
+    "id": "kp-10",
     "ders": "Maliyet Muhasebesi",
     "konu": "birlesik maliyet katsayi yontemi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-kolay-r1",
+    "etiket": "sgs-c5-maliyet-kolay-r2",
     "id": "kp-05",
     "ders": "Maliyet Muhasebesi",
     "konu": "siparis maliyeti makine saati yukleme",
@@ -22624,24 +22776,24 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-zor-r2",
-    "id": "kp-07",
+    "etiket": "sgs-k13-maliyet-kolay",
+    "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "birlesik maliyet uretim miktari yontemi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k13-maliyet-zor",
-    "id": "kp-04",
+    "etiket": "sgs-p-maliyet-kolay-r1-b2",
+    "id": "kp-10",
     "ders": "Maliyet Muhasebesi",
     "konu": "gug birim pay hesabi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-22",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-21",
     "ders": "Maliyet Muhasebesi",
     "konu": "7-a secenegi uretim maliyeti kaydi",
     "donem": 1,
@@ -22656,11 +22808,27 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r2",
+    "etiket": "sgs-p-maliyet-kolay-r4-b2",
+    "id": "kp-02",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "normal maliyet yontemi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-maliyet-kolay-r1",
     "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "kademeli dagitim yontemi",
     "donem": 4,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-maliyet-cokzor",
+    "id": "kp-06",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "ortak urun maliyet dagitimi",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -22696,47 +22864,31 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-fmuh-cokzor-r3",
-    "id": "kp-17",
+    "etiket": "sgs-c2-fmuh-zor-r1-2",
+    "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart iscilik sure sapmasi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k13-maliyet-zor",
-    "id": "kp-03",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "ozel maliyet amortismani",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-maliyet-kolay",
-    "id": "kp-26",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "uretim satis maliyeti hesaplama",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-maliyet-cokzor-r4-b2",
-    "id": "kp-01",
+    "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "genel uretim gideri dagitimi",
     "donem": 7,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r1-b2",
+    "etiket": "sgs-k13b-maliyet-kolay",
     "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
-    "konu": "normal maliyet yontemi",
-    "donem": 7,
+    "konu": "ozel maliyet amortismani",
+    "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-kolay-r1",
+    "etiket": "sgs-c5-maliyet-kolay-r2",
     "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
     "konu": "tms 2 stok maliyeti kapsami",
@@ -22776,16 +22928,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-zor-r1-b2",
-    "id": "kp-07",
+    "etiket": "sgs-c2-maliyet-zor-r1",
+    "id": "kp-05",
     "ders": "Maliyet Muhasebesi",
     "konu": "siparis maliyet gug yukleme",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-19",
+    "etiket": "sgs-c5-maliyet-cokzor-r2",
+    "id": "kp-10",
     "ders": "Maliyet Muhasebesi",
     "konu": "basabas noktasi",
     "donem": 1,
@@ -22800,8 +22952,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-maliyet-cokzor-r3",
-    "id": "kp-01",
+    "etiket": "sgs-p-maliyet-cokzor-r3",
+    "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "evre maliyet sistemi",
     "donem": 5,
@@ -22816,16 +22968,24 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-kolay",
-    "id": "kp-35",
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-27",
     "ders": "Maliyet Muhasebesi",
     "konu": "direkt iscilik sure farki",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-zor-r2-b2",
-    "id": "kp-05",
+    "etiket": "sgs-p-maliyet-zor-r3-b2",
+    "id": "kp-03",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "standart maliyet farklari",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-maliyet-zor-r3-b2",
+    "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "birlesik maliyet dagitimi",
     "donem": 3,
@@ -22848,7 +23008,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-zor-r2-b2",
+    "etiket": "sgs-p-maliyet-zor-r1-b2",
     "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sapma kapanisi",
@@ -22856,7 +23016,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-cokzor",
+    "etiket": "sgs-t1-maliyet-zor",
     "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart gug sapmasi",
@@ -22864,15 +23024,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
-    "id": "kp-06",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "ortak urun maliyet dagitimi",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k13b-maliyet-kolay",
+    "etiket": "sgs-k13-maliyet-zor",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "ozel maliyet tahliye kaydi",
@@ -22880,7 +23032,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-zor-r1",
+    "etiket": "sgs-c5-maliyet-zor-r2",
     "id": "kp-14",
     "ders": "Maliyet Muhasebesi",
     "konu": "marjinal maliyet hesaplama",
@@ -22896,7 +23048,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-zor-r2",
+    "etiket": "sgs-c5-maliyet-zor-r1",
     "id": "kp-16",
     "ders": "Maliyet Muhasebesi",
     "konu": "siparis maliyeti hesaplama",
@@ -22920,7 +23072,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-maliyet-parti1",
+    "etiket": "sgs-d3-maliyet-cokzor-r1",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "satilan mamul maliyeti",
@@ -22952,40 +23104,48 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-kolay-r2",
-    "id": "kp-15",
+    "etiket": "sgs-p-maliyet-cokzor-r4",
+    "id": "kp-01",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "normal maliyet yontemi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k13-maliyet-zor",
+    "id": "kp-06",
     "ders": "Maliyet Muhasebesi",
     "konu": "normal maliyet sabit gug payi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-10",
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
     "konu": "normal maliyet-kapasite kullanim",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d5-maliyet-cokzor-r2",
-    "id": "kp-03",
+    "etiket": "sgs-d5-maliyet-zor-r2",
+    "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "tam ve degisken maliyet sistemi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-19",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-22",
     "ders": "Maliyet Muhasebesi",
     "konu": "agirlikli ortalama maliyet",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k2-maliyet-zor",
-    "id": "kp-02",
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "tam maliyet yontemi",
     "donem": 2,
@@ -23000,32 +23160,24 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-zor-r1",
-    "id": "kp-05",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "standart maliyet farklari",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-maliyet-cokzor",
-    "id": "kp-19",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-09",
     "ders": "Maliyet Muhasebesi",
     "konu": "katsayili maliyet dagitimi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-zor-r1-b2",
-    "id": "kp-04",
+    "etiket": "sgs-k5-maliyet-cokzor",
+    "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "genel uretim gideri yukleme",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
-    "id": "kp-42",
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-10",
     "ders": "Maliyet Muhasebesi",
     "konu": "gug matematiksel dagitim",
     "donem": 1,
@@ -23048,14 +23200,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-cokzor-r4",
-    "id": "kp-01",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "normal maliyet yontemi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-maliyet-zor1",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
@@ -23064,11 +23208,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r1",
+    "etiket": "sgs-p-maliyet-kolay-r2-b2",
     "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "kademeli dagitim yontemi",
     "donem": 4,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-maliyet-kolay-r2-b2",
+    "id": "kp-04",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "ortak urun maliyet dagitimi",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -23080,40 +23232,40 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
-    "id": "kp-13",
+    "etiket": "sgs-p-maliyet-zor-r1-b2",
+    "id": "kp-11",
     "ders": "Maliyet Muhasebesi",
     "konu": "safha maliyet sistemi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-08",
+    "etiket": "sgs-e16-maliyet-zor",
+    "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet iscilik farklari",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
-    "id": "kp-29",
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-13",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet direkt iscilik",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-kolay",
-    "id": "kp-33",
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-16",
     "ders": "Maliyet Muhasebesi",
     "konu": "degisken maliyet sistemi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-cokzor-r2-b2",
-    "id": "kp-06",
+    "etiket": "sgs-p-maliyet-cokzor-r1-b2",
+    "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
     "konu": "ardisik donem satilan mamul maliyeti",
     "donem": 2,
@@ -23136,16 +23288,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
-    "id": "kp-09",
+    "etiket": "sgs-p-maliyet-cokzor-r1-b2",
+    "id": "kp-06",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sistemi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-e16-maliyet-kolay",
-    "id": "kp-02",
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-10",
     "ders": "Maliyet Muhasebesi",
     "konu": "safha maliyet-esdeger birim",
     "donem": 1,
@@ -23160,15 +23312,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k2-maliyet-cokzor",
-    "id": "kp-02",
+    "etiket": "sgs-k2-maliyet-zor",
+    "id": "kp-06",
     "ders": "Maliyet Muhasebesi",
     "konu": "direkt ilk madde malzeme",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r4",
+    "etiket": "sgs-p-maliyet-kolay-r2",
     "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "yari mamul maliyeti",
@@ -23176,11 +23328,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d5-maliyet-kolay-r2",
-    "id": "kp-05",
+    "etiket": "sgs-p-maliyet-kolay-r1-b2",
+    "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
-    "konu": "Stoklarda net gerçekleşebilir değer (TMS 2)",
-    "donem": 1,
+    "konu": "normal maliyet yontemi",
+    "donem": 7,
     "kurtarma": false
   },
   {
@@ -23192,11 +23344,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-maliyet-15",
-    "id": "kp-05",
+    "etiket": "sgs-d2-maliyet-kolay-r1",
+    "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "satilan mamul maliyeti",
     "donem": 5,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d5-maliyet-kolay-r2",
+    "id": "kp-05",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "Stoklarda net gerçekleşebilir değer (TMS 2)",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -23248,31 +23408,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k13-maliyet-zor",
-    "id": "kp-07",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "direkt iscilik sayilmayan gider yeri",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d2-maliyet-zor-r2",
-    "id": "kp-01",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "genel uretim gideri dagitimi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-maliyet-kolay-r4-b2",
-    "id": "kp-02",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "normal maliyet yontemi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-maliyet-cokzor-r1",
+    "etiket": "sgs-p-maliyet-zor-r4-b2",
     "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "evre maliyet sistemi",
@@ -23280,7 +23416,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
+    "etiket": "sgs-c2-maliyet-zor-r2",
+    "id": "kp-01",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "genel uretim gideri dagitimi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-maliyet-kolay",
     "id": "kp-35",
     "ders": "Maliyet Muhasebesi",
     "konu": "direkt iscilik sure farki",
@@ -23288,16 +23432,24 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-zor-r3-b2",
+    "etiket": "sgs-p-maliyet-zor-r2",
     "id": "kp-04",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "standart maliyet farklari",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d2-maliyet-cokzor-r1",
+    "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "birlesik maliyet dagitimi",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-cokzor-r2-b2",
-    "id": "kp-04",
+    "etiket": "sgs-p-maliyet-cokzor-r1-b2",
+    "id": "kp-05",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sapmasi",
     "donem": 3,
@@ -23320,7 +23472,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
+    "etiket": "sgs-t1-maliyet-cokzor",
     "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart gug sapmasi",
@@ -23328,11 +23480,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-03",
+    "etiket": "sgs-k13-maliyet-zor",
+    "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
-    "konu": "ortak urun maliyet dagitimi",
-    "donem": 3,
+    "konu": "direkt iscilik sayilmayan gider yeri",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -23421,6 +23573,14 @@
     "ders": "Maliyet Muhasebesi",
     "konu": "Gelir tablosunda brüt satış kârı",
     "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-maliyet-kolay",
+    "id": "kp-03",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "normal maliyet yontemi",
+    "donem": 7,
     "kurtarma": false
   },
   {
@@ -23552,7 +23712,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d5-maliyet-zor-r2",
+    "etiket": "sgs-d5-maliyet-zor-r1",
     "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "tam ve degisken maliyet sistemi",
@@ -23560,18 +23720,10 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-maliyet-zor-r1",
+    "etiket": "sgs-d2-maliyet-zor-r2",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "genel uretim gideri dagitimi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-maliyet-kolay",
-    "id": "kp-03",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "normal maliyet yontemi",
     "donem": 7,
     "kurtarma": false
   },
@@ -23584,7 +23736,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d3-maliyet-cokzor-r1",
+    "etiket": "sgs-maliyet-parti1",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "satilan mamul maliyeti",
@@ -23592,7 +23744,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r2-b2",
+    "etiket": "sgs-p-maliyet-kolay-r3-b2",
     "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "kademeli dagitim yontemi",
@@ -23600,8 +23752,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-20",
+    "etiket": "sgs-maliyet-15",
+    "id": "kp-14",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "ortak urun maliyet dagitimi",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-maliyet-kolay",
+    "id": "kp-39",
     "ders": "Maliyet Muhasebesi",
     "konu": "agirlikli ortalama maliyet",
     "donem": 1,
@@ -23616,32 +23776,24 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r1-b2",
-    "id": "kp-12",
+    "etiket": "sgs-p-maliyet-zor-r2",
+    "id": "kp-06",
     "ders": "Maliyet Muhasebesi",
     "konu": "degisken-normal maliyet birim farki",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d3-maliyet-cokzor-r1",
-    "id": "kp-02",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "standart maliyet farklari",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-07",
+    "etiket": "sgs-t1-maliyet-cokzor",
+    "id": "kp-19",
     "ders": "Maliyet Muhasebesi",
     "konu": "katsayili maliyet dagitimi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-maliyet-zor",
-    "id": "kp-02",
+    "etiket": "sgs-t1-maliyet-kolay",
+    "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
     "konu": "genel uretim gideri yukleme",
     "donem": 3,
@@ -23672,16 +23824,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-17",
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-21",
     "ders": "Maliyet Muhasebesi",
     "konu": "gug dagitimi makine saati",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-16",
+    "etiket": "sgs-t1-maliyet-zor",
+    "id": "kp-15",
     "ders": "Maliyet Muhasebesi",
     "konu": "ortak maliyet-katsayili yontem",
     "donem": 1,
@@ -23696,19 +23848,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-maliyet-zor2",
-    "id": "kp-01",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "ortak maliyet dagitimi",
-    "donem": 13,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-maliyet-zor",
     "id": "kp-17",
     "ders": "Maliyet Muhasebesi",
     "konu": "ozel maliyetler bakim onarim",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-maliyet-zor2",
+    "id": "kp-01",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "ortak maliyet dagitimi",
+    "donem": 13,
     "kurtarma": false
   },
   {
@@ -23720,7 +23872,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
+    "etiket": "sgs-t1-maliyet-kolay",
     "id": "kp-38",
     "ders": "Maliyet Muhasebesi",
     "konu": "birlesik urun katsayi yontemi",
@@ -23728,16 +23880,24 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-25",
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-22",
     "ders": "Maliyet Muhasebesi",
     "konu": "gug kademeli dagitim tablosu",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-cokzor",
-    "id": "kp-12",
+    "etiket": "sgs-maliyet-15",
+    "id": "kp-03",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "normal maliyet yontemi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-05",
     "ders": "Maliyet Muhasebesi",
     "konu": "direkt iscilik farklari",
     "donem": 2,
@@ -23784,10 +23944,18 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-cokzor",
+    "etiket": "sgs-t1-maliyet-kolay",
     "id": "kp-30",
     "ders": "Maliyet Muhasebesi",
     "konu": "siparis maliyet-gug hesaplama",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-maliyet-cokzor",
+    "id": "kp-26",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "uretim satis maliyeti hesaplama",
     "donem": 1,
     "kurtarma": false
   },
@@ -23808,7 +23976,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-kolay",
+    "etiket": "sgs-t1-maliyet-cokzor",
     "id": "kp-47",
     "ders": "Maliyet Muhasebesi",
     "konu": "esdeger birim tamamlanma derecesi",
@@ -23824,8 +23992,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-25",
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-23",
     "ders": "Maliyet Muhasebesi",
     "konu": "esdeger birim fifo yontemi",
     "donem": 1,
@@ -23840,23 +24008,23 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-zor-r4-b2",
-    "id": "kp-02",
+    "etiket": "sgs-k5-maliyet-cokzor",
+    "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "evre maliyet sistemi",
     "donem": 5,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-23",
+    "etiket": "sgs-t1-maliyet-zor",
+    "id": "kp-35",
     "ders": "Maliyet Muhasebesi",
     "konu": "direkt iscilik sure farki",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-maliyet-zor-r1",
+    "etiket": "sgs-c2-maliyet-zor-r1",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "genel uretim gideri dagitimi",
@@ -23864,11 +24032,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-02",
+    "etiket": "sgs-c2-maliyet-kolay-r1",
+    "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
-    "konu": "normal maliyet yontemi",
-    "donem": 7,
+    "konu": "standart maliyet farklari",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -23880,7 +24048,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-cokzor-r3-b2",
+    "etiket": "sgs-p-maliyet-cokzor-r2-b2",
     "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sapmasi",
@@ -23888,16 +24056,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-cokzor-r2",
-    "id": "kp-01",
+    "etiket": "sgs-t1-maliyet-zor",
+    "id": "kp-39",
     "ders": "Maliyet Muhasebesi",
     "konu": "satilan mamul maliyeti hesabi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
-    "id": "kp-24",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-15",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sapma kapanisi",
     "donem": 1,
@@ -23908,14 +24076,6 @@
     "id": "kp-15",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart gug sapmasi",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-maliyet-kolay-r1-b2",
-    "id": "kp-04",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "ortak urun maliyet dagitimi",
     "donem": 3,
     "kurtarma": false
   },
@@ -23936,11 +24096,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-zor-r4",
-    "id": "kp-02",
+    "etiket": "sgs-t1-maliyet-kolay",
+    "id": "kp-05",
     "ders": "Maliyet Muhasebesi",
     "konu": "satilan mamul maliyeti",
     "donem": 5,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-02",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "normal maliyet yontemi",
+    "donem": 7,
     "kurtarma": false
   },
   {
@@ -23952,15 +24120,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-zor-r1-b2",
-    "id": "kp-11",
+    "etiket": "sgs-t1-maliyet-cokzor",
+    "id": "kp-13",
     "ders": "Maliyet Muhasebesi",
     "konu": "safha maliyet sistemi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-cokzor",
+    "etiket": "sgs-t1-maliyet-zor",
     "id": "kp-11",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet iscilik farklari",
@@ -23968,8 +24136,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-cokzor",
-    "id": "kp-29",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-14",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet direkt iscilik",
     "donem": 1,
@@ -23984,16 +24152,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-cokzor-r3-b2",
-    "id": "kp-06",
+    "etiket": "sgs-p-maliyet-kolay-r2",
+    "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
     "konu": "ardisik donem satilan mamul maliyeti",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-20",
+    "etiket": "sgs-k11-maliyet-zor",
+    "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "direkt iscilik gideri hesaplama",
     "donem": 1,
@@ -24008,16 +24176,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-04",
+    "etiket": "sgs-t1-maliyet-zor",
+    "id": "kp-09",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sistemi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-17",
+    "etiket": "sgs-e16-maliyet-kolay",
+    "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "safha maliyet-esdeger birim",
     "donem": 1,
@@ -24032,7 +24200,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k2-maliyet-zor",
+    "etiket": "sgs-k5-maliyet-zor",
     "id": "kp-06",
     "ders": "Maliyet Muhasebesi",
     "konu": "direkt ilk madde malzeme",
@@ -24040,23 +24208,31 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-cokzor-r4-b2",
-    "id": "kp-03",
+    "etiket": "sgs-p-maliyet-kolay-r4",
+    "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "yari mamul maliyeti",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-maliyet-zor-r1",
-    "id": "kp-02",
+    "etiket": "sgs-p-maliyet-kolay-r1-b2",
+    "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "kademeli dagitim yontemi",
     "donem": 4,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r4",
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-03",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "ortak urun maliyet dagitimi",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d2-maliyet-kolay-r1",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "ortak maliyet dagitimi",
@@ -24064,18 +24240,10 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-maliyet-zor-r2",
+    "etiket": "sgs-c2-maliyet-zor-r3",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "genel uretim gideri dagitimi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-maliyet-cokzor-r1",
-    "id": "kp-01",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "normal maliyet yontemi",
     "donem": 7,
     "kurtarma": false
   },
@@ -24096,35 +24264,27 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-kolay-r2",
-    "id": "kp-03",
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-19",
     "ders": "Maliyet Muhasebesi",
     "konu": "agirlikli ortalama maliyet",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-04",
+    "etiket": "sgs-k2-maliyet-zor",
+    "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "tam maliyet yontemi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-zor-r2",
-    "id": "kp-06",
+    "etiket": "sgs-p-maliyet-kolay-r1-b2",
+    "id": "kp-12",
     "ders": "Maliyet Muhasebesi",
     "konu": "degisken-normal maliyet birim farki",
     "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-maliyet-zor-r3-b2",
-    "id": "kp-03",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "standart maliyet farklari",
-    "donem": 3,
     "kurtarma": false
   },
   {
@@ -24144,15 +24304,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-10",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-18",
     "ders": "Maliyet Muhasebesi",
     "konu": "gug matematiksel dagitim",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-zor-r1",
+    "etiket": "sgs-c5-maliyet-zor-r2",
     "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet fiyat sapmasi",
@@ -24160,11 +24320,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r2-b2",
-    "id": "kp-11",
+    "etiket": "sgs-p-maliyet-kolay-r1",
+    "id": "kp-10",
     "ders": "Maliyet Muhasebesi",
     "konu": "maliyet fonksiyonu",
     "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-maliyet-cokzor-r1",
+    "id": "kp-01",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "normal maliyet yontemi",
+    "donem": 7,
     "kurtarma": false
   },
   {
@@ -24176,15 +24344,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-cokzor-r1",
-    "id": "kp-10",
+    "etiket": "sgs-c5-maliyet-cokzor-r2",
+    "id": "kp-09",
     "ders": "Maliyet Muhasebesi",
     "konu": "birlesik maliyet katsayi yontemi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-kolay-r2",
+    "etiket": "sgs-c5-maliyet-kolay-r1",
     "id": "kp-05",
     "ders": "Maliyet Muhasebesi",
     "konu": "siparis maliyeti makine saati yukleme",
@@ -24200,40 +24368,40 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r2-b2",
-    "id": "kp-06",
+    "etiket": "sgs-p-maliyet-cokzor-r1",
+    "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
     "konu": "uretim maliyeti hesaplama",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-03",
+    "etiket": "sgs-p-maliyet-zor-r4",
+    "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "satilan mamul maliyeti",
     "donem": 5,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k13-maliyet-kolay",
-    "id": "kp-01",
+    "etiket": "sgs-p-maliyet-zor-r2",
+    "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
     "konu": "birlesik maliyet uretim miktari yontemi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r1-b2",
-    "id": "kp-10",
+    "etiket": "sgs-k13-maliyet-zor",
+    "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "gug birim pay hesabi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-21",
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-22",
     "ders": "Maliyet Muhasebesi",
     "konu": "7-a secenegi uretim maliyeti kaydi",
     "donem": 1,
@@ -24280,31 +24448,31 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-fmuh-zor-r1-2",
-    "id": "kp-02",
+    "etiket": "sgs-p-fmuh-cokzor-r3",
+    "id": "kp-17",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart iscilik sure sapmasi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k13b-maliyet-kolay",
-    "id": "kp-02",
+    "etiket": "sgs-k13-maliyet-zor",
+    "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "ozel maliyet amortismani",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-11",
+    "etiket": "sgs-c5-maliyet-kolay-r1",
+    "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
-    "konu": "uretim satis maliyeti hesaplama",
+    "konu": "tms 2 stok maliyeti kapsami",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-maliyet-cokzor",
+    "etiket": "sgs-k5-maliyet-zor",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "evre maliyet sistemi",
@@ -24312,7 +24480,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r3",
+    "etiket": "sgs-p-maliyet-kolay-r3-b2",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "ortak maliyet dagitimi",
@@ -24320,39 +24488,47 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-27",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-23",
     "ders": "Maliyet Muhasebesi",
     "konu": "direkt iscilik sure farki",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-maliyet-15",
-    "id": "kp-13",
+    "etiket": "sgs-d3-maliyet-cokzor-r1",
+    "id": "kp-02",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "standart maliyet farklari",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-maliyet-zor-r1-b2",
+    "id": "kp-05",
     "ders": "Maliyet Muhasebesi",
     "konu": "birlesik maliyet dagitimi",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-zor-r3",
-    "id": "kp-03",
+    "etiket": "sgs-p-maliyet-cokzor-r3-b2",
+    "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sapmasi",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
-    "id": "kp-39",
+    "etiket": "sgs-c5-maliyet-cokzor-r2",
+    "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "satilan mamul maliyeti hesabi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-cokzor",
+    "etiket": "sgs-t1-maliyet-zor",
     "id": "kp-24",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sapma kapanisi",
@@ -24360,26 +24536,10 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d5-maliyet-cokzor-r2",
-    "id": "kp-04",
+    "etiket": "sgs-t1-maliyet-kolay",
+    "id": "kp-37",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart gug sapmasi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-maliyet-kolay-r2-b2",
-    "id": "kp-04",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "ortak urun maliyet dagitimi",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c5-maliyet-kolay-r2",
-    "id": "kp-07",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "tms 2 stok maliyeti kapsami",
     "donem": 1,
     "kurtarma": false
   },
@@ -24392,27 +24552,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r1",
-    "id": "kp-02",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "genel uretim gideri dagitimi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-02",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "normal maliyet yontemi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-d2-maliyet-kolay-r1",
     "id": "kp-05",
     "ders": "Maliyet Muhasebesi",
     "konu": "birim uretim maliyeti",
     "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-maliyet-kolay-r1",
+    "id": "kp-02",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "genel uretim gideri dagitimi",
+    "donem": 7,
     "kurtarma": false
   },
   {
@@ -24432,16 +24584,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-maliyet-zor-r1",
-    "id": "kp-05",
+    "etiket": "sgs-p-maliyet-zor-r1-b2",
+    "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
     "konu": "siparis maliyet gug yukleme",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-cokzor-r2",
-    "id": "kp-10",
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-19",
     "ders": "Maliyet Muhasebesi",
     "konu": "basabas noktasi",
     "donem": 1,
@@ -24456,15 +24608,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r3-b2",
-    "id": "kp-03",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "kademeli dagitim yontemi",
-    "donem": 4,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k13-maliyet-zor",
+    "etiket": "sgs-k13b-maliyet-kolay",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "ozel maliyet tahliye kaydi",
@@ -24472,11 +24616,35 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-zor-r2",
+    "etiket": "sgs-c5-maliyet-zor-r1",
     "id": "kp-14",
     "ders": "Maliyet Muhasebesi",
     "konu": "marjinal maliyet hesaplama",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-02",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "normal maliyet yontemi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c2-maliyet-zor-r1",
+    "id": "kp-02",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "kademeli dagitim yontemi",
+    "donem": 4,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-maliyet-kolay-r1-b2",
+    "id": "kp-04",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "ortak urun maliyet dagitimi",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -24488,7 +24656,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-zor-r1",
+    "etiket": "sgs-c5-maliyet-zor-r2",
     "id": "kp-16",
     "ders": "Maliyet Muhasebesi",
     "konu": "siparis maliyeti hesaplama",
@@ -24528,16 +24696,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k13-maliyet-zor",
-    "id": "kp-06",
+    "etiket": "sgs-c5-maliyet-kolay-r2",
+    "id": "kp-15",
     "ders": "Maliyet Muhasebesi",
     "konu": "normal maliyet sabit gug payi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-07",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-10",
     "ders": "Maliyet Muhasebesi",
     "konu": "normal maliyet-kapasite kullanim",
     "donem": 1,
@@ -24560,7 +24728,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-cokzor-r2",
+    "etiket": "sgs-p-maliyet-kolay-r2-b2",
     "id": "kp-06",
     "ders": "Maliyet Muhasebesi",
     "konu": "uretim maliyeti hesaplama",
@@ -24568,7 +24736,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-kolay",
+    "etiket": "sgs-t1-maliyet-cokzor",
     "id": "kp-05",
     "ders": "Maliyet Muhasebesi",
     "konu": "satilan mamul maliyeti",
@@ -24576,7 +24744,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-cokzor",
+    "etiket": "sgs-t1-maliyet-kolay",
     "id": "kp-46",
     "ders": "Maliyet Muhasebesi",
     "konu": "fifo yontemi maliyet",
@@ -24584,7 +24752,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-kolay",
+    "etiket": "sgs-t1-maliyet-cokzor",
     "id": "kp-21",
     "ders": "Maliyet Muhasebesi",
     "konu": "normal maliyet yontemi gug hesaplama",
@@ -24592,40 +24760,40 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
-    "id": "kp-08",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet miktar sapmasi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-21",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-24",
     "ders": "Maliyet Muhasebesi",
     "konu": "gug dagitimi makine saati",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-zor",
-    "id": "kp-15",
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-16",
     "ders": "Maliyet Muhasebesi",
     "konu": "ortak maliyet-katsayili yontem",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-maliyet-zor",
-    "id": "kp-03",
+    "etiket": "sgs-k11-maliyet-zor",
+    "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "ekonomik siparis miktari",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-maliyet-zor",
-    "id": "kp-04",
+    "etiket": "sgs-t1-maliyet-cokzor",
+    "id": "kp-17",
     "ders": "Maliyet Muhasebesi",
     "konu": "ozel maliyetler bakim onarim",
     "donem": 1,
@@ -24640,16 +24808,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-kolay",
-    "id": "kp-38",
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-18",
     "ders": "Maliyet Muhasebesi",
     "konu": "birlesik urun katsayi yontemi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-22",
+    "etiket": "sgs-t1-maliyet-cokzor",
+    "id": "kp-43",
     "ders": "Maliyet Muhasebesi",
     "konu": "gug kademeli dagitim tablosu",
     "donem": 1,
@@ -24664,15 +24832,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-cokzor",
-    "id": "kp-06",
+    "etiket": "sgs-t1-maliyet-cokzor",
+    "id": "kp-14",
     "ders": "Maliyet Muhasebesi",
     "konu": "satislarin maliyeti tablosu",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r1",
+    "etiket": "sgs-p-maliyet-kolay-r3-b2",
     "id": "kp-06",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sapma analizi",
@@ -24680,27 +24848,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r4",
-    "id": "kp-02",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "genel uretim gideri dagitimi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-maliyet-kolay-r3-b2",
-    "id": "kp-02",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "normal maliyet yontemi",
-    "donem": 7,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-maliyet-kolay",
+    "etiket": "sgs-t1-maliyet-zor",
     "id": "kp-44",
     "ders": "Maliyet Muhasebesi",
     "konu": "esdeger birim maliyeti",
     "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d2-maliyet-zor-r1",
+    "id": "kp-01",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "genel uretim gideri dagitimi",
+    "donem": 7,
     "kurtarma": false
   },
   {
@@ -24712,7 +24872,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-mta-cokzor-r1-a",
+    "etiket": "sgs-p-mta-cokzor-r3-a",
     "id": "kp-07",
     "ders": "Maliyet Muhasebesi",
     "konu": "basit (dogrudan) dagitim yontemi",
@@ -24728,15 +24888,31 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t1-maliyet-kolay",
+    "id": "kp-26",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "uretim satis maliyeti hesaplama",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-maliyet-kolay-r3-b2",
+    "id": "kp-02",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "normal maliyet yontemi",
+    "donem": 7,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-16",
+    "id": "kp-27",
     "ders": "Maliyet Muhasebesi",
     "konu": "genel uretim giderleri",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-maliyet-zor-r1",
+    "etiket": "sgs-c5-maliyet-zor-r2",
     "id": "kp-05",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet miktar farki",
@@ -24744,8 +24920,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-cokzor",
-    "id": "kp-47",
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-24",
     "ders": "Maliyet Muhasebesi",
     "konu": "esdeger birim tamamlanma derecesi",
     "donem": 1,
@@ -24760,15 +24936,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-26",
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-25",
     "ders": "Maliyet Muhasebesi",
     "konu": "esdeger birim fifo yontemi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r3-b2",
+    "etiket": "sgs-p-maliyet-kolay-r4",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "ortak maliyet dagitimi",
@@ -24784,7 +24960,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-cokzor",
+    "etiket": "sgs-t1-maliyet-zor",
     "id": "kp-13",
     "ders": "Maliyet Muhasebesi",
     "konu": "safha maliyet sistemi",
@@ -24792,40 +24968,40 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-e16-maliyet-zor",
-    "id": "kp-01",
+    "etiket": "sgs-t1-maliyet-cokzor",
+    "id": "kp-11",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet iscilik farklari",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-14",
+    "etiket": "sgs-t1-maliyet-zor",
+    "id": "kp-29",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet direkt iscilik",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-zor",
-    "id": "kp-16",
+    "etiket": "sgs-t1-maliyet-kolay",
+    "id": "kp-33",
     "ders": "Maliyet Muhasebesi",
     "konu": "degisken maliyet sistemi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-cokzor-r1-b2",
-    "id": "kp-07",
+    "etiket": "sgs-p-maliyet-cokzor-r2-b2",
+    "id": "kp-06",
     "ders": "Maliyet Muhasebesi",
     "konu": "ardisik donem satilan mamul maliyeti",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k11-maliyet-zor",
-    "id": "kp-02",
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-20",
     "ders": "Maliyet Muhasebesi",
     "konu": "direkt iscilik gideri hesaplama",
     "donem": 1,
@@ -24840,16 +25016,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-cokzor-r1-b2",
-    "id": "kp-06",
+    "etiket": "sgs-t2b-maliyet-cokzor",
+    "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sistemi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-e16-maliyet-cokzor",
-    "id": "kp-02",
+    "etiket": "sgs-t2b-maliyet-kolay",
+    "id": "kp-17",
     "ders": "Maliyet Muhasebesi",
     "konu": "safha maliyet-esdeger birim",
     "donem": 1,
@@ -24872,24 +25048,24 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-kolay-r2",
-    "id": "kp-04",
+    "etiket": "sgs-p-maliyet-cokzor-r4-b2",
+    "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "yari mamul maliyeti",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d5-maliyet-zor-r1",
-    "id": "kp-04",
+    "etiket": "sgs-d5-maliyet-cokzor-r2",
+    "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "tam ve degisken maliyet sistemi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-kolay",
-    "id": "kp-39",
+    "etiket": "sgs-c5-maliyet-kolay-r2",
+    "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "agirlikli ortalama maliyet",
     "donem": 1,
@@ -24912,6 +25088,46 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t1-maliyet-kolay",
+    "id": "kp-19",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "katsayili maliyet dagitimi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k5-maliyet-zor",
+    "id": "kp-02",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "genel uretim gideri yukleme",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-maliyet-zor",
+    "id": "kp-42",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "gug matematiksel dagitim",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-maliyet-cokzor-r1",
+    "id": "kp-02",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "evre maliyet sistemi",
+    "donem": 5,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-maliyet-zor",
+    "id": "kp-34",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "direkt iscilik sure farki",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t2b-maliyet-zor",
     "id": "kp-17",
     "ders": "Maliyet Muhasebesi",
@@ -24920,48 +25136,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-09",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "katsayili maliyet dagitimi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k5-maliyet-cokzor",
-    "id": "kp-02",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "genel uretim gideri yukleme",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-18",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "gug matematiksel dagitim",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k5-maliyet-zor",
-    "id": "kp-01",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "evre maliyet sistemi",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-maliyet-cokzor",
-    "id": "kp-35",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "direkt iscilik sure farki",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-maliyet-zor-r1-b2",
-    "id": "kp-05",
+    "etiket": "sgs-maliyet-15",
+    "id": "kp-13",
     "ders": "Maliyet Muhasebesi",
     "konu": "birlesik maliyet dagitimi",
     "donem": 3,
@@ -24984,27 +25160,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2b-maliyet-kolay",
-    "id": "kp-15",
+    "etiket": "sgs-t1-maliyet-cokzor",
+    "id": "kp-24",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart maliyet sapma kapanisi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-kolay",
-    "id": "kp-37",
+    "etiket": "sgs-d5-maliyet-cokzor-r2",
+    "id": "kp-04",
     "ders": "Maliyet Muhasebesi",
     "konu": "standart gug sapmasi",
     "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-maliyet-15",
-    "id": "kp-14",
-    "ders": "Maliyet Muhasebesi",
-    "konu": "ortak urun maliyet dagitimi",
-    "donem": 3,
     "kurtarma": false
   },
   {
@@ -25016,6 +25184,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t1-maliyet-zor",
+    "id": "kp-06",
+    "ders": "Maliyet Muhasebesi",
+    "konu": "ortak urun maliyet dagitimi",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t2b-maliyet-cokzor",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
@@ -25024,24 +25200,24 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-maliyet-cokzor-r1",
-    "id": "kp-07",
+    "etiket": "sgs-p-maliyet-cokzor-r2",
+    "id": "kp-06",
     "ders": "Maliyet Muhasebesi",
     "konu": "uretim maliyeti hesaplama",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-maliyet-cokzor",
-    "id": "kp-05",
+    "etiket": "sgs-t2b-maliyet-zor",
+    "id": "kp-03",
     "ders": "Maliyet Muhasebesi",
     "konu": "satilan mamul maliyeti",
     "donem": 5,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-maliyet-zor-r3",
-    "id": "kp-01",
+    "etiket": "sgs-p-maliyet-kolay-r4",
+    "id": "kp-02",
     "ders": "Maliyet Muhasebesi",
     "konu": "genel uretim gideri dagitimi",
     "donem": 7,
@@ -25056,7 +25232,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-maliyet-kolay-r1",
+    "etiket": "sgs-p-maliyet-kolay-r3",
     "id": "kp-01",
     "ders": "Maliyet Muhasebesi",
     "konu": "ortak maliyet dagitimi",
@@ -28984,6 +29160,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-d3-meslek-zor-r4",
+    "id": "kp-02",
+    "ders": "Meslek Hukuku",
+    "konu": "tabela asilmasi kurallari",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t1-meslek-kolay",
     "id": "kp-17",
     "ders": "Meslek Hukuku",
@@ -29016,19 +29200,19 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-meslek-kolay-r4-a",
-    "id": "kp-04",
-    "ders": "Meslek Hukuku",
-    "konu": "smmm disiplin cezalari",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-k2-meslek-cokzor",
     "id": "kp-01",
     "ders": "Meslek Hukuku",
     "konu": "disiplin cezalari",
     "donem": 11,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-meslek-kolay-r4-a",
+    "id": "kp-04",
+    "ders": "Meslek Hukuku",
+    "konu": "smmm disiplin cezalari",
+    "donem": 2,
     "kurtarma": false
   },
   {
@@ -29085,14 +29269,6 @@
     "ders": "Meslek Hukuku",
     "konu": "smmm odalari",
     "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d3-meslek-zor-r4",
-    "id": "kp-02",
-    "ders": "Meslek Hukuku",
-    "konu": "tabela asilmasi kurallari",
-    "donem": 3,
     "kurtarma": false
   },
   {
@@ -29312,6 +29488,14 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t4-fmuh-cokzor",
+    "id": "kp-19",
+    "ders": "Meslek Hukuku",
+    "konu": "uluslararasi etik kurulu",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-d5-meslek-zor-r2",
     "id": "kp-02",
     "ders": "Meslek Hukuku",
@@ -29392,19 +29576,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t4-fmuh-cokzor",
-    "id": "kp-19",
+    "etiket": "sgs-d5-meslek-kolay-r2",
+    "id": "kp-02",
     "ders": "Meslek Hukuku",
-    "konu": "uluslararasi etik kurulu",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-e16-maliye-cokzor",
-    "id": "kp-03",
-    "ders": "Meslek Hukuku",
-    "konu": "meslek hukuku staj",
-    "donem": 1,
+    "konu": "tabela asilmasi kurallari",
+    "donem": 3,
     "kurtarma": false
   },
   {
@@ -29421,6 +29597,14 @@
     "ders": "Meslek Hukuku",
     "konu": "buro edinme zorunlulugu",
     "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-e16-maliye-cokzor",
+    "id": "kp-03",
+    "ders": "Meslek Hukuku",
+    "konu": "meslek hukuku staj",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -29696,14 +29880,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-a6e-meslek-zor",
-    "id": "kp-12",
-    "ders": "Meslek Hukuku",
-    "konu": "tabela asilmasi kurallari",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-d5-meslek-kolay-r1",
     "id": "kp-01",
     "ders": "Meslek Hukuku",
@@ -29797,6 +29973,14 @@
     "ders": "Meslek Hukuku",
     "konu": "meslek etik ilkeleri",
     "donem": 9,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-a6e-meslek-zor",
+    "id": "kp-12",
+    "ders": "Meslek Hukuku",
+    "konu": "tabela asilmasi kurallari",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -30104,14 +30288,6 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-a6e-meslek-cokzor",
-    "id": "kp-12",
-    "ders": "Meslek Hukuku",
-    "konu": "tabela asilmasi kurallari",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
     "etiket": "sgs-t1-meslek-kolay",
     "id": "kp-11",
     "ders": "Meslek Hukuku",
@@ -30165,6 +30341,14 @@
     "ders": "Meslek Hukuku",
     "konu": "ucret tarifesi esaslari",
     "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-a6e-meslek-cokzor",
+    "id": "kp-12",
+    "ders": "Meslek Hukuku",
+    "konu": "tabela asilmasi kurallari",
+    "donem": 1,
     "kurtarma": false
   },
   {
@@ -30240,8 +30424,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ticaret-cokzor-r2-b2",
-    "id": "kp-01",
+    "etiket": "sgs-t2-ticaret-zor",
+    "id": "kp-02",
     "ders": "Ticaret Hukuku",
     "konu": "ticaret unvani",
     "donem": 5,
@@ -30256,7 +30440,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t4-vergi-cokzor",
+    "etiket": "sgs-t2-vergi-cokzor",
     "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "cek zorunlu unsurlari",
@@ -30264,8 +30448,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ticaret-kolay-r1",
-    "id": "kp-03",
+    "etiket": "sgs-bc-ticaret-kolay-r3",
+    "id": "kp-01",
+    "ders": "Ticaret Hukuku",
+    "konu": "Ticari işler, ticari davalar ve faiz",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-ticaret-zor",
+    "id": "kp-05",
     "ders": "Ticaret Hukuku",
     "konu": "kiymetli evrak ciro",
     "donem": 4,
@@ -30280,23 +30472,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-ticaret-kolay-r2",
-    "id": "kp-02",
-    "ders": "Ticaret Hukuku",
-    "konu": "Ticari işler, ticari davalar ve faiz",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-ticaret-zor-r2",
-    "id": "kp-02",
+    "etiket": "sgs-d5-ticaret-cokzor-r2",
+    "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "ticari temsilci yetkisi",
     "donem": 4,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-ticaret-zor",
+    "etiket": "sgs-t1-ticaret-cokzor",
     "id": "kp-16",
     "ders": "Ticaret Hukuku",
     "konu": "anonim sirket temsili",
@@ -30312,7 +30496,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ticaret-zor-r1",
+    "etiket": "sgs-d2-ticaret-kolay-r1",
     "id": "kp-03",
     "ders": "Ticaret Hukuku",
     "konu": "tacir olmanin sonuclari",
@@ -30320,8 +30504,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-ticaret-kolay",
-    "id": "kp-11",
+    "etiket": "sgs-k5-ticaret-zor",
+    "id": "kp-02",
     "ders": "Ticaret Hukuku",
     "konu": "limited sirket ozellikleri",
     "donem": 2,
@@ -30344,8 +30528,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2-ticaret-kolay",
-    "id": "kp-11",
+    "etiket": "sgs-t5-ticaret-cokzor",
+    "id": "kp-08",
     "ders": "Ticaret Hukuku",
     "konu": "ticari dava kapsami",
     "donem": 1,
@@ -30376,8 +30560,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2-ticaret-cokzor",
-    "id": "kp-14",
+    "etiket": "sgs-t5-ticaret-kolay",
+    "id": "kp-06",
     "ders": "Ticaret Hukuku",
     "konu": "tacir yardimcilari temsil yetkisi",
     "donem": 1,
@@ -30392,16 +30576,24 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t5-ticaret-kolay",
-    "id": "kp-15",
+    "etiket": "sgs-t2-ticaret-cokzor",
+    "id": "kp-23",
+    "ders": "Ticaret Hukuku",
+    "konu": "kiymetli evrak bono cirosu",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-ticaret-cokzor",
+    "id": "kp-18",
     "ders": "Ticaret Hukuku",
     "konu": "limited sirket ortak sorumlulugu",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t5-ticaret-kolay",
-    "id": "kp-09",
+    "etiket": "sgs-t1-ticaret-kolay",
+    "id": "kp-28",
     "ders": "Ticaret Hukuku",
     "konu": "ttk ihtar bildirim sekli",
     "donem": 1,
@@ -30424,8 +30616,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2-ticaret-kolay",
-    "id": "kp-15",
+    "etiket": "sgs-t1-ticaret-cokzor",
+    "id": "kp-35",
     "ders": "Ticaret Hukuku",
     "konu": "bono gidersiz kaydi",
     "donem": 1,
@@ -30440,7 +30632,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t5-ticaret-zor",
+    "etiket": "sgs-t5-ticaret-cokzor",
     "id": "kp-04",
     "ders": "Ticaret Hukuku",
     "konu": "kambiyo senedi cirosu",
@@ -30464,7 +30656,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t5-ticaret-kolay",
+    "etiket": "sgs-t5-ticaret-cokzor",
     "id": "kp-14",
     "ders": "Ticaret Hukuku",
     "konu": "limited sirket sona erme",
@@ -30472,7 +30664,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d5-ticaret-cokzor-r2",
+    "etiket": "sgs-d5-ticaret-cokzor-r1",
     "id": "kp-06",
     "ders": "Ticaret Hukuku",
     "konu": "karsiliksiz cek yaptirimi",
@@ -30480,19 +30672,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-ticaret-kolay",
-    "id": "kp-03",
+    "etiket": "sgs-p-ticaret-cokzor-r4-bulut",
+    "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "ticaret unvani",
     "donem": 5,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c2-ticaret-cokzor-r1",
-    "id": "kp-02",
-    "ders": "Ticaret Hukuku",
-    "konu": "anonim sirket organlari",
-    "donem": 2,
     "kurtarma": false
   },
   {
@@ -30504,8 +30688,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t5-ticaret-kolay",
-    "id": "kp-12",
+    "etiket": "sgs-c2-ticaret-cokzor-r2",
+    "id": "kp-01",
+    "ders": "Ticaret Hukuku",
+    "konu": "anonim sirket organlari",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-ticaret-kolay",
+    "id": "kp-36",
     "ders": "Ticaret Hukuku",
     "konu": "bono imza sorumlulugu",
     "donem": 1,
@@ -30536,15 +30728,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2-ticaret-cokzor",
-    "id": "kp-20",
+    "etiket": "sgs-t2-ticaret-kolay",
+    "id": "kp-13",
     "ders": "Ticaret Hukuku",
     "konu": "anonim sirket bagimsiz denetim",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2-vergi-cokzor",
+    "etiket": "sgs-t4-vergi-cokzor",
     "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "cek zorunlu unsurlari",
@@ -30552,18 +30744,18 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-ticaret-cokzor",
-    "id": "kp-21",
+    "etiket": "sgs-d5-ticaret-cokzor-r2",
+    "id": "kp-07",
     "ders": "Ticaret Hukuku",
-    "konu": "tacir sayilma",
+    "konu": "Ticari işler, ticari davalar ve faiz",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2-ticaret-kolay",
-    "id": "kp-18",
+    "etiket": "sgs-k13-ticaret-zor",
+    "id": "kp-02",
     "ders": "Ticaret Hukuku",
-    "konu": "kiymetli evrak bono cirosu",
+    "konu": "tacir sayilma",
     "donem": 1,
     "kurtarma": false
   },
@@ -30584,7 +30776,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k13b-ticaret-kolay",
+    "etiket": "sgs-k13-ticaret-zor",
     "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "ticari isletme unsurlari",
@@ -30592,8 +30784,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-ticaret-cokzor",
-    "id": "kp-19",
+    "etiket": "sgs-t2-ticaret-kolay",
+    "id": "kp-07",
     "ders": "Ticaret Hukuku",
     "konu": "sirketlerde asgari ortak sayisi",
     "donem": 1,
@@ -30616,31 +30808,23 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ticaret-kolay-r2",
-    "id": "kp-02",
+    "etiket": "sgs-t1-ticaret-cokzor",
+    "id": "kp-05",
     "ders": "Ticaret Hukuku",
     "konu": "kiymetli evrak ciro",
     "donem": 4,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t5-ticaret-cokzor",
-    "id": "kp-05",
+    "etiket": "sgs-ticaret-p30",
+    "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "anonim sirket yonetim kurulu yetkisi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-ticaret-kolay-r2",
-    "id": "kp-04",
-    "ders": "Ticaret Hukuku",
-    "konu": "Ticari işler, ticari davalar ve faiz",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-cokzor",
+    "etiket": "sgs-t1-ticaret-kolay",
     "id": "kp-10",
     "ders": "Ticaret Hukuku",
     "konu": "reklam yoluyla haksiz rekabet",
@@ -30664,27 +30848,27 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c5-ticaret-kolay-r1",
-    "id": "kp-08",
+    "etiket": "sgs-k13-ticaret-cokzor",
+    "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "beyaz ciro",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ticaret-cokzor-r4-bulut",
+    "etiket": "sgs-t2-ticaret-kolay",
+    "id": "kp-16",
+    "ders": "Ticaret Hukuku",
+    "konu": "ticaret sicili",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-ticaret-cokzor-r3-b2",
     "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "ticaret unvani",
     "donem": 5,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c5-ticaret-kolay-r2",
-    "id": "kp-10",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticaret sicili",
-    "donem": 1,
     "kurtarma": false
   },
   {
@@ -30696,8 +30880,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d5-ticaret-cokzor-r2",
-    "id": "kp-01",
+    "etiket": "sgs-p-ticaret-cokzor-r2-b2",
+    "id": "kp-02",
     "ders": "Ticaret Hukuku",
     "konu": "ticari temsilci yetkisi",
     "donem": 4,
@@ -30712,16 +30896,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k2-ticaret-zor",
-    "id": "kp-02",
+    "etiket": "sgs-t5-ticaret-zor",
+    "id": "kp-03",
     "ders": "Ticaret Hukuku",
     "konu": "haksiz rekabet davalari",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k2-ticaret-cokzor",
-    "id": "kp-02",
+    "etiket": "sgs-p-ticaret-kolay-r3-b2",
+    "id": "kp-04",
     "ders": "Ticaret Hukuku",
     "konu": "kiymetli evrak cek",
     "donem": 3,
@@ -30752,7 +30936,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k2-ticaret-zor",
+    "etiket": "sgs-t2-ticaret-cokzor",
+    "id": "kp-06",
+    "ders": "Ticaret Hukuku",
+    "konu": "reklam yoluyla haksız rekabet",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k2-ticaret-kolay",
     "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "cek zorunlu unsurlari",
@@ -30760,23 +30952,31 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-ticaret-kolay-r1",
-    "id": "kp-03",
+    "etiket": "sgs-c5-ticaret-kolay-r2",
+    "id": "kp-04",
+    "ders": "Ticaret Hukuku",
+    "konu": "Ticari işler, ticari davalar ve faiz",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-ticaret-zor-r4-bulut",
+    "id": "kp-02",
     "ders": "Ticaret Hukuku",
     "konu": "tacir olmanin sonuclari",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k5-ticaret-zor",
-    "id": "kp-02",
+    "etiket": "sgs-k2-ticaret-zor",
+    "id": "kp-05",
     "ders": "Ticaret Hukuku",
     "konu": "limited sirket ozellikleri",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-c2-ticaret-cokzor-r1",
+    "etiket": "sgs-t5-ticaret-zor",
     "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "tacir sifati",
@@ -30784,15 +30984,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k2-ticaret-zor",
-    "id": "kp-07",
+    "etiket": "sgs-k2-ticaret-kolay",
+    "id": "kp-03",
     "ders": "Ticaret Hukuku",
     "konu": "anonim sirket ayni sermaye",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t5-ticaret-cokzor",
+    "etiket": "sgs-t5-ticaret-zor",
     "id": "kp-08",
     "ders": "Ticaret Hukuku",
     "konu": "ticari dava kapsami",
@@ -30808,19 +31008,19 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-p-ticaret-zor-r4",
+    "id": "kp-01",
+    "ders": "Ticaret Hukuku",
+    "konu": "ticaret unvani",
+    "donem": 5,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t5-ticaret-cokzor",
     "id": "kp-13",
     "ders": "Ticaret Hukuku",
     "konu": "İthalatta haksız rekabet, damping (3577)",
     "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-ticaret-cokzor-r3-b2",
-    "id": "kp-01",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticaret unvani",
-    "donem": 5,
     "kurtarma": false
   },
   {
@@ -30840,35 +31040,27 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-meslek-kolay",
-    "id": "kp-07",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticari faaliyet yasagi",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-kolay",
-    "id": "kp-05",
+    "etiket": "sgs-p-ticaret-kolay-r1",
+    "id": "kp-03",
     "ders": "Ticaret Hukuku",
     "konu": "kiymetli evrak ciro",
     "donem": 4,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t5-ticaret-kolay",
-    "id": "kp-05",
+    "etiket": "sgs-t2-ticaret-cokzor",
+    "id": "kp-09",
     "ders": "Ticaret Hukuku",
     "konu": "anonim sirket yonetim kurulu yetkisi",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d5-ticaret-cokzor-r2",
+    "etiket": "sgs-t1-meslek-kolay",
     "id": "kp-07",
     "ders": "Ticaret Hukuku",
-    "konu": "Ticari işler, ticari davalar ve faiz",
-    "donem": 1,
+    "konu": "ticari faaliyet yasagi",
+    "donem": 2,
     "kurtarma": false
   },
   {
@@ -30896,8 +31088,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2-ticaret-cokzor",
-    "id": "kp-04",
+    "etiket": "sgs-k2-ticaret-cokzor",
+    "id": "kp-02",
     "ders": "Ticaret Hukuku",
     "konu": "kiymetli evrak cek",
     "donem": 3,
@@ -31000,15 +31192,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ticaret-kolay-r1-b2",
-    "id": "kp-07",
+    "etiket": "sgs-t1-ticaret-cokzor",
+    "id": "kp-27",
     "ders": "Ticaret Hukuku",
-    "konu": "cek uzerindeki kayitlar",
-    "donem": 2,
+    "konu": "ticari temsilcilik yetkisi",
+    "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ticaret-zor-r4",
+    "etiket": "sgs-p-ticaret-cokzor-r2-b2",
     "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "ticaret unvani",
@@ -31021,174 +31213,6 @@
     "ders": "Ticaret Hukuku",
     "konu": "cek zorunlu unsurlari",
     "donem": 5,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-ticaret-cokzor-r2-b2",
-    "id": "kp-02",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticari temsilci yetkisi",
-    "donem": 4,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-cokzor",
-    "id": "kp-16",
-    "ders": "Ticaret Hukuku",
-    "konu": "anonim sirket temsili",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t5-ticaret-kolay",
-    "id": "kp-03",
-    "ders": "Ticaret Hukuku",
-    "konu": "haksiz rekabet davalari",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d3-ticaret-zor-r1",
-    "id": "kp-02",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticari is kavrami",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-ticaret-cokzor-r4",
-    "id": "kp-02",
-    "ders": "Ticaret Hukuku",
-    "konu": "bono zorunlu unsurlari",
-    "donem": 4,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t5-ticaret-kolay",
-    "id": "kp-06",
-    "ders": "Ticaret Hukuku",
-    "konu": "tacir yardimcilari temsil yetkisi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-ticaret-cokzor",
-    "id": "kp-07",
-    "ders": "Ticaret Hukuku",
-    "konu": "yonetim kurulu yetkileri",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-ticaret-cokzor",
-    "id": "kp-18",
-    "ders": "Ticaret Hukuku",
-    "konu": "limited sirket ortak sorumlulugu",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-kolay",
-    "id": "kp-28",
-    "ders": "Ticaret Hukuku",
-    "konu": "ttk ihtar bildirim sekli",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-ticaret-cokzor",
-    "id": "kp-24",
-    "ders": "Ticaret Hukuku",
-    "konu": "kiymetli evrak (kambiyo senetleri) devri",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t5-ticaret-zor",
-    "id": "kp-10",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticari defterlerle ispat",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-zor",
-    "id": "kp-35",
-    "ders": "Ticaret Hukuku",
-    "konu": "bono gidersiz kaydi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d5-ticaret-kolay-r2",
-    "id": "kp-01",
-    "ders": "Ticaret Hukuku",
-    "konu": "isletme devri muteselsil sorumluluk",
-    "donem": 9,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t5-ticaret-cokzor",
-    "id": "kp-04",
-    "ders": "Ticaret Hukuku",
-    "konu": "kambiyo senedi cirosu",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-ticaret-cokzor-r1",
-    "id": "kp-06",
-    "ders": "Ticaret Hukuku",
-    "konu": "bono unsurlari",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-zor",
-    "id": "kp-38",
-    "ders": "Ticaret Hukuku",
-    "konu": "anonim sirket sermaye",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t5-ticaret-cokzor",
-    "id": "kp-14",
-    "ders": "Ticaret Hukuku",
-    "konu": "limited sirket sona erme",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-ticaret-kolay-r1-b2",
-    "id": "kp-04",
-    "ders": "Ticaret Hukuku",
-    "konu": "kiymetli evrak cek",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d5-ticaret-cokzor-r1",
-    "id": "kp-06",
-    "ders": "Ticaret Hukuku",
-    "konu": "karsiliksiz cek yaptirimi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-zor",
-    "id": "kp-05",
-    "ders": "Ticaret Hukuku",
-    "konu": "kiymetli evrak ciro",
-    "donem": 4,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-ticaret-cokzor",
-    "id": "kp-09",
-    "ders": "Ticaret Hukuku",
-    "konu": "anonim sirket yonetim kurulu yetkisi",
-    "donem": 2,
     "kurtarma": false
   },
   {
@@ -31200,103 +31224,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2-ticaret-zor",
-    "id": "kp-02",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticaret unvani",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-cokzor",
-    "id": "kp-27",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticari temsilcilik yetkisi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c5-ticaret-cokzor-r2",
-    "id": "kp-08",
-    "ders": "Ticaret Hukuku",
-    "konu": "anonim sirket ilkeleri",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-kolay",
-    "id": "kp-07",
-    "ders": "Ticaret Hukuku",
-    "konu": "Anonim şirket kuruluşu, sermaye ve paylar",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-ticaret-zor",
-    "id": "kp-19",
-    "ders": "Ticaret Hukuku",
-    "konu": "deniz yolcu tasima sozlesmesi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-ticaret-zor-r4-bulut",
-    "id": "kp-02",
-    "ders": "Ticaret Hukuku",
-    "konu": "tacir olmanin sonuclari",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k2-ticaret-zor",
-    "id": "kp-05",
-    "ders": "Ticaret Hukuku",
-    "konu": "limited sirket ozellikleri",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d5-ticaret-zor-r3",
-    "id": "kp-01",
-    "ders": "Ticaret Hukuku",
-    "konu": "cek zorunlu unsurlari",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t5-ticaret-zor",
-    "id": "kp-01",
-    "ders": "Ticaret Hukuku",
-    "konu": "tacir sifati",
-    "donem": 4,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k2-ticaret-cokzor",
-    "id": "kp-03",
-    "ders": "Ticaret Hukuku",
-    "konu": "anonim sirket ayni sermaye",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t5-ticaret-zor",
-    "id": "kp-08",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticari dava kapsami",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k2-ticaret-zor",
-    "id": "kp-03",
-    "ders": "Ticaret Hukuku",
-    "konu": "kiymetli evrak cek",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d3-ticaret-kolay-r3",
+    "etiket": "sgs-p-ticaret-zor-r2",
     "id": "kp-02",
     "ders": "Ticaret Hukuku",
     "konu": "ticari temsilci yetkisi",
@@ -31312,227 +31240,11 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-ticaret-p30",
-    "id": "kp-02",
+    "etiket": "sgs-t5-ticaret-kolay",
+    "id": "kp-03",
     "ders": "Ticaret Hukuku",
     "konu": "haksiz rekabet davalari",
     "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c2-ticaret-cokzor-r2",
-    "id": "kp-01",
-    "ders": "Ticaret Hukuku",
-    "konu": "anonim sirket organlari",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-kolay",
-    "id": "kp-36",
-    "ders": "Ticaret Hukuku",
-    "konu": "bono imza sorumlulugu",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-bc-ticaret-zor-r2",
-    "id": "kp-02",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticaret unvani",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-ticaret-kolay-r2",
-    "id": "kp-03",
-    "ders": "Ticaret Hukuku",
-    "konu": "cek hukuku",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-kolay",
-    "id": "kp-46",
-    "ders": "Ticaret Hukuku",
-    "konu": "haksiz rekabet yasagi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-kolay",
-    "id": "kp-41",
-    "ders": "Ticaret Hukuku",
-    "konu": "anonim sirket pay devri",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-ticaret-kolay",
-    "id": "kp-13",
-    "ders": "Ticaret Hukuku",
-    "konu": "anonim sirket bagimsiz denetim",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k13-ticaret-zor",
-    "id": "kp-02",
-    "ders": "Ticaret Hukuku",
-    "konu": "tacir sayilma",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-cokzor",
-    "id": "kp-05",
-    "ders": "Ticaret Hukuku",
-    "konu": "kiymetli evrak ciro",
-    "donem": 4,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-ticaret-p30",
-    "id": "kp-01",
-    "ders": "Ticaret Hukuku",
-    "konu": "anonim sirket yonetim kurulu yetkisi",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c5-ticaret-kolay-r1",
-    "id": "kp-02",
-    "ders": "Ticaret Hukuku",
-    "konu": "Ticari işler, ticari davalar ve faiz",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-ticaret-cokzor",
-    "id": "kp-23",
-    "ders": "Ticaret Hukuku",
-    "konu": "kiymetli evrak bono cirosu",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-ticaret-zor",
-    "id": "kp-04",
-    "ders": "Ticaret Hukuku",
-    "konu": "limited sirket pay devri",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c5-ticaret-kolay-r2",
-    "id": "kp-07",
-    "ders": "Ticaret Hukuku",
-    "konu": "kambiyo senetleri devir kurallari",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k13-ticaret-zor",
-    "id": "kp-01",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticari isletme unsurlari",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-ticaret-kolay",
-    "id": "kp-07",
-    "ders": "Ticaret Hukuku",
-    "konu": "sirketlerde asgari ortak sayisi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-ticaret-kolay",
-    "id": "kp-12",
-    "ders": "Ticaret Hukuku",
-    "konu": "sermaye azaltimi",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-p-ticaret-zor-r1",
-    "id": "kp-06",
-    "ders": "Ticaret Hukuku",
-    "konu": "tacir kavrami",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-c2-ticaret-zor-r1",
-    "id": "kp-01",
-    "ders": "Ticaret Hukuku",
-    "konu": "cek zorunlu unsurlari",
-    "donem": 5,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-kolay",
-    "id": "kp-10",
-    "ders": "Ticaret Hukuku",
-    "konu": "reklam yoluyla haksiz rekabet",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d5-ticaret-zor-r1",
-    "id": "kp-04",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticaret sicili itiraz",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t1-ticaret-kolay",
-    "id": "kp-43",
-    "ders": "Ticaret Hukuku",
-    "konu": "kambiyo senedi beyaz ciro",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k13-ticaret-cokzor",
-    "id": "kp-01",
-    "ders": "Ticaret Hukuku",
-    "konu": "beyaz ciro",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-t2-ticaret-kolay",
-    "id": "kp-16",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticaret sicili",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d3-ticaret-kolay-r1",
-    "id": "kp-03",
-    "ders": "Ticaret Hukuku",
-    "konu": "kiymetli evrak cek",
-    "donem": 3,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d2-ticaret-kolay-r3",
-    "id": "kp-05",
-    "ders": "Ticaret Hukuku",
-    "konu": "kambiyo senetleri",
-    "donem": 2,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-d2-ticaret-zor-r1",
-    "id": "kp-08",
-    "ders": "Ticaret Hukuku",
-    "konu": "ticaret unvani",
-    "donem": 2,
     "kurtarma": false
   },
   {
@@ -31568,10 +31280,506 @@
     "kurtarma": false
   },
   {
+    "etiket": "sgs-t2-ticaret-cokzor",
+    "id": "kp-07",
+    "ders": "Ticaret Hukuku",
+    "konu": "yonetim kurulu yetkileri",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-ticaret-zor",
+    "id": "kp-25",
+    "ders": "Ticaret Hukuku",
+    "konu": "kiymetli evrak bono cirosu",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t5-ticaret-kolay",
+    "id": "kp-15",
+    "ders": "Ticaret Hukuku",
+    "konu": "limited sirket ortak sorumlulugu",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t5-ticaret-kolay",
+    "id": "kp-09",
+    "ders": "Ticaret Hukuku",
+    "konu": "ttk ihtar bildirim sekli",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-ticaret-cokzor",
+    "id": "kp-24",
+    "ders": "Ticaret Hukuku",
+    "konu": "kiymetli evrak (kambiyo senetleri) devri",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t5-ticaret-cokzor",
+    "id": "kp-10",
+    "ders": "Ticaret Hukuku",
+    "konu": "ticari defterlerle ispat",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-ticaret-zor",
+    "id": "kp-35",
+    "ders": "Ticaret Hukuku",
+    "konu": "bono gidersiz kaydi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d3-ticaret-kolay-r2",
+    "id": "kp-01",
+    "ders": "Ticaret Hukuku",
+    "konu": "isletme devri muteselsil sorumluluk",
+    "donem": 9,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t5-ticaret-zor",
+    "id": "kp-04",
+    "ders": "Ticaret Hukuku",
+    "konu": "kambiyo senedi cirosu",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d3-ticaret-kolay-r1",
+    "id": "kp-03",
+    "ders": "Ticaret Hukuku",
+    "konu": "kiymetli evrak cek",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-ticaret-cokzor-r1",
+    "id": "kp-06",
+    "ders": "Ticaret Hukuku",
+    "konu": "bono unsurlari",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-ticaret-kolay",
+    "id": "kp-38",
+    "ders": "Ticaret Hukuku",
+    "konu": "anonim sirket sermaye",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-ticaret-cokzor",
+    "id": "kp-13",
+    "ders": "Ticaret Hukuku",
+    "konu": "limited sirket sona erme",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t5-ticaret-zor",
+    "id": "kp-11",
+    "ders": "Ticaret Hukuku",
+    "konu": "karsiliksiz cek yaptirimi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-ticaret-kolay-r1-b2",
+    "id": "kp-02",
+    "ders": "Ticaret Hukuku",
+    "konu": "kiymetli evrak ciro",
+    "donem": 4,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t5-ticaret-zor",
+    "id": "kp-05",
+    "ders": "Ticaret Hukuku",
+    "konu": "anonim sirket yonetim kurulu yetkisi",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-ticaret-kolay",
+    "id": "kp-03",
+    "ders": "Ticaret Hukuku",
+    "konu": "ticaret unvani",
+    "donem": 5,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c5-ticaret-cokzor-r2",
+    "id": "kp-08",
+    "ders": "Ticaret Hukuku",
+    "konu": "anonim sirket ilkeleri",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-ticaret-kolay",
+    "id": "kp-07",
+    "ders": "Ticaret Hukuku",
+    "konu": "Anonim şirket kuruluşu, sermaye ve paylar",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-ticaret-zor",
+    "id": "kp-19",
+    "ders": "Ticaret Hukuku",
+    "konu": "deniz yolcu tasima sozlesmesi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-ticaret-zor-r1",
+    "id": "kp-03",
+    "ders": "Ticaret Hukuku",
+    "konu": "tacir olmanin sonuclari",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-ticaret-kolay",
+    "id": "kp-11",
+    "ders": "Ticaret Hukuku",
+    "konu": "limited sirket ozellikleri",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d5-ticaret-zor-r3",
+    "id": "kp-01",
+    "ders": "Ticaret Hukuku",
+    "konu": "cek zorunlu unsurlari",
+    "donem": 5,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c5-ticaret-kolay-r1",
+    "id": "kp-02",
+    "ders": "Ticaret Hukuku",
+    "konu": "Ticari işler, ticari davalar ve faiz",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d2-ticaret-cokzor-r1",
+    "id": "kp-01",
+    "ders": "Ticaret Hukuku",
+    "konu": "tacir sifati",
+    "donem": 4,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k2-ticaret-cokzor",
+    "id": "kp-03",
+    "ders": "Ticaret Hukuku",
+    "konu": "anonim sirket ayni sermaye",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-ticaret-kolay",
+    "id": "kp-11",
+    "ders": "Ticaret Hukuku",
+    "konu": "ticari dava kapsami",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k2-ticaret-zor",
+    "id": "kp-03",
+    "ders": "Ticaret Hukuku",
+    "konu": "kiymetli evrak cek",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d3-ticaret-kolay-r3",
+    "id": "kp-02",
+    "ders": "Ticaret Hukuku",
+    "konu": "ticari temsilci yetkisi",
+    "donem": 4,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-e16c-ticaret-cokzor",
+    "id": "kp-01",
+    "ders": "Ticaret Hukuku",
+    "konu": "anonim sirket temsili",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k2-ticaret-zor",
+    "id": "kp-02",
+    "ders": "Ticaret Hukuku",
+    "konu": "haksiz rekabet davalari",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c2-ticaret-cokzor-r1",
+    "id": "kp-02",
+    "ders": "Ticaret Hukuku",
+    "konu": "anonim sirket organlari",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-bc-ticaret-zor-r2",
+    "id": "kp-02",
+    "ders": "Ticaret Hukuku",
+    "konu": "ticaret unvani",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t5-ticaret-kolay",
+    "id": "kp-12",
+    "ders": "Ticaret Hukuku",
+    "konu": "bono imza sorumlulugu",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-ticaret-kolay-r2",
+    "id": "kp-03",
+    "ders": "Ticaret Hukuku",
+    "konu": "cek hukuku",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-ticaret-kolay",
+    "id": "kp-46",
+    "ders": "Ticaret Hukuku",
+    "konu": "haksiz rekabet yasagi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-ticaret-kolay",
+    "id": "kp-41",
+    "ders": "Ticaret Hukuku",
+    "konu": "anonim sirket pay devri",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-ticaret-cokzor",
+    "id": "kp-20",
+    "ders": "Ticaret Hukuku",
+    "konu": "anonim sirket bagimsiz denetim",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-ticaret-cokzor",
+    "id": "kp-21",
+    "ders": "Ticaret Hukuku",
+    "konu": "tacir sayilma",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-ticaret-kolay-r2",
+    "id": "kp-02",
+    "ders": "Ticaret Hukuku",
+    "konu": "kiymetli evrak ciro",
+    "donem": 4,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t5-ticaret-kolay",
+    "id": "kp-05",
+    "ders": "Ticaret Hukuku",
+    "konu": "anonim sirket yonetim kurulu yetkisi",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-ticaret-zor",
+    "id": "kp-04",
+    "ders": "Ticaret Hukuku",
+    "konu": "limited sirket pay devri",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c5-ticaret-kolay-r2",
+    "id": "kp-07",
+    "ders": "Ticaret Hukuku",
+    "konu": "kambiyo senetleri devir kurallari",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k13b-ticaret-kolay",
+    "id": "kp-01",
+    "ders": "Ticaret Hukuku",
+    "konu": "ticari isletme unsurlari",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-ticaret-cokzor",
+    "id": "kp-19",
+    "ders": "Ticaret Hukuku",
+    "konu": "sirketlerde asgari ortak sayisi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-ticaret-kolay",
+    "id": "kp-12",
+    "ders": "Ticaret Hukuku",
+    "konu": "sermaye azaltimi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-ticaret-zor-r1",
+    "id": "kp-06",
+    "ders": "Ticaret Hukuku",
+    "konu": "tacir kavrami",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-ticaret-cokzor",
+    "id": "kp-10",
+    "ders": "Ticaret Hukuku",
+    "konu": "reklam yoluyla haksiz rekabet",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-k2-ticaret-zor",
+    "id": "kp-01",
+    "ders": "Ticaret Hukuku",
+    "konu": "cek zorunlu unsurlari",
+    "donem": 5,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d5-ticaret-cokzor-r1",
+    "id": "kp-07",
+    "ders": "Ticaret Hukuku",
+    "konu": "Ticari işler, ticari davalar ve faiz",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d5-ticaret-zor-r1",
+    "id": "kp-04",
+    "ders": "Ticaret Hukuku",
+    "konu": "ticaret sicili itiraz",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t1-ticaret-kolay",
+    "id": "kp-43",
+    "ders": "Ticaret Hukuku",
+    "konu": "kambiyo senedi beyaz ciro",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c5-ticaret-kolay-r1",
+    "id": "kp-08",
+    "ders": "Ticaret Hukuku",
+    "konu": "beyaz ciro",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-c5-ticaret-kolay-r2",
+    "id": "kp-10",
+    "ders": "Ticaret Hukuku",
+    "konu": "ticaret sicili",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d2-ticaret-kolay-r3",
+    "id": "kp-05",
+    "ders": "Ticaret Hukuku",
+    "konu": "kambiyo senetleri",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-ticaret-kolay-r1-b2",
+    "id": "kp-04",
+    "ders": "Ticaret Hukuku",
+    "konu": "kiymetli evrak cek",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d2-ticaret-zor-r1",
+    "id": "kp-08",
+    "ders": "Ticaret Hukuku",
+    "konu": "ticaret unvani",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-ticaret-kolay-r1-b2",
+    "id": "kp-07",
+    "ders": "Ticaret Hukuku",
+    "konu": "cek uzerindeki kayitlar",
+    "donem": 2,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-d3-ticaret-zor-r1",
+    "id": "kp-02",
+    "ders": "Ticaret Hukuku",
+    "konu": "ticari is kavrami",
+    "donem": 3,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-p-ticaret-cokzor-r4",
+    "id": "kp-02",
+    "ders": "Ticaret Hukuku",
+    "konu": "bono zorunlu unsurlari",
+    "donem": 4,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-ticaret-cokzor",
+    "id": "kp-14",
+    "ders": "Ticaret Hukuku",
+    "konu": "tacir yardimcilari temsil yetkisi",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
     "etiket": "sgs-t2-ticaret-kolay",
     "id": "kp-09",
     "ders": "Ticaret Hukuku",
     "konu": "yonetim kurulu yetkileri",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-ticaret-kolay",
+    "id": "kp-18",
+    "ders": "Ticaret Hukuku",
+    "konu": "kiymetli evrak bono cirosu",
     "donem": 1,
     "kurtarma": false
   },
@@ -31600,7 +31808,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t5-ticaret-cokzor",
+    "etiket": "sgs-t5-ticaret-zor",
     "id": "kp-10",
     "ders": "Ticaret Hukuku",
     "konu": "ticari defterlerle ispat",
@@ -31608,15 +31816,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-ticaret-cokzor",
-    "id": "kp-35",
+    "etiket": "sgs-t2-ticaret-kolay",
+    "id": "kp-15",
     "ders": "Ticaret Hukuku",
     "konu": "bono gidersiz kaydi",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d3-ticaret-kolay-r2",
+    "etiket": "sgs-d5-ticaret-kolay-r2",
     "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "isletme devri muteselsil sorumluluk",
@@ -31640,7 +31848,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t1-ticaret-kolay",
+    "etiket": "sgs-t1-ticaret-zor",
     "id": "kp-38",
     "ders": "Ticaret Hukuku",
     "konu": "anonim sirket sermaye",
@@ -31648,16 +31856,16 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t2-ticaret-cokzor",
-    "id": "kp-13",
+    "etiket": "sgs-t5-ticaret-kolay",
+    "id": "kp-14",
     "ders": "Ticaret Hukuku",
     "konu": "limited sirket sona erme",
     "donem": 1,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t5-ticaret-zor",
-    "id": "kp-11",
+    "etiket": "sgs-d5-ticaret-cokzor-r2",
+    "id": "kp-06",
     "ders": "Ticaret Hukuku",
     "konu": "karsiliksiz cek yaptirimi",
     "donem": 1,
@@ -31680,7 +31888,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d2-ticaret-cokzor-r1",
+    "etiket": "sgs-c2-ticaret-cokzor-r1",
     "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "tacir sifati",
@@ -31688,8 +31896,8 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-k2-ticaret-kolay",
-    "id": "kp-03",
+    "etiket": "sgs-k2-ticaret-zor",
+    "id": "kp-07",
     "ders": "Ticaret Hukuku",
     "konu": "anonim sirket ayni sermaye",
     "donem": 1,
@@ -31712,31 +31920,31 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-e16c-ticaret-cokzor",
-    "id": "kp-01",
+    "etiket": "sgs-t1-ticaret-zor",
+    "id": "kp-16",
     "ders": "Ticaret Hukuku",
     "konu": "anonim sirket temsili",
     "donem": 2,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t5-ticaret-zor",
-    "id": "kp-03",
+    "etiket": "sgs-ticaret-p30",
+    "id": "kp-02",
     "ders": "Ticaret Hukuku",
     "konu": "haksiz rekabet davalari",
     "donem": 3,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ticaret-kolay-r1-b2",
-    "id": "kp-02",
+    "etiket": "sgs-t1-ticaret-kolay",
+    "id": "kp-05",
     "ders": "Ticaret Hukuku",
     "konu": "kiymetli evrak ciro",
     "donem": 4,
     "kurtarma": false
   },
   {
-    "etiket": "sgs-t5-ticaret-zor",
+    "etiket": "sgs-t5-ticaret-cokzor",
     "id": "kp-05",
     "ders": "Ticaret Hukuku",
     "konu": "anonim sirket yonetim kurulu yetkisi",
@@ -31744,15 +31952,7 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-d5-ticaret-cokzor-r1",
-    "id": "kp-07",
-    "ders": "Ticaret Hukuku",
-    "konu": "Ticari işler, ticari davalar ve faiz",
-    "donem": 1,
-    "kurtarma": false
-  },
-  {
-    "etiket": "sgs-k2-ticaret-kolay",
+    "etiket": "sgs-c2-ticaret-zor-r1",
     "id": "kp-01",
     "ders": "Ticaret Hukuku",
     "konu": "cek zorunlu unsurlari",
@@ -31760,7 +31960,15 @@
     "kurtarma": false
   },
   {
-    "etiket": "sgs-p-ticaret-kolay-r3-b2",
+    "etiket": "sgs-c5-ticaret-kolay-r2",
+    "id": "kp-02",
+    "ders": "Ticaret Hukuku",
+    "konu": "Ticari işler, ticari davalar ve faiz",
+    "donem": 1,
+    "kurtarma": false
+  },
+  {
+    "etiket": "sgs-t2-ticaret-cokzor",
     "id": "kp-04",
     "ders": "Ticaret Hukuku",
     "konu": "kiymetli evrak cek",
