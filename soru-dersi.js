@@ -20,6 +20,8 @@
     '.sdBlok button{min-height:48px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border:2px solid var(--mavi);background:color-mix(in srgb,var(--mavi) 10%,transparent);color:var(--mavi)}' +
     '.sdBlok button[disabled]{opacity:.6;cursor:progress}' +
     '.sdBlok small{font-weight:500;opacity:.8}' +
+    '.sdKonu{min-height:48px;box-sizing:border-box;margin:10px 0;order:1;border-radius:12px;font:inherit;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border:2px solid var(--mavi);color:var(--mavi);text-decoration:none;text-align:center}' +
+    '.sdKonu small{font-weight:500;opacity:.8}' +
     '.sdNot{margin:0;font-size:.85em;color:var(--yazi);opacity:.8}';
   document.head.appendChild(css);
 
@@ -116,5 +118,40 @@
       new MutationObserver(kur).observe(document.getElementById('akis') || document.body, { childList: true, subtree: true });
     }, function () { });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { listeAl(0); }); else listeAl(0);
+  /* 26.12 Cem ("soru çözen konuyu öğren deyince dersi gelsin"): Staja Giriş sorusunda cevaptan sonra "Konuyu baştan öğren". Konu, sorunun
+     kimliğinden bulunur (sgs-ders-havuz); düğme yalnız konunun BÜTÜN bölümleri yayındaysa çıkar (sgs-konu-dersi). Yeni sekmede açılır:
+     soru yerinde kalır. Sesli soru dersi olmayan soruda da görünür. */
+  var KONU = null;
+  function konuKur() {
+    if (!KONU) return;
+    [].forEach.call(document.querySelectorAll('section.kart'), function (k) {
+      if (k.querySelector('.sdKonu')) return;
+      var q = soruAl(k), x = q && KONU[q.id], geri = x && k.querySelector('.panel .geri'); if (!geri) return;
+      var a = document.createElement('a'); a.className = 'sdKonu'; a.target = '_blank'; a.rel = 'noopener'; a.href = x.adr;
+      a.innerHTML = '<span aria-hidden="true">📖</span><span>Konuyu baştan öğren <small></small></span>';
+      a.querySelector('small').textContent = '· ' + (x.bol > 1 ? x.bol + ' bölüm · ' : '') + x.dk + ' dk sesli ders';
+      a.addEventListener('click', function () { say('konuya-git'); });
+      var b = k.querySelector('.sdBlok') || geri; b.parentNode.insertBefore(a, b.nextSibling);
+    });
+  }
+  function konuAl() {
+    if (!/\/kaydir\/sgs\//.test(location.pathname)) return;
+    var al = function (u) { return fetch('../../veri/deneme/' + u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }); };
+    Promise.all([al('sgs-konu-dersi.json'), al('sgs-ders-havuz.json')]).then(function (r) {
+      var KD = r[0] && r[0].dersler, HV = r[1] && r[1].dersler; if (!KD || !HV) return;
+      var M = {}, n = 0;
+      Object.keys(KD).forEach(function (d) {
+        var h = HV[d]; if (!h) return; var kod = String(h.sayfa || '').split('/').pop().replace(/\.html$/, '');
+        (h.sorular || []).forEach(function (s) {
+          var ad = h.konular[s[1]], B = KD[d][ad]; if (!B || !B.length) return; n++;
+          M[s[0]] = { bol: B.length, dk: B.reduce(function (t, b) { return t + (+b.dk || 0); }, 0), adr: '../../konu.html?sinav=sgs&ders=' + encodeURIComponent(kod) + '&konu=' + encodeURIComponent(ad) };
+        });
+      });
+      if (!n) return; KONU = M; konuKur();
+      document.addEventListener('click', function () { setTimeout(konuKur, 90); setTimeout(konuKur, 700); }, true);
+      new MutationObserver(konuKur).observe(document.getElementById('akis') || document.body, { childList: true, subtree: true });
+    }).catch(function () { });
+  }
+  function basla() { listeAl(0); konuAl(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();

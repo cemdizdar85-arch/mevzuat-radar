@@ -109,10 +109,12 @@
      listesi (sgs/smmm-ders-havuz.json) okunur, HER konu ayrı sonuç olur ve kendi sayfasına (konu.html) gider; yeterlilikte sesli
      dersin alt başlıkları da aranır. Listesi olmayan derslerde (Türkçe, Matematik …) dizindeki 3 konu kalır.
      🚫 GÖRMEZ: soru metinleri (paralı içerik, tarayıcıya inmez). */
-  var dizinHazir = false, HVZ = {}, KDERS = null, konuKondu = {};
+  var dizinHazir = false, HVZ = {}, KDERS = null, KDSGS = null, konuKondu = {};
   function konulariYukle() {
     var al = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-    al('/veri/deneme/sgs-ders-havuz.json').then(function (h) { HVZ.sgs = h; konulariKoy(); });
+    Promise.all([al('/veri/deneme/sgs-ders-havuz.json'), al('/veri/deneme/sgs-konu-dersi.json')]).then(function (r) { KDSGS = r[1]; HVZ.sgs = r[0];   /* 26.12: dersi yayında olan konu ▶ ile, sorusu olmayanlar (ek) da listede */
+      if (r[0] && r[1] && r[1].ek) Object.keys(r[1].ek).forEach(function (d) { var H = r[0].dersler[d]; if (H) Object.keys(r[1].ek[d]).forEach(function (k) { if (H.konular.indexOf(k) < 0) H.konular.push(k); }); });
+      konulariKoy(); });
     Promise.all([al('/veri/deneme/smmm-ders-havuz.json'), al('/veri/deneme/smmm-konu-dersi.json')]).then(function (r) { KDERS = r[1]; HVZ.smmm = r[0]; konulariKoy(); });
   }
   function konulariKoy() {
@@ -124,8 +126,8 @@
         (d.sorular || []).forEach(function (s) { dolu[s[1]] = 1; });
         KAYIT = KAYIT.filter(function (r) { return !(r.tur === 'konu' && r.sinav === kod && r.yol.indexOf(sayfa + '?') === 0); });
         (d.konular || []).forEach(function (ad, i) {
-          if (!ad || !dolu[i]) return;
-          var dr = (KDERS && kod === 'smmm' && KDERS.dersler && KDERS.dersler[dad] && KDERS.dersler[dad][ad]) || [];
+          var KX = kod === 'smmm' ? KDERS : KDSGS, dr = (KX && KX.dersler && KX.dersler[dad] && KX.dersler[dad][ad]) || [];
+          if (!ad || (!dolu[i] && !(kod === 'sgs' && dr.length))) return;
           var ek = dr.map(function (x) { return x.ad + ' ' + (x.basliklar || []).join(' '); }).join(' ');
           KAYIT.push({ sinav: kod, ad: (dr.length ? '▶ ' : '') + ad.charAt(0).toLocaleUpperCase('tr-TR') + ad.slice(1), yol: '/konu.html?' + S[2] + 'ders=' + dkod + '&konu=' + encodeURIComponent(ad), konu: dad + ' · ' + S[1] + ' konusu', ara: katla(ad + ' ' + dad + ' ' + ek), tur: 'konu' });
         });

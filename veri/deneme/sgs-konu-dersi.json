@@ -1,0 +1,137 @@
+{
+ "uretici": "arac/sgs-konu-dersi-esle.js",
+ "not": "Staja Giriş: sitedeki konu → yayındaki sesli konu dersinin bölümleri (sırayla). Ders metni YOK; ders verisi ve ses paket kapılı (konu_dersi_getir, cizim-ses-paket). ek = sorusu olmayan konu, yanında sınav kanıtı.",
+ "olcum": {
+  "yayinda_konu": 3,
+  "yayinda_bolum": 19
+ },
+ "dersler": {
+  "Finansal Muhasebe": {
+   "Gelecek aylara/yıllara ait gelir-gider ve gelir-gider tahakkukları": [
+    {
+     "id": "konu/sgs-gelir-1",
+     "ad": "Parası peşin gelen gelir",
+     "kisa": "Peşin aldığım kira hangi yılın?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-gelir-2",
+     "ad": "Parası peşin ödenen gider",
+     "kisa": "Peşin ödediğim kira kimin gideri?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-gelir-3",
+     "ad": "Parası gelmemiş gelir",
+     "kisa": "Almadığım kira bu yılın geliri mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-gelir-4",
+     "ad": "Ödenmemiş gider",
+     "kisa": "Ödemediğim kira bu yılın gideri mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-gelir-5",
+     "ad": "Bir yılı aşan kısım",
+     "kisa": "Üç yıllık peşin kira nasıl bölünür?",
+     "dk": 3
+    }
+   ]
+  },
+  "Maliyet Muhasebesi": {
+   "Satışların maliyeti tablosu": [
+    {
+     "id": "konu/sgs-maliyet-1",
+     "ad": "Satılan mamul maliyeti",
+     "kisa": "Sattığım ekmek kaça mal oldu?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-maliyet-2",
+     "ad": "Birim maliyet ve stok yöntemi",
+     "kisa": "Bir ekmek kaça mal oldu?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-maliyet-3",
+     "ad": "İki dönemlik tablo ve boş satır",
+     "kisa": "Bugün kalan yarına nasıl geçer?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-maliyet-4",
+     "ad": "Brüt satış kârı ve satışların maliyeti",
+     "kisa": "Fırıncı bugün kâr etti mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-maliyet-5",
+     "ad": "Hangi gider üretim maliyetine girer",
+     "kisa": "Hangi para bu kâğıda girer?",
+     "dk": 4
+    }
+   ]
+  },
+  "Ticaret Hukuku": {
+   "Poliçe ve bono": [
+    {
+     "id": "konu/sgs-ticaret01-1",
+     "ad": "Bono ve poliçe nedir",
+     "kisa": "Bu kâğıttaki parayı kim ödeyecek?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ticaret01-2",
+     "ad": "Bononun zorunlu unsurları",
+     "kisa": "Kâğıtta ne eksikse bono sayılmaz?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ticaret01-3",
+     "ad": "Bedel, vade ve faiz kaydı",
+     "kisa": "Yazı başka, rakam başka: kaç lira?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ticaret01-4",
+     "ad": "Sahte imza, yetkisiz imza",
+     "kisa": "İmzalardan biri sahteyse ne olur?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ticaret01-5",
+     "ad": "Aval",
+     "kisa": "Ön yüzdeki bu imza ne demek?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ticaret01-6",
+     "ad": "Ciro ve beyaz ciro",
+     "kisa": "Bono elden ele nasıl geçer?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret01-7",
+     "ad": "Ciro zinciri ve cironun işlevleri",
+     "kisa": "Parayı istemeye hakkı var mı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ticaret01-8",
+     "ad": "Cironun çeşitleri",
+     "kisa": "Cironun yanındaki not neyi değiştirir?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ticaret01-9",
+     "ad": "Protesto ve gidersiz kaydı",
+     "kisa": "Nuri ödemezse Okan ne yapacak?",
+     "dk": 3
+    }
+   ]
+  }
+ },
+ "ek": {}
+}
