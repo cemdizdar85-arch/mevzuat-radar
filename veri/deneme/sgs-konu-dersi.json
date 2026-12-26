@@ -2,8 +2,8 @@
  "uretici": "arac/sgs-konu-dersi-esle.js",
  "not": "Staja Giriş: sitedeki konu → yayındaki sesli konu dersinin bölümleri (sırayla). Ders metni YOK; ders verisi ve ses paket kapılı (konu_dersi_getir, cizim-ses-paket). ek = sorusu olmayan konu, yanında sınav kanıtı.",
  "olcum": {
-  "yayinda_konu": 5,
-  "yayinda_bolum": 33
+  "yayinda_konu": 40,
+  "yayinda_bolum": 255
  },
  "dersler": {
   "Finansal Muhasebe": {
@@ -87,6 +87,1412 @@
      "ad": "On iki kavram bir arada",
      "kisa": "Bu olay hangi kavram?",
      "dk": 4
+    }
+   ]
+  },
+  "Borçlar Hukuku": {
+   "Haksız fiil ve kusursuz sorumluluk": [
+    {
+     "id": "konu/sgs-borclar01-1",
+     "ad": "Haksız fiil ve şartları",
+     "kisa": "Duvarı yıktım, neden ödeyeyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-duvar-1",
+     "ad": "Hukuka uygunluk sebepleri",
+     "kisa": "Bunu neden yaptın?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-duvar-2",
+     "ad": "Haklı savunma",
+     "kisa": "Bana saldırdı, ittim. Öder miyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-duvar-3",
+     "ad": "Zorunluluk hâli",
+     "kisa": "Yangında yıkılan duvarı kim öder?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-duvar-4",
+     "ad": "Hakkını kendi gücüyle koruma",
+     "kisa": "Polis yetişemezse ne yapabilirim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-duvar-5",
+     "ad": "Hukuka uygunluk sebebi olmayanlar",
+     "kisa": "Hangisi kabul edilen cevap değil?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar01-2",
+     "ad": "Tazminatın belirlenmesi ve indirilmesi",
+     "kisa": "Zararın hepsini mi öderim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar01-3",
+     "ad": "Bedensel zarar ve manevi tazminat",
+     "kisa": "Kolu kırılan komşu ne isteyebilir?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar01-4",
+     "ad": "Birlikte zarar verenler",
+     "kisa": "İki kişi yıktık, parayı kim öder?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar01-5",
+     "ad": "Kusursuz sorumluluk ve adam çalıştıran",
+     "kisa": "Çalışanım zarar verdi, ben mi öderim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar01-6",
+     "ad": "Hayvan bulunduran ve yapı maliki",
+     "kisa": "Köpeğim zarar verdi, duvarım çöktü",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar01-7",
+     "ad": "Tehlike sorumluluğu ve büyük tablo",
+     "kisa": "Hangisi kusursuz sorumluluk?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar01-8",
+     "ad": "Haksız fiilde zamanaşımı",
+     "kisa": "Parasını kaç yıl içinde istemeli?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar01-9",
+     "ad": "Ceza mahkemesi ve geçici ödeme",
+     "kisa": "Beraat ettim, yine de öder miyim?",
+     "dk": 3
+    }
+   ],
+   "Sebepsiz zenginleşme": [
+    {
+     "id": "konu/sgs-borclar04-1",
+     "ad": "Sebepsiz zenginleşme nedir?",
+     "kisa": "Yanlış gelen para bende kalır mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar04-2",
+     "ad": "Borcu olmadan ödeyen",
+     "kisa": "Ödediğim parayı geri alabilir miyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar04-3",
+     "ad": "Geri istenemeyen ve ayrı yolu olan",
+     "kisa": "Bu parayı hâkim geri verdirir mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar04-4",
+     "ad": "Geri vermenin kapsamı",
+     "kisa": "Paranın bir kısmı gitti, ne vereceğim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar04-5",
+     "ad": "Giderleri isteme hakkı",
+     "kisa": "Yaptığım masrafı isteyebilir miyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar04-6",
+     "ad": "Ne zamana kadar istenir?",
+     "kisa": "Murat parasını ne zamana kadar ister?",
+     "dk": 3
+    }
+   ],
+   "Sözleşmenin kurulması ve şekli": [
+    {
+     "id": "konu/sgs-borclar03-1",
+     "ad": "Sözleşme nasıl kurulur?",
+     "kisa": "Bisikletim satıldı mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar03-2",
+     "ad": "Hangisi öneri sayılır?",
+     "kisa": "Etiketteki fiyat beni bağlar mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar03-3",
+     "ad": "Öneri ne zamana kadar bağlar?",
+     "kisa": "Teklifimle ne zamana kadar bağlıyım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar03-4",
+     "ad": "Kurulma günü ve hüküm günü",
+     "kisa": "Sözleşme hangi gün başladı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar03-5",
+     "ad": "Sözleşmenin şekli",
+     "kisa": "Sözle anlaştık, geçerli mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar03-6",
+     "ad": "Yazılı şekil ve imza",
+     "kisa": "Kâğıdı kim imzalayacak?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar03-7",
+     "ad": "Muvazaa ve önsözleşme",
+     "kisa": "Kâğıtta satış yazıyor, gerçek ne?",
+     "dk": 4
+    }
+   ],
+   "Genel işlem koşulları": [
+    {
+     "id": "konu/sgs-borclar08-1",
+     "ad": "Genel işlem koşulu nedir?",
+     "kisa": "Bu maddeleri kim yazdı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar08-2",
+     "ad": "Genel işlem koşulu olmaktan çıkar mı?",
+     "kisa": "Salon şöyle yazsa kurtulur mu?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar08-3",
+     "ad": "Yazılmamış sayılma",
+     "kisa": "Bu madde Mert'i bağlar mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar08-4",
+     "ad": "Yorum, değiştirme yasağı, dürüstlük",
+     "kisa": "Bu kâğıtta kim korunuyor?",
+     "dk": 3
+    }
+   ],
+   "İfa edilmeme ve borçlu temerrüdü": [
+    {
+     "id": "konu/sgs-borclar09-1",
+     "ad": "Borcun ifa edilmemesi",
+     "kisa": "Piyano gelmedi, zararı kim öder?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar09-2",
+     "ad": "Sorumsuzluk anlaşması",
+     "kisa": "“Sorumlu değilim” kâğıdı geçerli mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar09-3",
+     "ad": "Borçlu ne zaman temerrüde düşer?",
+     "kisa": "Deniz hangi gün gecikmiş sayılır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar09-4",
+     "ad": "Gecikme tazminatı ve beklenmedik hâl",
+     "kisa": "Geç kalan borçlu neyi öder?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar09-5",
+     "ad": "Temerrüt faizi",
+     "kisa": "Para geç ödenirse ne eklenir?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar09-6",
+     "ad": "Aşkın zarar ve faizin başlangıcı",
+     "kisa": "Zarar faizden büyükse ne olur?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar09-7",
+     "ad": "Alacaklının seçimlik hakları",
+     "kisa": "Elif artık ne isteyebilir?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar09-8",
+     "ad": "Sürekli sözleşmede temerrüt",
+     "kisa": "Ders yarıda kaldı, dönebilir miyim?",
+     "dk": 3
+    }
+   ],
+   "Zamanaşımı": [
+    {
+     "id": "konu/sgs-borclar06-1",
+     "ad": "Zamanaşımı nedir?",
+     "kisa": "Yıllar sonra borcu isteyebilir miyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar06-2",
+     "ad": "Zamanaşımı süreleri",
+     "kisa": "Bu alacak kaç yıl dayanır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar06-3",
+     "ad": "Zamanaşımının durması",
+     "kisa": "Borçlumla evlenirsem süre işler mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar06-4",
+     "ad": "Zamanaşımının kesilmesi",
+     "kisa": "Borcun bir kısmını ödersem ne olur?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar06-5",
+     "ad": "Kefil, birlikte borçlular ve feragat",
+     "kisa": "Kefile dava açsam asıl borçlu da bağlanır mı?",
+     "dk": 4
+    }
+   ],
+   "Borcun sona ermesi": [
+    {
+     "id": "konu/sgs-borclar10-1",
+     "ad": "Borç nasıl sona erer?",
+     "kisa": "Bora’nın borcu ne zaman biter?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar10-2",
+     "ad": "İbra",
+     "kisa": "“Sil gitsin” deyince borç biter mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar10-3",
+     "ad": "Yenileme ve birleşme",
+     "kisa": "Senet imzaladım, eski borç bitti mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar10-4",
+     "ad": "İfa imkânsızlığı",
+     "kisa": "Bilgisayar yandı, borç bitti mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar10-5",
+     "ad": "Takas",
+     "kisa": "Onun da bana borcu varsa ne olur?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar10-6",
+     "ad": "Takasa engel olan ve olmayan",
+     "kisa": "Ayça “borcum yok” derse ne olur?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar10-7",
+     "ad": "Takasta kefil, üçüncü kişi ve iflas",
+     "kisa": "Kefil “önce takas et” diyebilir mi?",
+     "dk": 4
+    }
+   ],
+   "Temsil": [
+    {
+     "id": "konu/sgs-borclar11-1",
+     "ad": "Doğrudan ve dolaylı temsil",
+     "kisa": "Bisikleti kuzenim aldı, kim öder?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar11-2",
+     "ad": "Temsilci olduğunu söylemezse",
+     "kisa": "Selin adımı söylemedi, kim öder?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar11-3",
+     "ad": "Yetkinin kaynağı ve sınırı",
+     "kisa": "Selin benim adıma neyi alabilir?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar11-4",
+     "ad": "Yetkiyi geri almak",
+     "kisa": "Yetkiyi geri aldım, satıcı duymadı",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar11-5",
+     "ad": "Yetkinin sona ermesi",
+     "kisa": "Hangi olay yetkiyi kendiliğinden bitirir?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar11-6",
+     "ad": "Yetkisiz temsil",
+     "kisa": "Yetkisi yoktu, koşu bandı kime kaldı?",
+     "dk": 3
+    }
+   ],
+   "Alacağın devri": [
+    {
+     "id": "konu/sgs-borclar13-1",
+     "ad": "Alacağın devri nedir",
+     "kisa": "Alacağımı devrederken borçluya sorar mıyım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar13-2",
+     "ad": "Devrin şekli",
+     "kisa": "Devir için notere gitmek gerekir mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar13-3",
+     "ad": "Borçlu kime öder",
+     "kisa": "Haberim yoktu, eski alacaklıya ödedim",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar13-4",
+     "ad": "Devralana ne geçer",
+     "kisa": "Alacakla birlikte faiz de geçer mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar13-5",
+     "ad": "Devredenin garantisi",
+     "kisa": "Borçlu ödeyemezse devreden sorumlu mu?",
+     "dk": 4
+    }
+   ]
+  },
+  "Denetim": {
+   "Denetimde örnekleme (BDS 530)": [
+    {
+     "id": "konu/sgs-denetim03-1",
+     "ad": "Örnekleme nedir",
+     "kisa": "Parçaya bakıp bütün için konuşabilir miyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim03-2",
+     "ad": "Örnekleme riski ve yanılmalar",
+     "kisa": "Seçtiğim parça beni yanıltırsa?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim03-3",
+     "ad": "Tutar ararken kaç kalem",
+     "kisa": "Kaç faturaya bakmam yeter?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim03-4",
+     "ad": "Onay ararken kaç kalem",
+     "kisa": "Şefin onayına güveneceksem kaç fatura?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim03-5",
+     "ad": "İstatistiki örnekleme",
+     "kisa": "Kura mı çektim, gözümle mi seçtim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim03-6",
+     "ad": "Seçim yöntemleri",
+     "kisa": "O kırk faturayı nasıl seçtim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim03-7",
+     "ad": "Sonucu değerlendirmek",
+     "kisa": "Bulduğum yanlış bütün için ne diyor?",
+     "dk": 3
+    }
+   ],
+   "Denetim kanıtının yeterliliği ve güvenilirliği (BDS 500)": [
+    {
+     "id": "konu/sgs-denetim01-1",
+     "ad": "Denetim kanıtı nedir?",
+     "kisa": "Bu arabaya neye bakıp inandın?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim01-2",
+     "ad": "Yeterlilik ve uygunluk",
+     "kisa": "Kaç kanıt, ne kadar iyi kanıt?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim01-3",
+     "ad": "Kanıt miktarını neler değiştirir?",
+     "kisa": "Bu galeride kaç araba açtırırsın?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim01-4",
+     "ad": "Listeye girmeyenler",
+     "kisa": "Bu, bakacağım araba sayısını değiştirir mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim01-5",
+     "ad": "Hangi kanıta daha çok inanılır?",
+     "kisa": "Hangisine daha çok inanırsın?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim01-6",
+     "ad": "İçeriden mi, dışarıdan mı?",
+     "kisa": "Bu bilgi kimin elinden çıktı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim01-7",
+     "ad": "Güvenilirliği ne değiştirir?",
+     "kisa": "Bu, kanıta inancını değiştirir mi?",
+     "dk": 4
+    }
+   ],
+   "Hesap alanlarının denetimi": [
+    {
+     "id": "konu/sgs-denetim02-1",
+     "ad": "Düzen mi, rakam mı?",
+     "kisa": "Kasayı saymak mı, kilidine bakmak mı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim02-2",
+     "ad": "Kasa ve banka denetimi",
+     "kisa": "Bu iş kasa için gerekli mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim02-3",
+     "ad": "Satış ve alacaklar: hangi test?",
+     "kisa": "Bu veresiyeye onay verildi mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim02-4",
+     "ad": "Alacaklar ve çekler: hangi iş?",
+     "kisa": "Bu iş alacakta işe yarar mı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim02-5",
+     "ad": "Stoklar",
+     "kisa": "Depoda neye bakıyorum?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim02-6",
+     "ad": "Bina, makine, taşıt",
+     "kisa": "Bu makine gerçekten bizim mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim02-7",
+     "ad": "Hisse senedi ve tahviller",
+     "kisa": "Hisseleri kim satabilir, kaç lira ediyor?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim02-8",
+     "ad": "Yatırımların sınırı ve döngüler",
+     "kisa": "Bu, hangi zincirin halkası?",
+     "dk": 4
+    }
+   ],
+   "Denetim kanıtı elde etme prosedürleri (BDS 500)": [
+    {
+     "id": "konu/sgs-denetim11-1",
+     "ad": "Bakmak, izlemek, sormak",
+     "kisa": "Makine gerçekten yerinde mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim11-2",
+     "ad": "Rakamı sınamanın dört yolu",
+     "kisa": "Defterdeki kırk bin lira doğru mu?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim11-3",
+     "ad": "Prosedürün amacı ve türü",
+     "kisa": "Elif bu işi ne için yaptı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim11-4",
+     "ad": "Elle tutulmayan varlığın denetimi",
+     "kisa": "Bu programı hangi yolla denetler?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim11-5",
+     "ad": "Yönetimin faydalandığı uzman",
+     "kisa": "Uzmanın raporuna güvenilir mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim11-6",
+     "ad": "Bilgi kimden geldi?",
+     "kisa": "Bu bilgi kimden geldi?",
+     "dk": 3
+    }
+   ],
+   "Denetimin belgelendirilmesi (BDS 230)": [
+    {
+     "id": "konu/sgs-denetim13-1",
+     "ad": "Çalışma kâğıdı nedir?",
+     "kisa": "Bunu nereden biliyorsun?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim13-2",
+     "ad": "Çalışma kâğıtlarının ilave amaçları",
+     "kisa": "Bu kâğıtlar başka kime yarar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim13-3",
+     "ad": "Biçim, içerik ve kapsamı etkileyenler",
+     "kisa": "Dosya ne kadar kalın olmalı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim13-4",
+     "ad": "Kayda alınması gerekenler",
+     "kisa": "Kâğıdın üstünde neler yazmalı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim13-5",
+     "ad": "Sınırlar ve rapordan sonra çıkanlar",
+     "kisa": "Bu kâğıt neyin yerini tutmaz?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim13-6",
+     "ad": "Nihai denetim dosyası",
+     "kisa": "Rapor bitti, dosyaya dokunabilir miyim?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim13-7",
+     "ad": "Uyum ve öbür standartlar",
+     "kisa": "Her şeyi ayrıca yazmak gerekir mi?",
+     "dk": 4
+    }
+   ],
+   "İşletmeyi tanıma, risk ve iç kontrol (BDS 315)": [
+    {
+     "id": "konu/sgs-denetim07-1",
+     "ad": "İç kontrol sistemi ve beş bileşeni",
+     "kisa": "Kitapçıda işler nasıl düzgün gider?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim07-2",
+     "ad": "Kontrol çevresi",
+     "kisa": "Müdürün tavrı neyi değiştirir?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim07-3",
+     "ad": "Kontrol faaliyetleri ve risk değerlendirme süreci",
+     "kisa": "Kasadaki eksik yüz lirayı kim buldu?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim07-4",
+     "ad": "Risk değerlendirme prosedürleri",
+     "kisa": "Denetçi ilk gün ne yapar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim07-5",
+     "ad": "İşletmeyi tanıma, ekip müzakeresi, amaç",
+     "kisa": "Denetçi riski nerede arar?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim07-6",
+     "ad": "Yapısal risk faktörleri ve ciddi risk",
+     "kisa": "Hangi hesap yanlışa daha açık?",
+     "dk": 4
+    }
+   ],
+   "Denetçinin hileye ilişkin sorumlulukları (BDS 240)": [
+    {
+     "id": "konu/sgs-denetim10-1",
+     "ad": "Hata mı, hile mi?",
+     "kisa": "Bu yanlış bilerek mi yapıldı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim10-2",
+     "ad": "Hileli finansal raporlama nasıl yapılır?",
+     "kisa": "Müdür tabloyu nasıl güzel gösterir?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim10-3",
+     "ad": "Varlıkların kötüye kullanılması",
+     "kisa": "Salonun parası, malı nereye gitti?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim10-4",
+     "ad": "Hilenin üç unsuru",
+     "kisa": "İnsan neden hile yapar?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim10-5",
+     "ad": "Hileyi önlemek kimin işi?",
+     "kisa": "Hileyi önlemek kimin işi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim10-6",
+     "ad": "Hile ilk nerede aranır? Hasılat",
+     "kisa": "Hangi satırdan baştan şüphelenirsin?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim10-7",
+     "ad": "Hile riskine karşılık: öngörülemezlik",
+     "kisa": "Geleceğini bilseler ne olur?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim10-8",
+     "ad": "Hile bulundu, şimdi ne yaparsın?",
+     "kisa": "Küçük bir hile buldun, geçer misin?",
+     "dk": 4
+    }
+   ],
+   "Geleneksel denetim teknikleri ve kanıt türleri": [
+    {
+     "id": "konu/sgs-denetim12-1",
+     "ad": "Fiziki inceleme",
+     "kisa": "Depodaki çay gerçekten var mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim12-2",
+     "ad": "Doğrulama",
+     "kisa": "Marketin borcunu kime sorarım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim12-3",
+     "ad": "Soruşturma ve belge incelemesi",
+     "kisa": "Müdürün sözü yeter mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim12-4",
+     "ad": "Yeniden hesaplama, analitik inceleme",
+     "kisa": "Defterdeki faiz doğru hesaplanmış mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim12-5",
+     "ad": "Kanıt türleri",
+     "kisa": "Bu kanıt hangi türden?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim12-6",
+     "ad": "Tutarı izlemek, maddi denetim",
+     "kisa": "Bu tutar yolda kayboldu mu?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim12-7",
+     "ad": "Bilgisayar destekli teknikler",
+     "kisa": "Bilgisayar yüzde yüz emin eder mi?",
+     "dk": 3
+    }
+   ],
+   "Denetçinin genel amaçları ve denetim riski (BDS 200)": [
+    {
+     "id": "konu/sgs-denetim05-1",
+     "ad": "Denetim ne işe yarar",
+     "kisa": "Bu tabloya neden inanayım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim05-2",
+     "ad": "Makul güvence ve genel amaçlar",
+     "kisa": "Yüzde yüz emin misin?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim05-3",
+     "ad": "Mesleki şüphecilik ve kurallara uyma",
+     "kisa": "Bu faturaya inanayım mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim05-4",
+     "ad": "Mesleki muhakeme",
+     "kisa": "Bu kararı denetçi mi verir?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim05-5",
+     "ad": "Denetim riski ve parçaları",
+     "kisa": "Yanlış tablo bankaya nasıl ulaştı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim05-6",
+     "ad": "Riski kim azaltır, ters ilişki",
+     "kisa": "Hangi riski kim azaltabilir?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim05-7",
+     "ad": "Denetimin yapısal kısıtlamaları",
+     "kisa": "Denetçi neden mutlak söz veremez?",
+     "dk": 3
+    }
+   ],
+   "Belirli kalemler için özel hususlar (BDS 501)": [
+    {
+     "id": "konu/sgs-denetim21-1",
+     "ad": "Denetçinin özel baktığı üç konu",
+     "kisa": "Denetçi hangi üç konuya özel bakar?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim21-2",
+     "ad": "Stok sayımına katılım",
+     "kisa": "Sayım günü depoda ne yaparım?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim21-3",
+     "ad": "Sayımı planlamak, farklı tarihte sayım",
+     "kisa": "Sayım on beş gün önce yapıldıysa?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim21-4",
+     "ad": "Sayıma katılamamak",
+     "kisa": "Sayıma gidemezsem ne olur?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim21-5",
+     "ad": "Üçüncü taraftaki stoklar",
+     "kisa": "Mal başkasının deposundaysa?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim21-6",
+     "ad": "Dava ve iddialar",
+     "kisa": "Söylenmeyen davayı nasıl bulurum?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim21-7",
+     "ad": "Faaliyet bölümü bilgileri",
+     "kisa": "Ortak kira hangi işe yazılmış?",
+     "dk": 3
+    }
+   ],
+   "İlişkili taraflar (BDS 550)": [
+    {
+     "id": "konu/sgs-denetim19-1",
+     "ad": "Kim ilişkili taraf?",
+     "kisa": "Aralarında bir bağ var mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim19-2",
+     "ad": "Bağ riski artırır mı?",
+     "kisa": "Bağ varsa risk daha mı yüksek?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim19-3",
+     "ad": "Ekip konuşması ve üç soru",
+     "kisa": "Kime, ne soracağım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim19-4",
+     "ad": "Kontroller ve belgeler",
+     "kisa": "Söylenmeyen bağ nerede iz bırakır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim19-5",
+     "ad": "Listede olmayan çıkınca",
+     "kisa": "Söylenmeyen şirket çıktı, ne yaparım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim19-6",
+     "ad": "Görüşten önce son bakış",
+     "kisa": "Kayıtta var mı, açıklaması anlaşılır mı?",
+     "dk": 3
+    }
+   ],
+   "Denetimde önemlilik (BDS 320)": [
+    {
+     "id": "konu/sgs-denetim15-1",
+     "ad": "Önemli yanlış ne demek?",
+     "kisa": "Bu yanlış önemli mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim15-2",
+     "ad": "Ölçüyü kim koyar?",
+     "kisa": "Tabloyu okuyan neyi bilir sayılır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim15-3",
+     "ad": "Ölçü hangi işlerde kullanılır?",
+     "kisa": "Bu ölçüyü hangi işte kullanırım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim15-4",
+     "ad": "Önemlilik tutarı nasıl bulunur?",
+     "kisa": "Yüz bin lira sınırı nereden çıktı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim15-5",
+     "ad": "Performans önemliliği",
+     "kisa": "Neden daha düşük bir sınır daha var?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim15-6",
+     "ad": "Sınır yolda değişir mi?",
+     "kisa": "Koyduğum sınır sonuna kadar kalır mı?",
+     "dk": 3
+    }
+   ],
+   "Değerlendirilen risklere karşı yapılan işler (BDS 330)": [
+    {
+     "id": "konu/sgs-denetim16-1",
+     "ad": "İki tür denetim işi",
+     "kisa": "İmzaya mı bakıyorum, tutara mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim16-2",
+     "ad": "Testlerin eski adları",
+     "kisa": "Eski adıyla sorarsa ne yaparım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim16-3",
+     "ad": "Genel işler",
+     "kisa": "Firmanın tamamı riskliyse ne yaparım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim16-4",
+     "ad": "Risk artınca ne değişir?",
+     "kisa": "Ne kadar kanıt toplayacağım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim16-5",
+     "ad": "Kontrol testi nasıl yapılır?",
+     "kisa": "Geçen yıl sınadım, yetmez mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim16-6",
+     "ad": "İş ne zaman yapılır?",
+     "kisa": "Yıl içinde mi, yıl sonunda mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim16-7",
+     "ad": "Atlanmayan iş, çıkmayan kanıt",
+     "kisa": "Hangi işi hiç atlayamam?",
+     "dk": 3
+    }
+   ],
+   "İşletmenin sürekliliği (BDS 570)": [
+    {
+     "id": "konu/sgs-denetim26-1",
+     "ad": "İşletmenin sürekliliği nedir?",
+     "kisa": "Bu sinema seneye de açık mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim26-2",
+     "ad": "Yönetimin değerlendirmesi: on iki ay",
+     "kisa": "Kaç ay ileriye baktın?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim26-3",
+     "ad": "İlave denetim prosedürleri",
+     "kisa": "Şüphe doğdu, şimdi ne yapılır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim26-4",
+     "ad": "Süreklilik esası uygun değilse",
+     "kisa": "Kapanacak sinema açık gibi yazılmış",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim26-5",
+     "ad": "Önemli belirsizlik ve rapor",
+     "kisa": "Murat bunu tabloda açıklamış mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim26-6",
+     "ad": "Birden çok önemli belirsizlik",
+     "kisa": "Ya belirsizlik bir tane değilse?",
+     "dk": 3
+    }
+   ],
+   "Genel Kabul Görmüş Denetim Standartları": [
+    {
+     "id": "konu/sgs-denetim17-1",
+     "ad": "Genel standartlar: denetçinin kendisi",
+     "kisa": "Bu kişi bu işi yapacak biri mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim17-2",
+     "ad": "Çalışma alanı standartları: işin yürütülmesi",
+     "kisa": "Denetçi işi nasıl yürütüyor?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim17-3",
+     "ad": "Raporlama standartları: denetçinin raporu",
+     "kisa": "Raporda neye bakılır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim17-4",
+     "ad": "Olaydan standarda: neye aykırı, neye uygun?",
+     "kisa": "Bu olay hangi standardı anlatıyor?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim17-5",
+     "ad": "Denetim standartlarının özellikleri",
+     "kisa": "Bu standartlar ne yapar, ne yapmaz?",
+     "dk": 3
+    }
+   ],
+   "Kilit denetim konuları (BDS 701)": [
+    {
+     "id": "konu/sgs-denetim27-1",
+     "ad": "Kilit denetim konusu nedir",
+     "kisa": "Denetçi en çok neyin üstünde durdu?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim27-2",
+     "ad": "Kilit konu ayrı görüş değildir",
+     "kisa": "Bu bölüm ayrı bir görüş müdür?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim27-3",
+     "ad": "Kilit konu ne zaman yazılmaz",
+     "kisa": "Bu raporda kilit konu yazılır mı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim27-4",
+     "ad": "Kilit konu nasıl seçilir",
+     "kisa": "Altı konudan hangisi kilit olur?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim27-5",
+     "ad": "Kilit konu nasıl açıklanır",
+     "kisa": "Seçilen konu için ne yazılır?",
+     "dk": 3
+    }
+   ],
+   "Dış teyitler (BDS 505)": [
+    {
+     "id": "konu/sgs-denetim24-1",
+     "ad": "Dış teyit nedir",
+     "kisa": "Müşteri gerçekten borçlu mu?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim24-2",
+     "ad": "Olumlu ve olumsuz teyit talebi",
+     "kisa": "Mağaza ne zaman cevap yazacak?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim24-3",
+     "ad": "Mektubun kontrolü ve güven",
+     "kisa": "Mektup yolda kimin elinde?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim24-4",
+     "ad": "Olumsuz teyidin sınırı",
+     "kisa": "Cevap gelmedi, bu kanıt mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim24-5",
+     "ad": "Mektup işe yaramazsa",
+     "kisa": "Cevap gelmezse Kerem ne yapar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim24-6",
+     "ad": "Teyit ile bilanço tarihi arası",
+     "kisa": "Kasımda sordum, aralık ne olacak?",
+     "dk": 3
+    }
+   ],
+   "Dikkat çekilen hususlar ve diğer hususlar (BDS 706)": [
+    {
+     "id": "konu/sgs-denetim32-1",
+     "ad": "İki ek paragraf: içeride mi, dışarıda mı",
+     "kisa": "Bu olay tablolarda yazıyor mu?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim32-2",
+     "ad": "Dikkat Çekilen Hususlar nasıl yazılır",
+     "kisa": "Bu paragraf görüşü değiştirir mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim32-3",
+     "ad": "Ne zaman eklenir, neyin yerini almaz",
+     "kisa": "Dikkat çekmek yeter mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim32-4",
+     "ad": "Hangi olay dikkat çekilen husustur",
+     "kisa": "Bu olaya dikkat çekilebilir mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim32-5",
+     "ad": "Diğer Hususlar paragrafı",
+     "kisa": "Tablolarda olmayanı nereye yazarım?",
+     "dk": 4
+    }
+   ],
+   "İç kontrol eksikliklerinin bildirilmesi (BDS 265)": [
+    {
+     "id": "konu/sgs-denetim35-1",
+     "ad": "Eksiklik ve önemli eksiklik",
+     "kisa": "Bu eksiklik ne kadar ciddi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim35-2",
+     "ad": "Belirle, karar ver, bildir",
+     "kisa": "Gördüm, kime ve nasıl söyleyeceğim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim35-3",
+     "ad": "Denetçinin işi olmayanlar",
+     "kisa": "Düzeltmek de denetçinin işi mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim35-4",
+     "ad": "Önemine karar verirken bakılanlar",
+     "kisa": "Hangi kontrol aksarsa daha ciddi?",
+     "dk": 4
+    }
+   ],
+   "Denetim düzeyinde kalite (BDS 220)": [
+    {
+     "id": "konu/sgs-denetim31-1",
+     "ad": "Rapora tarih vermeden önce",
+     "kisa": "Rapora bugün tarih atabilir miyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim31-2",
+     "ad": "Beş temel etik ilke",
+     "kisa": "Bu davranış hangi ilkeye uymuyor?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim31-3",
+     "ad": "Sorumlu denetçi baştan sona ne yapar",
+     "kisa": "İşi bölüştürdüm, sorumluluk kimde?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim31-4",
+     "ad": "Kaliteyi gözden geçiren kişi",
+     "kisa": "İkinci göz kim olabilir?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim31-5",
+     "ad": "Gözden geçirme ne zaman biter",
+     "kisa": "Önce rapor mu, gözden geçirme mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim31-6",
+     "ad": "Kalite konularının belgelendirilmesi",
+     "kisa": "Bu, dosyaya yazılacak mı?",
+     "dk": 4
+    }
+   ],
+   "Güvence denetimleri ve hizmet türleri": [
+    {
+     "id": "konu/sgs-denetim28-1",
+     "ad": "Güvence denetimi nedir",
+     "kisa": "Bu söze neden güveneyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim28-2",
+     "ad": "Makul ve sınırlı güvence",
+     "kisa": "Denetçi ne kadar emin?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim28-3",
+     "ad": "Güvence denetimi olmayan işler",
+     "kisa": "Her iş güvence denetimi midir?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim28-4",
+     "ad": "Denetçinin hizmet sınıfları",
+     "kisa": "Bu iş hangi kutuya girer?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim28-5",
+     "ad": "Güvence raporunda ne olur",
+     "kisa": "Güvence raporunda en az ne yazar?",
+     "dk": 3
+    }
+   ],
+   "Bağımsız Denetim Yönetmeliği": [
+    {
+     "id": "konu/sgs-denetim34-1",
+     "ad": "Denetçi olmanın şartları",
+     "kisa": "Kerem bağımsız denetçi olabilir mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim34-2",
+     "ad": "İzni iptal edilen geri dönebilir mi",
+     "kisa": "İzni iptal edilen yeniden başvurabilir mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim34-3",
+     "ad": "Denetim kuruluşunun şartları",
+     "kisa": "Kerem denetim şirketi kurabilir mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim34-4",
+     "ad": "Kendi adına denetim üstlenmek",
+     "kisa": "Bir mi, iki mi sorumlu denetçi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim34-5",
+     "ad": "Denetim sözleşmesinde ne yazar",
+     "kisa": "Sözleşmede hangi maddeler zorunlu?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim34-6",
+     "ad": "Sözleşme kaç günde yapılır",
+     "kisa": "Sözleşme en geç ne zaman imzalanır?",
+     "dk": 3
+    }
+   ],
+   "Denetimin tanımı ve türleri": [
+    {
+     "id": "konu/sgs-denetim25-1",
+     "ad": "Denetim nedir?",
+     "kisa": "Bu tablo doğru mu, kim baktı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim25-2",
+     "ad": "Denetim türleri",
+     "kisa": "Fabrikada neye bakıyor?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim25-3",
+     "ad": "Denetimin tarihi seyri",
+     "kisa": "Önce neye bakıldı, sonra neye?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim25-4",
+     "ad": "Neden bağımsız denetim?",
+     "kisa": "Banka neden Selin’e sormuyor?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim25-5",
+     "ad": "Denetimin faydaları ve bilgi riski",
+     "kisa": "Denetim Selin’e ne kazandırdı?",
+     "dk": 3
+    }
+   ],
+   "Denetim: diğer konular": [
+    {
+     "id": "konu/sgs-denetim23-1",
+     "ad": "Denetçi ve mevzuat",
+     "kisa": "Kurala uymak kimin işi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim23-2",
+     "ad": "Denetçinin faydalandığı uzman",
+     "kisa": "Arsanın değerini kim söyleyecek?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim23-3",
+     "ad": "Bulunan yanlışlıklar",
+     "kisa": "Düzelttiler, iş bitti mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim23-4",
+     "ad": "Üst yönetimle iletişim",
+     "kisa": "Selin kime haber vermek zorunda?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim23-5",
+     "ad": "Muhasebe tahminleri",
+     "kisa": "Bilinmeyen rakam nasıl denetlenir?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim23-6",
+     "ad": "Diğer bilgiler",
+     "kisa": "Tabloların yanındaki yazı da denetlenir mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim23-7",
+     "ad": "Tek tablo ve topluluk birimi",
+     "kisa": "Parçanın sınırı bütünden küçük mü?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-denetim23-8",
+     "ad": "İç denetçi ve standart grupları",
+     "kisa": "İçerideki denetçi kime çalışır?",
+     "dk": 3
+    }
+   ],
+   "Bağımsız denetçiler için etik kurallar": [
+    {
+     "id": "konu/sgs-denetim30-1",
+     "ad": "Etik Kurallar neden var?",
+     "kisa": "Bu denetçiye neden güveneyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim30-2",
+     "ad": "Beş temel ilke",
+     "kisa": "Hangi beş ilkeye uyacağım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim30-3",
+     "ad": "İlkeler çatışınca kime danışılır?",
+     "kisa": "Bunu kime danışabilirim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim30-4",
+     "ad": "Beş tehdit türü",
+     "kisa": "Beni doğru yoldan ne çıkarabilir?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim30-5",
+     "ad": "Esasta ve şekilde bağımsızlık",
+     "kisa": "İçim mi temiz, dışarıdan mı öyle?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim30-6",
+     "ad": "Bağımsızlığa tehdit olan durumlar",
+     "kisa": "Bu bağ kararımı bozabilir mi?",
+     "dk": 4
+    }
+   ],
+   "Kalite yönetim standartları": [
+    {
+     "id": "konu/sgs-denetim33-1",
+     "ad": "Kalite yönetim sistemi nedir",
+     "kisa": "Denetçinin işine nasıl güvenilir?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim33-2",
+     "ad": "Sistemin unsurları",
+     "kisa": "Kalite sistemi hangi parçalardan oluşur?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim33-3",
+     "ad": "Görüş farkı ve rapor tarihi",
+     "kisa": "Anlaşamazlarsa rapora tarih atılır mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-denetim33-4",
+     "ad": "Kaliteyi gözden geçiren kişi",
+     "kisa": "Murat neye bakar, neye bakmaz?",
+     "dk": 3
     }
    ]
   },
@@ -221,5 +1627,98 @@
    ]
   }
  },
- "ek": {}
+ "ek": {
+  "Denetim": {
+   "Denetim: diğer konular": [
+    [
+     "2026/3",
+     "79"
+    ],
+    [
+     "2026/1",
+     "80"
+    ],
+    [
+     "2024/1",
+     "87"
+    ],
+    [
+     "2023/2",
+     "79"
+    ],
+    [
+     "2023/1",
+     "88"
+    ],
+    [
+     "2022/3",
+     "88"
+    ],
+    [
+     "2022/1",
+     "84"
+    ],
+    [
+     "2021/3",
+     "81"
+    ],
+    [
+     "2021/3",
+     "82"
+    ],
+    [
+     "2016/3",
+     "77"
+    ]
+   ],
+   "Bağımsız denetçiler için etik kurallar": [
+    [
+     "2023/2",
+     "88"
+    ],
+    [
+     "2023/1",
+     "87"
+    ],
+    [
+     "2022/3",
+     "77"
+    ],
+    [
+     "2020/3",
+     "76"
+    ],
+    [
+     "2020/1",
+     "81"
+    ],
+    [
+     "2019/1",
+     "80"
+    ]
+   ],
+   "Kalite yönetim standartları": [
+    [
+     "2023/3",
+     "80"
+    ],
+    [
+     "2021/2",
+     "83"
+    ],
+    [
+     "2021/1",
+     "87"
+    ],
+    [
+     "2020/3",
+     "78"
+    ],
+    [
+     "2016/3",
+     "74"
+    ]
+   ]
+  }
+ }
 }
