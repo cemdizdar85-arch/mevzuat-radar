@@ -28,7 +28,9 @@ window.TT_ACIK_DERS = {
 /* 26.12 SGS KONU DERSLERİ: sitede sorusu olmayan ama sesli dersi yayında olan konular (veri/deneme/sgs-konu-dersi.json "ek") konu
    listesine eklenir; soru düğmesi çıkmaz (konunun sorusu 0). konu.html, konular.html ve uye-pano.js veriyi okuyunca çağırır. */
 window.TT_SGS_EK = function (havuz, kanit, kd) {
-  if (!havuz || !kd || !kd.ek) return;
+  if (!havuz || !kd) return;
+  /* 26.12 Yeterlilik: sorular okunup doğru konusuna taşınınca sorusu kalmayan ama dersi olan konu listede kalır */
+  if (!kd.ek) { Object.keys(kd.dersler || {}).forEach(function (d) { var H = havuz.dersler[d]; if (H) Object.keys(kd.dersler[d]).forEach(function (k) { if (H.konular.indexOf(k) < 0) H.konular.push(k); }); }); return; }
   Object.keys(kd.ek).forEach(function (d) { var H = havuz.dersler[d]; if (!H) return;
     Object.keys(kd.ek[d]).forEach(function (k) { if (H.konular.indexOf(k) > -1) return; H.konular.push(k);
       if (kanit && kanit.dersler) (kanit.dersler[d] = kanit.dersler[d] || {})[k] = kd.ek[d][k]; }); });

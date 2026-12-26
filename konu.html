@@ -119,7 +119,7 @@ html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-t
   <a class="tumu" id="kTumu" href="konular.html">Dersin bütün konuları →</a>
 </div>
 <script src="kutuphane/supabase-2.112.3.js"></script>
-<script src="acik-dersler.js?v=3"></script>
+<script src="acik-dersler.js?v=4"></script>
 <script src="konu-kapak.js?v=3"></script>
 <script>
 (function(){
@@ -132,17 +132,18 @@ html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-t
   var SN=q.get('sinav')==='sgs'?'sgs':'smmm', SAD=SN==='sgs'?'Staja Giriş':'Yeterlilik', SQ=SN==='sgs'?'sinav=sgs&':'', CEV=null;   /* 20.12 Cem "sgs aynı şekilde konu konu ders ders": ?sinav=sgs → veri/deneme/sgs-*.json */
   /* SGS'de hesaptaki konu adı (kasa) kart konusundan ince → durum soru kimliğinden sayılır (uye_cevaplarim, hesaptaki son 3.000 cevap) */
   function sgsBen(H){ var ix={}, B={}; (H.sorular||[]).forEach(function(s){ ix[s[0]]=s[1]; });
-    var gor={}; (CEV||[]).forEach(function(x){ if(!x||x.s!=='sgs'||ix[x.i]==null) return; var k=nrm(H.konular[ix[x.i]]), b=B[k]||(B[k]={cevap:0,dogru:0,cozulen:0});
+    var gor={}; (CEV||[]).forEach(function(x){ if(!x||ix[x.i]==null) return; var k=nrm(H.konular[ix[x.i]]), b=B[k]||(B[k]={cevap:0,dogru:0,cozulen:0});
       b.cevap++; if(x.o) b.dogru++; if(!gor[x.i]){ gor[x.i]=1; b.cozulen++; } }); return B; }
   var getir=function(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); };
   var say=function(yol,bas){ try{ var gc=window.goatcounter; if(gc&&typeof gc.count==='function') gc.count({path:yol,title:bas,event:true}); }catch(e){} };
   var KOVA='cizim-ses-paket';
   var sb=null; try{ sb=window.supabase.createClient('https://bjrleanjpyujtajmazxn.supabase.co','sb_publishable_kTZpYwrL7skw8Ryj5Vs8_Q_-5_Fhkcg'); }catch(e){}
-  var HAVUZ=null, KANIT=null, KD=null, OZET=null, GIRIS=null, D=null, KONU=null, DERSLER=[];
+  var HAVUZ=null, KANIT=null, KD=null, OZET=null, GIRIS=null, D=null, KONU=null, DERSLER=[], BILINMEZ='', SORUSUZ=q.get('sorusuz')==='1';
 
   function konuBul(){
     var DL=Object.keys(HAVUZ.dersler).map(function(ad){ var d=HAVUZ.dersler[ad]; return { ad:ad, sayfa:d.sayfa, kod:String(d.sayfa||'').split('/').pop().replace(/\.html$/,'') }; });
     D=DL.filter(function(x){ return x.kod===dersQ; })[0]||null;
+    if(D&&konuQ&&!HAVUZ.dersler[D.ad].konular.some(function(k){ return nrm(k)===nrm(konuQ); })) BILINMEZ=D.kod;   /* 26.12: bilinmeyen konu adı eskiden sessizce dersin ilk konusunu açıyordu → dersin konu listesi */
     if(!D){ DL.some(function(x){ if(HAVUZ.dersler[x.ad].konular.some(function(k){ return nrm(k)===nrm(konuQ); })){ D=x; return true; } return false; }); }
     if(!D) D=DL[0];
     var H=HAVUZ.dersler[D.ad], KN=(KANIT&&KANIT.dersler&&KANIT.dersler[D.ad])||{}, sayi={};
@@ -158,7 +159,9 @@ html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-t
   }
   function ciz(){
     if(!HAVUZ){ $('kDersler').innerHTML='<p class="bos">Konu şu an okunamadı. Sayfayı yenile.</p>'; return; }
-    var L=konuBul(), pb=String((KANIT&&KANIT.pencere)||'2016/1').split('/')[0];
+    var L=konuBul(); if(BILINMEZ){ location.replace('konular.html?'+SQ+'ders='+BILINMEZ); return; }
+    if(SORUSUZ) KONU.soru=0;   /* 26.12: soru sayfası bu konunun açık sorusunu bulamadı → anlatım gösterilir, soru düğmesi çıkmaz (gidip gelme döngüsü olmaz) */
+    var pb=String((KANIT&&KANIT.pencere)||'2016/1').split('/')[0];
     document.title=buyuk(KONU.ad)+' · '+D.ad+' | Tetikte';
     $('kBas').textContent=buyuk(KONU.ad);
     try{ var y0=$('kYol').querySelector('a'); y0.textContent=SAD; y0.href='sorular.html#'+SN; var t0=document.querySelector('.top a[href^="sorular.html"]'); if(t0) t0.href='sorular.html#'+SN; }catch(e){}
@@ -172,7 +175,8 @@ html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-t
     $('kCoz').style.display=KONU.soru?'':'none';
     $('kCozAlt').textContent=GIRIS===false?'üye olmadan 5 örnek soru · konunun soruları pakette':'yalnız bu konunun soruları';
     /* benim durumum */
-    var b=SN==='sgs'?(sgsBen(HAVUZ.dersler[D.ad])[nrm(KONU.ad)]||null):null; if(SN!=='sgs') ((OZET&&OZET.konular)||[]).forEach(function(x){ if(x.sinav==='smmm'&&nrm(x.ders)===nrm(D.ad)&&nrm(x.konu)===nrm(KONU.ad)) b=x; });
+    var b=sgsBen(HAVUZ.dersler[D.ad])[nrm(KONU.ad)]||null;   /* 26.12: Yeterlilik de soru kimliğinden sayılır; kasadaki konu adı havuzdakinden farklıysa cevap yanlış konuya yazılıyordu */
+    if(!CEV&&SN!=='sgs') ((OZET&&OZET.konular)||[]).forEach(function(x){ if(x.sinav==='smmm'&&nrm(x.ders)===nrm(D.ad)&&nrm(x.konu)===nrm(KONU.ad)) b=x; });
     if(GIRIS&&b&&+b.cevap){ var o=Math.round(100*b.dogru/b.cevap), r=o>=70?'var(--green)':o>=55?'var(--amber-dolgu)':'var(--red)';
       $('kBenim').innerHTML='<span class="cubuk" title="Doğru oranı"><i style="width:'+Math.max(3,o)+'%;background:'+r+'"></i></span><span><b>%'+o+'</b> doğru · '+(+b.cevap)+' cevap</span>'; $('kBenim').hidden=false; }
     else if(GIRIS&&KONU.soru){ $('kBenim').innerHTML='<span>Bu konudan henüz soru çözmedin.</span>'; $('kBenim').hidden=false; }
@@ -265,10 +269,9 @@ html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-t
   $('kCoz').addEventListener('click',function(){ say('konu/coz','Konu sayfası: soru çöz'); });
 
   var uye=!sb?Promise.resolve(false):sb.auth.getSession().then(function(r){ var s=r&&r.data&&r.data.session; if(!s) return false;
-    if(SN==='sgs') return sb.rpc('uye_cevaplarim').then(function(x){ CEV=(x&&!x.error&&Array.isArray(x.data))?x.data:[]; return true; },function(){ return true; });
-    return sb.rpc('uye_calisma_ozetim').then(function(x){ OZET=(x&&!x.error&&x.data)?x.data:null; return true; },function(){ return true; }); },function(){ return false; });
+    return sb.rpc('uye_cevaplarim').then(function(x){ CEV=(x&&!x.error&&Array.isArray(x.data))?x.data:[]; return true; },function(){ return true; }); },function(){ return false; });
   Promise.all([getir('veri/deneme/'+SN+'-ders-havuz.json'),getir('veri/deneme/'+SN+'-konu-kanit.json'),getir('veri/deneme/'+SN+'-konu-dersi.json')]).then(function(r){
-    HAVUZ=r[0]; KANIT=r[1]; KD=r[2]; if(SN==='sgs'&&window.TT_SGS_EK) TT_SGS_EK(HAVUZ,KANIT,KD); ciz(); uye.then(function(g){ GIRIS=g; ciz();
+    HAVUZ=r[0]; KANIT=r[1]; KD=r[2]; if(window.TT_SGS_EK) TT_SGS_EK(HAVUZ,KANIT,KD); ciz(); uye.then(function(g){ GIRIS=g; ciz();
     if(q.get('oynat')==='1'&&DERSLER.length){ try{ history.replaceState(null,'',location.href.replace(/[?&]oynat=1/,'')); }catch(e){} $('kCalis').click(); } }); });   /* ana sayfa sesli ders rafından gelen: ders doğrudan açılır */
 })();
 </script>

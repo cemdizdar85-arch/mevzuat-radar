@@ -35,7 +35,9 @@
         if (!(d.sinavlar && d.sinavlar.sgs && d.sinavlar.sgs.durum === 'aktif')) return null;   /* paketsiz üyede vitrin ve fiyat kalır */
         return window.__pkSb.rpc('uye_cevaplarim').then(function (x) { return { cev: (x && !x.error && Array.isArray(x.data)) ? x.data : [] }; }, function () { return null; });
       }
-      return window.__pkSb.rpc('uye_calisma_ozetim').then(function (x) { return (x && !x.error && x.data) ? x.data : { dersler: [], konular: [] }; }, function () { return null; });
+      /* 26.12: ders toplamı özetten, KONU sayımı soru kimliğinden (kasadaki konu adı havuzdakinden farklıysa cevap yanlış konuya yazılıyordu) */
+      return Promise.all([window.__pkSb.rpc('uye_calisma_ozetim'), window.__pkSb.rpc('uye_cevaplarim')]).then(function (y) { var x = y[0], c = y[1], o = (x && !x.error && x.data) ? x.data : { dersler: [], konular: [] };
+        if (c && !c.error && Array.isArray(c.data)) o.cev = c.data; return o; }, function () { return null; });
     });
     YUKLENDI[sn] = Promise.all([uye, getir('veri/deneme/' + sn + '-ders-havuz.json'), getir('veri/deneme/' + sn + '-konu-kanit.json'),
       getir('veri/deneme/' + sn + '-konu-dersi.json'), sn === 'sgs' ? getir('veri/soru-dizini.json') : Promise.resolve(null)]);
@@ -43,7 +45,7 @@
   }
   function kur(sn, r) {
     if (SEC) SEC_ESKI[SN] = SEC;
-    SN = sn; HAVUZ = r[1]; KANIT = r[2]; KD = r[3]; if (sn === 'sgs' && window.TT_SGS_EK) TT_SGS_EK(HAVUZ, KANIT, KD); SEC = SEC_ESKI[sn] || null;
+    SN = sn; HAVUZ = r[1]; KANIT = r[2]; KD = r[3]; if (window.TT_SGS_EK) TT_SGS_EK(HAVUZ, KANIT, KD); SEC = SEC_ESKI[sn] || null;
     var o = r[0];
     if (o === 'sahte' && HAVUZ) o = sgs() ? { cev: sahteCevap() } : sahteOzet();
     if (sgs()) {
@@ -54,6 +56,7 @@
       DIZIN = DIZIN.slice().sort(function (a, b) { return (bs(a) - bs(b)) || ((+b.sinav_soru || 0) - (+a.sinav_soru || 0)); });
       if (o && HAVUZ) o = sgsOzet();
     }
+    if (!sgs() && o && o.cev && HAVUZ) { CEV = o.cev; o = { dersler: o.dersler, konular: sgsOzet().konular }; }
     OZET = o; GIRIS = !!o;
   }
   /* SGS'de kasadaki konu adı kart konusundan ince → sayım soru kimliğinden (konular.html sgsBen ile aynı kural) */
@@ -62,7 +65,7 @@
     Object.keys(HAVUZ.dersler).forEach(function (d) { (HAVUZ.dersler[d].sorular || []).forEach(function (s) { ix[s[0]] = [d, HAVUZ.dersler[d].konular[s[1]]]; }); });
     var ekle = function (T, ad, x, G, bos) { var b = T[ad] || (T[ad] = Object.assign({ sinav: 'smmm', cevap: 0, dogru: 0, cozulen: 0, son: '' }, bos)); b.cevap++; if (x.o) b.dogru++;
       if (!G[ad + x.i]) { G[ad + x.i] = 1; b.cozulen++; } var t = new Date(+x.t || 0).toISOString(); if (t > b.son) b.son = t; };
-    CEV.forEach(function (x) { if (!x || x.s !== 'sgs') return; var y = ix[x.i], dAd = y ? y[0] : String(x.d || '').split('|')[0].trim();
+    CEV.forEach(function (x) { if (!x || x.s !== SN) return; var y = ix[x.i], dAd = y ? y[0] : String(x.d || '').split('|')[0].trim();
       if (dAd) ekle(D, dAd, x, dgor, { ders: dAd }); if (y && y[1]) ekle(K, y[0] + '|' + y[1], x, gor, { ders: y[0], konu: y[1] }); });
     return { konular: Object.keys(K).map(function (k) { return K[k]; }), dersler: Object.keys(D).map(function (k) { return D[k]; }) };
   }
@@ -93,7 +96,7 @@
       var say = {}; (H.sorular || []).forEach(function (s) { say[s[1]] = (say[s[1]] || 0) + 1; });
       var IDL = {}; if (sgs()) (H.sorular || []).forEach(function (s) { (IDL[s[1]] = IDL[s[1]] || {})[s[0]] = 1; });
       (H.konular || []).forEach(function (ad, i) {
-        if (!ad || (!say[i] && !(sgs() && KD && KD.dersler && KD.dersler[dAd] && KD.dersler[dAd][ad]))) return;
+        if (!ad || (!say[i] && !(KD && KD.dersler && KD.dersler[dAd] && KD.dersler[dAd][ad]))) return;
         var dm = {}; (KN[ad] || []).forEach(function (p) { dm[p[0]] = 1; });
         var sira = Object.keys(dm).sort(function (a, b) { return b.localeCompare(a, 'tr', { numeric: true }); });
         var b = BEN[nrm(dAd) + '|' + nrm(ad)] || null, kd = (KD && KD.dersler && KD.dersler[dAd] && KD.dersler[dAd][ad]) || [];
@@ -241,13 +244,14 @@
   }
   kok.addEventListener('click', function (e) {
     var pk = e.target.closest && e.target.closest('[data-pk]');
-    if (pk) { var pd = pk.getAttribute('data-sd'), pa = pk.getAttribute('data-pk'); SEC = TUM.filter(function (x) { return x.ders === pd && x.ad === pa; })[0] || SEC;
+    if (pk) { var pd = pk.getAttribute('data-sd'), pa = pk.getAttribute('data-pk'); SEC = TUM.filter(function (x) { return x.ders === pd && x.ad === pa; })[0] || SEC; secSakla();
       $('upSec').innerHTML = secici(); $('upSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     var d = e.target.closest && e.target.closest('[data-sd]'), k = e.target.closest && e.target.closest('[data-sk]');
     if (!d && !k) return;
     if (d) { var ad = d.getAttribute('data-sd'), y = TUM.filter(function (x) { return x.ders === ad; });
       SEC = (HOCA && HOCA.ders === ad) ? HOCA : y.slice().sort(function (a, b) { var w = { z: 0, o: 1, a: 2, b: 3, g: 4 }; return (w[a.du] - w[b.du]) || (b.donem - a.donem); })[0] || SEC; }
     else { var ka = k.getAttribute('data-sk'); SEC = TUM.filter(function (x) { return x.ders === SEC.ders && x.ad === ka; })[0] || SEC; }
+    secSakla();
     var ds0 = $('upSec').querySelector('.up-dserit'), sl = ds0 ? ds0.scrollLeft : 0;
     $('upSec').innerHTML = secici();
     var ds1 = $('upSec').querySelector('.up-dserit'); if (ds1) { ds1.scrollLeft = sl; if (!k) ortala(); }
@@ -277,6 +281,8 @@
       + '<div class="up-pl">' + (KAL ? '<button type="button" class="up-pk up-pkal" data-sd="' + esc(KAL.ders) + '" data-pk="' + esc(KAL.ad) + '"><small>▶ Kaldığın yer</small>' + esc(buyuk(KAL.ad)) + '<em>' + esc(KAL.ders) + ' · ' + USTA[ustalik(KAL).sev] + '</em></button>' : '') + bugunL.map(function (x, i) { return '<button type="button" class="up-pk" data-sd="' + esc(x.ders) + '" data-pk="' + esc(x.ad) + '"><small>Bugün ' + (i + 1) + '</small>' + esc(buyuk(x.ad)) + '<em>' + esc(x.ders) + ' · ' + USTA[ustalik(x).sev] + '</em></button>'; }).join('') + '</div></div></section>';
   }
 
+  var GERI = false;
+  function secSakla() { try { if (SEC) sessionStorage.setItem('up_sec_' + SN, JSON.stringify({ ders: SEC.ders, ad: SEC.ad })); } catch (e) {} }
   function ciz() {
     if (!GIRIS || !HAVUZ || KOD(secili()) !== SN) { kok.hidden = true; document.body.classList.remove('uye-pano-acik', 'uye-pano-sgs'); return; }
     var L = konular();
@@ -288,6 +294,8 @@
        SEÇİCİ (Netflix/YouTube çip satırı) — üstte ders çipleri, altında o dersin konuları (sınavda en çok çıkan önce, renk = senin durumun),
        seçili konunun kartı: ▶ konu anlatımı · ✏️ 10 soru · 🎯 sınavda nasıl soruldu. Açılışta seçili konu = Nöbetçi'nin sıradaki adımı. */
     TUM = L; HOCA = hoca;
+    /* 26.12 Cem "geri tuşu öğrenciyi aynı dersin kaldığı konuya götürsün": seçim bu sekmede saklanır; sayfa yeniden kurulunca oradan açılır */
+    if (!SEC) try { var hs = JSON.parse(sessionStorage.getItem('up_sec_' + SN) || 'null'); if (hs) { SEC = hs; GERI = true; } } catch (e) {}
     SEC = (SEC && L.filter(function (x) { return x.ders === SEC.ders && x.ad === SEC.ad; })[0]) || hoca || L[0];   /* yeniden çizimde eski nesne kalmasın: seçili kart işaretli görünsün */
     /* 18.12 Cem "kaldığın yerle ders ders aynı şey mi, tekrarlayanları incele": aynı konu 4 yerde çıkıyordu (Bugün · seçici çipi ·
        Kaldığın yerden devam şeridi · Ders ders şeridi). TEK YER: ders çipi (oranıyla) → o dersin özeti → resimli konu kartları →
@@ -323,7 +331,8 @@
     if (!cevapli.length) h += '<p class="up-not">Henüz soru çözmedin. İlk soruyu çözünce konu konu durumun burada belirir.</p>';
     else h += '<p class="up-not">Durum: hesabındaki bütün cevaplar, telefon ve bilgisayar birlikte. Güçlü ≥ %70 · Orta %55–69 · Zayıf %55 altı; bir konu en az 5 cevaptan sonra renk alır.</p>';
     $('upIc').innerHTML = h;
-    kok.hidden = false; document.body.classList.add('uye-pano-acik'); document.body.classList.toggle('uye-pano-sgs', sgs()); ortala();   /* 18.12: üyede şerit + büyük karşılama gizlenir (index.html stili) */
+    kok.hidden = false; document.body.classList.add('uye-pano-acik'); document.body.classList.toggle('uye-pano-sgs', sgs()); ortala();
+    if (GERI) { GERI = false; try { var nv = performance.getEntriesByType('navigation')[0]; if (nv && nv.type === 'back_forward' && $('upSec')) $('upSec').scrollIntoView({ block: 'start' }); } catch (e) {} }   /* 18.12: üyede şerit + büyük karşılama gizlenir (index.html stili) */
   }
 
   /* seçili ders ve konu kartı şeritte görünür kalsın (sayfa oynamaz) */

@@ -84,7 +84,9 @@ function agirlikliDiz(idler, konuBul, agirlik) {
   return { dizi, sifir };
 }
 // sorunun konusu: eşlemedeki konulardan en sık sorulanı (deneme karnesi de o konuyu sayar)
-const konuBulucu = (es, agirlik) => id => ((es[id] && es[id].konular) || []).slice().sort((p, q) => (agirlik[q] || 0) - (agirlik[p] || 0))[0] || '';
+// 26.12.2026 (Cem "tüm siteyi baştan tara, böyle hata istemiyorum"): iki konulu soruda "en sık sorulan" konu seçiliyordu → ekranda başka, konu
+//   listesinde başka ad çıkıyordu. Artık sorunun BİRİNCİ konusu (ekran başlığıyla aynı: arac/smmm-konu-baslik.ps1 konular[0]).
+const konuBulucu = (es, agirlik) => id => ((es[id] && es[id].konular) || [])[0] || '';
 
 // 12.10 (GM2): kimlikte zorluk yoksa partinin PLAN dosyasındaki zorluk (veri/sinav/plan-smmm-*.json "etiket" → "zorluk";
 //   üretim isteği, bedel 0). Etiket birden çok zorlukla planlandıysa ya da planı yoksa (elle yazılmış GM partileri) "?".
@@ -293,7 +295,7 @@ function secimSirala(dosya) {
 function eskiSirala(idler, es, agirlik) {
   const kuyruk = {}, sifir = [];
   idler.slice().sort((a, b) => karma(a) - karma(b)).forEach(id => {
-    const kn = ((es[id] && es[id].konular) || []).slice().sort((p, q) => (agirlik[q] || 0) - (agirlik[p] || 0))[0] || '';
+    const kn = ((es[id] && es[id].konular) || [])[0] || '';
     if (kn && agirlik[kn] > 0) (kuyruk[kn] = kuyruk[kn] || []).push(id); else sifir.push(id);
   });
   const dizi = [], sayac = {};

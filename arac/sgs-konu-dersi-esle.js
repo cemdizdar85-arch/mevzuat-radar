@@ -6,8 +6,8 @@
 //     → <kasa>/konu-dersi/yazili/_tahta/konu2512/site-esle-sgs-olcum.json    ölçüm + belirsizler
 //     → veri/deneme/sgs-konu-dersi.json   herkese açık liste: YALNIZ bugün yayında olan dersler (kimlik, ad, süre; ders metni YOK)
 //
-// Nasıl eşlenir: ad ile değil, soru kimliğiyle. Sitedeki konunun (sgs-ders-havuz) soruları hangi konu kartına bağlıysa (site-kart-kiyas:
-// karsilastirma-fm-*, karsilastirma-borclar, SITE-KONU-ESLE-1812 — havuzu kuran bağ) oy oraya gider; en çok oyu alan kartın dersi konunun
+// Nasıl eşlenir: ad ile değil, soru kimliğiyle. Sitedeki konunun (sgs-ders-havuz) soruları hangi konu kartına bağlıysa (veri/sinav/sgs-soru-konu.json,
+// okunmuş eşleme — havuzu kuran bağ) oy oraya gider; en çok oyu alan kartın dersi konunun
 // dersidir. İkinci, ayrı ölçü: hakemin aynı soruyu denetlerken açtığı kart (DURUM-2512.json). İkisi ayrışırsa konu "belirsiz" listesine yazılır,
 // ders yine birinci bağdan gelir (konunun sayfadaki adı ve sınav sayısı da o karttan geliyor).
 // Yayında sayılma: konunun BÜTÜN bölümleri konu_dersi tablosunda (id 'konu/sgs-<bölüm>') duruyorsa. Eksikse konu listeye hiç girmez → düğme çıkmaz.
@@ -46,11 +46,8 @@ if (require.main !== module) return;
   const HAVUZ = J(path.join(DEPO, 'veri/deneme/sgs-ders-havuz.json')).dersler, ADLAR = J(path.join(__dirname, 'sgs-konu-adlari.json'));
   // birinci bağ: soru → kart
   const A = {}, bag = (id, s) => { if (!A[id]) A[id] = s; };
-  fs.readdirSync(KIY).filter(f => /^karsilastirma-fm-.*\.json$/.test(f)).forEach(f => (J(path.join(KIY, f)).sorular || []).forEach(s => bag(s.id, 'fm-' + f.replace(/^karsilastirma-fm-|\.json$/g, ''))));
-  const by = {}; ((J(path.join(KIY, 'SONUC-borclar-site-kart.json')).liste || {}).baska || []).forEach(t => { const m = String(t).match(/^(\S+)\s*→\s*([a-z0-9-]+)/); if (m) by[m[1]] = m[2]; });
-  (J(path.join(KIY, 'karsilastirma-borclar.json')).sorular || []).forEach(s => bag(s.id, 'borclar-' + (by[s.id] || s.aile)));
-  const es = J(path.join(KIY, 'SITE-KONU-ESLE-1812.json')).esle;
-  Object.keys(es).forEach(d => Object.values(es[d]).forEach(x => { if (x.durum === 'EŞLEŞTİ') (x.ids || []).forEach(id => bag(id, d + '-' + x.aile)); }));
+  const OKUNAN = J(path.join(DEPO, 'veri/sinav/sgs-soru-konu.json')).sorular;   // 26.12: okunmuş eşleme (havuzu kuran bağ); eski betik kıyas dosyaları kalktı
+  Object.keys(OKUNAN).forEach(id => { if (OKUNAN[id]) bag(id, OKUNAN[id].replace('|', '-')); });
   // ikinci, ayrı bağ: hakemin açtığı kart
   const B = {}; J(path.join(KIY, 'DURUM-2512.json')).forEach(x => { if (x.kart) B[x.id] = x.kart; });
   const oyla = (ids, M) => { const o = {}; let n = 0; ids.forEach(id => { const s = M[id]; if (s && S[s]) { n++; o[s] = (o[s] || 0) + 1; } }); return { n, L: Object.entries(o).sort((a, b) => b[1] - a[1]) }; };
