@@ -193,8 +193,8 @@ h1{font-size:clamp(24px,4vw,31px);letter-spacing:-.5px;margin:4px 0 4px}
           +'<a class="kbtn'+(kd.length?'':' ana')+'" data-konu="'+esc(hoca.ad)+'" href="'+esc(adres(hoca))+'">'+(kd.length?'Sonra soru çöz →':'Bu konuyu çöz →')+'</a></div>'; })();
       $('kHoca').hidden=false;
     } else $('kHoca').hidden=true;
-    if(GIRIS){ var c={z:0,o:0,g:0,b:0}; L.forEach(function(x){ c[x.b&&+x.b.cevap?x.du[0]:'b']++; });
-      $('kOzet').innerHTML='<span class="cip">'+L.length+' konu</span>'+(c.z?'<span class="cip z">'+c.z+' zayıf</span>':'')+(c.o?'<span class="cip o">'+c.o+' orta</span>':'')+(c.g?'<span class="cip g">'+c.g+' güçlü</span>':'')+'<span class="cip">'+c.b+' konuya başlamadın</span>'; }
+    if(GIRIS){ var c={z:0,o:0,g:0,a:0,b:0}; L.forEach(function(x){ c[!(x.b&&+x.b.cevap)?'b':x.du[0]==='b'?'a':x.du[0]]++; });   /* 26.12: a = 1-4 cevap; 'başlamadın' sayılıyordu */
+      $('kOzet').innerHTML='<span class="cip">'+L.length+' konu</span>'+(c.z?'<span class="cip z">'+c.z+' zayıf</span>':'')+(c.o?'<span class="cip o">'+c.o+' orta</span>':'')+(c.g?'<span class="cip g">'+c.g+' güçlü</span>':'')+(c.a?'<span class="cip">'+c.a+' konuda az çözdün</span>':'')+'<span class="cip">'+c.b+' konuya başlamadın</span>'; }
     else if(GIRIS===false) $('kOzet').innerHTML='<span class="cip">'+L.length+' konu</span><span style="align-self:center"><a href="ogrenci.html?sonra=konular.html%3F'+(SN==='sgs'?'sinav%3Dsgs%26':'')+'ders%3D'+esc(D.kod)+'">Giriş yap</a>, her konuda doğru oranını ve eksiklerini gör.</span>';
     var sirali=L.slice();
     if(SIRA==='zayif'){ var w={z:0,o:1,b:2,g:3}; sirali.sort(function(a,b){ var ab=a.b&&+a.b.cevap>=5?a.du[0]:'b', bb=b.b&&+b.b.cevap>=5?b.du[0]:'b'; return (w[ab]-w[bb])||((a.oran==null?101:a.oran)-(b.oran==null?101:b.oran))||(b.donem-a.donem); }); }

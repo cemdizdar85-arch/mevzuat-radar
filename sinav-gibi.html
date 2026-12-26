@@ -135,7 +135,7 @@
   <section id="sgGiris">
     <h1 id="sgGirisBaslik">Staja Giriş · sınav gibi çöz</h1>
     <p class="sg-alt" id="sgGirisAlt">Sınavın resmî ders dağılımıyla 130 soru. Çözerken cevap ve açıklama görünmez; bitirince ders ders karne gelir, her yanlışın yanında Nöbetçi'nin adım adım anlatımı olur.</p>
-    <div class="sg-kural" id="sgKural"><span>130 soru</span><span>165 dakika</span><span>5 seçenek</span><span>Yanlış doğruyu götürmez</span></div>
+    <div class="sg-kural" id="sgKural"><span>Yükleniyor…</span></div><!-- 26.12: veri gelene kadar başka sınavın kuralı görünmesin -->
     <div class="sg-yenilendi" id="sgYenilendi" hidden></div>
     <div class="sg-setler" id="sgSetler"><p class="sg-alt">Setler yükleniyor…</p></div>
     <p class="sg-not" id="sgNot"></p>
@@ -144,8 +144,8 @@
   <!-- 2) SINAV -->
   <section id="sgSinav" class="sg-gizli">
     <div class="sg-ust">
-      <div class="sg-bilgi"><b id="sgBaslik">Set 1</b> · soru <b id="sgNo">1</b> / <span id="sgToplam">130</span> · <span id="sgCevapli">0</span> cevaplı</div>
-      <div class="sg-sayac" id="sgSayac" aria-live="off">165:00</div>
+      <div class="sg-bilgi"><b id="sgBaslik">Set 1</b> · soru <b id="sgNo">1</b> / <span id="sgToplam">–</span> · <span id="sgCevapli">0</span> cevaplı</div>
+      <div class="sg-sayac" id="sgSayac" aria-live="off">–</div>
     </div>
     <div class="sg-duzen">
       <div>
@@ -662,11 +662,14 @@
   /* ---------- 3) SONUÇ ---------- */
   function sonucCiz(){
     var r=DURUM.sonuc, harc=SET.sure_dk*60-Math.max(0,DURUM.kalanSn);
+    /* 26.12 (dış rapor A01): sınavdan SONRA setten soru çekilince sonuç 20 sorudan, bölen 19'dan geliyordu (5 doğru 15 yanlış → 6,58; doğrusu 6,25).
+       Bölen artık bitirdiği günkü soru sayısı; çekilen soru tabloda ayrı satır. */
+    var TOP=r.dogru+r.yanlis+r.bos;
     $('sgSonucBaslik').textContent=(SET.baslik||('Set '+SET.no))+' · sonuç';
     $('sgSonucAlt').textContent=(DURUM.sureDoldu?'Süre doldu, sınav kendiliğinden bitti. ':'')+(SET.kisa?'Kısa sınavda dersler karışık; Yeterlilik puanı ve baraj ders başına hesaplandığı için burada doğru sayısı var.':DIZIN.sonuc_alt||'Staja Giriş\'te yanlış doğruyu götürmez ve puan bağıl hesaplanır; bu yüzden burada puan değil doğru sayısı var.');
     var puanKutu='';
-    if(DIZIN.puan==='yeterlilik'&&!SET.kisa){ var pn=Math.max(0,(r.dogru-r.yanlis/4)*100/SET.toplam); puanKutu='<div><b>'+(Math.round(pn*100)/100).toLocaleString('tr-TR')+'</b><span>puan · baraj 50 '+(pn>=50?'✓':'✗')+'</span></div>'; }
-    $('sgSkor').innerHTML=puanKutu+'<div><b>'+r.dogru+'</b><span>doğru / '+SET.toplam+'</span></div><div><b>'+r.yanlis+'</b><span>yanlış</span></div><div><b>'+r.bos+'</b><span>boş</span></div><div><b>'+sure(harc)+'</b><span>kullanılan süre</span></div>';
+    if(DIZIN.puan==='yeterlilik'&&!SET.kisa){ var pn=Math.max(0,(r.dogru-r.yanlis/4)*100/TOP); puanKutu='<div><b>'+(Math.round(pn*100)/100).toLocaleString('tr-TR')+'</b><span>puan · baraj 50 '+(pn>=50?'✓':'✗')+'</span></div>'; }
+    $('sgSkor').innerHTML=puanKutu+'<div><b>'+r.dogru+'</b><span>doğru / '+TOP+'</span></div><div><b>'+r.yanlis+'</b><span>yanlış</span></div><div><b>'+r.bos+'</b><span>boş</span></div><div><b>'+sure(harc)+'</b><span>kullanılan süre</span></div>';
     var ders={}, sira=[], alan=(DIZIN.karne==='konu'&&!SET.kisa)?'konu':'ders';   /* 03.11 kısa sınav: karışık set, karne ders ders */
     $('sgKarneBaslik').textContent=alan==='konu'?'Konu konu':'Ders ders';
     SET.sorular.forEach(function(q){
@@ -674,10 +677,13 @@
       if(!ders[a]){ ders[a]={ad:a,soru:0,dogru:0,yanlis:0,bos:0}; sira.push(a); }
       var d=ders[a], c=DURUM.cevap[q.id]; d.soru++; if(!c) d.bos++; else if(c===q.dogru) d.dogru++; else d.yanlis++;
     });
+    var fd=r.dogru, fy=r.yanlis, fb=r.bos; sira.forEach(function(k){ fd-=ders[k].dogru; fy-=ders[k].yanlis; fb-=ders[k].bos; });
+    var ek=''; if(fd||fy||fb) ek=(fd>=0&&fy>=0&&fb>=0)?'<tr><td>Sonradan setten çıkarılan soru</td><td>'+(fd+fy+fb)+'</td><td>'+fd+'</td><td>'+fy+'</td><td>'+fb+'</td><td>–</td></tr>'
+      :'<tr><td colspan="6">Bu sınavdan sonra sorularda düzeltme yapıldı. Üstteki sonuç, sınavı bitirdiğin günkü sonucundur.</td></tr>';
     var satir=sira.map(function(k){ var d=ders[k]; d.oran=Math.round(100*d.dogru/d.soru); return d; });
     var enZayif=satir.slice().sort(function(a,b){return a.oran-b.oran;}).slice(0,3).map(function(d){return d.ad;});
     $('sgTablo').innerHTML='<thead><tr><th>'+(alan==='konu'?'Konu':'Ders')+'</th><th>Soru</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Başarı</th></tr></thead><tbody>'
-      +satir.map(function(d){ return '<tr'+(enZayif.indexOf(d.ad)>-1&&d.oran<100?' class="zayif"':'')+'><td>'+esc(d.ad)+'</td><td>'+d.soru+'</td><td>'+d.dogru+'</td><td>'+d.yanlis+'</td><td>'+d.bos+'</td><td>%'+d.oran+'</td></tr>'; }).join('')+'</tbody>';
+      +satir.map(function(d){ return '<tr'+(enZayif.indexOf(d.ad)>-1&&d.oran<100?' class="zayif"':'')+'><td>'+esc(d.ad)+'</td><td>'+d.soru+'</td><td>'+d.dogru+'</td><td>'+d.yanlis+'</td><td>'+d.bos+'</td><td>%'+d.oran+'</td></tr>'; }).join('')+ek+'</tbody>';
     yonlendirCiz(satir, r);
     var liste=SET.sorular.filter(function(q){ return DURUM.cevap[q.id]!==q.dogru; });
     $('sgYanlisBaslik').textContent='Yanlış ve boş bıraktıkların ('+liste.length+')';
@@ -722,7 +728,8 @@
       var adet=Math.min(10,konuAdet);
       var h='<div class="sg-yon"><h2>🧭 Nöbetçi\'nin önerisi</h2>';
       /* baraj cümlesi yalnız tam deneme (20 soru) için; konu/yanlış tekrarı sınav değil */
-      if(DIZIN.puan==='yeterlilik'&&SET.toplam===20&&!(SET.ozel&&SET.ozel.tekrar)){ var pn=Math.max(0,(r.dogru-r.yanlis/4)*100/SET.toplam), ps=(Math.round(pn*100)/100).toLocaleString('tr-TR');
+      var TOP=r.dogru+r.yanlis+r.bos;   /* 26.12: bitirdiği günkü soru sayısı */
+      if(DIZIN.puan==='yeterlilik'&&TOP===20&&!(SET.ozel&&SET.ozel.tekrar)){ var pn=Math.max(0,(r.dogru-r.yanlis/4)*100/TOP), ps=(Math.round(pn*100)/100).toLocaleString('tr-TR');
         h+='<p>'+(pn<50?'Barajın altında kaldın: <b>'+ps+' puan</b>, baraj 50. Pes etmek yok: aşağıdakini yap, sonra yeni bir deneme çöz.'
           :'Barajı geçtin: <b>'+ps+' puan</b>. Gerçek sınavda ortalama 60 de gerekiyor; zayıf konunu kapatıp yeni deneme çöz.')+'</p>'; }
       if(zayif){ h+='<p><b>'+esc(zayif.ad)+'</b> '+(zayif.soru>1?'konusunda zorlandın: '+zayif.soru+' sorudan '+zayif.dogru+' doğru.':'konusundaki soruyu kaçırdın.')
@@ -796,7 +803,7 @@
     /* ilk ders zaten en üstte (paketindeki ders öne alınır) → yalnız aşağıdaki bir derse kaydırılır, giriş metni gizlenmesin */
     else if(Q.get('ders')){ var h=$('sgSetler').querySelector('.sg-set-ders[data-ders="'+trk(Q.get('ders')).replace(/"/g,'')+'"]')||$('sgSetler').querySelector('.sg-set[data-sikders][data-ders="'+trk(Q.get('ders')).replace(/"/g,'')+'"]');   /* 18.10 SGS sık konu ders düğmesi */
       if(h&&h!==$('sgSetler').querySelector('.sg-set-ders')) h.scrollIntoView({block:'start'}); }
-  }).catch(function(){ $('sgSetler').innerHTML='<p class="sg-alt">Setler şu an yüklenemedi. Sayfayı yenilemeyi dene.</p>'; });
+  }).catch(function(){ $('sgKural').innerHTML=''; $('sgSetler').innerHTML='<p class="sg-alt">Setler şu an yüklenemedi. Sayfayı yenilemeyi dene.</p>'; });
 })();
 </script>
 <!-- 03.10 (Cem "1 yap", V2 madde 55-56): sayaç bu sayfada da - yalnız sayfa/adım adı, kişi verisi yok -->

@@ -234,7 +234,7 @@
       + '<div class="up-dug">' + (x.ses ? '<a class="up-b" href="' + esc(x.ses.adr) + '">▶ Dinle: ' + esc(x.ses.ad) + ' · ' + x.dk + ' dk</a>' : x.dk ? '<a class="up-b ana" href="' + esc(konuAdr(x)) + '">▶ Konu anlatımı · ' + x.dk + ' dk</a>' : '')
       + '<a class="up-b' + (x.dk && !sgs() ? '' : ' ana') + '" href="' + esc(cozAdr(x)) + '">✏️ ' + Math.min(10, x.soru) + ' soru çöz</a>'
       + (kutuKonu(x).length ? '<a class="up-b" href="' + esc(sgs() ? 'yanlislarim.html' : sgAdr(x, '&yanlis=1')) + '">🔁 Yanlışlarını tekrar çöz (' + kutuKonu(x).length + ')</a>' : '')
-      + (x.soru >= 5 && !sgs() ? '<a class="up-b" href="' + esc(sgAdr(x, '&adet=5')) + '">⏱️ 5 soruluk konu sınavı · 5 dk</a>' : '')
+      + (x.soru >= 5 && !sgs() ? '<a class="up-b" href="' + esc(sgAdr(x, '&adet=5')) + '">⏱️ 5 soruluk konu sınavı · 11 dk</a>' : '')
       + (x.donem ? '<a class="up-b" href="' + esc(konuAdr(x)) + '#sinavda">🎯 Sınavda nasıl soruldu</a>' : '') + '</div></div></div>';
     return h;
   }

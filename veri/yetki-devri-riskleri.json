@@ -1,11 +1,11 @@
 {
-  "tarih": "25.12.2026 22:00",
+  "tarih": "26.12.2026 00:07",
   "aciklama": "Yetki-devri denetimi: KIRMIZI = sayisal iddia, yetki-devri kalibi tasiyan bir kanuna atifla ayni baglamda. Her aday ELLE okunur - kapi karar vermez. Iki yasanmis vaka bu siniftandi: 5746 esik 50->15 (2016/9093), 5510 tavan 7,5->9 kat (7566).",
   "ambar_dosya": 924,
   "riskli_madde": 1321,
   "sayfa": 87,
   "atifli_iddia": 323,
-  "dayanaksiz_iddia": 581,
+  "dayanaksiz_iddia": 583,
   "kirmizi_aday": 30,
   "yeni_aday": 2,
   "yeni": [
@@ -64,7 +64,7 @@
       "sayfa": "alacak-radari.html",
       "satir": 418,
       "iddia": "7 gün",
-      "kanun": "302",
+      "kanun": "299",
       "metin": "return {not:'Konkordato süreci, alacak kaydı süresi ilan türüne göre değişir (m.288 itiraz 7 gün / m.299 kayıt 15 gün), ilan metnini oku.', hap:'Alacaklı olarak oyunu kullan (m.302"
     },
     {
@@ -2327,231 +2327,231 @@
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 332,
+      "satir": 333,
       "iddia": "21 gün",
       "metin": "Yanlışların unutulmaz Yanlış yaptığın soru ertesi gün yeniden karşına çıkar; bildikçe 3, 7 ve 21 gün sonra yine gelir."
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 368,
+      "satir": 369,
       "iddia": "En az 8",
       "metin": "En az 8 karakter."
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 403,
+      "satir": 404,
       "iddia": "1 saat",
       "metin": "Maildeki kodu aşağıya yaz. Kod tek kullanımlıktır, 1 saat geçerlidir."
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 423,
+      "satir": 424,
       "iddia": "En az 8",
       "metin": "En az 8 karakter."
-    },
-    {
-      "sayfa": "ogrenci.html",
-      "satir": 457,
-      "iddia": "20 Gün",
-      "metin": "yazmaya devam eder, ana sayfa aynı hedefleri kullanır); evre + günlük tempo \"Planım\" katında. Son 20 Gün döneminde kartın başında"
     },
     {
       "sayfa": "ogrenci.html",
       "satir": 458,
       "iddia": "20 Gün",
+      "metin": "yazmaya devam eder, ana sayfa aynı hedefleri kullanır); evre + günlük tempo \"Planım\" katında. Son 20 Gün döneminde kartın başında"
+    },
+    {
+      "sayfa": "ogrenci.html",
+      "satir": 459,
+      "iddia": "20 Gün",
       "metin": "Son 20 Gün satırı (son20-kart.js) ve açıkken ana düğme o olur. Kimlikler aynen. -->"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 475,
+      "satir": 476,
       "iddia": "20 Gün",
       "metin": "altında sabit kısa yollar: Soru çöz · Yanlışlarım · Son 20 Gün · Deneme. Telefonda 2×2. Son 20 Gün seçili sınava göre. -->"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 492,
+      "satir": 493,
       "iddia": "%60",
       "metin": "sık çıkan konulardan doğru oranı %60'ın altında olanlar (en az 5 cevap), çıkma sıklığına göre ilk 3; her birinde \"Çöz\"."
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 510,
+      "satir": 511,
       "iddia": "20 Gün",
       "metin": "a.hidden=s==='kgk'||Date.now()>=Date.parse(s==='yeterlilik'?'2026-11-29T00:00:00+03:00':'2026-11-22T00:00:00+03:00'); /* 19.12: Yeterlilik Son 20 Gün de kapandı (sınav 28.11) */"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 664,
+      "satir": 665,
       "iddia": "En az 8",
       "metin": "En az 8 karakter."
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 689,
+      "satir": 690,
       "iddia": "%20",
       "metin": "window.__ttKurtarmaHata = /(?:^#|&)error_code=otp_expired/.test(h) || (/(?:^#|&)error=/.test(h) && /email\\+?link|email%20link/i.test(h));"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 803,
+      "satir": 804,
       "iddia": "20 Gün",
       "metin": "if(!sinavlar.length && d.son20 && d.son20.durum==='aktif' && d.son20.tur==='yet'){ /* 28.10 Yeterlilik Son 20 Gün ön satış */"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 804,
+      "satir": 805,
       "iddia": "20 Gün",
       "metin": "kap.innerHTML=' SMMM Yeterlilik · Son 20 Gün Sadece Denemeler '"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 805,
+      "satir": 806,
       "iddia": "20 gün",
       "metin": "+' '+(Date.now()<Date.parse('2026-11-08T00:00:00+03:00')?'Ön siparişin alındı. İlk denemelerin 8 Kasım 2026\\'da (sınava 20 gün kala) Son 20 Gün sayfasında açılır, sonrakiler sırayl"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 814,
+      "satir": 815,
       "iddia": "20 Gün",
       "metin": "kap.innerHTML=' Staja Giriş · Son 20 Gün Sadece 7 Deneme '"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 815,
+      "satir": 816,
       "iddia": "20 Gün",
       "metin": "+' '+(s20bas?'Denemelerin Son 20 Gün sayfasında. Her deneme ders ders testlerden oluşur; puanın ve açıklamalar test bitince açılır.':'Ön siparişin alındı. Denemelerin 1 Kasım 2026\\"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 868,
+      "satir": 869,
       "iddia": "10 GÜN",
       "metin": "/* 27.10 GÜNLÜK HEDEF (uygulamadaki tempo seçimi, aynı kayıt): TTIlerleme (mobil/uygulama/ilerleme.js) yüklenip hesapla eşitlenince"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 898,
+      "satir": 899,
       "iddia": "%14",
       "metin": "/* 24.11 Cem (\"hataların hepsini düzeltelim\"): bu satır cihazdaki son 500 cevaptan 'Çözülen 29 · doğru %14' diyordu, hemen"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 899,
+      "satir": 900,
       "iddia": "%10",
       "metin": "altındaki karne kutusu hesap özetinden '10 çözülen soru · %10'. Aynı ekranda tek sayı: hesap özeti. Satırda yalnız tekrar kalır. */ /* 28.10 sade: \"yanlış N\" çözülen + oran ile zat"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 903,
+      "satir": 904,
       "iddia": "10 GÜN",
       "metin": "/* 04.10 GÜNLÜK GÖREV (Cem \"beş maddeyi yapalım\", rakip BPP): yeni bir sistem değil, bu kartın içinde. Hedef = günün ilk"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 905,
+      "satir": 906,
       "iddia": "15 gün",
       "metin": "07.10 Nöbetçi planı: tavan ve yeni soru evreye göre (yay 20+10 · pekiştir 30+20 · son 15 gün 40+30 · son 3 gün tüm tekrar +"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 920,
+      "satir": 921,
       "iddia": "10 gün",
       "metin": "/* 11.10 günlük seri (calisma-ozet.js gunSerisi): kartta \"Serini korudun\" yazıyordu ama seri hiç gösterilmiyordu */"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1051,
+      "satir": 1052,
       "iddia": "en az 8",
       "metin": "if(/weak_password/i.test(k)||/at least \\d/i.test(m)) return 'Şifre çok kısa ya da zayıf: en az 8 karakter, tahmin edilmesi zor bir şifre seç.';"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1058,
+      "satir": 1059,
       "iddia": "2 saat",
       "metin": "/* 11.10 (ölçüldü: son 2 saatte 4 onay maili, tavan 200/sa): aynı adrese kısa aralıkla ikinci istek de"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1140,
+      "satir": 1143,
       "iddia": "30 gün",
       "metin": "h+=' '+liste.length+' / '+(v.sinir||3)+' cihaz kayıtlı · bu ay '+v.cikarma_hakki+' çıkarma hakkın kaldı (30 günde en fazla 2). '+(v.cikarma_hakki>0||!window.ttCihaz.destekSatiri?''"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1168,
+      "satir": 1171,
       "iddia": "24 saat",
       "metin": ": ' Ekibimiz inceliyor; cevap 24 saat içinde burada ve e-postanda olacak. ')"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1187,
+      "satir": 1190,
       "iddia": "en az 3",
       "metin": "/* 24.11 Cem (\"Evet, öyle yap\"): örnek soruları bu cihazda ZATEN çözmüş (kc_kayit'te en az 3 cevap) yeni üye aynı 5 soruya"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1217,
+      "satir": 1220,
       "iddia": "24 saat",
       "metin": "/* 10.10 Cem (\"yanlış sorular siteye gelsin\"): ekibe gelen bekleyen soru sayısı düğmede; 24 saati geçen varsa kırmızı. Mail beklemeden görülür. */"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1221,
+      "satir": 1224,
       "iddia": "24 saat",
       "metin": "if(d.ekip_gec){ a.style.borderColor='var(--red)'; a.style.color='var(--red)'; a.title=d.ekip_gec+' soru 24 saati geçti'; }"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1414,
+      "satir": 1417,
       "iddia": "en az 20",
       "metin": "Durum eşikleri (en az 20 cevapta): Güçlü ≥ %70 · Orta %55–69 · Zayıf < %55 - taslakla aynı, Cem onaylı (18.10). */"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1443,
+      "satir": 1446,
       "iddia": "20 GÜN",
       "metin": "/* 28.10 SON 20 GÜN SATIRI (Cem \"Hesabım'da da aynı Son 20 Gün satırı olsun; tek ana eylem\"): seçili sınav SGS ise s20_liste"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1444,
+      "satir": 1447,
       "iddia": "20 Gün",
       "metin": "erişimi (Tam Paket dahil), Yeterlilik ise paket ya da son20-yet. Denemeler açıkken kartın ana düğmesi Son 20 Gün olur, öneri"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1454,
+      "satir": 1457,
       "iddia": "20 Gün",
       "metin": "if(btn) btn.classList.remove('ana'); /* 31.10: Son 20 Gün döneminde ana (sarı) düğme her zaman Son 20 Gün */"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1610,
+      "satir": 1614,
       "iddia": "50 puan",
       "metin": ":yet?' Bu ders sınavda ayrı oturumda sınanır; geçmek için 50 puan gerekir. ':'')"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1643,
+      "satir": 1655,
       "iddia": "en az 5",
       "metin": "+' Konu durumu en az 5 cevapta hesaplanır; altı \"az veri\". Zayıflar en üstte. '+dkHtml;"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1674,
+      "satir": 1686,
       "iddia": "%70",
       "metin": ":'Ders adına dokun: o dersin konu konu başarısı açılır. Güçlü: doğru ≥ %70 · Orta: %55–69 · Zayıf: %55 altı (derste en az 20, konuda en az 5 cevapta). Sayılar hesabındaki cevaplard"
     },
     {
       "sayfa": "ogrenci.html",
-      "satir": 1676,
+      "satir": 1688,
       "iddia": "en az 5",
       "metin": "/* artılar / eksiler: en az 5 cevaplı konular (18.10: sunucu artık 1 cevaplı konuyu da döndürüyor; eşik burada) */"
     },
     {
       "sayfa": "on-bilgilendirme.html",
       "satir": 79,
-      "iddia": "en az 3",
-      "metin": "Tanımlama e-postayla bildirilir. Sınav Paketi, girilecek sınavın tarihine kadar (her durumda en az 3 ay) erişim veren, tek seferlik ödemeli bir pakettir; erişim bitiş tarihi paket "
+      "iddia": "3 gün",
+      "metin": "Tanımlama e-postayla bildirilir. Sınav Paketi tek seferlik ödemeli bir pakettir; erişim süresi SGS 2027 paketinde sipariş ekranında yazan SGS'den 3 gün sonra, diğer paketlerde giri"
     },
     {
       "sayfa": "on-bilgilendirme.html",
@@ -3336,8 +3336,8 @@
     {
       "sayfa": "teslimat-iade.html",
       "satir": 79,
-      "iddia": "en az 3",
-      "metin": "Sınav Paketi, girilecek sınavın tarihine kadar (her durumda en az 3 ay) erişim veren, tek seferlik ödemeli bir pakettir; süre sonunda kendiliğinden yenilenmez , yeniden ücret alınm"
+      "iddia": "3 gün",
+      "metin": "Sınav Paketi tek seferlik ödemeli bir pakettir; erişim süresi SGS 2027 paketinde sipariş ekranında yazan SGS'den 3 gün sonra, diğer paketlerde girilecek sınavın tarihinde (her duru"
     },
     {
       "sayfa": "teslimat-iade.html",
@@ -3515,15 +3515,27 @@
     },
     {
       "sayfa": "yanlislarim.html",
-      "satir": 132,
+      "satir": 105,
+      "iddia": "21 gün",
+      "metin": "Yanlış yaptığın soru ertesi gün yeniden gelir; bildikçe 3, 7 ve 21 gün sonra. Dördünü de bilirsen kutudan çıkar."
+    },
+    {
+      "sayfa": "yanlislarim.html",
+      "satir": 156,
       "iddia": "21 gün",
       "metin": ": 'Yanlış kutun boş. Ders sayfalarında yanlış yaptığın her soru buraya düşer; ertesi gün yeniden karşına çıkar; bildikçe 3, 7 ve 21 gün sonra yine gelir.'+oteki;"
     },
     {
       "sayfa": "yanlislarim.html",
-      "satir": 151,
+      "satir": 175,
       "iddia": "en az 3",
       "metin": "$('ylZor').innerHTML=' Bir konuda en az 3 soru çözünce burada en çok zorlandığın konular görünür. ';"
+    },
+    {
+      "sayfa": "yanlislarim.html",
+      "satir": 194,
+      "iddia": "21 gün",
+      "metin": "Tekrar kuralı kaydir-coz.ps1 cevapKaydet ile AYNI (1-3-7-21 gün; erken doğru günü değiştirmez, yanlış ertesi güne döner)."
     },
     {
       "sayfa": "yonetim.html",

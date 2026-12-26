@@ -36,7 +36,7 @@
     var u = oturumKimlik(); if(!u) return null;
     var c = oku(HC, null); if(!c || c.u !== u || !Array.isArray(c.l)) return null;
     if(!c.l.length && !paketVar()) return null;
-    return c.l.map(function(x){ return { id:x.i, ders:x.d || '', konu:x.k || '', dogru:!!x.o, t:+x.t || 0, hesap:1 }; });
+    return c.l.map(function(x){ return { id:x.i, ders:x.d || '', konu:x.k || '', dogru:!!x.o, t:+x.t || 0, sec:x.c || '', hesap:1 }; });
   }
   function kayitOku(){ var h = hesapKayit(); if(h) return h; var k = oku('kc_kayit', []); return Array.isArray(k) ? k : []; }
   var __tazele = null;
@@ -140,7 +140,7 @@
     var zorKonu = Object.keys(konu).map(function(k){ return konu[k]; })
       .filter(function(o){ return o.soru >= 3 && o.konu; })
       .sort(function(a, b){ return oran(a) - oran(b) || b.soru - a.soru; });
-    var dersler = Object.keys(ders).map(function(k){ return ders[k]; }).filter(function(o){ return o.ders && o.soru >= 3; })
+    var dersler = Object.keys(ders).map(function(k){ return ders[k]; }).filter(function(o){ return o.ders && o.soru >= 20; })   /* 26.12: 3 cevapla 'en güçlü dersin' diyordu; eşik Hesabım ile aynı */
       .sort(function(a, b){ return oran(b) - oran(a); });
     /* kutu: ders başına bekleyen / vadesi gelen */
     var kutuDers = {};
@@ -340,8 +340,8 @@
                   dugme:'Tekrar et', adres: b ? b.sayfa + '#kutu' : 'yanlislarim.html' };   /* 07.10: #kutu -> paket-kapisi.js kutuyuAc */
       } else if(o.zorKonu.length && o.zorKonu[0].dogru / o.zorKonu[0].soru < 0.6){
         var z = o.zorKonu[0], zb = dersBul(d, z.ders, kod);
-        sonuc = { baslik:'Şimdi bunu yap', metin:(z.ders ? z.ders + ' / ' : '') + z.konu + ': son ' + z.soru + ' cevabının ' + z.dogru + ' tanesi doğru. Bu dersten 10 soru çöz, yaklaşık 15 dakika.',
-                  dugme:'Başla', adres: zb ? zb.sayfa : 'sorular.html' };
+        sonuc = { baslik:'Şimdi bunu yap', metin:(z.ders ? z.ders + ' / ' : '') + z.konu + ': son ' + z.soru + ' cevabının ' + z.dogru + ' tanesi doğru. Bu konudan 10 soru çöz, yaklaşık 15 dakika.',
+                  dugme:'Başla', adres: zb ? zb.sayfa + '?konu=' + encodeURIComponent(z.konu) + '&adet=10' : 'sorular.html' };   /* 26.12: dersin tamamı değil, önerilen konu */
       } else if(false /* 19.12 Cem: denemeler kalktı */ && ev && ev.kod === 'hiz' && !yet && !(bag.sonDeneme && o.an - bag.sonDeneme < 7 * GUN)){
         /* sinav-gibi.html yalnız SGS'dir */
         sonuc = { baslik:'Bu hafta deneme zamanı', metin:'Sınava ' + bag.gun + ' gün kaldı ve son 7 günde bitirdiğin bir deneme yok. 130 soruluk sınav gibi denemeyi gerçek süreyle çöz.',

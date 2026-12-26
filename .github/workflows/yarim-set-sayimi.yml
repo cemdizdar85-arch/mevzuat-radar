@@ -1,0 +1,53 @@
+# .github/workflows/yarim-set-sayimi.yml — YARIM SET SAYIMI, YALNIZ OKUR (Cem 26.12 "yarim setleri yalniz sayar, kayitlara dokunmam")
+# 26.12'ye kadar set raporu, set bitmeden sonraki sete gecince de hesaba yaziliyordu (ogrenci_sonuc tur='set').
+# SALT OKUNUR islem (begin read only): hicbir satiri degistiremez. Kisi verisi secilmez, yalniz toplam sayi.
+# Depo ve Actions gunlugu HERKESE ACIK: sonuc, calistiranin tek kullanimlik acik anahtariyla sifreli basilir; duz sayi gunluge yazilmaz.
+#   kesin    = 21.12 12:11 oncesi (fa492e54) bos > 0, ya da sonrasinda bos > uyenin o derste o ana dek verdigi "Bilmiyorum" sayisi
+#   belirsiz = 21.12 sonrasi bos > 0 ama "Bilmiyorum" ile aciklanabilir
+# 🚫 GORMEZ: cevap kaydi (kasa_cevap) arka planda dusmus "Bilmiyorum" (kesine kayar) · sekmesi eski surumde kalan uye.
+name: Yarim set sayimi (yalniz okur)
+on:
+  workflow_dispatch:
+    inputs:
+      anahtar:
+        description: "RSA acik anahtar (PEM), base64 tek satir"
+        required: true
+permissions:
+  contents: read
+jobs:
+  say:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Say ve sifreli bas
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          ANAHTAR: ${{ github.event.inputs.anahtar }}
+        run: |
+          set -euo pipefail
+          command -v psql >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client >/dev/null; }
+          export PGCONNECT_TIMEOUT=20
+          printf '%s' "$ANAHTAR" | base64 -d > "$RUNNER_TEMP/a.pem"
+          openssl pkey -pubin -in "$RUNNER_TEMP/a.pem" -noout
+          cat > "$RUNNER_TEMP/say.sql" <<'SQL'
+          begin read only;
+          with s as (
+            select o.user_id, o.sinav, o.olusturma, coalesce((o.veri->>'bos')::int, 0) as bos,
+                   'kaydir/' || o.sinav || '/' || regexp_replace(o.anahtar, '^set-(.*)-[0-9]+-[a-z0-9]+$', '\1') as sayfa
+              from public.ogrenci_sonuc o where o.tur = 'set'
+          ), t as (
+            select s.*, case when s.bos = 0 then 'tam'
+                when s.olusturma < timestamptz '2026-12-21 12:11:07+03' then 'kesin'
+                when s.bos > (select count(*) from public.kasa_cevap k where k.user_id = s.user_id
+                       and position(s.sayfa in k.sayfa) > 0 and k.secim = '?' and k.zaman <= s.olusturma + interval '1 minute') then 'kesin'
+                else 'belirsiz' end as durum from s
+          ), g as (
+            select coalesce(sinav, 'hepsi') as sinav, count(*) as n, count(distinct user_id) as uye,
+                   count(*) filter (where durum = 'tam') as tam, count(*) filter (where durum = 'kesin') as kesin,
+                   count(*) filter (where durum = 'belirsiz') as belirsiz, count(distinct user_id) filter (where durum = 'kesin') as kesin_uye
+              from t group by rollup(sinav)
+          ) select coalesce(string_agg(format('%s:%s,%s,%s,%s,%s,%s', sinav, n, uye, tam, kesin, belirsiz, kesin_uye), ' ' order by sinav), 'yok') from g;
+          rollback;
+          SQL
+          psql "$DB" -qtA -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/say.sql" > "$RUNNER_TEMP/s.txt" 2> "$RUNNER_TEMP/h.txt" || { echo "SORGU DUSTU:"; grep -oE "ERROR: .*" "$RUNNER_TEMP/h.txt" | head -3; exit 1; }
+          echo "SIFRELI:$(openssl pkeyutl -encrypt -pubin -inkey "$RUNNER_TEMP/a.pem" -pkeyopt rsa_padding_mode:oaep -in "$RUNNER_TEMP/s.txt" | base64 -w0)"

@@ -381,6 +381,20 @@
     /* 26.12: yalnız telefon düzeninde; bilgisayarda (≥900 px) çubuk sağ sütundadır, düğme kalkınca E şıkkının yazısını örtüyordu */
     st.textContent = '@media(max-width:899px){:root[data-sade] body:has(.panel.acik>.sadeSonraki) #evB,:root[data-sade] body:has(.panel.acik>.sadeSonraki) #temaB{bottom:72px}}' +
       '@media(min-width:900px){#akis .kart .govde{margin-bottom:40px;padding-bottom:8px}}';   /* soru alanı düğmenin üstünde biter; uzun soru kendi içinde kayar */
+    /* 26.12 ALT SATIR (dış rapor A07; Cem "ikisini de düzelt", KGK hariç): "Sonraki soru", ay ve "tetikte / Konular" düğmeleri açıklamanın
+       üstünde yüzüyordu. Düğme artık opak, tam genişlikte sabit bir alt satır (::before = görünen mavi düğme); telefonda öteki iki düğme aynı satırda.
+       Satırın alt boşluğu telif şeridini (--telif-h) ve iPhone çubuğunu da taşır. 🚫 GÖRMEZ: ayrıntılı görünüm (data-sade yok) ve tek kart. */
+    if (!/\/kaydir\/kgk\//.test(location.pathname)) {
+      var K = ':root[data-sade]:not([data-tek]) ', P = K + '.panel.acik:has(>.sadeSonraki)', B = P + '>.sadeSonraki';
+      st.textContent += P + '{--altB:max(12px,var(--telif-h,0px) + 4px,env(safe-area-inset-bottom,0px) + 6px);padding-bottom:0!important;scroll-padding-bottom:88px}' +
+        B + '{position:sticky;bottom:0;z-index:3;flex:none;isolation:isolate;width:auto;min-height:0;border-radius:0;border-top:1px solid var(--cizgi);background:var(--kart);margin:12px -14px 0;padding:8px 18px var(--altB) 58px;line-height:1.25}' +
+        B + '::before{content:"";position:absolute;z-index:-1;left:54px;right:14px;top:8px;bottom:var(--altB);border-radius:14px;background:var(--mavi)}' +
+        B + '::after{content:"";display:inline-block;height:52px;vertical-align:middle}' +
+        B + ':focus-visible{outline:none}' + B + ':focus-visible::before{outline:3px solid var(--altin);outline-offset:1px}' +
+        '@media(max-width:899px){' + K + 'body:has(#evB) .panel.acik>.sadeSonraki{padding-left:160px}' + K + 'body:has(#evB) .panel.acik>.sadeSonraki::before{left:156px}' +
+          K + 'body:has(.panel.acik>.sadeSonraki) #evB,' + K + 'body:has(.panel.acik>.sadeSonraki) #temaB{translate:none;bottom:calc(max(12px,var(--telif-h,0px) + 4px,env(safe-area-inset-bottom,0px) + 6px) + 9px)}}' +
+        '@media(min-width:900px){' + B + '{margin:12px -22px 0;padding:10px 26px 12px;border-radius:0 0 15px 15px}' + B + '::before{left:22px;right:22px;top:10px;bottom:12px}}';
+    }
     (document.head || document.documentElement).appendChild(st);
   } catch (e) {}
 })();

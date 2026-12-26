@@ -4422,10 +4422,10 @@ CREATE OR REPLACE FUNCTION public.uye_cevaplarim()
  SET search_path TO 'public'
 AS $function$
   select coalesce(jsonb_agg(jsonb_build_object(
-           'i', t.soru_id, 's', t.sinav, 'd', t.ders, 'k', t.konu, 'o', t.dogru,
+           'i', t.soru_id, 's', t.sinav, 'd', t.ders, 'k', t.konu, 'o', t.dogru, 'c', t.secim,
            't', (extract(epoch from t.zaman) * 1000)::bigint) order by t.zaman), '[]'::jsonb)
   from (
-    select a.soru_id, a.dogru, a.zaman, s.sinav, s.ders,
+    select a.soru_id, a.dogru, a.secim, a.zaman, s.sinav, s.ders,
            nullif(trim(coalesce(s.konu, s.veri->>'konu')), '') as konu
     from public.kasa_cevap a
     left join public.paket_soru s on s.id = a.soru_id
