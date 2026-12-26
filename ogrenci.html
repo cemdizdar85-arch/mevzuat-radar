@@ -1087,6 +1087,8 @@
      Kasada sinav kodu: SGS 'sgs', Yeterlilik 'smmm' (tablo kısıtı sgs|smmm|kgk; yonetim.html 'smmm'i Yeterlilik okur). */
   var KASA_KOD={ sgs:'sgs', yeterlilik:'smmm', kgk:'kgk' };   /* 13.10: kgk eklendi (kasada henüz KGK seviye/deneme kaydı üretilmiyor; ilerleme ders düzeyinde) */
   /* 13.10: KGK içeriği açık mı (uye-durumu.js SINAVLAR.kgk.icerik — fiyat-motoru.js ICERIK_HAZIR.kgk ile aynı anahtar) */
+  /* 26.12: set bitmeden yazılmış rapor mu (açıklama ve 🚫 GÖRMEZ: "Set gelişimi"nde). Grafik, "N set bitirdin" ve "Hoş geldin" aynı ölçüyü kullanır; KGK'de hep hayır. */
+  function yarimSet(x,kod){ return kod!=='kgk'&&(+x.bos||0)>0&&(+x.t||Date.parse(x.tarih)||0)<Date.UTC(2026,11,25,23,30); }
   function kgkAcik(){ try{ return !!(window.TetikteUye&&TetikteUye.SINAVLAR&&TetikteUye.SINAVLAR.kgk&&TetikteUye.SINAVLAR.kgk.icerik); }catch(e){ return false; } }
   function cihazSonuclari(){
     var liste=[];
@@ -1530,8 +1532,9 @@
         if(hD&&d.sayfa!==sonD){ try{ localStorage.setItem('sc_son_ders_'+kod, d.sayfa); }catch(e){} try{ $('opDevamBtn').href=d.sayfa; }catch(e){} }
         var SRL=(Array.isArray(window.OP_SET)&&window.OP_SET.length?window.OP_SET:(function(){ var l=yerel('kc_set_rapor',[]); return Array.isArray(l)?l:[]; })())
           .filter(function(x){ return x&&kc(x.ders)===kc(d.ad)&&(!x.sinav||x.sinav===kod)&&((+x.dogru||0)+(+x.yanlis||0))>0; })
-          .sort(function(a,b){ return (+b.t||Date.parse(b.tarih)||0)-(+a.t||Date.parse(a.tarih)||0); })[0];
-        var setY=SRL?' · son setin <b>Set '+(+SRL.set||'')+' %'+Math.round(100*(+SRL.dogru||0)/((+SRL.dogru||0)+(+SRL.yanlis||0)))+'</b>':'';
+          .sort(function(a,b){ return (+b.t||Date.parse(b.tarih)||0)-(+a.t||Date.parse(a.tarih)||0); }), sonHam=SRL[0];
+        SRL=SRL.filter(function(x){ return !yarimSet(x,kod); })[0];   /* 26.12 Cem "Tam setleri say" */
+        var setY=SRL?' · son '+(SRL!==sonHam?'tam ':'')+'setin <b>Set '+(+SRL.set||'')+' %'+Math.round(100*(+SRL.dogru||0)/((+SRL.dogru||0)+(+SRL.yanlis||0)))+'</b>':'';
         $('opHosMetin').innerHTML='👋 <b>Hoş geldin.</b> En son <b>'+esc(d.ad)+'</b> çalışıyordun'+setY+'. Devam edince önce henüz çözmediğin sorular gelir.';
         try{ localStorage.setItem('sc_son_ozet_'+kod, JSON.stringify({ad:d.ad,sayfa:d.sayfa,set:SRL?(+SRL.set||null):null,oran:SRL?Math.round(100*(+SRL.dogru||0)/((+SRL.dogru||0)+(+SRL.yanlis||0))):null,t:Date.now()})); }catch(e){}   /* 18.10: ana sayfa üye şeridi okur */
         $('opHosBtn').href=d.sayfa; $('opHos').classList.remove('og-gizli'); },function(){}); }catch(e){}
@@ -1595,7 +1598,7 @@
       /* 18.10 (Cem "1.2.3" madde 3): ders satırında bitirilen set sayısı + son set oranı (set raporları: hesap OP_SET, yoksa cihaz
          kc_set_rapor). Bankanın büyüklüğü / toplam set sayısı YAZILMAZ (10.10 kararı: soru sayısı gizli). */
       var SETK={}; try{ (Array.isArray(window.OP_SET)&&window.OP_SET.length?window.OP_SET:(function(){ var l=yerel('kc_set_rapor',[]); return Array.isArray(l)?l:[]; })())
-        .forEach(function(x){ if(!x||(x.sinav&&x.sinav!==kod)) return; var k=ad(x.ders), t=+x.t||Date.parse(x.tarih)||0, c=(+x.dogru||0)+(+x.yanlis||0); if(!c) return;
+        .forEach(function(x){ if(!x||(x.sinav&&x.sinav!==kod)||yarimSet(x,kod)) return; var k=ad(x.ders), t=+x.t||Date.parse(x.tarih)||0, c=(+x.dogru||0)+(+x.yanlis||0); if(!c) return;
           var g=SETK[k]||(SETK[k]={n:0,t:0,o:0}); g.n++; if(t>=g.t){ g.t=t; g.o=Math.round(100*(+x.dogru||0)/c); } }); }catch(e){}
       var sinavYazi=function(r){ var g=SETK[ad(r.ad)];
         return (r.ss?'Sınavda '+r.ss+' soru'+(ssTop?' · %'+Math.round(100*r.ss/ssTop):''):yet?'Sınavda ayrı oturum':'')
@@ -1627,7 +1630,7 @@
         /* 26.12 (Cem "yarım diye göster"): 26.12 02.30'a kadar set bitmeden de rapor yazılıyordu (düzeltme ef3e8934). O tarihten önceki boşlu set
            yarım gösterilir, ilk set-son set kıyasına girmez; kayıt değişmez. KGK'de görünüm eskisi gibi. Sonraki boş = "Bilmiyorum", set tamdır.
            🚫 GÖRMEZ: 21-26.12 arasında "Bilmiyorum" ile bitirilmiş tam set de yarım görünür (kayıttan ayrılamıyor; 26.12 sayımında 492 boşlu setin 19'u belirsiz). */
-        var yarim=function(x){ return kod!=='kgk'&&(+x.bos||0)>0&&(+x.t||Date.parse(x.tarih)||0)<Date.UTC(2026,11,25,23,30); };
+        var yarim=function(x){ return yarimSet(x,kod); };
         if(SR.length){ var orn=function(x){ var c=(+x.dogru||0)+(+x.yanlis||0); return c?Math.round(100*(+x.dogru||0)/c):0; }, TAM=SR.filter(function(x){ return !yarim(x); }), yN=SR.length-TAM.length, tm=yN?'tam ':'',
             ilk=TAM.length?orn(TAM[0]):0, sonO=TAM.length?orn(TAM[TAM.length-1]):0;
           setHtml='<div class="op-dt-set"><div class="op-dt-set-ust"><b>Set gelişimi</b><span>'+(yN?(TAM.length?TAM.length+' tam set · ':'')+yN+' yarım set'+(TAM.length?'':' · henüz tam set yok'):SR.length+' set')+(TAM.length?' · son '+tm+'set %'+sonO:'')+(TAM.length>1?' · ilk '+tm+'sete göre '+(sonO-ilk>=0?'+':'−')+Math.abs(sonO-ilk)+' puan':'')+'</span></div>'
