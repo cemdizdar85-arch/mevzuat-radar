@@ -265,6 +265,7 @@
 .op-sutunlar{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:10px}
 .op-sutun{flex:1;max-width:56px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
 .op-sb{flex:1;width:100%;display:flex;align-items:flex-end}.op-sutun i{display:block;width:100%;border-radius:6px 6px 2px 2px}.op-sutun small{font-size:11.5px;font-weight:800;color:var(--ink)}.op-sutun em{font-style:normal;font-size:11px;color:var(--muted)}
+.op-yarim i{box-sizing:border-box;background:transparent;border:1.5px dashed var(--muted)}.op-yarim small{color:var(--muted)}.op-yarim-not{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
 .op-dt-dk{margin-top:12px;background:var(--panel);border-radius:10px;padding:12px 12px 4px;border-left:4px solid var(--red)}
 .op-dt-dk>b{display:block;font-size:14px;margin:0 0 4px}
 .op-dt-ses{border-left-color:var(--amber-dolgu);margin:12px 0}.op-dt-ses .op-dt-dks{border:0;padding-top:0}.op-dt-ses b{font-size:15px}
@@ -1623,10 +1624,18 @@
           .filter(function(x){ return x&&ad(x.ders)===ad(r.ad)&&(!x.sinav||x.sinav===kod)&&(+x.boy||0)>0; })
           .sort(function(x,y){ return (+x.t||Date.parse(x.tarih)||0)-(+y.t||Date.parse(y.tarih)||0); }).slice(-8);
         var setHtml='';
-        if(SR.length){ var orn=function(x){ var c=(+x.dogru||0)+(+x.yanlis||0); return c?Math.round(100*(+x.dogru||0)/c):0; }, ilk=orn(SR[0]), sonO=orn(SR[SR.length-1]);
-          setHtml='<div class="op-dt-set"><div class="op-dt-set-ust"><b>Set gelişimi</b><span>'+SR.length+' set · son set %'+sonO+(SR.length>1?' · ilk sete göre '+(sonO-ilk>=0?'+':'−')+Math.abs(sonO-ilk)+' puan':'')+'</span></div>'
-            +'<div class="op-sutunlar">'+SR.map(function(x){ var o=orn(x), rk=o>=70?'var(--green)':o>=55?'var(--amber-dolgu)':'var(--red)';
-              return '<div class="op-sutun" title="Set '+(+x.set||'')+' · '+(+x.dogru||0)+' doğru / '+(+x.yanlis||0)+' yanlış'+(x.puan!=null?' · '+x.puan+' puan':'')+'"><span class="op-sb"><i style="height:'+Math.max(4,o)+'%;background:'+rk+'"></i></span><small>%'+o+'</small><em>S'+(+x.set||'')+'</em></div>'; }).join('')+'</div></div>'; }
+        /* 26.12 (Cem "yarım diye göster"): 26.12 02.30'a kadar set bitmeden de rapor yazılıyordu (düzeltme ef3e8934). O tarihten önceki boşlu set
+           yarım gösterilir, ilk set-son set kıyasına girmez; kayıt değişmez. KGK'de görünüm eskisi gibi. Sonraki boş = "Bilmiyorum", set tamdır.
+           🚫 GÖRMEZ: 21-26.12 arasında "Bilmiyorum" ile bitirilmiş tam set de yarım görünür (kayıttan ayrılamıyor; 26.12 sayımında 492 boşlu setin 19'u belirsiz). */
+        var yarim=function(x){ return kod!=='kgk'&&(+x.bos||0)>0&&(+x.t||Date.parse(x.tarih)||0)<Date.UTC(2026,11,25,23,30); };
+        if(SR.length){ var orn=function(x){ var c=(+x.dogru||0)+(+x.yanlis||0); return c?Math.round(100*(+x.dogru||0)/c):0; }, TAM=SR.filter(function(x){ return !yarim(x); }), yN=SR.length-TAM.length, tm=yN?'tam ':'',
+            ilk=TAM.length?orn(TAM[0]):0, sonO=TAM.length?orn(TAM[TAM.length-1]):0;
+          setHtml='<div class="op-dt-set"><div class="op-dt-set-ust"><b>Set gelişimi</b><span>'+(yN?(TAM.length?TAM.length+' tam set · ':'')+yN+' yarım set'+(TAM.length?'':' · henüz tam set yok'):SR.length+' set')+(TAM.length?' · son '+tm+'set %'+sonO:'')+(TAM.length>1?' · ilk '+tm+'sete göre '+(sonO-ilk>=0?'+':'−')+Math.abs(sonO-ilk)+' puan':'')+'</span></div>'
+            +'<div class="op-sutunlar">'+SR.map(function(x){
+              if(yarim(x)){ var cv=(+x.dogru||0)+(+x.yanlis||0); return '<div class="op-sutun op-yarim" title="Set '+(+x.set||'')+' yarım kaldı · '+(+x.boy)+' sorunun '+cv+' tanesini cevapladın"><span class="op-sb"><i style="height:'+Math.max(4,Math.round(100*cv/(+x.boy)))+'%"></i></span><small>'+cv+'/'+(+x.boy)+'</small><em>S'+(+x.set||'')+'</em></div>'; }
+              var o=orn(x), rk=o>=70?'var(--green)':o>=55?'var(--amber-dolgu)':'var(--red)';
+              return '<div class="op-sutun" title="Set '+(+x.set||'')+' · '+(+x.dogru||0)+' doğru / '+(+x.yanlis||0)+' yanlış'+(x.puan!=null?' · '+x.puan+' puan':'')+'"><span class="op-sb"><i style="height:'+Math.max(4,o)+'%;background:'+rk+'"></i></span><small>%'+o+'</small><em>S'+(+x.set||'')+'</em></div>'; }).join('')+'</div>'
+            +(yN?'<p class="op-yarim-not">Kesikli sütun yarım bırakılan settir: kaç soruyu cevapladığını gösterir, kıyasa girmez.</p>':'')+'</div>'; }
         dkHtml=setHtml+dkHtml;
         /* 05.12 Cem "burdan göster burdan bulayım": sesli Nöbetçi dersi olan sorular (soru_dersi_liste, paket kapılı) → ders sayfası
            ?sesli=1 yalnız o soruları getirir (kasa-yukle.js sesliSuz). Sayı okunamazsa satır çıkmaz. */
