@@ -2,8 +2,8 @@
  "uretici": "arac/sgs-konu-dersi-esle.js",
  "not": "Staja Giriş: sitedeki konu → yayındaki sesli konu dersinin bölümleri (sırayla). Ders metni YOK; ders verisi ve ses paket kapılı (konu_dersi_getir, cizim-ses-paket). ek = sorusu olmayan konu, yanında sınav kanıtı.",
  "olcum": {
-  "yayinda_konu": 238,
-  "yayinda_bolum": 1580
+  "yayinda_konu": 239,
+  "yayinda_bolum": 1587
  },
  "dersler": {
   "Finansal Muhasebe": {
@@ -6134,6 +6134,50 @@
      "id": "konu/sgs-issg15-6",
      "ad": "Kurum alacağında zamanaşımı",
      "kisa": "Kurum bu borcu kaç yıl isteyebilir?",
+     "dk": 3
+    }
+   ],
+   "Kıdem tazminatı": [
+    {
+     "id": "konu/sgs-issg13-1",
+     "ad": "Kıdem tazminatı nedir?",
+     "kisa": "Zehra çıkarken para alır mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-issg13-2",
+     "ad": "İşçi ayrılınca kazandıran yollar",
+     "kisa": "Zehra kendisi ayrılırsa alır mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-issg13-3",
+     "ad": "Kazandırmayan bitişler",
+     "kisa": "Hangi ayrılışta tazminat yok?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-issg13-4",
+     "ad": "Kıdem tazminatının hesabı",
+     "kisa": "Dört yıl altı ay kaç lira eder?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-issg13-5",
+     "ad": "Hesaba giren ücret",
+     "kisa": "Hangi ödemeler hesaba girer?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-issg13-6",
+     "ad": "Sürelerin birleşmesi ve devir",
+     "kisa": "Atölye satıldı. Eski yıllar yandı mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-issg13-7",
+     "ad": "Tavan ve ödeme kuralları",
+     "kisa": "Tazminatın üst sınırı var mı?",
      "dk": 3
     }
    ]
