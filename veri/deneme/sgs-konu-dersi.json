@@ -353,56 +353,6 @@
      "dk": 4
     }
    ],
-   "Senet ve poliçe işlemleri": [
-    {
-     "id": "konu/sgs-fm03-1",
-     "ad": "Alacağı ve borcu senede bağlamak",
-     "kisa": "Senet imzalanınca ne değişir?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm03-2",
-     "ad": "Senedi ciro etmek",
-     "kisa": "Elimdeki senetle borç öder miyim?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm03-3",
-     "ad": "Poliçede kim kimdir",
-     "kisa": "Parayı kim öder, kim alır?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm03-4",
-     "ad": "Poliçede üç kişinin kaydı",
-     "kisa": "Aynı poliçeyi üç kişi nasıl yazar?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm03-5",
-     "ad": "Senedi yenilemek",
-     "kisa": "Ödeyemedi, yeni senet verdi. Fark ne?",
-     "dk": 4
-    },
-    {
-     "id": "konu/sgs-fm03-6",
-     "ad": "Senedi bankada paraya çevirmek",
-     "kisa": "Banka senet için kaç lira verir?",
-     "dk": 4
-    },
-    {
-     "id": "konu/sgs-fm03-7",
-     "ad": "Ödenmeyen senet ve protesto",
-     "kisa": "Senet ödenmedi, şimdi nerede durur?",
-     "dk": 4
-    },
-    {
-     "id": "konu/sgs-fm03-8",
-     "ad": "Hatır senedi",
-     "kisa": "Borcum yokken senet imzalanır mı?",
-     "dk": 4
-    }
-   ],
    "Muhasebenin temel kavramları": [
     {
      "id": "konu/sgs-fm01-1",
@@ -453,48 +403,54 @@
      "dk": 4
     }
    ],
-   "Amortisman": [
+   "Senet ve poliçe işlemleri": [
     {
-     "id": "konu/sgs-fm17-1",
-     "ad": "Amortisman nedir",
-     "kisa": "Makinenin parası hangi yılın gideri?",
+     "id": "konu/sgs-fm03-1",
+     "ad": "Alacağı ve borcu senede bağlamak",
+     "kisa": "Senet imzalanınca ne değişir?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm03-2",
+     "ad": "Senedi ciro etmek",
+     "kisa": "Elimdeki senetle borç öder miyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm03-3",
+     "ad": "Poliçede kim kimdir",
+     "kisa": "Parayı kim öder, kim alır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm03-4",
+     "ad": "Poliçede üç kişinin kaydı",
+     "kisa": "Aynı poliçeyi üç kişi nasıl yazar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm03-5",
+     "ad": "Senedi yenilemek",
+     "kisa": "Ödeyemedi, yeni senet verdi. Fark ne?",
      "dk": 4
     },
     {
-     "id": "konu/sgs-fm17-2",
-     "ad": "Normal usul ve net değer",
-     "kisa": "Her yıl ne kadar gider, geriye ne kalır?",
-     "dk": 3
+     "id": "konu/sgs-fm03-6",
+     "ad": "Senedi bankada paraya çevirmek",
+     "kisa": "Banka senet için kaç lira verir?",
+     "dk": 4
     },
     {
-     "id": "konu/sgs-fm17-3",
-     "ad": "Amortisman kaydı",
-     "kisa": "Amortismanı deftere nasıl yazarım?",
-     "dk": 3
+     "id": "konu/sgs-fm03-7",
+     "ad": "Ödenmeyen senet ve protesto",
+     "kisa": "Senet ödenmedi, şimdi nerede durur?",
+     "dk": 4
     },
     {
-     "id": "konu/sgs-fm17-4",
-     "ad": "Azalan bakiyeler usulü",
-     "kisa": "İlk yıllara daha çok gider yazsam?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm17-5",
-     "ad": "Azalandan normale geçiş",
-     "kisa": "Yarı yolda eşit paya dönersem?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm17-6",
-     "ad": "Binek otomobilde kıst amortisman",
-     "kisa": "Arabayı ekimde aldım, ilk yıl ne kadar?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm17-7",
-     "ad": "Makineye sonradan yapılan harcama",
-     "kisa": "Makineye parça taktım, pay ne olur?",
-     "dk": 3
+     "id": "konu/sgs-fm03-8",
+     "ad": "Hatır senedi",
+     "kisa": "Borcum yokken senet imzalanır mı?",
+     "dk": 4
     }
    ],
    "Mizanlar ve dönem sonu kapanış kayıtları": [
@@ -539,6 +495,50 @@
      "ad": "Bilanço hesaplarının kapanış kaydı",
      "kisa": "Bu hesabı hangi tarafa yazıp kapatırım?",
      "dk": 4
+    }
+   ],
+   "Amortisman": [
+    {
+     "id": "konu/sgs-fm17-1",
+     "ad": "Amortisman nedir",
+     "kisa": "Makinenin parası hangi yılın gideri?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm17-2",
+     "ad": "Normal usul ve net değer",
+     "kisa": "Her yıl ne kadar gider, geriye ne kalır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm17-3",
+     "ad": "Amortisman kaydı",
+     "kisa": "Amortismanı deftere nasıl yazarım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm17-4",
+     "ad": "Azalan bakiyeler usulü",
+     "kisa": "İlk yıllara daha çok gider yazsam?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm17-5",
+     "ad": "Azalandan normale geçiş",
+     "kisa": "Yarı yolda eşit paya dönersem?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm17-6",
+     "ad": "Binek otomobilde kıst amortisman",
+     "kisa": "Arabayı ekimde aldım, ilk yıl ne kadar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm17-7",
+     "ad": "Makineye sonradan yapılan harcama",
+     "kisa": "Makineye parça taktım, pay ne olur?",
+     "dk": 3
     }
    ],
    "Özkaynak ve dönem kârının hesaplanması": [
@@ -1455,50 +1455,6 @@
      "dk": 3
     }
    ],
-   "Kasa ve stok sayım-tesellüm farkları": [
-    {
-     "id": "konu/sgs-fm26-1",
-     "ad": "Farkı bulmak",
-     "kisa": "Kasada kaç lira eksik?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm26-2",
-     "ad": "Kasa farkının ilk kaydı",
-     "kisa": "Bu farkı hangi hesaba yazarım?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm26-3",
-     "ad": "Depodaki malın sayım farkı",
-     "kisa": "Depodaki mal eksik çıkarsa?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm26-4",
-     "ad": "Farkı hangi hata doğurur?",
-     "kisa": "Bu hata kasada noksan yapar mı?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm26-5",
-     "ad": "Noksanın nedeni bulundu",
-     "kisa": "Neden bulundu, zarfı nasıl kapatırım?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm26-6",
-     "ad": "Fazlanın nedeni bulundu",
-     "kisa": "Fazla para kiminmiş?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm26-7",
-     "ad": "Nedeni aranmayan noksan",
-     "kisa": "Neden hiç bulunmazsa ne olur?",
-     "dk": 4
-    }
-   ],
    "TMS 16 Maddi Duran Varlıklar": [
     {
      "id": "konu/sgs-fm18-1",
@@ -1547,6 +1503,50 @@
      "ad": "Yeniden değerleme kaydı",
      "kisa": "Değer artışı deftere nasıl yazılır?",
      "dk": 3
+    }
+   ],
+   "Kasa ve stok sayım-tesellüm farkları": [
+    {
+     "id": "konu/sgs-fm26-1",
+     "ad": "Farkı bulmak",
+     "kisa": "Kasada kaç lira eksik?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm26-2",
+     "ad": "Kasa farkının ilk kaydı",
+     "kisa": "Bu farkı hangi hesaba yazarım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm26-3",
+     "ad": "Depodaki malın sayım farkı",
+     "kisa": "Depodaki mal eksik çıkarsa?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm26-4",
+     "ad": "Farkı hangi hata doğurur?",
+     "kisa": "Bu hata kasada noksan yapar mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm26-5",
+     "ad": "Noksanın nedeni bulundu",
+     "kisa": "Neden bulundu, zarfı nasıl kapatırım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm26-6",
+     "ad": "Fazlanın nedeni bulundu",
+     "kisa": "Fazla para kiminmiş?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm26-7",
+     "ad": "Nedeni aranmayan noksan",
+     "kisa": "Neden hiç bulunmazsa ne olur?",
+     "dk": 4
     }
    ],
    "Maddi duran varlıkların elden çıkarılması": [
@@ -5121,6 +5121,38 @@
      "dk": 4
     }
    ],
+   "Enflasyon ve işsizlik": [
+    {
+     "id": "konu/sgs-ekonomi10-1",
+     "ad": "İşgücü hesabı",
+     "kisa": "Kasabada kaç kişi işsiz?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ekonomi10-2",
+     "ad": "İşsizlik türleri",
+     "kisa": "Bu kişi neden işsiz kaldı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ekonomi10-3",
+     "ad": "Dezenflasyon ve deflasyon",
+     "kisa": "Enflasyon düştü, fiyat da düştü mü?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ekonomi10-4",
+     "ad": "Maliyet itişli enflasyon, Phillips eğrisi",
+     "kisa": "Fiyatı ne itti?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ekonomi10-5",
+     "ad": "Enflasyonu ölçmek",
+     "kisa": "Bu ölçü hangi fiyatlara bakıyor?",
+     "dk": 4
+    }
+   ],
    "Dış ticaret teorileri ve dış ticaret politikası": [
     {
      "id": "konu/sgs-ekonomi05-1",
@@ -5168,38 +5200,6 @@
      "id": "konu/sgs-ekonomi05-8",
      "ad": "Etkin tarife haddi ve iktisadi birleşme",
      "kisa": "Yüzde yirmi vergi kaç korur?",
-     "dk": 4
-    }
-   ],
-   "Enflasyon ve işsizlik": [
-    {
-     "id": "konu/sgs-ekonomi10-1",
-     "ad": "İşgücü hesabı",
-     "kisa": "Kasabada kaç kişi işsiz?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-ekonomi10-2",
-     "ad": "İşsizlik türleri",
-     "kisa": "Bu kişi neden işsiz kaldı?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-ekonomi10-3",
-     "ad": "Dezenflasyon ve deflasyon",
-     "kisa": "Enflasyon düştü, fiyat da düştü mü?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-ekonomi10-4",
-     "ad": "Maliyet itişli enflasyon, Phillips eğrisi",
-     "kisa": "Fiyatı ne itti?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-ekonomi10-5",
-     "ad": "Enflasyonu ölçmek",
-     "kisa": "Bu ölçü hangi fiyatlara bakıyor?",
      "dk": 4
     }
    ],
