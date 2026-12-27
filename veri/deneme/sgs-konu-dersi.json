@@ -2481,6 +2481,44 @@
      "dk": 3
     }
    ],
+   "TFRS 13 Gerçeğe Uygun Değer Ölçümü": [
+    {
+     "id": "konu/sgs-fm55-1",
+     "ad": "Gerçeğe uygun değer nedir",
+     "kisa": "Bu fındık bugün kaç lira eder?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm55-2",
+     "ad": "Asıl piyasa",
+     "kisa": "Hangi pazarın fiyatına bakacağım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm55-3",
+     "ad": "En avantajlı piyasa",
+     "kisa": "Cebime en çok hangi pazarda kalır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm55-4",
+     "ad": "Komisyon ve kamyon parası",
+     "kisa": "Komisyonu fiyattan düşecek miyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm55-5",
+     "ad": "Üç değerleme yöntemi",
+     "kisa": "Fiyatı yazmayan makine kaç eder?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm55-6",
+     "ad": "Üç girdi seviyesi",
+     "kisa": "Bu bilgiye ne kadar güvenirim?",
+     "dk": 4
+    }
+   ],
    "TMS 24 İlişkili Taraf Açıklamaları": [
     {
      "id": "konu/sgs-fm61-1",
@@ -2523,44 +2561,6 @@
      "ad": "Raporda ne açıklanır?",
      "kisa": "Bu bağı rapora nasıl yazarız?",
      "dk": 3
-    }
-   ],
-   "TFRS 13 Gerçeğe Uygun Değer Ölçümü": [
-    {
-     "id": "konu/sgs-fm55-1",
-     "ad": "Gerçeğe uygun değer nedir",
-     "kisa": "Bu fındık bugün kaç lira eder?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm55-2",
-     "ad": "Asıl piyasa",
-     "kisa": "Hangi pazarın fiyatına bakacağım?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm55-3",
-     "ad": "En avantajlı piyasa",
-     "kisa": "Cebime en çok hangi pazarda kalır?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm55-4",
-     "ad": "Komisyon ve kamyon parası",
-     "kisa": "Komisyonu fiyattan düşecek miyim?",
-     "dk": 3
-    },
-    {
-     "id": "konu/sgs-fm55-5",
-     "ad": "Üç değerleme yöntemi",
-     "kisa": "Fiyatı yazmayan makine kaç eder?",
-     "dk": 4
-    },
-    {
-     "id": "konu/sgs-fm55-6",
-     "ad": "Üç girdi seviyesi",
-     "kisa": "Bu bilgiye ne kadar güvenirim?",
-     "dk": 4
     }
    ],
    "TMS 29 Yüksek Enflasyonlu Ekonomilerde Finansal Raporlama": [
@@ -6763,26 +6763,6 @@
      "dk": 3
     }
    ],
-   "Laffer eğrisi ve arz yanlı vergileme": [
-    {
-     "id": "konu/sgs-maliye16-1",
-     "ad": "Laffer eğrisi",
-     "kisa": "Oran artınca vergi hep artar mı?",
-     "dk": 4
-    },
-    {
-     "id": "konu/sgs-maliye16-2",
-     "ad": "Optimal oran, gelir ve ikame etkisi",
-     "kisa": "Selma daha çok mu çalışır, daha az mı?",
-     "dk": 4
-    },
-    {
-     "id": "konu/sgs-maliye16-3",
-     "ad": "Arthur Laffer ve arz yanlı iktisat",
-     "kisa": "Vergi inerse devletin açığı da iner mi?",
-     "dk": 4
-    }
-   ],
    "Maliye bilimi ve devlet anlayışları": [
     {
      "id": "konu/sgs-maliye12-1",
@@ -6818,6 +6798,26 @@
      "id": "konu/sgs-maliye12-6",
      "ad": "Kamu ekonomisinin büyüklüğü",
      "kisa": "Devlet ekonomide ne kadar yer tutuyor?",
+     "dk": 4
+    }
+   ],
+   "Laffer eğrisi ve arz yanlı vergileme": [
+    {
+     "id": "konu/sgs-maliye16-1",
+     "ad": "Laffer eğrisi",
+     "kisa": "Oran artınca vergi hep artar mı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-maliye16-2",
+     "ad": "Optimal oran, gelir ve ikame etkisi",
+     "kisa": "Selma daha çok mu çalışır, daha az mı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-maliye16-3",
+     "ad": "Arthur Laffer ve arz yanlı iktisat",
+     "kisa": "Vergi inerse devletin açığı da iner mi?",
      "dk": 4
     }
    ],
