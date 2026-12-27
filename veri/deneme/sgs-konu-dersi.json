@@ -2,8 +2,8 @@
  "uretici": "arac/sgs-konu-dersi-esle.js",
  "not": "Staja Giriş: sitedeki konu → yayındaki sesli konu dersinin bölümleri (sırayla). Ders metni YOK; ders verisi ve ses paket kapılı (konu_dersi_getir, cizim-ses-paket). ek = sorusu olmayan konu, yanında sınav kanıtı.",
  "olcum": {
-  "yayinda_konu": 240,
-  "yayinda_bolum": 1593
+  "yayinda_konu": 241,
+  "yayinda_bolum": 1600
  },
  "dersler": {
   "Finansal Muhasebe": {
@@ -1144,6 +1144,50 @@
      "id": "konu/sgs-fm28-7",
      "ad": "Mali borçlar grubu",
      "kisa": "Bu para borç mu, ortağın parası mı?",
+     "dk": 3
+    }
+   ],
+   "Yenileme fonu": [
+    {
+     "id": "konu/sgs-fm31-1",
+     "ad": "Yenileme fonu nedir",
+     "kisa": "Bu kazanç bekleyebilir mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm31-2",
+     "ad": "Zararına satışta fon",
+     "kisa": "Zararına satarsam fon olur mu?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm31-3",
+     "ad": "Yeni varlığın alışında fon",
+     "kisa": "Yeni minibüs kaç liradan yazılır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm31-4",
+     "ad": "Fonun amortismana mahsubu",
+     "kisa": "Fon ne zaman harcanır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm31-5",
+     "ad": "Fonlu amortismanın sınavdaki biçimleri",
+     "kisa": "Fondan ne kadar, giderden ne kadar?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm31-6",
+     "ad": "Kullanılmayan fonun kapatılması",
+     "kisa": "Minibüs alınmazsa fon ne olur?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm31-7",
+     "ad": "Sigorta tazminatı fazlası",
+     "kisa": "Sigorta fazla öderse ne yaparım?",
      "dk": 3
     }
    ],
