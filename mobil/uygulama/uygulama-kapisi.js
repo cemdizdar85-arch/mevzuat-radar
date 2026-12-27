@@ -65,9 +65,9 @@
     var liste = (kapsam || document).querySelectorAll ? (kapsam || document).querySelectorAll('a[href]') : [];
     for (var i = 0; i < liste.length; i++) {
       var a = liste[i], h = a.getAttribute('href') || '';
-      /* 27.12: konu dersi ve ders/konu listesi sayfaları uygulamada yok → soru sayfasındaki göreli bağ boşa gitmesin.
+      /* 27.12: sitenin ders listesi (sorular.html) uygulamada yok → soru sayfasındaki göreli bağ boşa gitmesin.
          #evB ("← Dersler") sayfa betiğinin tuttuğu öğe: silinmez, uygulama-kaydir.js gizler; dönüş ‹ düğmesiyle. */
-      if (/^(\.\.\/)+(konu|konular|sorular)\.html/.test(h) && a.id !== 'evB') { a.parentNode && a.parentNode.removeChild(a); continue; }
+      if (/^(\.\.\/)+sorular\.html/.test(h) && a.id !== 'evB') { a.parentNode && a.parentNode.removeChild(a); continue; }
       if (SATIS.test(h)) { a.parentNode && a.parentNode.removeChild(a); continue; }
       if (/(^|\/)ogrenci\.html/.test(h) && !/^https?:/.test(h)) {
         a.setAttribute('href', 'https://tetikte.com/ogrenci.html' + (h.split('ogrenci.html')[1] || ''));
@@ -98,6 +98,7 @@
   function ac(sb) {
     if (bitti) return; bitti = true;
     kok.classList.remove('pk-bekle');
+    kok.classList.remove('tt-ust-bekle');   /* 27.12: sitenin üst menüsüne ayrılan boş yer (tema-bas.js); uygulamada menü yok */
     /* 09.10 1.8.1: paket-kapisi.js gibi istemciyi paylaş (nobetci-sor.js, kutu-esitle.js window.__pkSb okur) */
     if (!window.__pkSb) window.__pkSb = sb;
     kapiCoz({ acik: true, sb: sb });

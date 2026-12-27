@@ -377,6 +377,23 @@ async function kartDugmesi(desen, dugme) {
     await xler('seviye testi');
   }
 
+  // 4c) 27.12 1.9.4 konu dersi: Sınavlar → "Sesli konu dersleri" → ücretsiz konu → ders tahtası açılır, ✕ ile kapanır
+  await anaSayfa(); await sekme('Sınavlar');
+  if (await bas('Sesli konu dersleri kartı', 'a', /Sesli konu dersleri/, 10)) {
+    const ilk = await bekleBul('#kListe .konu .ad', null, 30); await goruntu('konu-listesi');
+    const l = await js('({a:location.pathname.replace(/^.*\\//,""),n:document.querySelectorAll("#kListe .konu").length,u:document.querySelectorAll("#kListe .ucr").length})');
+    sonuc('konu listesi açıldı, konular siteden geldi', !!ilk && l.a === 'konular.html' && l.n > 10 && l.u === 1, JSON.stringify(l));
+    await js('(function(){var u=document.querySelector("#kListe .ucr");if(u)location.href=u.closest(".konu").querySelector(".ad").href;})()'); await bekle(4000);
+    if (await bas('konuyu öğren düğmesi', '#kCalis', null, 30)) {
+      await bekle(9000); await goruntu('konu-dersi');
+      const p = await js('({p:!!document.querySelector(".ctPerde"),y:((document.querySelector(".ctPerde")||{}).innerText||"").length,g:getComputedStyle(document.getElementById("ttGeri")).display})');
+      sonuc('ücretsiz konu dersi tahtada açıldı', p.p && p.y > 20 && p.g === 'none', JSON.stringify(p));
+      await bas('ders ✕', '.ctPerde button', /✕|×|Kapat/, 10);
+      sonuc('konu dersi ✕ ile kapandı', !(await js('!!document.querySelector(".ctPerde")')));
+    }
+    await donma('konu dersi'); await xler('konu dersi');
+  }
+
   // 5) Ders ders çöz (iPhone'da kilitli dersler gizli olabilir → yoksa bilgi)
   await anaSayfa(); await sekme('Sınavlar');
   if (await bekleBul('button,a', /Ders ders çöz/, 6)) {

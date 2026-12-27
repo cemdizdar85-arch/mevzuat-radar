@@ -23,8 +23,15 @@
     '#ttGeri{position:fixed;z-index:2147482000;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));' +
     'padding:7px 12px;border-radius:999px;font:700 13px/1.2 -apple-system,"Segoe UI",system-ui,Roboto,Arial,sans-serif;text-decoration:none;' +
     'background:var(--panel,var(--kart));color:var(--ink,var(--yazi));border:1px solid var(--line,var(--cizgi))}' +
-    'body{padding-top:calc(34px + env(safe-area-inset-top))}';
+    'body{padding-top:calc(34px + env(safe-area-inset-top))}' +
+    /* 27.12 konu dersi tam ekran açılınca ‹ ders başlığının üstüne binmesin; dersin kendi ✕'i var */
+    'html body:has(.ctPerde) #ttGeri{display:none!important}' +
+    /* konu listesi ve konu dersinde sitenin "Tetikte · Sorular" üst satırı: uygulamada ‹ var, satır yalnız boşluk bırakıyordu */
+    'body:has(#kSirala) .top,body:has(#kKilit) .top{display:none!important}';
   (document.head || document.documentElement).appendChild(st);
+
+  /* 27.12: tema-bas.js, sitenin üst menüsü (menu.js) gelene kadar 12 sn boyunca ~158 px yer ayırır; uygulamada o menü yok → yer boş kalıyordu */
+  document.documentElement.classList.remove('tt-ust-bekle');
 
   function geriDugmesi() {
     var ciz = function () {

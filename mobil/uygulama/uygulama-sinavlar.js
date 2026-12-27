@@ -162,6 +162,11 @@
       h += '<a class="ilerKart" href="canli-deneme.html"><span class="iUst"><span class="iAd">Sınav provası<small>' +
         'Herkesle aynı anda, sınav saatinde · ücretsiz</small></span><span class="iDugme">Aç' + ik('ok') + '</span></span></a>';
     }
+    /* 27.12 1.9.4 konu dersleri (sitedeki konular.html + konu.html): liste herkese açık, işaretli ders ücretsiz, kalanı pakette */
+    if (!yu && s !== 'kgk' && sayfaVar('konular.html')) {
+      h += '<a class="ilerKart" href="konular.html' + (s === 'sgs' ? '?sinav=sgs' : '') + '"><span class="iUst"><span class="iAd">Sesli konu dersleri<small>' +
+        (acik ? 'Konunu seç; Nöbetçi tahtada çizerek anlatsın' : 'Tahtada çizerek anlatım · bir konu ücretsiz') + '</small></span><span class="iDugme">Aç' + ik('ok') + '</span></span></a>';
+    }
     if (yu) { $('sinavUst').innerHTML = h; return; }
 
     /* çalışma yolları: 2×2 kart ızgarası, her yolun kendi renkli ikonu; kilit ve "yakında" köşe rozeti */
