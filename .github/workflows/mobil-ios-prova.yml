@@ -147,8 +147,11 @@ jobs:
         if: ${{ inputs.paketli_eposta != '' && matrix.ios == '26' }}
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-          EPOSTA: ${{ inputs.paketli_eposta }}
         run: |
+          # 27.12: depo PUBLIC - adres env'e konursa gunluge yazilir. Olay dosyasindan okunur, once maskelenir.
+          EPOSTA=$(node -p "(JSON.parse(require('fs').readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')).inputs||{}).paketli_eposta||''")
+          test -n "$EPOSTA" || { echo "::error title=oturum::paketli_eposta olay dosyasinda yok"; exit 1; }
+          echo "::add-mask::$EPOSTA"
           node mobil/prova-oturum.js "$EPOSTA" "$RUNNER_TEMP/prova-oturum.json"
           echo "PROVA_OTURUM_DOSYA=$RUNNER_TEMP/prova-oturum.json" >> $GITHUB_ENV
 
