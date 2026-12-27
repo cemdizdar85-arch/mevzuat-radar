@@ -408,7 +408,7 @@ foreach($x in $sec){
     # teori sorusu: ureticinin KAVRAM TABLOSU (Ne soruluyor / Kural / Bu olayda / Dogru sik) — adimlarin doldur hedefi
     # 06.09 Cem (kalıp-6): üreticinin "Ne soruluyor" cümlesi ayırt edici olguyu yazıp cevabı ele veriyordu ("az gösterilmesi riski…")
     # → satır artık sorunun KENDİ KÖKÜ (soru işaretiyle biten son cümle); kök cevabı ele veremez.
-    $satT=@(); $kokM=[regex]::Match("$($v.soru)",'([^.?!]{8,}\?)\s*$'); $neSor=$(if($kokM.Success){ $kokM.Groups[1].Value.Trim() } else { $neT=[regex]::Match($acD,'(?s)Ne soruluyor:\s*(.*?)(?=Kural:|Hesap:|Bu olayda:|Doğrusu:|Dogrusu:|$)'); if($neT.Success){ $neT.Groups[1].Value.Trim() } else { '' } }); if($neSor){ $satT+=,@('Ne soruluyor',(TurkceOnar $neSor)) }
+    $satT=@(); $kokM=[regex]::Match("$($v.soru)",'((?:\d\.(?=\d|\s+[a-zçğıöşü])|[^.?!\n]){8,}\?)\s*$'); $neSor=$(if($kokM.Success){ $kokM.Groups[1].Value.Trim() } else { $neT=[regex]::Match($acD,'(?s)Ne soruluyor:\s*(.*?)(?=Kural:|Hesap:|Bu olayda:|Doğrusu:|Dogrusu:|$)'); if($neT.Success){ $neT.Groups[1].Value.Trim() } else { '' } }); if($neSor){ $satT+=,@('Ne soruluyor',(TurkceOnar $neSor)) }
     if($kural){ $satT+=,@('Kural',$kural) }; if($olay){ $satT+=,@('Bu olayda',$olay) }; $satT+=,@('Doğru şık',"$d) $($siklar[$d])")
     if($satT.Count -ge 2){ $tablo=@{ basliklar=@('Adım','İçerik'); satirlar=$satT } }
     # 07.09 Ö56 ŞIK KARNESİ: adımlar "sik" alanı taşıyorsa ("bir olay, beş karar" dersi) kavram tablosu yerine beş satırlık şık karnesi:
