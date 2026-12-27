@@ -2,8 +2,8 @@
  "uretici": "arac/sgs-konu-dersi-esle.js",
  "not": "Staja Giriş: sitedeki konu → yayındaki sesli konu dersinin bölümleri (sırayla). Ders metni YOK; ders verisi ve ses paket kapılı (konu_dersi_getir, cizim-ses-paket). ek = sorusu olmayan konu, yanında sınav kanıtı.",
  "olcum": {
-  "yayinda_konu": 217,
-  "yayinda_bolum": 1419
+  "yayinda_konu": 238,
+  "yayinda_bolum": 1580
  },
  "dersler": {
   "Finansal Muhasebe": {
@@ -200,6 +200,106 @@
      "id": "konu/sgs-fm10-8",
      "ad": "Kiralık yerden erken çıkmak",
      "kisa": "Erken çıktım, asansör ne olacak?",
+     "dk": 3
+    }
+   ],
+   "Ticari mal ve satılan malın maliyeti": [
+    {
+     "id": "konu/sgs-fm02-1",
+     "ad": "Malı alırken yazılan maliyet",
+     "kisa": "Aldığım bisiklet bana kaça geldi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm02-2",
+     "ad": "Mal sayfasını artıran ve azaltan",
+     "kisa": "Mal sayfasında kaç lira kaldı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm02-3",
+     "ad": "Satış kaydı",
+     "kisa": "Müşteri nasıl ödedi, nereye yazarım?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm02-4",
+     "ad": "Vade farkı ve başkasının kargosu",
+     "kisa": "Müşteri bana kaç lira borçlandı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm02-5",
+     "ad": "Sürekli ve aralıklı yöntem",
+     "kisa": "Satılan malı depodan ne zaman düşerim?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm02-6",
+     "ad": "Satılan malın maliyeti hesabı",
+     "kisa": "Bu yıl kaç liralık mal sattım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm02-7",
+     "ad": "Brüt satış kârı ve kâr oranı",
+     "kisa": "Bu satıştan ne kazandım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm02-8",
+     "ad": "Satılmadan eksilen mal",
+     "kisa": "Bozulan ve yanan mal nereye yazılır?",
+     "dk": 4
+    }
+   ],
+   "Menkul kıymetler": [
+    {
+     "id": "konu/sgs-fm05-1",
+     "ad": "Menkul kıymet nedir?",
+     "kisa": "Boşta duran para nereye yazılır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm05-2",
+     "ad": "Hisse senedi almak",
+     "kisa": "Aldığım hisse deftere kaça yazılır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm05-3",
+     "ad": "Hisse senedi satmak",
+     "kisa": "Sattığım hisseden kaç lira kazandım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm05-4",
+     "ad": "Hissenin fiyatı düşerse",
+     "kisa": "Satmadığım hisse zarar yazılır mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm05-5",
+     "ad": "Karşılıklı hisseyi satmak",
+     "kisa": "Ayırdığım karşılık satışta ne olur?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm05-6",
+     "ad": "Hissenin bir kısmını satmak",
+     "kisa": "Bir kısmını sattım, karşılık kaç lira?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm05-7",
+     "ad": "Bononun günü gelince",
+     "kisa": "Bonodan kaç lira faiz kazandım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm05-8",
+     "ad": "İşlemiş faizli tahvil",
+     "kisa": "Ödediğim faiz bana gider mi?",
      "dk": 3
     }
    ],
@@ -541,6 +641,56 @@
      "dk": 3
     }
    ],
+   "TMS 2 Stoklar": [
+    {
+     "id": "konu/sgs-fm08-1",
+     "ad": "Stokun maliyetine ne girer",
+     "kisa": "Bu para sandalyenin maliyetine girer mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm08-2",
+     "ad": "Kendi yaptığın malın maliyeti",
+     "kisa": "Az üretince sandalye pahalanır mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm08-3",
+     "ad": "Hangi sandalye satıldı",
+     "kisa": "Satılan sandalye kaça alınmıştı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm08-4",
+     "ad": "Standardın kabul ettiği yöntemler",
+     "kisa": "Maliyeti hangi yöntemle bulabilirim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm08-5",
+     "ad": "Mal satılınca elime net ne geçer",
+     "kisa": "Fiyat düşerse mal kaç lira görünür?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm08-6",
+     "ad": "Kalem kalem bak, sonra yeniden bak",
+     "kisa": "Birinin kârı ötekinin zararını kapatır mı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm08-7",
+     "ad": "Değer düşüklüğünün kaydı",
+     "kisa": "Islanan mal için ne yazılır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm08-8",
+     "ad": "Karşılık ayrılmış malı satmak",
+     "kisa": "Islanan malı sattım, karşılık ne oldu?",
+     "dk": 4
+    }
+   ],
    "Tekdüzen hesap planının yapısı ve hesapların işleyişi": [
     {
      "id": "konu/sgs-fm12-1",
@@ -656,6 +806,74 @@
      "id": "konu/sgs-fm21-9",
      "ad": "Geçen yıl ve ortakların payı",
      "kisa": "Geçen yıldan bu yıla ne değişti?",
+     "dk": 4
+    }
+   ],
+   "Finansal Muhasebe: diğer konular": [
+    {
+     "id": "konu/sgs-fm04-1",
+     "ad": "Kime borçlandı?",
+     "kisa": "Çiftlik şimdi kime borçlu?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm04-2",
+     "ad": "Ücretin kaydı",
+     "kisa": "Bir çalışan çiftliğe kaça mal olur?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm04-3",
+     "ad": "Pul ve karışık ödeme",
+     "kisa": "Çekmecedeki pul gider mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm04-4",
+     "ad": "Canlı varlığın ölçüsü",
+     "kisa": "Bu buzağı deftere kaça yazılır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm04-5",
+     "ad": "Ağaç, zeytin, zeytinyağı",
+     "kisa": "Zeytin ağacı hangi kurala girer?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm04-6",
+     "ad": "Alacak, borç ve risk",
+     "kisa": "Vadeli borç defterde kaç lira durur?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm04-7",
+     "ad": "Çalışana verilen uzun söz",
+     "kisa": "Çalışana borcumuz neden büyüdü?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm04-8",
+     "ad": "Bir şirketi satın almak",
+     "kisa": "Ucuza alınan şirketin farkı nereye?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm04-9",
+     "ad": "Hangi tablo, hangi bölüm",
+     "kisa": "Eylül tablosu neyle yan yana konur?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm04-10",
+     "ad": "Birleşme ve tasfiye",
+     "kisa": "İki şirket tek olunca defter ne olur?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm04-11",
+     "ad": "Yıl sonunun üç kâğıdı",
+     "kisa": "Vergi hangi kârdan hesaplanır?",
      "dk": 4
     }
    ],
@@ -2464,6 +2682,44 @@
      "kisa": "Satış yoksa emsali nasıl bulurum?",
      "dk": 3
     }
+   ],
+   "TFRS 13 Gerçeğe Uygun Değer Ölçümü": [
+    {
+     "id": "konu/sgs-fm55-1",
+     "ad": "Gerçeğe uygun değer nedir",
+     "kisa": "Bu fındık bugün kaç lira eder?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm55-2",
+     "ad": "Asıl piyasa",
+     "kisa": "Hangi pazarın fiyatına bakacağım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm55-3",
+     "ad": "En avantajlı piyasa",
+     "kisa": "Cebime en çok hangi pazarda kalır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm55-4",
+     "ad": "Komisyon ve kamyon parası",
+     "kisa": "Komisyonu fiyattan düşecek miyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-fm55-5",
+     "ad": "Üç değerleme yöntemi",
+     "kisa": "Fiyatı yazmayan makine kaç eder?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-fm55-6",
+     "ad": "Üç girdi seviyesi",
+     "kisa": "Bu bilgiye ne kadar güvenirim?",
+     "dk": 4
+    }
    ]
   },
   "Borçlar Hukuku": {
@@ -2676,6 +2932,56 @@
      "id": "konu/sgs-borclar03-7",
      "ad": "Muvazaa ve önsözleşme",
      "kisa": "Kâğıtta satış yazıyor, gerçek ne?",
+     "dk": 4
+    }
+   ],
+   "Borcun ifası": [
+    {
+     "id": "konu/sgs-borclar05-1",
+     "ad": "İfa, şahsen ifa ve kısmen ifa",
+     "kisa": "Borcun bir kısmını getirsem olur mu?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar05-2",
+     "ad": "Çeşit, seçimlik ve bölünemeyen borç",
+     "kisa": "Hangi sehpayı vereceğini kim seçer?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar05-3",
+     "ad": "Borcun ifa yeri",
+     "kisa": "Parayı nereye götüreceğim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar05-4",
+     "ad": "İfa günü nasıl bulunur?",
+     "kisa": "Üç hafta sonra tam hangi gün?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar05-5",
+     "ad": "Tatil günü ve erken ifa",
+     "kisa": "Erken ödersem indirim olur mu?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar05-6",
+     "ad": "Faiz sınırı ve yabancı para",
+     "kisa": "Sözleşmeye en çok kaç faiz yazılır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-borclar05-7",
+     "ad": "Ödeme nereye sayılır? Mahsup ve makbuz",
+     "kisa": "Verdiğim on bin hangi borcu azaltır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-borclar05-8",
+     "ad": "Ödemezlik def'i ve alacaklının temerrüdü",
+     "kisa": "Param tehlikede, piyanoyu vereyim mi?",
      "dk": 4
     }
    ],
@@ -4853,6 +5159,50 @@
      "dk": 4
     }
    ],
+   "IS-LM modeli ve açık ekonomi": [
+    {
+     "id": "konu/sgs-ekonomi07-1",
+     "ad": "Para politikası ve faiz zinciri",
+     "kisa": "Faiz düşünce gelir neden artar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ekonomi07-2",
+     "ad": "IS ve LM eğrileri",
+     "kisa": "Bu nokta hangi eğrinin neresinde?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ekonomi07-3",
+     "ad": "LM eğrisinin kayması",
+     "kisa": "Para artınca LM kaç birim kayar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ekonomi07-4",
+     "ad": "Politika karması ve engelleme",
+     "kisa": "Faiz oynamadan gelir nasıl artar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ekonomi07-5",
+     "ad": "Politikanın işlemediği durumlar",
+     "kisa": "Hangi politika ne zaman işe yaramaz?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ekonomi07-6",
+     "ad": "Duyarlılık ve para politikası çarpanı",
+     "kisa": "Aynı para neden az gelir yaratır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ekonomi07-7",
+     "ad": "Açık ekonomi ve döviz kuru",
+     "kisa": "Kur sabitse mi, esnekse mi işe yarar?",
+     "dk": 4
+    }
+   ],
    "Üretim ve maliyet": [
     {
      "id": "konu/sgs-ekonomi09-1",
@@ -5851,6 +6201,44 @@
      "dk": 4
     }
    ],
+   "Kamu harcamalarının sınıflandırılması": [
+    {
+     "id": "konu/sgs-maliye02-1",
+     "ad": "Gerçek harcama, transfer harcaması",
+     "kisa": "Devlet parayı verdi, ne aldı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye02-2",
+     "ad": "Transferin çeşitleri",
+     "kisa": "Para mı verdi, mal mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye02-3",
+     "ad": "Cari mi, yatırım mı?",
+     "kisa": "Faydası ne zaman bitiyor?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye02-4",
+     "ad": "Kalkınma carileri",
+     "kisa": "Öğretmen maaşı yarına yarar mı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-maliye02-5",
+     "ad": "Aynı deftere üç gözle bakmak",
+     "kisa": "Ne için, kim, hangi türden?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-maliye02-6",
+     "ad": "Bir harcama, iki ad",
+     "kisa": "Okul servisi hangi kutuya girer?",
+     "dk": 4
+    }
+   ],
    "Kamu harcamalarının artışı": [
     {
      "id": "konu/sgs-maliye03-1",
@@ -5893,6 +6281,32 @@
      "ad": "Kim ne dedi?",
      "kisa": "Hangi isim hangi açıklama?",
      "dk": 4
+    }
+   ],
+   "Kamu gelirlerinin türleri": [
+    {
+     "id": "konu/sgs-maliye05-1",
+     "ad": "Egemenliğe dayanan ve dayanmayan gelir",
+     "kisa": "Bu parayı vermesem olur muydu?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye05-2",
+     "ad": "Şerefiye, harç, resim ve yararlanma ilkesi",
+     "kisa": "Karşılığında ne aldım?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-maliye05-3",
+     "ad": "Parafiskal gelir",
+     "kisa": "Ödediğim para bütçeye girdi mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye05-4",
+     "ad": "Bütün gelirleri ayırma",
+     "kisa": "Hangileri egemenliğe dayanır?",
+     "dk": 3
     }
    ],
    "Verginin yansıması, yükü ve etkileri": [
@@ -7159,6 +7573,50 @@
    ]
   },
   "Meslek Hukuku": {
+   "Disiplin cezaları ve kovuşturma": [
+    {
+     "id": "konu/sgs-meslek02-1",
+     "ad": "Beş disiplin cezası",
+     "kisa": "Beş ceza nasıl sıralanır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek02-2",
+     "ad": "Uyarma cezası",
+     "kisa": "Hangi davranışa uyarma verilir?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek02-3",
+     "ad": "Kınama cezası",
+     "kisa": "Hangi davranışa kınama verilir?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek02-4",
+     "ad": "Geçici olarak alıkoyma",
+     "kisa": "Hangi davranış işi durdurur?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek02-5",
+     "ad": "En ağır iki ceza",
+     "kisa": "Ruhsat ne zaman geri alınır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek02-6",
+     "ad": "Şikâyetten kovuşturmaya",
+     "kisa": "Hale'nin şikâyeti nereye gider?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek02-7",
+     "ad": "Savunma, karar ve itiraz",
+     "kisa": "Burak kendini nasıl savunur?",
+     "dk": 3
+    }
+   ],
    "Çalışma usul ve esasları": [
     {
      "id": "konu/sgs-meslek01-1",
@@ -7257,6 +7715,88 @@
      "ad": "Etik Kurulu",
      "kisa": "Etik Kurulu ne iş yapar?",
      "dk": 2
+    }
+   ],
+   "Haksız rekabet ve reklam yasağı": [
+    {
+     "id": "konu/sgs-meslek04-1",
+     "ad": "Haksız rekabet nedir",
+     "kisa": "Bu müşteriyi böyle alabilir miyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek04-2",
+     "ad": "Ücret ve para yoluyla haksız rekabet",
+     "kisa": "Ücretsiz çalışsam olur mu?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek04-3",
+     "ad": "Reklam yoluyla haksız rekabet",
+     "kisa": "Onun hakkında böyle konuşabilir miyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek04-4",
+     "ad": "Haksız rekabete karşı ne yapılır",
+     "kisa": "Haksız rekabeti kim dava eder?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-meslek04-5",
+     "ad": "Reklam yasağının sınırı",
+     "kisa": "Kendimi nereye kadar tanıtabilirim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek04-6",
+     "ad": "Tabela, kartvizit ve kitap",
+     "kisa": "Tabelama ne yazabilirim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek04-7",
+     "ad": "Medya ve internet",
+     "kisa": "Gazeteye ve internete ne koyabilirim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek04-8",
+     "ad": "Haksız Rekabetle Mücadele Kurulu",
+     "kisa": "Bu kuralları kim gözetiyor?",
+     "dk": 3
+    }
+   ],
+   "Ücret esasları": [
+    {
+     "id": "konu/sgs-meslek05-1",
+     "ad": "Ücret ve tarife",
+     "kisa": "En az kaç lira isteyebilirim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek05-2",
+     "ad": "Tarife nasıl hazırlanır",
+     "kisa": "Bu listeyi kim, neye göre yazıyor?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-meslek05-3",
+     "ad": "Ücret sözleşmesi nasıl yapılır",
+     "kisa": "Sözle anlaşsak olur mu?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek05-4",
+     "ad": "Süre, ödeme ve giderler",
+     "kisa": "Bu para hangi işin karşılığı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-meslek05-5",
+     "ad": "İş yarıda kalırsa ücret",
+     "kisa": "İş yarıda kaldı, para ne olacak?",
+     "dk": 3
     }
    ],
    "Oda ve Birlik organları": [
@@ -7401,6 +7941,56 @@
    ]
   },
   "Mali Tablolar Analizi": {
+   "Karşılaştırmalı tablolar (yatay analiz)": [
+    {
+     "id": "konu/sgs-mta05-1",
+     "ad": "İki yılı karşılaştırmak",
+     "kisa": "Satışım yüzde kaç arttı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-mta05-2",
+     "ad": "Sıfırdan artış, sıfıra iniş",
+     "kisa": "Sıfırdan başlayan artış yüzde kaç?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-mta05-3",
+     "ad": "Yatay yüzdeyi doğru okumak",
+     "kisa": "Yüzde yirmi beş arttı ne demek?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-mta05-4",
+     "ad": "Kârın değişim yüzdesi",
+     "kisa": "Kârım yüzde kaç arttı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta05-5",
+     "ad": "Yüzdeden geçen yıla dönmek",
+     "kisa": "Geçen yılın tutarını nasıl bulurum?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-mta05-6",
+     "ad": "Payı değişen kalem",
+     "kisa": "Payı arttı, kendisi yüzde kaç arttı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-mta05-7",
+     "ad": "Özkaynağı parçadan bulmak",
+     "kisa": "Kendi payım yüzde kaç arttı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta05-8",
+     "ad": "Gruba hangi kalem girer?",
+     "kisa": "Hazır param yüzde kaç arttı?",
+     "dk": 4
+    }
+   ],
    "Likidite oranları": [
     {
      "id": "konu/sgs-mta01-1",
@@ -7639,6 +8229,50 @@
      "dk": 3
     }
    ],
+   "Kârlılık oranları": [
+    {
+     "id": "konu/sgs-mta06-1",
+     "ad": "Brüt kâr marjı",
+     "kisa": "Yüz liralık satışta kaç lira kâr var?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-mta06-2",
+     "ad": "Faaliyet kâr marjı",
+     "kisa": "Giderler düşünce kaç lira kalır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-mta06-3",
+     "ad": "İki yılın marjı",
+     "kisa": "Kârım arttı, marjım da arttı mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-mta06-4",
+     "ad": "İki marjın arasındaki kalem",
+     "kisa": "Bir marj neden ötekinden ayrılır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta06-5",
+     "ad": "Aktif kârlılığı",
+     "kisa": "Dükkândaki her yüz lira ne kazandırdı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta06-6",
+     "ad": "Özkaynak kârlılığı",
+     "kisa": "Kendi param bana ne kazandırdı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta06-7",
+     "ad": "Hangi oran kârlılık anlatır?",
+     "kisa": "Bu oran kârı mı anlatıyor?",
+     "dk": 3
+    }
+   ],
    "Gelir tablosu düzeni ve kâr kademeleri": [
     {
      "id": "konu/sgs-mta09-1",
@@ -7743,6 +8377,26 @@
      "ad": "Hangi işlem değiştirir?",
      "kisa": "Bu işlem farkı değiştirir mi?",
      "dk": 3
+    }
+   ],
+   "Standart oranlar": [
+    {
+     "id": "konu/sgs-mta13-1",
+     "ad": "Sektörle karşılaştırma",
+     "kisa": "Yüzde on kâr iyi mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta13-2",
+     "ad": "Geçmişle ve planla karşılaştırma",
+     "kisa": "Kendime göre nasıl gidiyorum?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-mta13-3",
+     "ad": "En iyilerle karşılaştırma",
+     "kisa": "En iyilere göre neredeyim?",
+     "dk": 4
     }
    ],
    "Bilanço ve temel mali tablolar": [
@@ -8187,6 +8841,56 @@
      "dk": 3
     }
    ],
+   "Limited şirket": [
+    {
+     "id": "konu/sgs-ticaret07-1",
+     "ad": "Limited şirket nedir?",
+     "kisa": "Şirket batarsa evim gider mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret07-2",
+     "ad": "Sermaye olarak ne konur?",
+     "kisa": "Şirkete para yerine ne koyabilirim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret07-3",
+     "ad": "Limited şirketin kuruluşu",
+     "kisa": "Şirket hangi gün doğar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret07-4",
+     "ad": "Payın devri",
+     "kisa": "Payımı başkasına satabilir miyim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret07-5",
+     "ad": "Ek ödeme ve yan edim",
+     "kisa": "Şirket benden yine para ister mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret07-6",
+     "ad": "Genel kurul ve müdürler",
+     "kisa": "Şirkette bu işi kim yapar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret07-7",
+     "ad": "Oy ve karar",
+     "kisa": "Ece tek başına karar alabilir mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret07-8",
+     "ad": "Sona erme, çıkma ve çıkarma",
+     "kisa": "Müdür iflas etti, şirket bitti mi?",
+     "dk": 4
+    }
+   ],
    "Anonim şirket kuruluşu, sermaye ve paylar": [
     {
      "id": "konu/sgs-ticaret05-1",
@@ -8439,6 +9143,56 @@
      "dk": 3
     }
    ],
+   "Birleşme, bölünme ve tür değiştirme": [
+    {
+     "id": "konu/sgs-ticaret13-1",
+     "ad": "Birleşme nedir",
+     "kisa": "İki şirket nasıl tek şirket olur?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret13-2",
+     "ad": "Geçerli birleşmeler",
+     "kisa": "Kim kiminle birleşebilir?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ticaret13-3",
+     "ad": "Birleşmenin adımları",
+     "kisa": "Birleşme adım adım nasıl yapılır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ticaret13-4",
+     "ad": "Alacaklının ve ortağın korunması",
+     "kisa": "Şirket bitti, alacaklı ne yapar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret13-5",
+     "ad": "Bölünme nedir",
+     "kisa": "Bir şirket nasıl bölünür?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret13-6",
+     "ad": "Bölünmenin adımları",
+     "kisa": "Bölünmede hangi iş önce gelir?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ticaret13-7",
+     "ad": "Tür değiştirme",
+     "kisa": "Limited şirket anonim olabilir mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret13-8",
+     "ad": "Karar için gereken oylar",
+     "kisa": "Bu karar kaç oyla alınır?",
+     "dk": 4
+    }
+   ],
    "Anonim şirket denetimi": [
     {
      "id": "konu/sgs-ticaret12-1",
@@ -8523,6 +9277,178 @@
    ]
   },
   "Vergi Hukuku": {
+   "Kurumlar vergisi": [
+    {
+     "id": "konu/sgs-vergi01-1",
+     "ad": "Kurumlar vergisini kim öder",
+     "kisa": "Bu kazancı kim kazandı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-vergi01-2",
+     "ad": "Dernek, vakıf ve kamu işletmesi",
+     "kisa": "Dernek mi öder, dükkânı mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi01-3",
+     "ad": "Muafiyet",
+     "kisa": "Kurum en baştan dışarıda mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi01-4",
+     "ad": "Tam ve dar mükellefiyet",
+     "kisa": "Merkezi nerede?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi01-5",
+     "ad": "Safi kurum kazancı ve giderler",
+     "kisa": "Bu gider kazançtan düşer mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi01-6",
+     "ad": "Kabul edilmeyen indirimler",
+     "kisa": "Bu para neden geri ekleniyor?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-vergi01-7",
+     "ad": "Örtülü sermaye",
+     "kisa": "Bu para borç mu, sermaye mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi01-8",
+     "ad": "Transfer fiyatlandırması",
+     "kisa": "Yabancıya olsa kaça satardın?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-vergi01-9",
+     "ad": "İştirak kazancı istisnası",
+     "kisa": "Bu kâr bir kez vergilendi mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-vergi01-10",
+     "ad": "Öteki istisnalar",
+     "kisa": "Bu kazancın ne kadarı vergi dışı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-zarar-1",
+     "ad": "Geçmiş yıl zararı",
+     "kisa": "Bu kupon hâlâ geçerli mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-zarar-2",
+     "ad": "Devralınan şirketin zararı",
+     "kisa": "Başkasının kuponu ne kadar geçer?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-zarar-3",
+     "ad": "Devralınan zararın şartları",
+     "kisa": "Başkasının kuponu hangi şartla geçer?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-zarar-4",
+     "ad": "Yurt dışı zararının şartları",
+     "kisa": "Yurt dışından gelen kupon geçer mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-zarar-5",
+     "ad": "Matrah ve iki kez düşülen zarar",
+     "kisa": "Bir kupon iki kasada kullanılır mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi01-11",
+     "ad": "Bağışlar, öteki indirimler ve oran",
+     "kisa": "Bağışın kaç lirası düşer?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi01-12",
+     "ad": "Beyanname, ödeme ve geçici vergi",
+     "kisa": "Kaç beyanname, ne zaman?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi01-13",
+     "ad": "Yurt içi asgari kurumlar vergisi",
+     "kisa": "Vergi en az kaç lira olur?",
+     "dk": 4
+    }
+   ],
+   "Katma değer vergisi": [
+    {
+     "id": "konu/sgs-vergi03-1",
+     "ad": "Katma değer vergisi nedir",
+     "kisa": "Masadan devlete kaç lira gider?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi03-2",
+     "ad": "Verginin konusu ve mükellef",
+     "kisa": "Hangi işten bu vergi alınır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi03-3",
+     "ad": "Teslim ve hizmet",
+     "kisa": "Masa ne zaman teslim sayılır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-vergi03-4",
+     "ad": "Vergiyi doğuran olay",
+     "kisa": "Vergi hangi gün doğar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi03-5",
+     "ad": "Matrah",
+     "kisa": "Yüzde yirmi hangi tutardan alınır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-vergi03-6",
+     "ad": "Vergi indirimi",
+     "kisa": "Alıştaki vergiyi düşebilir miyim?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-vergi03-7",
+     "ad": "Tevkifat ve belgesiz mal",
+     "kisa": "Vergiyi neden alıcı yatırıyor?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi03-8",
+     "ad": "İhracat istisnası",
+     "kisa": "Yurt dışına satışta vergi var mı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-vergi03-9",
+     "ad": "Öteki istisnalar ve vazgeçme",
+     "kisa": "Bu satışta vergi neden yok?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-vergi03-10",
+     "ad": "Beyan, tarh yeri ve ödeme",
+     "kisa": "Bu vergi nereye yatırılır?",
+     "dk": 3
+    }
+   ],
    "Gelir vergisi: gelir unsurları": [
     {
      "id": "konu/sgs-vergi02-1",
@@ -8701,6 +9627,38 @@
      "ad": "Tabloda olan ve olmayan kâğıtlar",
      "kisa": "Bu kâğıtta damga vergisi var mı?",
      "dk": 3
+    }
+   ],
+   "Veraset ve intikal vergisi": [
+    {
+     "id": "konu/sgs-vergi09-1",
+     "ad": "Karşılıksız gelen malın vergisi",
+     "kisa": "Bedava gelen malın vergisi olur mu?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi09-2",
+     "ad": "Değerleme günü ve matrah",
+     "kisa": "Kalan mal kaç lira sayılır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi09-3",
+     "ad": "Vergi alınmayanlar: muafiyet ve istisna",
+     "kisa": "Hangi maldan vergi alınmaz?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi09-4",
+     "ad": "Beyanname süreleri",
+     "kisa": "Beyannamenin son günü ne zaman?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi09-5",
+     "ad": "Oran ve ödeme",
+     "kisa": "Defne kaç lira vergi öder?",
+     "dk": 4
     }
    ],
    "Özel tüketim vergisi": [
@@ -8885,6 +9843,56 @@
      "dk": 3
     }
    ],
+   "Vergi Hukuku: diğer konular": [
+    {
+     "id": "konu/sgs-vergi11-1",
+     "ad": "Banka ve sigorta muameleleri vergisi",
+     "kisa": "Kredinin vergisini kim yatırır?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi11-2",
+     "ad": "Konaklama vergisi",
+     "kisa": "Oda faturasına kaç lira vergi eklenir?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi11-3",
+     "ad": "Özel iletişim vergisi",
+     "kisa": "Bu maddede yazmayanı nerede ararım?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi11-4",
+     "ad": "Dijital hizmet vergisi",
+     "kisa": "İnternet reklamının vergisi ne kadar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi11-5",
+     "ad": "Motorlu taşıtlar vergisi ve taşıt değeri",
+     "kisa": "Taşıt değeri hangi tutar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi11-6",
+     "ad": "Harçlar",
+     "kisa": "Harcı kime, ne zaman öderim?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi11-7",
+     "ad": "Uzlaşma olmazsa dava süresi",
+     "kisa": "Uzlaşamadım, davaya kaç günüm var?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-vergi11-8",
+     "ad": "Vergi davasında karardan sonra",
+     "kisa": "Kararı beğenmedim, kaç günüm var?",
+     "dk": 3
+    }
+   ],
    "Emlak vergisi": [
     {
      "id": "konu/sgs-vergi13-1",
@@ -8978,6 +9986,22 @@
   }
  },
  "ek": {
+  "Finansal Muhasebe": {
+   "TFRS 13 Gerçeğe Uygun Değer Ölçümü": [
+    [
+     "2026/3",
+     "49"
+    ],
+    [
+     "2022/3",
+     "51"
+    ],
+    [
+     "2019/2",
+     "51"
+    ]
+   ]
+  },
   "Maliyet Muhasebesi": {
    "Maliyet Muhasebesi: diğer konular": []
   },
