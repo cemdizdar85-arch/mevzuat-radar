@@ -340,7 +340,7 @@
                   dugme:'Tekrar et', adres: b ? b.sayfa + '#kutu' : 'yanlislarim.html' };   /* 07.10: #kutu -> paket-kapisi.js kutuyuAc */
       } else if(o.zorKonu.length && o.zorKonu[0].dogru / o.zorKonu[0].soru < 0.6){
         var z = o.zorKonu[0], zb = dersBul(d, z.ders, kod);
-        sonuc = { baslik:'Şimdi bunu yap', metin:(z.ders ? z.ders + ' / ' : '') + z.konu + ': son ' + z.soru + ' cevabının ' + z.dogru + ' tanesi doğru. Bu konudan 10 soru çöz, yaklaşık 15 dakika.',
+        sonuc = { baslik:'Şimdi bunu yap', metin:(z.ders ? z.ders + ' / ' : '') + z.konu + ': son ' + z.soru + ' cevabının ' + z.dogru + ' tanesi doğru. Bugün bu konunun sorularını çöz.',
                   dugme:'Başla', adres: zb ? zb.sayfa + '?konu=' + encodeURIComponent(z.konu) + '&adet=10' : 'sorular.html' };   /* 26.12: dersin tamamı değil, önerilen konu */
       } else if(false /* 19.12 Cem: denemeler kalktı */ && ev && ev.kod === 'hiz' && !yet && !(bag.sonDeneme && o.an - bag.sonDeneme < 7 * GUN)){
         /* sinav-gibi.html yalnız SGS'dir */
