@@ -2,8 +2,8 @@
  "uretici": "arac/sgs-konu-dersi-esle.js",
  "not": "Staja Giriş: sitedeki konu → yayındaki sesli konu dersinin bölümleri (sırayla). Ders metni YOK; ders verisi ve ses paket kapılı (konu_dersi_getir, cizim-ses-paket). ek = sorusu olmayan konu, yanında sınav kanıtı.",
  "olcum": {
-  "yayinda_konu": 200,
-  "yayinda_bolum": 1306
+  "yayinda_konu": 206,
+  "yayinda_bolum": 1340
  },
  "dersler": {
   "Finansal Muhasebe": {
@@ -6171,6 +6171,88 @@
      "dk": 3
     }
    ],
+   "Vergileme ilkeleri": [
+    {
+     "id": "konu/sgs-maliye09-1",
+     "ad": "Yararlanma ve ödeme gücü",
+     "kisa": "Vergiyi kime göre almalı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye09-2",
+     "ad": "Adam Smith'in dört ilkesi",
+     "kisa": "Vergi nasıl alınırsa düzgün olur?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye09-3",
+     "ad": "Vergilemede etkinlik",
+     "kisa": "Vergi, seçimini değiştirdi mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye09-4",
+     "ad": "Dikey adalet",
+     "kisa": "Kim daha çok vergi ödemeli?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye09-5",
+     "ad": "En az toplam fedakârlık",
+     "kisa": "Son bin lira kimin canını yakar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye09-6",
+     "ad": "Şahsilik ve ayırma ilkesi",
+     "kisa": "Vergi beni tanıyor mu?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye09-7",
+     "ad": "Esneklik ilkesi",
+     "kisa": "İşler büyürse vergi de büyür mü?",
+     "dk": 3
+    }
+   ],
+   "Kamu malları ve piyasa aksaklıkları": [
+    {
+     "id": "konu/sgs-maliye11-1",
+     "ad": "Kamu malı ve bedavacılık",
+     "kisa": "Feneri kim ödeyecek?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye11-2",
+     "ad": "Bölgesel, ulusal, uluslararası mal",
+     "kisa": "Faydası nereye kadar gidiyor?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye11-3",
+     "ad": "Yarı kamusal ve erdemli mallar",
+     "kisa": "Senin aşın bana da yarar mı?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye11-4",
+     "ad": "Kamu malından ne kadar?",
+     "kisa": "Fener kaç saat yansın?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye11-5",
+     "ad": "Doğal tekelde fiyat",
+     "kisa": "Suyun fiyatı kaç lira olsun?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-maliye11-6",
+     "ad": "Birinci refah teoremi",
+     "kisa": "Kimseyi üzmeden iyileştirebilir misin?",
+     "dk": 3
+    }
+   ],
    "Maliye bilimi ve devlet anlayışları": [
     {
      "id": "konu/sgs-maliye12-1",
@@ -6238,6 +6320,26 @@
      "id": "konu/sgs-maliye15-5",
      "ad": "Hazinenin kısa borç sınırı",
      "kisa": "Hazine kısa süreli ne kadar borçlanır?",
+     "dk": 3
+    }
+   ],
+   "Kamu tercihi teorisi": [
+    {
+     "id": "konu/sgs-maliye21-1",
+     "ad": "Kamu tercihi",
+     "kisa": "Kararı veren kimin için karar veriyor?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye21-2",
+     "ad": "Başarısız müdahale, minimal devlet",
+     "kisa": "Devlet karışınca iş düzeldi mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-maliye21-3",
+     "ad": "Anayasal İktisat Teorisi",
+     "kisa": "Hükümetin elini hangi kural tutar?",
      "dk": 3
     }
    ],
@@ -7422,6 +7524,120 @@
      "kisa": "Öbür tablolar ne anlatır?",
      "dk": 3
     }
+   ],
+   "Mali analizin temel kavramları ve analiz türleri": [
+    {
+     "id": "konu/sgs-mta11-1",
+     "ad": "Mali tablolar analizi nedir?",
+     "kisa": "Bu dükkânın işi iyi mi gidiyor?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-mta11-2",
+     "ad": "Dört analiz tekniği",
+     "kisa": "Tek yılın kâğıdıyla ne yapabilirim?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta11-3",
+     "ad": "Analiz türleri",
+     "kisa": "Kâğıda kim, ne için bakıyor?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta11-4",
+     "ad": "Yan yana konacak rakamlar",
+     "kisa": "Hangi iki rakam birbirini anlatır?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta11-5",
+     "ad": "Neden ortalama alınır?",
+     "kisa": "Yılın satışını hangi alacağa böleyim?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta11-6",
+     "ad": "Kâr her şeyi söyler mi?",
+     "kisa": "Doksan bin lira kâra güveneyim mi?",
+     "dk": 4
+    }
+   ],
+   "Mali Tablolar Analizi: diğer konular": [
+    {
+     "id": "konu/sgs-mta12-1",
+     "ad": "Bilanço ne zaman büyür?",
+     "kisa": "Alacağımı aldım, zenginleştim mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta12-2",
+     "ad": "Bedelsiz sermaye artırımı",
+     "kisa": "Sermaye arttı, kasa neden aynı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta12-3",
+     "ad": "İşlemlerden sonra borç ve özkaynak",
+     "kisa": "Üç işlemden sonra ortaklara ne kaldı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta12-4",
+     "ad": "Özkaynaktan kârı bulmak",
+     "kisa": "Gelir tablosu yok, kâr kaç?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta12-5",
+     "ad": "Yılların gidişini okumak",
+     "kisa": "Üç yılın rakamı ne anlatıyor?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta12-6",
+     "ad": "Enflasyonda ilk giren ilk çıkar",
+     "kisa": "Fiyatlar arttı, önce hangi kâr değişir?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta12-7",
+     "ad": "Parasal kalemler",
+     "kisa": "Param aynı duruyor, neden az geliyor?",
+     "dk": 3
+    }
+   ],
+   "Ek mali tablolar": [
+    {
+     "id": "konu/sgs-mta15-1",
+     "ad": "Satışların maliyeti tablosu",
+     "kisa": "Bu, maliyet mi indirim mi?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta15-2",
+     "ad": "Fon kaynağı",
+     "kisa": "Bu kaynak nereden geldi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-mta15-3",
+     "ad": "Fon kullanımı",
+     "kisa": "Bu kaynak nereye gitti?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta15-4",
+     "ad": "Kâr dağıtım tablosu",
+     "kisa": "Bir paya kaç lira düştü?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-mta15-5",
+     "ad": "Özkaynak değişim tablosu",
+     "kisa": "Kâr dağıtınca özkaynak kaç azalır?",
+     "dk": 4
+    }
    ]
   },
   "Ticaret Hukuku": {
@@ -8322,7 +8538,40 @@
      "2016/1",
      "68"
     ]
-   ]
+   ],
+   "Mali analizin temel kavramları ve analiz türleri": [
+    [
+     "2026/2",
+     "65"
+    ],
+    [
+     "2022/2",
+     "70"
+    ]
+   ],
+   "Mali Tablolar Analizi: diğer konular": [
+    [
+     "2026/3",
+     "65"
+    ],
+    [
+     "2025/1",
+     "70"
+    ],
+    [
+     "2023/2",
+     "68"
+    ],
+    [
+     "2020/3",
+     "70"
+    ],
+    [
+     "2018/2",
+     "68"
+    ]
+   ],
+   "Ek mali tablolar": []
   },
   "Vergi Hukuku": {
    "Anayasa m.73 ve vergilendirme ilkeleri": []
@@ -8482,6 +8731,82 @@
      "98"
     ]
    ],
+   "Vergileme ilkeleri": [
+    [
+     "2026/3",
+     "97"
+    ],
+    [
+     "2026/2",
+     "96"
+    ],
+    [
+     "2023/2",
+     "96"
+    ],
+    [
+     "2022/1",
+     "99"
+    ],
+    [
+     "2021/3",
+     "95"
+    ],
+    [
+     "2021/2",
+     "96"
+    ],
+    [
+     "2020/1",
+     "95"
+    ],
+    [
+     "2019/2",
+     "97"
+    ],
+    [
+     "2019/1",
+     "95"
+    ],
+    [
+     "2018/1",
+     "98"
+    ]
+   ],
+   "Kamu malları ve piyasa aksaklıkları": [
+    [
+     "2018/3",
+     "100"
+    ],
+    [
+     "2017/3",
+     "96"
+    ],
+    [
+     "2017/3",
+     "100"
+    ],
+    [
+     "2017/1",
+     "98"
+    ],
+    [
+     "2017/1",
+     "99"
+    ],
+    [
+     "2017/1",
+     "100"
+    ],
+    [
+     "2016/3",
+     "100"
+    ],
+    [
+     "2016/2",
+     "96"
+    ]
+   ],
    "Maliye bilimi ve devlet anlayışları": [
     [
      "2025/2",
@@ -8512,6 +8837,16 @@
     [
      "2016/1",
      "100"
+    ]
+   ],
+   "Kamu tercihi teorisi": [
+    [
+     "2017/3",
+     "95"
+    ],
+    [
+     "2017/2",
+     "98"
     ]
    ],
    "Uluslararası vergilendirme": [
