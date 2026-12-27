@@ -112,6 +112,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t1-denetim-kolay",
+        "id":  "kp-49",
+        "ders":  "Denetim",
+        "konu":  "ic kontrol amaclari",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-denetim-zor-r3-b2",
         "id":  "kp-04",
         "ders":  "Denetim",
@@ -152,6 +160,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t1-denetim-kolay",
+        "id":  "kp-06",
+        "ders":  "Denetim",
+        "konu":  "calisma kagitlari",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-c2-denetim-kolay-r1",
         "id":  "kp-07",
         "ders":  "Denetim",
@@ -173,6 +189,14 @@
         "ders":  "Denetim",
         "konu":  "kilit denetim konulari",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-denetim-kolay-r2",
+        "id":  "kp-11",
+        "ders":  "Denetim",
+        "konu":  "denetimde ornekleme",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -232,14 +256,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-denetim-kolay",
-        "id":  "kp-49",
-        "ders":  "Denetim",
-        "konu":  "ic kontrol amaclari",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-denetim-cokzor-r4-b2",
         "id":  "kp-06",
         "ders":  "Denetim",
@@ -248,11 +264,11 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-denetim-kolay",
-        "id":  "kp-06",
+        "etiket":  "sgs-t5-denetim-zor",
+        "id":  "kp-05",
         "ders":  "Denetim",
-        "konu":  "calisma kagitlari",
-        "donem":  4,
+        "konu":  "denetim riski bilesenleri",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -269,14 +285,6 @@
         "ders":  "Denetim",
         "konu":  "bds 300 denetim planlamasi",
         "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-p-denetim-kolay-r2",
-        "id":  "kp-11",
-        "ders":  "Denetim",
-        "konu":  "denetimde ornekleme",
-        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -368,14 +376,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t5-denetim-zor",
-        "id":  "kp-05",
-        "ders":  "Denetim",
-        "konu":  "denetim riski bilesenleri",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d3-denetim-zor-r1",
         "id":  "kp-05",
         "ders":  "Denetim",
@@ -456,18 +456,18 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2-denetim-cokzor",
-        "id":  "kp-02",
-        "ders":  "Denetim",
-        "konu":  "bds 265 ic kontrol eksikligi",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-bosluk-denetim",
         "id":  "kp-11",
         "ders":  "Denetim",
         "konu":  "bds 260 ust yonetimle iletisim",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t2-denetim-cokzor",
+        "id":  "kp-02",
+        "ders":  "Denetim",
+        "konu":  "bds 265 ic kontrol eksikligi",
         "donem":  3,
         "kurtarma":  false
     },
@@ -544,19 +544,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-denetim-kolay-r2",
-        "id":  "kp-01",
-        "ders":  "Denetim",
-        "konu":  "denetim kaniti yeterliligi",
-        "donem":  9,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-c2-denetim-kolay-r1",
         "id":  "kp-11",
         "ders":  "Denetim",
         "konu":  "ic kontrol bilesenleri",
         "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-denetim-kolay-r2",
+        "id":  "kp-01",
+        "ders":  "Denetim",
+        "konu":  "denetim kaniti yeterliligi",
+        "donem":  9,
         "kurtarma":  false
     },
     {
@@ -608,6 +608,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t1-denetim-cokzor",
+        "id":  "kp-28",
+        "ders":  "Denetim",
+        "konu":  "dis teyitler",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-denetim-zor-r4-b2",
         "id":  "kp-01",
         "ders":  "Denetim",
@@ -621,14 +629,6 @@
         "ders":  "Denetim",
         "konu":  "analitik prosedurler",
         "donem":  5,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-denetim-cokzor",
-        "id":  "kp-28",
-        "ders":  "Denetim",
-        "konu":  "dis teyitler",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -669,6 +669,14 @@
         "ders":  "Denetim",
         "konu":  "iliskili taraf denetimi",
         "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c2-denetim-kolay-r2",
+        "id":  "kp-09",
+        "ders":  "Denetim",
+        "konu":  "kanit yeterliligi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -792,6 +800,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t1-denetim-zor",
+        "id":  "kp-58",
+        "ders":  "Denetim",
+        "konu":  "bds 300 genel denetim stratejisi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-denetim-cokzor-r1",
         "id":  "kp-11",
         "ders":  "Denetim",
@@ -845,6 +861,14 @@
         "ders":  "Denetim",
         "konu":  "bds 265 ic kontrol eksikligi",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-k5-denetim-zor",
+        "id":  "kp-09",
+        "ders":  "Denetim",
+        "konu":  "uluslararasi muhasebe kuruluslari",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -904,14 +928,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-denetim-zor-r1",
-        "id":  "kp-13",
-        "ders":  "Denetim",
-        "konu":  "Denetimin tanımı ve türleri",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d5-denetim-kolay-r2",
         "id":  "kp-05",
         "ders":  "Denetim",
@@ -941,6 +957,14 @@
         "ders":  "Denetim",
         "konu":  "denetim calisma kagitlari",
         "donem":  5,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d2-denetim-zor-r1",
+        "id":  "kp-13",
+        "ders":  "Denetim",
+        "konu":  "Denetimin tanımı ve türleri",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -984,6 +1008,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-d2-denetim-kolay-r1",
+        "id":  "kp-01",
+        "ders":  "Denetim",
+        "konu":  "denetim kaniti yeterliligi",
+        "donem":  9,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-k13b-denetim-kolay",
         "id":  "kp-01",
         "ders":  "Denetim",
@@ -997,14 +1029,6 @@
         "ders":  "Denetim",
         "konu":  "bds 320 onemlilik",
         "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d2-denetim-kolay-r1",
-        "id":  "kp-01",
-        "ders":  "Denetim",
-        "konu":  "denetim kaniti yeterliligi",
-        "donem":  9,
         "kurtarma":  false
     },
     {
@@ -1088,14 +1112,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k13-denetim-zor",
-        "id":  "kp-09",
-        "ders":  "Denetim",
-        "konu":  "finansal tablo denetiminin amaci",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-denetim-zor-r1",
         "id":  "kp-01",
         "ders":  "Denetim",
@@ -1144,10 +1160,10 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c2-denetim-kolay-r2",
+        "etiket":  "sgs-k13-denetim-zor",
         "id":  "kp-09",
         "ders":  "Denetim",
-        "konu":  "kanit yeterliligi",
+        "konu":  "finansal tablo denetiminin amaci",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1236,14 +1252,6 @@
         "id":  "kp-10",
         "ders":  "Denetim",
         "konu":  "onemli ic kontrol eksikligi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t5-denetim-kolay",
-        "id":  "kp-19",
-        "ders":  "Denetim",
-        "konu":  "bds 300 genel denetim stratejisi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1360,11 +1368,27 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k5-denetim-zor",
-        "id":  "kp-09",
+        "etiket":  "sgs-d3-denetim-cokzor-r1",
+        "id":  "kp-10",
         "ders":  "Denetim",
-        "konu":  "uluslararasi muhasebe kuruluslari",
+        "konu":  "onemlilik kavrami denetim",
         "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-denetim-kolay-r2",
+        "id":  "kp-18",
+        "ders":  "Denetim",
+        "konu":  "hile riskine karsi islemler",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d5-denetim-zor-r2",
+        "id":  "kp-12",
+        "ders":  "Denetim",
+        "konu":  "denetimde bagimsizlik",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -1380,6 +1404,14 @@
         "id":  "kp-67",
         "ders":  "Denetim",
         "konu":  "bds 240 hile sorumluluklari amaci",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t2-denetim-zor",
+        "id":  "kp-14",
+        "ders":  "Denetim",
+        "konu":  "ic kontrol amaclari",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1424,6 +1456,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-p-denetim-cokzor-r2-b2",
+        "id":  "kp-04",
+        "ders":  "Denetim",
+        "konu":  "calisma kagitlari",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-c2-denetim-kolay-r2",
         "id":  "kp-04",
         "ders":  "Denetim",
@@ -1448,6 +1488,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t2-denetim-zor",
+        "id":  "kp-21",
+        "ders":  "Denetim",
+        "konu":  "denetimde ornekleme",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-denetim-kolay",
         "id":  "kp-14",
         "ders":  "Denetim",
@@ -1468,30 +1516,6 @@
         "id":  "kp-63",
         "ders":  "Denetim",
         "konu":  "bds 230 denetim belgelendirme",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d3-denetim-cokzor-r1",
-        "id":  "kp-10",
-        "ders":  "Denetim",
-        "konu":  "onemlilik kavrami denetim",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-denetim-kolay-r2",
-        "id":  "kp-18",
-        "ders":  "Denetim",
-        "konu":  "hile riskine karsi islemler",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d5-denetim-zor-r2",
-        "id":  "kp-12",
-        "ders":  "Denetim",
-        "konu":  "denetimde bagimsizlik",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1592,14 +1616,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2-denetim-zor",
-        "id":  "kp-14",
-        "ders":  "Denetim",
-        "konu":  "ic kontrol amaclari",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-k5-denetim-zor",
         "id":  "kp-03",
         "ders":  "Denetim",
@@ -1608,11 +1624,11 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-denetim-cokzor-r2-b2",
-        "id":  "kp-04",
+        "etiket":  "sgs-e16-fmuh-kolay",
+        "id":  "kp-36",
         "ders":  "Denetim",
-        "konu":  "calisma kagitlari",
-        "donem":  4,
+        "konu":  "denetim riski bilesenleri",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -1628,14 +1644,6 @@
         "id":  "kp-57",
         "ders":  "Denetim",
         "konu":  "bds 300 denetim planlamasi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t2-denetim-zor",
-        "id":  "kp-21",
-        "ders":  "Denetim",
-        "konu":  "denetimde ornekleme",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1776,6 +1784,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t1-denetim-cokzor",
+        "id":  "kp-52",
+        "ders":  "Denetim",
+        "konu":  "ic denetim calismasinin kullanilmasi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-denetim-zor",
         "id":  "kp-60",
         "ders":  "Denetim",
@@ -1828,6 +1844,14 @@
         "id":  "kp-72",
         "ders":  "Denetim",
         "konu":  "bds 570 onemli belirsizlik bolumu",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-denetim-zor-r2",
+        "id":  "kp-18",
+        "ders":  "Denetim",
+        "konu":  "denetim kaniti sayilmayanlar",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1909,14 +1933,6 @@
         "ders":  "Denetim",
         "konu":  "mevzuata aykirilik denetci sorumlulugu",
         "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-denetim-cokzor",
-        "id":  "kp-34",
-        "ders":  "Denetim",
-        "konu":  "denetim riski bilesenleri",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -2056,22 +2072,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d3-denetim-zor-r1",
-        "id":  "kp-01",
-        "ders":  "Denetim",
-        "konu":  "denetim kaniti guvenilirligi",
-        "donem":  7,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-e16-denetim-kolay",
-        "id":  "kp-01",
-        "ders":  "Denetim",
-        "konu":  "analitik prosedurler",
-        "donem":  5,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t2-denetim-zor",
         "id":  "kp-13",
         "ders":  "Denetim",
@@ -2088,11 +2088,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-denetim-zor-r2",
-        "id":  "kp-18",
+        "etiket":  "sgs-d3-denetim-zor-r1",
+        "id":  "kp-01",
         "ders":  "Denetim",
-        "konu":  "denetim kaniti sayilmayanlar",
-        "donem":  1,
+        "konu":  "denetim kaniti guvenilirligi",
+        "donem":  7,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-e16-denetim-kolay",
+        "id":  "kp-01",
+        "ders":  "Denetim",
+        "konu":  "analitik prosedurler",
+        "donem":  5,
         "kurtarma":  false
     },
     {
@@ -2200,6 +2208,30 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-c5-denetim-cokzor-r2",
+        "id":  "kp-03",
+        "ders":  "Denetim",
+        "konu":  "ic kontrol sistemi amaclari",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-k13-denetim-cokzor",
+        "id":  "kp-02",
+        "ders":  "Denetim",
+        "konu":  "makul güvence ve denetimin yapısal kısıtlamaları",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d5-denetim-kolay-r2",
+        "id":  "kp-06",
+        "ders":  "Denetim",
+        "konu":  "Denetimde mevzuatın dikkate alınması (BDS 250)",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-d3-denetim-kolay-r3",
         "id":  "kp-02",
         "ders":  "Denetim",
@@ -2220,6 +2252,14 @@
         "id":  "kp-70",
         "ders":  "Denetim",
         "konu":  "bds 240 hile sorumluluklari amaci",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t5-denetim-cokzor",
+        "id":  "kp-13",
+        "ders":  "Denetim",
+        "konu":  "ic kontrol amaclari",
         "donem":  1,
         "kurtarma":  false
     },
@@ -2264,6 +2304,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t2-denetim-cokzor",
+        "id":  "kp-01",
+        "ders":  "Denetim",
+        "konu":  "calisma kagitlari",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-denetim-parti2",
         "id":  "kp-08",
         "ders":  "Denetim",
@@ -2285,6 +2333,14 @@
         "ders":  "Denetim",
         "konu":  "kilit denetim konulari",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t2-denetim-zor",
+        "id":  "kp-35",
+        "ders":  "Denetim",
+        "konu":  "denetimde ornekleme",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -2320,34 +2376,18 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-denetim-cokzor-r2",
-        "id":  "kp-03",
-        "ders":  "Denetim",
-        "konu":  "ic kontrol sistemi amaclari",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-k13-denetim-cokzor",
-        "id":  "kp-02",
-        "ders":  "Denetim",
-        "konu":  "makul güvence ve denetimin yapısal kısıtlamaları",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d5-denetim-kolay-r2",
-        "id":  "kp-06",
-        "ders":  "Denetim",
-        "konu":  "Denetimde mevzuatın dikkate alınması (BDS 250)",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-k2-denetim-zor",
         "id":  "kp-10",
         "ders":  "Denetim",
         "konu":  "sistematik secim (orneklem)",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-denetim-kolay-r2",
+        "id":  "kp-11",
+        "ders":  "Denetim",
+        "konu":  "ic kontrol ozellikleri",
         "donem":  1,
         "kurtarma":  false
     },
@@ -2381,14 +2421,6 @@
         "ders":  "Denetim",
         "konu":  "denetim calisma kagitlari",
         "donem":  5,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-denetim-kolay-r2",
-        "id":  "kp-11",
-        "ders":  "Denetim",
-        "konu":  "ic kontrol ozellikleri",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -2488,6 +2520,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-c5-denetim-cokzor-r2",
+        "id":  "kp-09",
+        "ders":  "Denetim",
+        "konu":  "Topluluk denetçisinin sorumlulukları (BDS 600)",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-denetim-zor-r1",
         "id":  "kp-17",
         "ders":  "Denetim",
@@ -2560,19 +2600,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-denetim-zor-r1",
-        "id":  "kp-08",
-        "ders":  "Denetim",
-        "konu":  "yeniden hesaplama kanit kalitesi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-denetim-kolay-r1",
         "id":  "kp-05",
         "ders":  "Denetim",
         "konu":  "bds 265 ic kontrol eksikligi",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-denetim-zor-r1",
+        "id":  "kp-08",
+        "ders":  "Denetim",
+        "konu":  "yeniden hesaplama kanit kalitesi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -2636,6 +2676,14 @@
         "id":  "kp-23",
         "ders":  "Denetim",
         "konu":  "Yazılı beyanlar (BDS 580)",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-denetim-cokzor-r1",
+        "id":  "kp-12",
+        "ders":  "Denetim",
+        "konu":  "bds 570 borca batiklik gorusu",
         "donem":  1,
         "kurtarma":  false
     },
@@ -2736,14 +2784,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-denetim-zor-r3-b2",
-        "id":  "kp-11",
-        "ders":  "Denetim",
-        "konu":  "bds 580 yazili beyanlar",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-c2-denetim-zor-r1",
         "id":  "kp-07",
         "ders":  "Denetim",
@@ -2816,14 +2856,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t5-denetim-cokzor",
-        "id":  "kp-13",
-        "ders":  "Denetim",
-        "konu":  "ic kontrol amaclari",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-k5-denetim-cokzor",
         "id":  "kp-03",
         "ders":  "Denetim",
@@ -2832,11 +2864,11 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2-denetim-cokzor",
-        "id":  "kp-01",
+        "etiket":  "sgs-t1-denetim-cokzor",
+        "id":  "kp-34",
         "ders":  "Denetim",
-        "konu":  "calisma kagitlari",
-        "donem":  4,
+        "konu":  "denetim riski bilesenleri",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -2852,14 +2884,6 @@
         "id":  "kp-57",
         "ders":  "Denetim",
         "konu":  "bds 300 denetim planlamasi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t2-denetim-zor",
-        "id":  "kp-35",
-        "ders":  "Denetim",
-        "konu":  "denetimde ornekleme",
         "donem":  1,
         "kurtarma":  false
     },
@@ -2960,14 +2984,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d5-denetim-zor-r1",
-        "id":  "kp-03",
-        "ders":  "Denetim",
-        "konu":  "bds 265 ic kontrol eksikligi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-k7-denetim-zor",
         "id":  "kp-07",
         "ders":  "Denetim",
@@ -2981,6 +2997,14 @@
         "ders":  "Denetim",
         "konu":  "bds 240 hile riski",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d5-denetim-zor-r1",
+        "id":  "kp-03",
+        "ders":  "Denetim",
+        "konu":  "bds 265 ic kontrol eksikligi",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -3040,6 +3064,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-c2-denetim-kolay-r1",
+        "id":  "kp-13",
+        "ders":  "Denetim",
+        "konu":  "kanit yeterliligi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-k5-denetim-zor",
         "id":  "kp-10",
         "ders":  "Denetim",
@@ -3056,6 +3088,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-p-denetim-zor-r1",
+        "id":  "kp-08",
+        "ders":  "Denetim",
+        "konu":  "risk degerlendirme prosedurleri",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-d2-denetim-zor-r2",
         "id":  "kp-01",
         "ders":  "Denetim",
@@ -3069,14 +3109,6 @@
         "ders":  "Denetim",
         "konu":  "analitik prosedurler",
         "donem":  5,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-p-denetim-zor-r1",
-        "id":  "kp-08",
-        "ders":  "Denetim",
-        "konu":  "risk degerlendirme prosedurleri",
-        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -3176,6 +3208,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t5-denetim-kolay",
+        "id":  "kp-19",
+        "ders":  "Denetim",
+        "konu":  "bds 300 genel denetim stratejisi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-denetim-zor-r3-b2",
         "id":  "kp-10",
         "ders":  "Denetim",
@@ -3221,6 +3261,14 @@
         "ders":  "Denetim",
         "konu":  "onceki denetciyle gorusme",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-k7-denetim-cokzor",
+        "id":  "kp-01",
+        "ders":  "Denetim",
+        "konu":  "uluslararasi muhasebe kuruluslari",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -3344,6 +3392,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t1-denetim-zor",
+        "id":  "kp-49",
+        "ders":  "Denetim",
+        "konu":  "ic kontrol amaclari",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-denetim-zor-r2",
         "id":  "kp-04",
         "ders":  "Denetim",
@@ -3384,6 +3440,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-p-denetim-cokzor-r1-b2",
+        "id":  "kp-04",
+        "ders":  "Denetim",
+        "konu":  "calisma kagitlari",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-denetim-kolay-r4",
         "id":  "kp-05",
         "ders":  "Denetim",
@@ -3408,6 +3472,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-c5-denetim-cokzor-r2",
+        "id":  "kp-18",
+        "ders":  "Denetim",
+        "konu":  "denetimde ornekleme",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t5-denetim-cokzor",
         "id":  "kp-05",
         "ders":  "Denetim",
@@ -3429,6 +3501,14 @@
         "ders":  "Denetim",
         "konu":  "bds 230 denetim belgelendirme",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-denetim-zor-r3-b2",
+        "id":  "kp-11",
+        "ders":  "Denetim",
+        "konu":  "bds 580 yazili beyanlar",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -3472,6 +3552,22 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-d2-denetim-zor-r1",
+        "id":  "kp-01",
+        "ders":  "Denetim",
+        "konu":  "denetim kaniti guvenilirligi",
+        "donem":  7,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-denetim-zor",
+        "id":  "kp-03",
+        "ders":  "Denetim",
+        "konu":  "analitik prosedurler",
+        "donem":  5,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-c5-denetim-cokzor-r1",
         "id":  "kp-04",
         "ders":  "Denetim",
@@ -3493,22 +3589,6 @@
         "ders":  "Denetim",
         "konu":  "bds 610 ic denetimden yararlanma",
         "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d2-denetim-zor-r1",
-        "id":  "kp-01",
-        "ders":  "Denetim",
-        "konu":  "denetim kaniti guvenilirligi",
-        "donem":  7,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-denetim-zor",
-        "id":  "kp-03",
-        "ders":  "Denetim",
-        "konu":  "analitik prosedurler",
-        "donem":  5,
         "kurtarma":  false
     },
     {
@@ -3565,14 +3645,6 @@
         "ders":  "Denetim",
         "konu":  "mevzuata aykirilik denetci sorumlulugu",
         "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-denetim-kolay",
-        "id":  "kp-34",
-        "ders":  "Denetim",
-        "konu":  "denetim riski bilesenleri",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -3648,22 +3720,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-denetim-cokzor",
-        "id":  "kp-16",
-        "ders":  "Denetim",
-        "konu":  "denetim kaniti tanimi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-denetim-zor",
-        "id":  "kp-20",
-        "ders":  "Denetim",
-        "konu":  "bds 260 ust yonetimle iletisim",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-denetim-cokzor-r3-b2",
         "id":  "kp-16",
         "ders":  "Denetim",
@@ -3709,6 +3765,22 @@
         "ders":  "Denetim",
         "konu":  "bds 220 kalite yonetimi sorumlulugu",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-denetim-cokzor",
+        "id":  "kp-16",
+        "ders":  "Denetim",
+        "konu":  "denetim kaniti tanimi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-denetim-zor",
+        "id":  "kp-20",
+        "ders":  "Denetim",
+        "konu":  "bds 260 ust yonetimle iletisim",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -3840,14 +3912,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-denetim-zor",
-        "id":  "kp-49",
-        "ders":  "Denetim",
-        "konu":  "ic kontrol amaclari",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-denetim-zor-r2",
         "id":  "kp-05",
         "ders":  "Denetim",
@@ -3856,11 +3920,11 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-denetim-cokzor-r1-b2",
-        "id":  "kp-04",
+        "etiket":  "sgs-t1-denetim-kolay",
+        "id":  "kp-34",
         "ders":  "Denetim",
-        "konu":  "calisma kagitlari",
-        "donem":  4,
+        "konu":  "denetim riski bilesenleri",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -3876,14 +3940,6 @@
         "id":  "kp-21",
         "ders":  "Denetim",
         "konu":  "bds 300 denetim planlamasi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-denetim-cokzor-r2",
-        "id":  "kp-18",
-        "ders":  "Denetim",
-        "konu":  "denetimde ornekleme",
         "donem":  1,
         "kurtarma":  false
     },
@@ -4120,6 +4176,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-d5-denetim-zor-r2",
+        "id":  "kp-08",
+        "ders":  "Denetim",
+        "konu":  "finansal tablo denetiminin amaci",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-c2-denetim-cokzor-r1",
         "id":  "kp-07",
         "ders":  "Denetim",
@@ -4132,6 +4196,14 @@
         "id":  "kp-31",
         "ders":  "Denetim",
         "konu":  "bds 240 hile sorumluluklari amaci",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t2-denetim-kolay",
+        "id":  "kp-25",
+        "ders":  "Denetim",
+        "konu":  "ic kontrol amaclari",
         "donem":  1,
         "kurtarma":  false
     },
@@ -4176,6 +4248,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-p-denetim-kolay-r1",
+        "id":  "kp-04",
+        "ders":  "Denetim",
+        "konu":  "calisma kagitlari",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-d3-denetim-kolay-r1",
         "id":  "kp-04",
         "ders":  "Denetim",
@@ -4201,6 +4281,14 @@
     },
     {
         "etiket":  "sgs-t1-denetim-cokzor",
+        "id":  "kp-33",
+        "ders":  "Denetim",
+        "konu":  "denetimde ornekleme",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-denetim-cokzor",
         "id":  "kp-86",
         "ders":  "Denetim",
         "konu":  "ornekleme riski",
@@ -4220,22 +4308,6 @@
         "id":  "kp-63",
         "ders":  "Denetim",
         "konu":  "bds 230 denetim belgelendirme",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d5-denetim-zor-r2",
-        "id":  "kp-08",
-        "ders":  "Denetim",
-        "konu":  "finansal tablo denetiminin amaci",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-p-denetim-cokzor-r1-b2",
-        "id":  "kp-17",
-        "ders":  "Denetim",
-        "konu":  "kanit yeterliligi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -4312,14 +4384,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k13-denetim-zor",
-        "id":  "kp-11",
-        "ders":  "Denetim",
-        "konu":  "onemli ic kontrol eksikligi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-denetim-kolay",
         "id":  "kp-68",
         "ders":  "Denetim",
@@ -4328,10 +4392,10 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t5-denetim-zor",
-        "id":  "kp-19",
+        "etiket":  "sgs-k13-denetim-zor",
+        "id":  "kp-11",
         "ders":  "Denetim",
-        "konu":  "bds 300 genel denetim stratejisi",
+        "konu":  "onemli ic kontrol eksikligi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -4496,27 +4560,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-denetim-kalip6",
-        "id":  "kp-01",
-        "ders":  "Denetim",
-        "konu":  "denetim kaniti yeterliligi",
-        "donem":  9,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d3-denetim-zor-r2",
-        "id":  "kp-04",
-        "ders":  "Denetim",
-        "konu":  "uluslararasi muhasebe kuruluslari",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-k13-denetim-zor",
         "id":  "kp-04",
         "ders":  "Denetim",
         "konu":  "onemlilik kavrami denetim",
         "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-denetim-kalip6",
+        "id":  "kp-01",
+        "ders":  "Denetim",
+        "konu":  "denetim kaniti yeterliligi",
+        "donem":  9,
         "kurtarma":  false
     },
     {
@@ -4656,18 +4712,18 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-denetim-cokzor",
-        "id":  "kp-68",
-        "ders":  "Denetim",
-        "konu":  "bds 265 ic kontrol eksikligi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d5-denetim-cokzor-r2",
         "id":  "kp-10",
         "ders":  "Denetim",
         "konu":  "bds 560 bilanco sonrasi olaylar",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-denetim-cokzor",
+        "id":  "kp-68",
+        "ders":  "Denetim",
+        "konu":  "bds 265 ic kontrol eksikligi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -4717,6 +4773,14 @@
         "ders":  "Denetim",
         "konu":  "iliskili taraf denetimi",
         "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-denetim-cokzor-r1-b2",
+        "id":  "kp-17",
+        "ders":  "Denetim",
+        "konu":  "kanit yeterliligi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -4840,6 +4904,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t5-denetim-zor",
+        "id":  "kp-19",
+        "ders":  "Denetim",
+        "konu":  "bds 300 genel denetim stratejisi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-denetim-zor-r1",
         "id":  "kp-16",
         "ders":  "Denetim",
@@ -4904,6 +4976,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-d3-denetim-zor-r2",
+        "id":  "kp-04",
+        "ders":  "Denetim",
+        "konu":  "uluslararasi muhasebe kuruluslari",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-denetim-cokzor",
         "id":  "kp-59",
         "ders":  "Denetim",
@@ -4944,19 +5024,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-denetim-zor",
-        "id":  "kp-78",
-        "ders":  "Denetim",
-        "konu":  "calisma kagitlari amaci",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d5-denetim-kolay-r1",
         "id":  "kp-01",
         "ders":  "Denetim",
         "konu":  "denetim kaniti yeterliligi",
         "donem":  9,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-denetim-zor",
+        "id":  "kp-78",
+        "ders":  "Denetim",
+        "konu":  "calisma kagitlari amaci",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -4996,14 +5076,6 @@
         "id":  "kp-11",
         "ders":  "Denetim",
         "konu":  "mevzuata aykirilik denetci sorumlulugu",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-denetim-zor",
-        "id":  "kp-34",
-        "ders":  "Denetim",
-        "konu":  "denetim riski bilesenleri",
         "donem":  1,
         "kurtarma":  false
     },
@@ -5200,14 +5272,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2-denetim-kolay",
-        "id":  "kp-25",
-        "ders":  "Denetim",
-        "konu":  "ic kontrol amaclari",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-denetim-cokzor-r1-b2",
         "id":  "kp-06",
         "ders":  "Denetim",
@@ -5216,11 +5280,11 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-denetim-cokzor-r3-b2",
-        "id":  "kp-04",
+        "etiket":  "sgs-t1-denetim-zor",
+        "id":  "kp-34",
         "ders":  "Denetim",
-        "konu":  "calisma kagitlari",
-        "donem":  4,
+        "konu":  "denetim riski bilesenleri",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -5236,14 +5300,6 @@
         "id":  "kp-21",
         "ders":  "Denetim",
         "konu":  "bds 300 denetim planlamasi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-denetim-cokzor-r1",
-        "id":  "kp-18",
-        "ders":  "Denetim",
-        "konu":  "denetimde ornekleme",
         "donem":  1,
         "kurtarma":  false
     },
@@ -5320,6 +5376,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t5-denetim-zor",
+        "id":  "kp-13",
+        "ders":  "Denetim",
+        "konu":  "ic kontrol amaclari",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-d2-denetim-kolay-r1",
         "id":  "kp-03",
         "ders":  "Denetim",
@@ -5360,6 +5424,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-p-denetim-cokzor-r3-b2",
+        "id":  "kp-04",
+        "ders":  "Denetim",
+        "konu":  "calisma kagitlari",
+        "donem":  4,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-denetim-kolay-r3",
         "id":  "kp-08",
         "ders":  "Denetim",
@@ -5381,6 +5453,14 @@
         "ders":  "Denetim",
         "konu":  "kilit denetim konulari",
         "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-denetim-cokzor-r1",
+        "id":  "kp-18",
+        "ders":  "Denetim",
+        "konu":  "denetimde ornekleme",
+        "donem":  1,
         "kurtarma":  false
     },
     {
