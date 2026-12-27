@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ses-dokum
+  group: ses-dokum-${{ inputs.is }}
   cancel-in-progress: false
 
 jobs:
