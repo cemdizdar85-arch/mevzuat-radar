@@ -244,7 +244,8 @@ async function altDugmeler(ad) {
   }
   /* "Sonraki" gerçekten ilerletiyor mu (üstteki "1/5" sayacı) */
   /* ekrandaki kartın sayacı (16.10: ekran dışındaki önceki kartın "1/5"i okunuyordu; görüntüde 2/5'e geçmişti) */
-  const sayac = () => js(`(function(){var e=[].slice.call(document.querySelectorAll('body *')).filter(function(e){var r=e.getBoundingClientRect();return e.children.length===0&&/^\\d+\\/\\d+$/.test((e.textContent||'').trim())&&r.height>0&&r.top>=0&&r.bottom<=innerHeight;})[0];return e?e.textContent.trim():null;})()`);
+  /* 27.12: site sayaci "1/5" yerine "Soru 1/5" yaziyor; eski desen bulamayip null → null ile DUSTU verdi (dugme calisiyordu, 393x852 olculdu) */
+  const sayac = () => js(`(function(){var e=[].slice.call(document.querySelectorAll('body *')).filter(function(e){var r=e.getBoundingClientRect();return e.children.length===0&&/^(Soru )?\\d+\\/\\d+$/.test((e.textContent||'').trim())&&r.height>0&&r.top>=0&&r.bottom<=innerHeight;})[0];return e?e.textContent.trim():null;})()`);
   const once = await sayac();
   const s = await olc('/^Sonraki/');
   if (s && s.ustte && s.tasma === 0) {
