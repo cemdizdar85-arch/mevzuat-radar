@@ -336,19 +336,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-issgk-kolay",
-        "id":  "kp-01",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "toplu is sozlesmesi",
-        "donem":  6,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-e16c-issgk-cokzor",
         "id":  "kp-01",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "is kazasi isveren sorumlulugu",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-issgk-kolay",
+        "id":  "kp-01",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "toplu is sozlesmesi",
+        "donem":  6,
         "kurtarma":  false
     },
     {
@@ -405,14 +405,6 @@
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "sigortali sayilma",
         "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-issgk-cokzor",
-        "id":  "kp-16",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "sendika yetkisi dusmesi",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -512,6 +504,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-kb-issg-prim-zor",
+        "id":  "kp-01",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "prim alacaginda zamanasiminin doldugu tarih",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-a6-issgk-cokzor-r1",
         "id":  "kp-06",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
@@ -592,14 +592,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-kb-issg-prim-zor",
-        "id":  "kp-01",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "prim alacaginda zamanasiminin doldugu tarih",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-c5-issgk-cokzor-r1",
         "id":  "kp-04",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
@@ -612,6 +604,14 @@
         "id":  "kp-02",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "sendikalar kanunu tanimlari",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-kb-issg-prim-cokzor",
+        "id":  "kp-01",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "kurum alacaginda zamanasiminin baslangic halleri",
         "donem":  1,
         "kurtarma":  false
     },
@@ -648,22 +648,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-kb-issg-prim-cokzor",
-        "id":  "kp-01",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "kurum alacaginda zamanasiminin baslangic halleri",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-issgk-kolay",
-        "id":  "kp-02",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "sendika uyeligi",
-        "donem":  6,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-bosluk-svesosyalguvenlikhukuku",
         "id":  "kp-09",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
@@ -680,11 +664,27 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t1-issgk-kolay",
+        "id":  "kp-02",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "sendika uyeligi",
+        "donem":  6,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-k13b-issgk-zor",
         "id":  "kp-01",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "sureli fesih kurallari",
         "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-issgk-zor-r2",
+        "id":  "kp-07",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "is kazasi sayilan haller (sut izni)",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -760,19 +760,11 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-issgk-zor-r1",
-        "id":  "kp-10",
+        "etiket":  "sgs-t1-issgk-cokzor",
+        "id":  "kp-16",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "is kazasi yardimlari kapsami",
+        "konu":  "Toplu iş sözleşmesinde yetki tespiti",
         "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-k11-issgk-zor",
-        "id":  "kp-01",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "toplu is sozlesmesi",
-        "donem":  6,
         "kurtarma":  false
     },
     {
@@ -781,6 +773,14 @@
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "is sozlesmesi turleri",
         "donem":  5,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-k11-issgk-zor",
+        "id":  "kp-01",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "toplu is sozlesmesi",
+        "donem":  6,
         "kurtarma":  false
     },
     {
@@ -856,8 +856,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k11-issgk-zor",
-        "id":  "kp-03",
+        "etiket":  "sgs-k2-issgk-cokzor",
+        "id":  "kp-06",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "yaslilik ayligi prim gunu",
         "donem":  1,
@@ -920,19 +920,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-issgk-cokzor",
-        "id":  "kp-02",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "sendika uyeligi",
-        "donem":  6,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-k5-issgk-cokzor",
         "id":  "kp-03",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "is guvencesi",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-issgk-cokzor",
+        "id":  "kp-02",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "sendika uyeligi",
+        "donem":  6,
         "kurtarma":  false
     },
     {
@@ -981,6 +981,22 @@
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "is sozlesmesi turleri",
         "donem":  5,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-issgk-zor-r1",
+        "id":  "kp-10",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "is kazasi yardimlari kapsami",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-issgk-kolay",
+        "id":  "kp-16",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "sendika yetkisi dusmesi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -1144,14 +1160,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-issgk-zor",
-        "id":  "kp-06",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "is kazasi surekli is goremezlik",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-issgk-cokzor",
         "id":  "kp-13",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
@@ -1176,11 +1184,27 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-e16-issgk-zor",
+        "id":  "kp-06",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "is kazasi surekli is goremezlik",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-issgk-kolay",
         "id":  "kp-36",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "is kazasi isveren sorumlulugu",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-issgk-cokzor",
+        "id":  "kp-01",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "toplu is sozlesmesi",
+        "donem":  6,
         "kurtarma":  false
     },
     {
@@ -1200,14 +1224,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-issgk-cokzor",
-        "id":  "kp-01",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "toplu is sozlesmesi",
-        "donem":  6,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t2-issgk-cokzor",
         "id":  "kp-09",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
@@ -1221,14 +1237,6 @@
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "isletme toplu is sozlesmesi",
         "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-issgk-kolay",
-        "id":  "kp-16",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "sendika yetkisi dusmesi",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -1304,8 +1312,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k2-issgk-cokzor",
-        "id":  "kp-06",
+        "etiket":  "sgs-k11-issgk-zor",
+        "id":  "kp-03",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "yaslilik ayligi prim gunu",
         "donem":  1,
