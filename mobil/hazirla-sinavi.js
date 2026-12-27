@@ -29,7 +29,7 @@ const HAZIRLA = path.join(__dirname, 'hazirla.js');
 
 /* --------- mutasyon kipi: kendini her kapı kör edilmiş olarak koşar, düşmesini bekler --------- */
 if (process.argv.includes('--mutasyon')) {
-  let tutan = 0; const MUT = ['kasa', 'sizinti', 'satis', 'yama', 'ucretsiz', 'ioskilit', 'sayfa'];
+  let tutan = 0; const MUT = ['kasa', 'sizinti', 'satis', 'yama', 'ucretsiz', 'ioskilit', 'sayfa', 'sesli'];
   for (const m of MUT) {
     const r = spawnSync(process.execPath, [__filename], { env: Object.assign({}, process.env, { HZ_MUTASYON: m }), encoding: 'utf8' });
     const dustu = r.status !== 0;
@@ -79,24 +79,28 @@ const SON20 = () => '<!doctype html><html lang="tr"><head><link rel="canonical" 
   k.innerHTML='<a class="dg" href="satin-al.html?paket=son20-yet">Sadece Denemeler</a><a class="dg iki" href="ogrenci.html?sonra='+encodeURIComponent('son-20-gun.html?sinav=yeterlilik')+'">Giriş yap</a>';
   k.innerHTML='<h2>Denemeler paketinde yok</h2><a class="dg" href="satin-al.html?paket=son20-yet">Sadece Denemeler</a>';
 ` + '</script></body></html>';
+/* 27.12 sesli ders: gerçek dosyalardaki yama yerleri (biçim değişirse KAPI-SESLI) */
+const KONU_GIT = " location.replace('../../konu.html?' + (p[1] === 'sgs' ? 'sinav=sgs&' : '') + 'ders=' + p[2] + '&konu=' + m[1] + '&sorusuz=1');";
+const TAHTA = "var KOK = 'tahta/'; var T = (function(){ return new URL('kaydir/vitrin/tahta/', document.currentScript ? document.currentScript.src : location.href).href; })(); if (/\\/vitrin\\/ornek-sgs/.test(location.pathname)) { var ko = 1; }";
+const SORU_DERSI = "if (!t) { dugme.__eski = true; dersAc(k, q, dugme, not, sessiz); return; } function basla() { listeAl(0); konuAl(); }";
 const SITE_EK_SAHTE = {};
 ['stil.css', 'stil-acik.css', 'tema-bas.js', 'seviye-model.js', 'seviye-model-yet.js', 'nobetci-oynatici.js', 'kutu-esitle.js', 'sinav-sonucu.js',
-  'calisma-ozet.js', 'ayrinti.js', 'tema.js', 'nobetci-sor.js', 'nobetci-notu.js', 'ilerleme-web.js'].forEach((a) => { SITE_EK_SAHTE[a] = '/* ' + a + ' */'; });
+  'calisma-ozet.js', 'ayrinti.js', 'tema.js', 'nobetci-sor.js', 'nobetci-notu.js', 'ders-ilerleme.js', 'ilerleme-web.js'].forEach((a) => { SITE_EK_SAHTE[a] = '/* ' + a + ' */'; });
 
 function kur(degisiklik) {
   const k = fs.mkdtempSync(path.join(os.tmpdir(), 'hz-sinav-'));
   const d = Object.assign({
     'seviye-testi.html': SEVIYE(),
     'sinav-gibi.html': SINAV_GIBI(),
-    /* 18.10: en çok çıkan konulardan sorular sayfası (iPhone'da gizlenen satış kartı #ecSatis) */
-    'en-cok-cikan-sorular.html': SEVIYE().replace('id="svTeklif"', 'id="ecSatis"'),
     'son-20-gun.html': SON20()
   }, SITE_EK_SAHTE, Object.fromEntries(SITE_DIGER.map((y) => [y, SEVIYE()])), {
     'arac/kasa-modu.json': JSON.stringify({ sayfalar: ['kaydir/sgs/turkce.html'] }),
     'paket-kapisi.js': "s.src = KOK + 'kutuphane/supabase-9.9.9.js';",
     'kutuphane/supabase-9.9.9.js': '/* kütüphane */',
     /* 24.11: önizleme kartı (onizlemeAc) parçaları da gerçek dosyadaki gibi tam 1 kez */
-    'kasa-yukle.js': "var PARCA = 100; async function cek(sb) {} mesaj('x','y', dugme('../../satin-al.html', 'Paketi güncelle'));" + ONIZLEME,
+    'kasa-yukle.js': "var PARCA = 100; async function cek(sb) {} mesaj('x','y', dugme('../../satin-al.html', 'Paketi güncelle'));" + ONIZLEME + KONU_GIT,
+    'canli-tahta.js': TAHTA,
+    'soru-dersi.js': SORU_DERSI,
     'cihaz-kapisi.js': '/* cihaz */',
     'icerik-koruma.js': '/* koruma (09.10) */',
     'captcha.js': '/* captcha */',
@@ -172,6 +176,10 @@ const VAKALAR = [
     d: { 'seviye-testi.html': SEVIYE().replace('id="svTeklif"', 'id="baska"') } },
   { ad: 'yanlışlarım sayfası yok → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*yanlislarim\.html yok/, d: { 'yanlislarim.html': null } },
   { ad: 'canlı deneme yardımcısı (tema.js) yok → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*tema\.js yok/, d: { 'tema.js': null } },
+  { ad: 'canlı tahta ders kökü değişmiş (sesli ders 404 olur) → KAPI-SESLI', bekle: 1, desen: /KAPI-SESLI.*canli-tahta\.js/,
+    d: { 'canli-tahta.js': TAHTA.replace("'tahta/'", "'dersler/'") } },
+  { ad: 'sesli ders betiğinin konu dersi çağrısı değişmiş → KAPI-SESLI', bekle: 1, desen: /KAPI-SESLI.*soru-dersi\.js/,
+    d: { 'soru-dersi.js': SORU_DERSI.replace('konuAl();', 'konuAl(1);') } },
   /* 31.10 1.9.1 Son 20 Gün */
   { ad: 'Son 20 Gün sayfası yok → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*son-20-gun\.html yok/, d: { 'son-20-gun.html': null } },
   { ad: 'Son 20 Gün "SGS 2027\'ye hazırlan" bağı değişmiş (site sayfasına gider) → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*son-20-gun\.html.*değişim deseni/,

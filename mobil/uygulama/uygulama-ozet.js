@@ -205,7 +205,7 @@
     var secS = seciliSinav();
     var html = '<div class="bant kompakt"><span class="etk">' + (uye ? 'Ücretsiz üyeliğin açık' : 'Ücretsiz · kayıt olmadan 3 soru dene') + '</span>' +
       '<h1 class="slogan">Yanlışını böyle öğrenirsin.</h1>' +
-      '<p class="soluk">Yanlış şıkta tuzağın adı ve doğrusu anında. 30 soru ücretsiz' +
+      '<p class="soluk">Yanlış şıkta tuzağın adı ve doğrusu anında. 5 örnek soru ücretsiz' +
       (uye ? '.' : '; 3 sorudan sonrası ücretsiz üyelikle.') + '</p></div>' + kahramanKart(secS);
     /* hangi sınavlara açığız — katalogdan, sabit yazı yok */
     /* 26.09 Cem: "sınavını seçsin, bütün sınavları görmesin" — yalnız seçilen sınav */
@@ -249,6 +249,7 @@
     if (window.TT && window.TT.yalnizUcretsiz && window.TT.yalnizUcretsiz()) return null;
     var yet = seciliSinav() === 'yeterlilik', acT = Date.parse(yet ? '2026-11-08T00:00:00+03:00' : '2026-11-01T00:00:00+03:00');
     if (!yet && Date.now() >= Date.parse('2026-11-22T00:00:00+03:00')) return null;   /* 24.11 Cem: SGS Son 20 Gün kapandı */
+    if (yet && Date.now() >= Date.parse('2026-11-29T00:00:00+03:00')) return null;   /* 27.12: Yeterlilik sınavı 28 Kasım'da geçti (Cem 24.11 "o da kalmasın") */
     return { href: 'son-20-gun.html' + (yet ? '?sinav=yeterlilik' : ''),
       alt: Date.now() < acT ? (yet ? '8' : '1') + ' Kasım\'da açılıyor · takvimin hazır' : (yet ? 'Ders ders denemeler' : '7 deneme') + ', çalışma görevleri, takvimin' };
   }
@@ -290,7 +291,7 @@
     var D = window.TT_DURUM;
     if (D && !D.girisli) {
       html += '<span class="etk">Hesap</span><div class="satirlar"><button type="button" class="srt" data-git="uyeol">' + ik('hesap', 'rozet amber') +
-        '<span class="ad">Ücretsiz üye ol<small>30 soru, açıklamalar ve karnen açılır; kart istenmez</small></span>' + OK + '</button>' +
+        '<span class="ad">Ücretsiz üye ol<small>5 örnek soru, açıklamalar ve karnen açılır; kart istenmez</small></span>' + OK + '</button>' +
         '<button type="button" class="srt" data-git="giris">' + ik('giris', 'rozet') +
         '<span class="ad">Hesabım var, giriş yap<small>' +
         (window.TT && window.TT.yalnizUcretsiz && window.TT.yalnizUcretsiz() ? 'İlerlemen ve karnen hesabından gelir' : 'Paketindeki dersler açılır') + '</small></span>' + OK + '</button></div>';
@@ -506,7 +507,7 @@
         '<div class="kIc"><div class="secim">' + sinavKarti('sgs', 'SGS', 'SGS · Staja Giriş', 'Staja başlamak için giriş sınavı') +
         sinavKarti('yeterlilik', 'YET', 'SMMM Yeterlilik (Bitirme)', 'Staj bitirme · 8 ders') +
         sinavKarti('', 'KGK', 'KGK Bağımsız Denetçilik', '', true) + '</div>' +
-        '<p class="kNot">Her sınavda 30 soru ücretsiz; ilk 3 soru için hesap bile gerekmez.</p></div>';
+        '<p class="kNot">Her sınavda 5 örnek soru ücretsiz; ilk 3 soru için hesap bile gerekmez.</p></div>';
       [].forEach.call(e.querySelectorAll('[data-v]'), function (b) {
         b.onclick = function () {
           IL.ayarYaz({ sinav: b.dataset.v }); try { sessionStorage.removeItem('tt_uyg_sinavsec'); } catch (x) {}

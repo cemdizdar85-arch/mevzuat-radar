@@ -43,7 +43,9 @@
     'padding:7px 12px;border-radius:999px;font:700 13px/1.2 -apple-system,"Segoe UI",system-ui,Roboto,Arial,sans-serif;text-decoration:none;' +
     'background:var(--kart,var(--panel));color:var(--yazi,var(--ink));border:1px solid var(--cizgi,var(--line));visibility:visible}' +
     /* Kaydır-Çöz kartının üst satırı (.ust: konu etiketi + seviye) düğmenin altında kalmasın. */
-    '#akis .ust{padding-left:96px}';
+    '#akis .ust{padding-left:96px}' +
+    /* 27.12: sesli ders tam ekran açılınca ‹ düğmesi ders başlığının üstüne biniyordu; dersin kendi ✕'i var */
+    'html body:has(.ctPerde) #ttGeri{display:none!important}';
   (document.head || kok).appendChild(st);
 
   function geriDugmesi() {
@@ -63,6 +65,9 @@
     var liste = (kapsam || document).querySelectorAll ? (kapsam || document).querySelectorAll('a[href]') : [];
     for (var i = 0; i < liste.length; i++) {
       var a = liste[i], h = a.getAttribute('href') || '';
+      /* 27.12: konu dersi ve ders/konu listesi sayfaları uygulamada yok → soru sayfasındaki göreli bağ boşa gitmesin.
+         #evB ("← Dersler") sayfa betiğinin tuttuğu öğe: silinmez, uygulama-kaydir.js gizler; dönüş ‹ düğmesiyle. */
+      if (/^(\.\.\/)+(konu|konular|sorular)\.html/.test(h) && a.id !== 'evB') { a.parentNode && a.parentNode.removeChild(a); continue; }
       if (SATIS.test(h)) { a.parentNode && a.parentNode.removeChild(a); continue; }
       if (/(^|\/)ogrenci\.html/.test(h) && !/^https?:/.test(h)) {
         a.setAttribute('href', 'https://tetikte.com/ogrenci.html' + (h.split('ogrenci.html')[1] || ''));
@@ -100,6 +105,11 @@
     if (/\/kaydir\//.test(location.pathname) && !vitrin && !window.__nobetciYuklendi) {
       window.__nobetciYuklendi = true;
       var s = document.createElement('script'); s.src = KOK + 'nobetci-sor.js'; s.defer = true; document.head.appendChild(s);
+    }
+    /* 27.12 sesli ders (sitede paket-kapisi.js yükler): dersi olan soruda "Nöbetçi sesli anlatsın" düğmesi */
+    if (/\/kaydir\/(smmm|sgs)\//.test(location.pathname) && !window.__soruDersiYuk) {
+      window.__soruDersiYuk = true;
+      var sd = document.createElement('script'); sd.src = KOK + 'soru-dersi.js'; sd.defer = true; document.head.appendChild(sd);
     }
   }
   /* 09.10 1.8.1: sinav-gibi.html?sinav=smmm Yeterlilik setidir → Yeterlilik paketi aranır (paket-kapisi.js 07.10 ile aynı) */

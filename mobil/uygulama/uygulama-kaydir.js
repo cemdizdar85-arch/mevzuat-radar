@@ -48,7 +48,7 @@
     '#ttGeri{top:calc(10px + ' + UST + ')!important}',
     /* tam ekran katman açıkken sol üstteki "‹" başlığın üstüne binmesin (katmanın kendi ✕ düğmesi var) */
     'body:has(.ders.acik) #ttGeri,body:has(.oyun.acik) #ttGeri,body:has(#ttListe.acik) #ttGeri{display:none!important}',
-    '#temaB{display:none!important}',
+    '#temaB,#evB{display:none!important}',
     /* 2) üst şerit: tek satır */
     '#ttGeri{padding:0!important;width:36px;height:36px;display:flex!important;align-items:center;justify-content:center;font-size:20px!important;line-height:1!important}',
     '#akis .ust{padding-left:48px!important;flex-wrap:nowrap!important;gap:8px;min-height:36px}',

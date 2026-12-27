@@ -178,8 +178,10 @@ t('C2 sınav tarihleri ve süre fiyat-motoru.js ile aynı',
     .concat(Object.keys(X.URUNLER).filter((id) => !J.urunler.some((u) => u.id === id)));
   t('E1 ürün listesi JSON = edge URUNLER (kimlik, paket, sınav, ders sayısı)', eslesmeyen.length === 0, eslesmeyen.join(', '));
   t('E2 ders listesi JSON = edge DERSLER', JSON.stringify(J.dersler.yeterlilik) === JSON.stringify(X.DERSLER.yeterlilik));
-  const siteFiyat = { sgs: Z.FIYAT.sgs.kurulus, yeterlilik_tum: Z.FIYAT.yeterlilikTum.kurulus };
-  for (let n = 1; n <= 4; n++) siteFiyat['yeterlilik_' + n] = Z.FIYAT.yeterlilik[n].kurulus;
+  /* 27.12: eski FIYAT.sgs/yeterlilik ile kıyaslıyordu; onlar 23.11'de satıştan kalktı, uygulama bir ay eski fiyatla YEŞİL kaldı.
+     Artık satıştaki 2027 açılış fiyatı. GÖRMEZ: 1 Şubat 2027 geçişini (mağaza fiyatı o gün ayrıca değişmeli) ve mağazadaki gerçek fiyatı. */
+  const siteFiyat = { sgs: Z.FIYAT.sgs2027.kurulus, yeterlilik_tum: Z.FIYAT.yet2027.acilisTum };
+  for (let n = 1; n <= 4; n++) siteFiyat['yeterlilik_' + n] = Z.FIYAT.yet2027.acilis[n];
   /* 30.10: 18.10 Cem kararı "Play fiyatı = site" (Google payını biz üstleniriz) → mağaza fiyatı = site; ÷0,85 kuralı eskidi */
   const fiyatFark = J.urunler.filter((u) => u.site_tl !== siteFiyat[u.id] || u.fiyat_tl !== u.site_tl)
     .map((u) => u.id + ' site ' + u.site_tl + '/' + siteFiyat[u.id] + ' mağaza ' + u.fiyat_tl + '/' + u.site_tl);

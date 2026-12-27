@@ -186,7 +186,7 @@
     $('sifre2Satir').hidden = m !== 'uye'; if (m === 'uye') { $('sifre').value = ''; $('sifre2').value = ''; }
     $('girisGonder').textContent = m === 'uye' ? 'Ücretsiz üye ol' : 'Giriş yap';
     $('girisBaslik').textContent = m === 'uye' ? 'Ücretsiz üye ol' : 'Giriş yap';
-    $('girisAlt').textContent = m === 'uye' ? '30 ücretsiz soru, açıklamaları ve karnen açılır. İlerlemen tüm cihazlarında saklanır.'
+    $('girisAlt').textContent = m === 'uye' ? '5 örnek soru, açıklamaları ve karnen açılır. İlerlemen tüm cihazlarında saklanır.'
       : 'Tetikte hesabınla giriş yap. Paketindeki dersler açılır, ilerlemen tüm cihazlarında aynı kalır.';
     $('sifre').setAttribute('autocomplete', m === 'uye' ? 'new-password' : 'current-password');
     $('girisHata').textContent = '';

@@ -64,8 +64,7 @@ const SITE_SAYFALARI = [
   { yol: 'en-cok-cikan-konular-sgs.html', sok: ['canonical', 'sayac', 'menu', 'komutcss', 'komut'] },
   { yol: 'en-cok-cikan-konular-yeterlilik.html', sok: ['canonical', 'sayac', 'menu', 'komutcss', 'komut'] },
   { yol: 'sinav-gibi.html', sok: ['sayac', 'menu', 'komutcss', 'komut'], paket: true },
-  /* 18.10 Cem ("Play Store aynen bunun gibi"): en çok çıkan konulardan sorular - ders ders giriş (sinav-gibi.html'deki kart buraya bağlar). Paket bilgisi uygulama-sayfa.js TetikteUye'den; satış kartı iPhone'da gizli. */
-  { yol: 'en-cok-cikan-sorular.html', sok: ['canonical', 'sayac', 'menu', 'komutcss', 'komut', 'uye'], iosGizle: ['ecSatis'] },
+  /* 27.12: en-cok-cikan-sorular.html paketten çıktı (Cem 02.11 "evet, sonraki sürümde"): betikleri pakette yoktu, sayfa "yükleniyor"da kalıyordu, bağ da yoktu */
   /* 31.10 1.9.1 (Cem "play store onaya gönder"): Son 20 Gün 7 deneme (s20_* RPC'leri; istemci __pkSb = uygulama oturumu).
      degis: [desen, yeni, adet] — sayfaya özgü satış/giriş bağı; her desen TAM adet kez bulunmalı (yoksa KAPI-SAYFA).
      Site ürünleri (son20-sgs/son20-yet) mağazada yok → düğmeler uygulamanın Paketler bölümüne; "Paketleri gör" sitenin satış
@@ -82,6 +81,7 @@ const SITE_SAYFALARI = [
 const SITE_EK = ['stil.css', 'stil-acik.css', 'tema-bas.js', 'seviye-model.js', 'seviye-model-yet.js', 'nobetci-oynatici.js', 'kutu-esitle.js',
   'sinav-sonucu.js', 'calisma-ozet.js', 'ayrinti.js', 'tema.js', 'nobetci-sor.js',
   'nobetci-notu.js',   /* 12.10 Nöbetçi notu: ders sayfası (uygulama-kaydir.js) her 10 cevapta */
+  'ders-ilerleme.js',  /* 27.12: sinav-gibi.html ister (dersin ilerleme satırı, sana özel deneme); pakette yoktu, 404 */
   'ilerleme-web.js'];  /* 09.11 yanlış kutusu hesaba: uygulama-kapisi.js ders sayfasında yalnızKutu kipinde yükler */
 const SAYFA_SOK = {   // ad → desen
   canonical: /<link rel="canonical"[^>]*>\n?/,
@@ -305,6 +305,13 @@ for (const klasor of ['kaydir/sgs', 'kaydir/smmm']) {
 
 /* ---------- 5. ortak betikler + uygulama ekranı ---------- */
 let kasaYukle = oku('kasa-yukle.js');
+/* 27.12: tek parçalı yama; metin tam 1 kez bulunmazsa site dosyası değişmiştir → KAPI-SESLI, derleme durur */
+function tekYama(ad, metin, eski, yeni) {
+  const n = metin.split(eski).length - 1;
+  kapi('KAPI-SESLI', n === 1, ad + ' yaması tutmadı (' + eski.slice(0, 50) + '…: beklenen 1, bulunan ' + n + ') — dosya değişmiş, hazirla.js güncellenmeli');
+  return metin.split(eski).join(yeni);
+}
+function yamala(ad, eski, yeni) { kasaYukle = tekYama(ad, kasaYukle, eski, yeni); }
 const yamaSayisi = kasaYukle.split(KASA_YAMA_ESKI).length - 1;
 if (MUTASYON !== 'yama') kasaYukle = kasaYukle.split(KASA_YAMA_ESKI).join(KASA_YAMA_YENI);
 /* 09.10: site aynı düğmeyi birden çok yerde kullanabilir (88f4f4bb: "Bu ders paketinde yok" + "paketini güncelle"); yama hepsini
@@ -321,6 +328,9 @@ kapi('KAPI-SATIS', yamaSayisi >= 1, 'kasa-yukle.js satın alma düğmesi yaması
   kapi('KAPI-SATIS', n === 1, 'kasa-yukle.js önizleme yaması tutmadı (' + y[0].slice(0, 40) + ': beklenen 1, bulunan ' + n + ')');
   kasaYukle = kasaYukle.split(y[0]).join(y[1]);
 });
+/* 27.12 SİTEDE KALAN KONU SAYFASI: konu.html uygulamada yok. Sorusu olmayan konu istenirse 404 yerine dersin tamamı açılır. */
+yamala('kasa-yukle.js', "location.replace('../../konu.html?' + (p[1] === 'sgs' ? 'sinav=sgs&' : '') + 'ders=' + p[2] + '&konu=' + m[1] + '&sorusuz=1');",
+  "location.replace(location.pathname);");
 const karmaSayisi = kasaYukle.split(KARMA_YAMA_ESKI).length - 1;
 kasaYukle = kasaYukle.split(KARMA_YAMA_ESKI).join(KARMA_YAMA_YENI);
 kapi('KAPI-KASA', karmaSayisi === 1, 'kasa-yukle.js karma kancası tutmadı (beklenen 1, bulunan ' + karmaSayisi + ') — cek() imzası değişmiş');
@@ -334,6 +344,19 @@ kopyala(kutuphane);
    kopyalanmayınca betik 404 olur, düğme hiç çıkmazdı. Kalem yazısı + herkese açık sesler (ses/cizim, ~2,7 MB) pakete girer.
    Kasa sesleri (KGK, imzalı adres) uygulamada yok: KGK uygulamaya alınmıyor (yukarıda 27.09 notu). */
 kopyala('cizerek-coz.js');
+/* 27.12 SESLİ DERS (canlı tahta): sitede 17.12'den beri var, uygulamada yoktu. Örnek sorularda ders dosyaları (153 MB) pakete GİRMEZ,
+   siteden okunur (CORS açık). Üye dersinde veri soru_dersi_getir'den, ses imzalı adresten gelir (sitedekiyle aynı kapı).
+   Uygulamada olmayan iki parça kapatılır: eski biçim ders oynatıcısı (ayrı sayfa) ve konu dersi (konu.html). */
+const TAHTA_KOK = 'https://tetikte.com/kaydir/vitrin/tahta/';
+let tahta = oku('canli-tahta.js');
+tahta = tekYama('canli-tahta.js', tahta, "var KOK = 'tahta/';", "var KOK = '" + TAHTA_KOK + "';");
+tahta = tekYama('canli-tahta.js', tahta, "return new URL('kaydir/vitrin/tahta/', document.currentScript ? document.currentScript.src : location.href).href;", "return '" + TAHTA_KOK + "';");
+tahta = tekYama('canli-tahta.js', tahta, "if (/\\/vitrin\\/ornek-sgs/.test(location.pathname)) { var ko", "if (false) { var ko");
+yaz('canli-tahta.js', tahta);
+let soruDersi = oku('soru-dersi.js');
+soruDersi = tekYama('soru-dersi.js', soruDersi, 'dugme.__eski = true; dersAc(k, q, dugme, not, sessiz); return;', "dugme.disabled = false; not.textContent = 'Bu dersi şimdilik tetikte.com üzerinden izleyebilirsin.'; return;");
+soruDersi = tekYama('soru-dersi.js', soruDersi, 'listeAl(0); konuAl();', 'listeAl(0);');
+yaz('soru-dersi.js', soruDersi);
 kopyala('konu-adi.js');   /* 26.12 konu adının ekranda görünen hâli (ders sayfaları) */
 for (const f of ['caveat-600-latin.woff2', 'caveat-600-latin-ext.woff2']) kopyala('kutuphane/' + f);
 let sesSay = 0;
