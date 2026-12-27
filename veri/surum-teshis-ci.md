@@ -3,9 +3,9 @@
 > TFRS 16 kuru kosusu. Soru: betik hic mi calismiyor, yoksa ambardan 0 kayit mi okuyor?
 
 ## kosu kimligi
-- zaman: 2026-12-26 14:50:03 UTC
-- commit: a258387a24e9cf24df6740592f5aa16d0611b942
-- kosu no: 154
+- zaman: 2026-12-27 15:16:00 UTC
+- commit: c12d0041d1c22087bae705abb8cbde5e0fd6ceef
+- kosu no: 155
 
 ## ortam
 - pdftotext: /usr/bin/pdftotext
