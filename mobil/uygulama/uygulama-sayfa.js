@@ -24,6 +24,7 @@
     'padding:7px 12px;border-radius:999px;font:700 13px/1.2 -apple-system,"Segoe UI",system-ui,Roboto,Arial,sans-serif;text-decoration:none;' +
     'background:var(--panel,var(--kart));color:var(--ink,var(--yazi));border:1px solid var(--line,var(--cizgi))}' +
     'body{padding-top:calc(34px + env(safe-area-inset-top))}' +
+    '.sg-ust{top:env(safe-area-inset-top)!important}.sg-harita{top:calc(70px + env(safe-area-inset-top))!important}.uyari-serit{top:calc(8px + env(safe-area-inset-top))!important}' +   /* 27.12: yapışkan şeritler saat çubuğunun altına girmesin */
     /* 27.12 konu dersi tam ekran açılınca ‹ ders başlığının üstüne binmesin; dersin kendi ✕'i var */
     'html body:has(.ctPerde) #ttGeri{display:none!important}' +
     /* konu listesi ve konu dersinde sitenin "Tetikte · Sorular" üst satırı: uygulamada ‹ var, satır yalnız boşluk bırakıyordu */

@@ -236,6 +236,11 @@ for (const sy of SITE_SAYFALARI) {
     kapi('KAPI-SAYFA', n === adet, yol + ': değişim deseni ' + desen.source.slice(0, 50) + '… tam ' + adet + ' kez olmalı (bulunan ' + n + ') — sayfa değişmiş, hazirla.js güncellenmeli');
     html = html.replace(desen, yeni);
   }
+  /* 27.12: iPhone'da sayfa saat/pil çubuğunun altına uzanıyor; viewport-fit=cover yoksa env(safe-area-inset-top)=0 olur →
+     konu dersinin ✕'i ve ‹ düğmesi çubuğun altında kaldı, gerçek dokunuş ulaşmadı (koşu 52111996959). */
+  const vp = /<meta name="viewport" content="width=device-width, ?initial-scale=1">/g, vn = say(html, vp);
+  kapi('KAPI-SAYFA', vn === 1, yol + ': viewport etiketi bilinen biçimde tam 1 kez olmalı (bulunan ' + vn + ') — çentik payı eklenemez');
+  html = html.replace(vp, '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">');
   if (sy.paket) {
     const n = say(html, KOK_KAPI);
     kapi('KAPI-SAYFA', n === 1, yol + ': paket-kapisi.js etiketi tam 1 kez olmalı (bulunan ' + n + ')');
