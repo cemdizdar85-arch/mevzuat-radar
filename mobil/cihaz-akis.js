@@ -127,6 +127,19 @@ async function sekme(ad) {
   sonuc('sekme ' + ad + ' seçildi', !!secili); return true;
 }
 
+/* 27.12 koşu 52116615130: emülatörün ana ekranı uygulamanın ÜSTÜNE geçti → "Başla" ilerlemedi sanıldı. Önde mi + aynı süreç mi bakılır.
+   Süreç AYNIYSA bir kez öne alınır (günlüğe yazılır); süreç değiştiyse/yoksa çökme sayılır → DUSTU. İkinci kez düşerse yine DUSTU. */
+function surecNo() { try { return String(adb(['shell', 'pidof', PAKET]) || '').trim(); } catch (e) { return ''; } }
+function ondeMi() { try { return /(mResumedActivity|topResumedActivity|ResumedActivity)[^\n]*com\.tetikte\.app/.test(String(adb(['shell', 'dumpsys', 'activity', 'activities']) || '')); } catch (e) { return false; } }
+async function oneAl() {
+  const p0 = surecNo(); await bekle(5000);
+  if (ondeMi()) { sonuc('uygulama açılışta önde', surecNo() === p0 && !!p0); return; }
+  const p1 = surecNo(); console.log('BILGI uygulama arka planda · süreç ' + (p1 && p1 === p0 ? 'aynı (çökme yok), öne alınıyor' : 'DEĞİŞTİ/YOK'));
+  if (!p1 || p1 !== p0) { sonuc('uygulama açılışta çökmedi', false); return; }
+  adb(['shell', 'monkey', '-p', PAKET, '-c', 'android.intent.category.LAUNCHER', '1']); await bekle(4000);
+  sonuc('uygulama öne alındı ve önde kaldı', ondeMi() && surecNo() === p0);
+}
+
 /* ================================================================ */
 (async () => {
   adb(['logcat', '-c']);
@@ -135,6 +148,8 @@ async function sekme(ad) {
   await bekle(6000);
   if (!(await baglan())) { console.log('WEBVIEW SOKETI YOK (prova derlemesinde webContentsDebuggingEnabled acik mi?)'); process.exit(2); }
   console.log('BILGI bağlandı · adres ' + (await adres()));
+
+  await oneAl();
 
   // 1) tanıtım
   if (await bas('tanıtım Başla', '.kAlt .ana', /^Başla$/, 30)) {
