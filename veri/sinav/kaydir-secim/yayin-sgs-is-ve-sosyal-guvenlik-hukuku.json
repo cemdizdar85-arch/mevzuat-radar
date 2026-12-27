@@ -152,6 +152,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-e16-issgk-kolay",
+        "id":  "kp-05",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "gecici is goremezlik sigorta kollari",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-k2-issgk-zor",
         "id":  "kp-09",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
@@ -169,18 +177,18 @@
     },
     {
         "etiket":  "sgs-t1-issgk-kolay",
-        "id":  "kp-30",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "fiili hizmet suresi zammi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-issgk-kolay",
         "id":  "kp-01",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "toplu is sozlesmesi",
         "donem":  6,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-issgk-kolay",
+        "id":  "kp-30",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "fiili hizmet suresi zammi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -196,6 +204,14 @@
         "id":  "kp-04",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "is kazasi meslek hastaligi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-issgk-kolay-r2-a",
+        "id":  "kp-06",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "kisa uzun vadeli sigorta kollari",
         "donem":  2,
         "kurtarma":  false
     },
@@ -288,14 +304,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-issgk-kolay",
-        "id":  "kp-05",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "gecici is goremezlik sigorta kollari",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-issgk-kolay",
         "id":  "kp-09",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
@@ -336,19 +344,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-issgk-kolay-r2-a",
-        "id":  "kp-06",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "kisa uzun vadeli sigorta kollari",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-d2-borclar-zor-r2",
         "id":  "kp-03",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "hizmet borclanmasi",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-issgk-cokzor",
+        "id":  "kp-10",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "uzun vadeli sigorta kollari",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -365,14 +373,6 @@
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "sigortali sayilma",
         "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-issgk-cokzor",
-        "id":  "kp-10",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "uzun vadeli sigorta kollari",
-        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -712,11 +712,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-issgk-kolay-r3-a",
-        "id":  "kp-03",
+        "etiket":  "sgs-k13-issgk-zor",
+        "id":  "kp-02",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "sureli fesih",
-        "donem":  3,
+        "konu":  "is kanunu calisma sureleri",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-issgk-cokzor",
+        "id":  "kp-28",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "gecici is goremezlik sigorta kollari",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -725,6 +733,14 @@
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "toplu is sozlesmesi",
         "donem":  6,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-issgk-kolay-r3-a",
+        "id":  "kp-03",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "sureli fesih",
+        "donem":  3,
         "kurtarma":  false
     },
     {
@@ -788,6 +804,14 @@
         "id":  "kp-05",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "is kazasi meslek hastaligi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d3-issgk-zor-r1",
+        "id":  "kp-06",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "kisa uzun vadeli sigorta kollari",
         "donem":  2,
         "kurtarma":  false
     },
@@ -885,14 +909,6 @@
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "sigortali sayilma",
         "donem":  3,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-k13-issgk-zor",
-        "id":  "kp-02",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "is kanunu calisma sureleri",
-        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -1048,14 +1064,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-issgk-kolay",
-        "id":  "kp-28",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "gecici is goremezlik sigorta kollari",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-issgk-cokzor",
         "id":  "kp-20",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
@@ -1104,22 +1112,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d3-issgk-zor-r1",
-        "id":  "kp-06",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "kisa uzun vadeli sigorta kollari",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-e16-issgk-cokzor",
-        "id":  "kp-01",
-        "ders":  "İş ve Sosyal Güvenlik Hukuku",
-        "konu":  "toplu is sozlesmesi",
-        "donem":  6,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-issgk-kolay",
         "id":  "kp-07",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
@@ -1133,6 +1125,14 @@
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "uzun vadeli sigorta kollari",
         "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-e16-issgk-cokzor",
+        "id":  "kp-01",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "toplu is sozlesmesi",
+        "donem":  6,
         "kurtarma":  false
     },
     {
@@ -1184,6 +1184,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t1-issgk-kolay",
+        "id":  "kp-28",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "gecici is goremezlik sigorta kollari",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-p-issgk-kolay-r1-a",
         "id":  "kp-07",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
@@ -1220,6 +1228,14 @@
         "id":  "kp-10",
         "ders":  "İş ve Sosyal Güvenlik Hukuku",
         "konu":  "is kazasi meslek hastaligi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-k2-issgk-zor",
+        "id":  "kp-08",
+        "ders":  "İş ve Sosyal Güvenlik Hukuku",
+        "konu":  "kisa uzun vadeli sigorta kollari",
         "donem":  2,
         "kurtarma":  false
     },
