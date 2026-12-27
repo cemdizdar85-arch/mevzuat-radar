@@ -389,8 +389,10 @@ async function kartDugmesi(desen, dugme) {
       await bekle(9000); await goruntu('konu-dersi');
       const p = await js('({p:!!document.querySelector(".ctPerde"),y:((document.querySelector(".ctPerde")||{}).innerText||"").length,g:getComputedStyle(document.getElementById("ttGeri")).display})');
       sonuc('ücretsiz konu dersi tahtada açıldı', p.p && p.y > 20 && p.g === 'none', JSON.stringify(p));
-      await bas('ders ✕', '.ctPerde button', /✕|×|Kapat/, 10);
-      sonuc('konu dersi ✕ ile kapandı', !(await js('!!document.querySelector(".ctPerde")')));
+      const y0 = yedekSay; await bas('ders ✕', '.ctPerde button', /✕|×|Kapat/, 10);
+      sonuc('konu dersi ✕ GERÇEK dokunuşla kapandı', yedekSay === y0 && !(await js('!!document.querySelector(".ctPerde")')), 'yedek tıklama ' + (yedekSay - y0));
+      const y1 = yedekSay; await bas('konu sayfası ‹', '#ttGeri', null, 10); await bekle(2500);
+      sonuc('konu sayfasında ‹ GERÇEK dokunuşla çalıştı', yedekSay === y1 && !/konu\.html/.test(await adres()), 'yedek tıklama ' + (yedekSay - y1) + ' · adres ' + (await adres()));
     }
     await donma('konu dersi'); await xler('konu dersi');
   }
@@ -442,7 +444,7 @@ async function kartDugmesi(desen, dugme) {
     for (const [sinavAd, yol] of [['Yeterlilik', 'konular.html?ders=finansal-muhasebe'], ['SGS', 'konular.html?sinav=sgs']]) {
       await anaSayfa(); await js('(location.href=' + JSON.stringify(yol) + ',1)'); await bekle(3000);
       if (!(await bekleBul('#kListe .konu .ad', null, 30))) { sonuc('üye konu dersi ' + sinavAd + ': liste açıldı', false); continue; }
-      const secim = await js('(function(){var l=[].slice.call(document.querySelectorAll("#kListe .konu")).filter(function(k){return k.querySelector(".sure")&&!/^Amortisman$/.test(k.querySelector(".ad").innerText.trim());});var k=l[l.length>2?2:0];if(!k)return null;var a=k.querySelector(".ad").innerText.trim(),h=k.querySelector("a.kapak").href;location.href=h;return a+" ("+l.length+" sesli konu)";})()');
+      const secim = await js('(function(){var l=[].slice.call(document.querySelectorAll("#kListe .konu")).filter(function(k){return k.querySelector(".sure")&&!/^Amortisman$|^Gelecek aylara/.test(k.querySelector(".ad").innerText.trim());});var k=l[l.length>2?2:0];if(!k)return null;var a=k.querySelector(".ad").innerText.trim(),h=k.querySelector("a.kapak").href;location.href=h;return a+" ("+l.length+" sesli konu)";})()');
       if (!secim) { sonuc('üye konu dersi ' + sinavAd + ': sesli konu var', false); continue; }
       await bekle(4000);
       if (!(await bas('üye konu dersi ' + sinavAd + ' düğmesi', '#kCalis', null, 30))) continue;
