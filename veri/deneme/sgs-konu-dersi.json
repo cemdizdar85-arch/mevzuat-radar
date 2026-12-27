@@ -2,8 +2,8 @@
  "uretici": "arac/sgs-konu-dersi-esle.js",
  "not": "Staja Giriş: sitedeki konu → yayındaki sesli konu dersinin bölümleri (sırayla). Ders metni YOK; ders verisi ve ses paket kapılı (konu_dersi_getir, cizim-ses-paket). ek = sorusu olmayan konu, yanında sınav kanıtı.",
  "olcum": {
-  "yayinda_konu": 239,
-  "yayinda_bolum": 1587
+  "yayinda_konu": 240,
+  "yayinda_bolum": 1593
  },
  "dersler": {
   "Finansal Muhasebe": {
@@ -8983,6 +8983,44 @@
      "ad": "Payın devri",
      "kisa": "Payı alan ne zaman pay sahibi sayılır?",
      "dk": 3
+    }
+   ],
+   "Ticari işler, ticari davalar ve faiz": [
+    {
+     "id": "konu/sgs-ticaret08-1",
+     "ad": "Ticari iş nedir?",
+     "kisa": "Bu iş ticari iş mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret08-2",
+     "ad": "Ticari hüküm, örf ve âdet",
+     "kisa": "Hâkim önce hangi kurala bakar?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ticaret08-3",
+     "ad": "Ticari dava",
+     "kisa": "Bu dava ticari dava mı?",
+     "dk": 4
+    },
+    {
+     "id": "konu/sgs-ticaret08-4",
+     "ad": "Görevli mahkeme",
+     "kisa": "Bu davaya hangi mahkeme bakar?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret08-5",
+     "ad": "Birlikte borç, kefil, zamanaşımı",
+     "kisa": "Borcun tamamı benden istenir mi?",
+     "dk": 3
+    },
+    {
+     "id": "konu/sgs-ticaret08-6",
+     "ad": "Ticari işlerde faiz",
+     "kisa": "Faize de faiz işler mi?",
+     "dk": 4
     }
    ],
    "Ticaret şirketleri ve şahıs şirketleri": [
