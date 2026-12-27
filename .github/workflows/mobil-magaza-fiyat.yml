@@ -1,0 +1,50 @@
+# ============================================================================
+#  MOBIL - MAGAZA FIYATI = SITE FIYATI  (27.12.2026, Cem: "1 Subat'ta magaza da ayni gun artsin")
+#  Hedefi fiyat-motoru.js'ten okur (elle rakam yok). Elle calistirmada yaz=false yalniz okur.
+#  Zamanli: 1 Subat 2027 00:05 / 01:05 / 06:05 TR (GitHub gecikirse diye uc kez; esitse yazmaz).
+#  Yalniz 2027'de yazar; sonraki yillarda yalniz okur. Bedel: 0 TL.
+#  GORMEZ: 60 gun hareketsiz depoda GitHub zamanli isi durdurur; isin gercekten kostugunu o gun ayrica bak.
+# ============================================================================
+name: Mobil - Magaza fiyati
+
+on:
+  workflow_dispatch:
+    inputs:
+      yaz:
+        description: "true = iki magazaya yaz · false = yalniz oku"
+        default: false
+        type: boolean
+  schedule:
+    - cron: "5 21 31 1 *"
+    - cron: "5 22 31 1 *"
+    - cron: "5 3 1 2 *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobil-magaza-fiyat
+  cancel-in-progress: false
+
+jobs:
+  fiyat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fiyati esitle
+        env:
+          SERVIS_JSON: ${{ secrets.MOBIL_PLAY_SERVIS_JSON }}
+          ASC_ANAHTAR_ID: ${{ secrets.MOBIL_ASC_ANAHTAR_ID }}
+          ASC_YAYINCI_ID: ${{ secrets.MOBIL_ASC_YAYINCI_ID }}
+          ASC_P8: ${{ secrets.MOBIL_ASC_ANAHTAR_P8 }}
+          ELLE_YAZ: ${{ inputs.yaz && '1' || '0' }}
+          OLAY: ${{ github.event_name }}
+        run: |
+          EK=""
+          if [ "$ELLE_YAZ" = "1" ]; then EK="--yaz"; fi
+          if [ "$OLAY" = "schedule" ] && [ "$(date -u +%Y)" = "2027" ]; then EK="--yaz"; fi
+          node mobil/magaza-fiyat.js $EK

@@ -1,14 +1,14 @@
 {
-  "aciklama": "Mağaza (Google Play / App Store) uygulama içi ürünleri — 25.09.2026 Cem kararı: SGS + Yeterlilik birlikte, fiyat = site kuruluş fiyatı ÷ 0,85 idi; 18.10.2026 Cem onayıyla Play TR fiyatı SİTEYLE AYNI (KDV dahil; Google %15 payını biz üstleniriz - 06.10 kararı), API ile yazıldı ve geri okundu. Fiyat Play Console'da girilir; buradaki 'fiyat_tl' yalnız kayıt ve kıyas içindir, uygulama fiyatı mağazadan okur. Ürün→paket eşlemesinin sunucu kopyası radar-app/edge/magaza-dogrula.ts URUNLER; mobil/hazirla-sinavi.js ikisini kıyaslar.",
+  "aciklama": "27.12.2026: fiyatlar sitenin SGS 2027 / Yeterlilik 2027 acilis fiyatina cekildi (KDV dahil); Cem onayiyla Google Play'e 27.12'de yazildi (6/6 geri okundu); App Store iOS 1.9.3 ile yazilacak. 1 Subat 2027 gecisi: .github/workflows/mobil-magaza-fiyat.yml (mobil/magaza-fiyat.js, hedef fiyat-motoru.js'ten). Oncesi: Mağaza (Google Play / App Store) uygulama içi ürünleri — 25.09.2026 Cem kararı: SGS + Yeterlilik birlikte, fiyat = site kuruluş fiyatı ÷ 0,85 idi; 18.10.2026 Cem onayıyla Play TR fiyatı SİTEYLE AYNI (KDV dahil; Google %15 payını biz üstleniriz - 06.10 kararı), API ile yazıldı ve geri okundu. Fiyat Play Console'da girilir; buradaki 'fiyat_tl' yalnız kayıt ve kıyas içindir, uygulama fiyatı mağazadan okur. Ürün→paket eşlemesinin sunucu kopyası radar-app/edge/magaza-dogrula.ts URUNLER; mobil/hazirla-sinavi.js ikisini kıyaslar.",
   "ios_satis": true,
   "ios_satis_not": "30.10.2026 ACILDI (Cem: 1.9.0; Paid Apps Active, IAP anahtari 7BRH39CJF6 Supabase MAGAZA_APPLE_*, 6 urun READY_TO_SUBMIT, Apple TR fiyat 2999/1189.99/1909.99/2500/2999/3449.99). App Store satisi ACIK/KAPALI anahtari. Apple Paid Apps sozlesmesi Active + 6 urun App Store Connect te onayli + magaza-dogrula Apple gizlileri tanimli olunca true yapilir ve iOS yeniden derlenir. false iken iPhone da Paketler ekrani ve Paket sec dugmesi gorunmez.",
   "urunler": [
-    { "id": "sgs",            "ad": "Staja Başlama (SGS) — soru bankası", "paket": "sgs",            "sinav": "sgs",        "ders": 0, "site_tl": 2988, "fiyat_tl": 2988 },
-    { "id": "yeterlilik_1",   "ad": "Yeterlilik — 1 ders",                "paket": "yeterlilik-1",   "sinav": "yeterlilik", "ders": 1, "site_tl": 1188, "fiyat_tl": 1188 },
-    { "id": "yeterlilik_2",   "ad": "Yeterlilik — 2 ders",                "paket": "yeterlilik-2",   "sinav": "yeterlilik", "ders": 2, "site_tl": 1908, "fiyat_tl": 1908 },
-    { "id": "yeterlilik_3",   "ad": "Yeterlilik — 3 ders",                "paket": "yeterlilik-3",   "sinav": "yeterlilik", "ders": 3, "site_tl": 2508, "fiyat_tl": 2508 },
-    { "id": "yeterlilik_4",   "ad": "Yeterlilik — 4 ders",                "paket": "yeterlilik-4",   "sinav": "yeterlilik", "ders": 4, "site_tl": 2988, "fiyat_tl": 2988 },
-    { "id": "yeterlilik_tum", "ad": "Yeterlilik — tüm dersler",           "paket": "yeterlilik-tum", "sinav": "yeterlilik", "ders": 8, "site_tl": 3468, "fiyat_tl": 3468 }
+    { "id": "sgs",            "ad": "SGS 2027 paketi", "paket": "sgs",            "sinav": "sgs",        "ders": 0, "site_tl": 3585.6, "fiyat_tl": 3585.6 },
+    { "id": "yeterlilik_1",   "ad": "Yeterlilik 2027 — 1 ders",                "paket": "yeterlilik-1",   "sinav": "yeterlilik", "ders": 1, "site_tl": 1425.6, "fiyat_tl": 1425.6 },
+    { "id": "yeterlilik_2",   "ad": "Yeterlilik 2027 — 2 ders",                "paket": "yeterlilik-2",   "sinav": "yeterlilik", "ders": 2, "site_tl": 2289.6, "fiyat_tl": 2289.6 },
+    { "id": "yeterlilik_3",   "ad": "Yeterlilik 2027 — 3 ders",                "paket": "yeterlilik-3",   "sinav": "yeterlilik", "ders": 3, "site_tl": 3009.6, "fiyat_tl": 3009.6 },
+    { "id": "yeterlilik_4",   "ad": "Yeterlilik 2027 — 4 ders",                "paket": "yeterlilik-4",   "sinav": "yeterlilik", "ders": 4, "site_tl": 3585.6, "fiyat_tl": 3585.6 },
+    { "id": "yeterlilik_tum", "ad": "Yeterlilik 2027 — tüm dersler",           "paket": "yeterlilik-tum", "sinav": "yeterlilik", "ders": 8, "site_tl": 4161.6, "fiyat_tl": 4161.6 }
   ],
   "dersler": {
     "yeterlilik": ["Finansal Muhasebe", "Finansal Tablolar ve Analizi", "Maliyet Muhasebesi", "Muhasebe Denetimi",

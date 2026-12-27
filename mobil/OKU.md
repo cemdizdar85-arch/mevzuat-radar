@@ -6,12 +6,7 @@
 > yeni ders → mağaza incelemesi YOK.
 
 ## 🔜 SONRAKİ SÜRÜMDE (tek başına sürüm çıkarılmaz; başka işle birlikte)
-- **Ölü sayfa paketten çıkar** (Cem 02.11 "evet, sonraki sürümde"): `hazirla.js` SITE_SAYFALARI'ndaki
-  `en-cok-cikan-sorular.html` uygulamada bozuk — `en-cok-cikan.js`, `en-cok-cikan.css`, `fiyat-motoru.js`
-  pakete girmiyor (3 × 404, "Dersler yükleniyor…"da kalır). Uygulamada bu sayfaya bağ YOK (yalnız katalog.js
-  `sayfalar` listesinde; o liste yalnız son-20-gun.html varlığına bakılıyor), kullanıcı görmüyor. Satırı sil +
-  `hazirla-sinavi.js` sahte depo listesinden (satır ~90 `en-cok-cikan-sorular.html`) çıkar + sınavı koş.
-  02.11 ölçümü: paketleme 1.9.1'den (31.10) beri değişmemiş, bozukluk 1.9.1'de de var.
+- **Konu dersi** (`konu.html`, `konular.html`) uygulamada yok; 1.9.3 soru sayfasındaki bağlarını kaldırır, sesli soru dersi (canlı tahta) vardır.
 - **App Store destek adresi**: sayfada `info@dizdardenetim.com`, Play'de `destek@tetikte.com` → App Store Connect'te eşitle.
 
 ## Ne var, ne yapıyor
@@ -196,3 +191,9 @@ sınavdaki "Paket seç" görünmez. Açmak için sırayla:
   `hazirla-sinavi.js` KIRMIZI düşer. Site tarafı değişince `uygulama/ortak.js` ve `uygulama.js`
   aynı commit'te güncellenir.
 - Sürüm: `mobil/package.json` `version` (kullanıcının gördüğü) + koşu numarası (derleme no).
+
+## Konu dersleri + mağaza fiyatı (27.12.2026, 1.9.4)
+
+- `konular.html` + `konu.html` uygulamada (`hazirla.js` SITE_SAYFALARI). Oturum `TT.istemci()`'den; ücretsiz dersin sesi siteden, üye dersininki `konu_dersi_getir` + imzalı adresten. Giriş: Sınavlar → "Sesli konu dersleri".
+- Fiyat: `node mobil/magaza-fiyat.js` (yalnız okur) · `--yaz` iki mağazaya yazar. Hedef `fiyat-motoru.js`'ten; elle rakam yok. 1 Şubat 2027 00:05 TR'de `mobil-magaza-fiyat.yml` kendiliğinden koşar.
+- GÖRMEZ: gerçek üye hesabıyla konu dersi (yalnız sahte oturumla ölçüldü); zamanlı işin o gün gerçekten koştuğu (1 Şubat'ta bakılır).

@@ -418,6 +418,7 @@ html body .akd.tamam:not(.acik) .akd-no{font-size:0!important}/* 25.12: ✓ işa
     <tr id="ozPkSatir"><td id="ozAd">—</td><td class="sag" id="ozFy">—</td></tr>
     <!-- 08.10 Cem ("indirim alıp fazla ödüyormuş gibi görünüyor"): fiyat sayfası "990 TL + KDV" der, özet yalnız KDV dahil
          yazıyordu -> liste fiyatının KDV dökümü + kodla ne kadar az ödendiği + faturadaki matrah/KDV. -->
+    <tr id="ozDersSatir" style="display:none"><td class="kucuk" id="ozDers" colspan="2"></td></tr>   <!-- 27.12 (dış rapor): seçilen derslerin adı özette yoktu, yanlış ders ödemeden önce fark edilmiyordu -->
     <tr id="ozKdvSatir" style="display:none"><td class="kucuk" colspan="2" id="ozKdv"></td></tr>
     <tr><td class="kucuk" id="ozEr" colspan="2">—</td></tr>
     <tr id="ozIndSatir" style="display:none"><td id="ozIndAd">Kod indirimi</td><td class="sag" id="ozInd">—</td></tr>
@@ -1288,12 +1289,16 @@ document.addEventListener('change', function(e){
     $('ozFaturaSatir').style.display = secili && !document.body.classList.contains('giris-yok') ? '' : 'none';
     ['unvan','vkn','vd'].forEach(function(i){ if(k) $(i).setAttribute('aria-required', 'true'); else $(i).removeAttribute('aria-required'); });
   }
+  /* 27.12: seçilen derslerin adı özette ve kapanan 1. adımda; eksik seçim de yazılır */
+  function dersYazi(){ var n = dersSayisi(secili); if(!n) return ''; var d = secilenDersler(), ne = secili.id.indexOf('kgk-') === 0 ? 'modül' : 'ders';
+    return d.length ? d.join(', ') + (d.length < n ? ' · ' + (n - d.length) + ' ' + ne + ' daha seç' : '') : 'Henüz ' + ne + ' seçmedin'; }
   window.akdOzetCiz = function(){
+    try{ var dy = dersYazi(); $('ozDers').textContent = dy; $('ozDersSatir').style.display = dy ? '' : 'none'; }catch(e){}
     try{ var ern = !secili ? '' : /sgs/.test(secili.id) ? 'sgs' : /yet/.test(secili.id) ? 'yet' : 'yok';   /* 24.11: erişim cümlesi seçili sınava göre */
       Array.prototype.forEach.call(document.querySelectorAll('[data-ern]'), function(e){ e.hidden = !!ern && e.getAttribute('data-ern') !== ern; }); }catch(e){}
     if(secili){
       var dnm = (secili.donemSec && typeof SGS2027_DONEM !== 'undefined') ? SGS2027_DONEM.filter(function(d){ return d.id === secilenDonem(); })[0] : null;   /* 23.11 */
-      $('akd1o').textContent = secili.ad + (dnm ? ' · ' + dnm.ad : '') + ' — ' + tl(odenecekTutar()) + ' TL (KDV dahil)';   /* paket adı ders sayısını zaten taşır */
+      $('akd1o').textContent = secili.ad + (dersYazi() ? ' (' + dersYazi() + ')' : '') + (dnm ? ' · ' + dnm.ad : '') + ' — ' + tl(odenecekTutar()) + ' TL (KDV dahil)';   /* paket adı ders sayısını zaten taşır */
     } else { $('akd1o').textContent = ''; }
     $('akd2o').textContent = [deger('ad'), deger('mail')].filter(Boolean).join(' · ');
     faturaCiz();

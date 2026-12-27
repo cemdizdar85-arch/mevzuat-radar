@@ -236,7 +236,7 @@
       + '<p>' + neden + (x.donem ? '🎯 2016\'dan bu yana ' + SAD() + '\'te <b>' + x.donem + ' sınavda</b> soruldu · en son ' + esc(x.son) + '.' : 'Sınavda henüz sorulmadı.') + '</p>'
       + (x.bas.length ? '<p class="up-bas">Anlatımda: ' + x.bas.slice(0, 5).map(esc).join(' · ') + '</p>' : '')
       + '<div class="up-dug">' + (x.bol ? '<a class="up-b ana" href="' + esc(konuAdr(x)) + '">▶ Konuyu baştan öğren · ' + (x.bol > 1 ? x.bol + ' bölüm · ' : '') + x.dk + ' dk</a>' : x.ses ? '<a class="up-b" href="' + esc(x.ses.adr) + '">▶ Dinle: ' + esc(x.ses.ad) + ' · ' + x.dk + ' dk</a>' : x.dk ? '<a class="up-b ana" href="' + esc(konuAdr(x)) + '">▶ Konu anlatımı · ' + x.dk + ' dk</a>' : '')
-      + (x.soru ? '<a class="up-b' + (x.dk && (!sgs() || x.bol) ? '' : ' ana') + '" href="' + esc(cozAdr(x)) + '">✏️ ' + Math.min(10, x.soru) + ' soru çöz</a>' : '')
+      + (x.soru ? '<a class="up-b' + (x.dk && (!sgs() || x.bol) ? '' : ' ana') + '" href="' + esc(cozAdr(x)) + '">✏️ ' + (x.soru >= 10 ? '10 soru çöz' : 'Bu konunun bütün soruları') + '</a>' : '')
       + (kutuKonu(x).length ? '<a class="up-b" href="' + esc(sgs() ? 'yanlislarim.html' : sgAdr(x, '&yanlis=1')) + '">🔁 Yanlışlarını tekrar çöz (' + kutuKonu(x).length + ')</a>' : '')
       + (x.soru >= 5 && !sgs() ? '<a class="up-b" href="' + esc(sgAdr(x, '&adet=5')) + '">⏱️ 5 soruluk konu sınavı · 11 dk</a>' : '')
       + (x.donem ? '<a class="up-b" href="' + esc(konuAdr(x)) + '#sinavda">🎯 Sınavda nasıl soruldu</a>' : '') + '</div></div></div>';

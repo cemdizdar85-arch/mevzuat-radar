@@ -16,7 +16,7 @@
     ['Tüm derslerin soruları', 'Her soruda tuzağın adı, doğrusu ve kanun maddesi'],
     ['Kısa sınav ve en çok çıkanlar', 'Süreli karışık sınav, çıkmış dönemlere göre seçilmiş sorular'],
     ['Tuzak ve konu haritası', 'Hangi tuzağa düştüğünü ve zayıf konunu karnende gör'],
-    ['Her yerde, internetsiz', 'Dersleri telefona indir; ilerlemen tüm cihazlarında aynı']
+    ['Telefonda ve bilgisayarda', 'Kaldığın yer ve ilerlemen tüm cihazlarında aynı']
   ];
   var st = document.createElement('style');
   st.textContent = [
@@ -93,7 +93,7 @@
         try { localStorage.removeItem('tt_teklif_hosgeldin'); } catch (x) {}
         if (window.TTOlay) window.TTOlay.say('teklif_hosgeldin', true);
         ac(secili(), { etk: 'Hoş geldin · ücretsiz üyeliğin açık', baslik: 'Şimdi sınavın tamamına geç.',
-          alt: '30 ücretsiz soru seni bekliyor. Tam pakette tüm dersler, kısa sınav, en çok çıkanlar ve tuzak haritası var. Tek ödeme, abonelik yok.',
+          alt: '5 örnek soru seni bekliyor. Tam pakette tüm dersler, kısa sınav, en çok çıkanlar ve tuzak haritası var. Tek ödeme, abonelik yok.',
           vazgec: 'Şimdilik ücretsiz sorularla devam et' });
       } else if (++n > 16) clearInterval(t);
     }, 500);

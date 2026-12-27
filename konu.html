@@ -148,13 +148,13 @@ html body .wrap h2.bas{font-size:13px;font-weight:800;letter-spacing:.6px;text-t
     if(!D) D=DL[0];
     var H=HAVUZ.dersler[D.ad], KN=(KANIT&&KANIT.dersler&&KANIT.dersler[D.ad])||{}, sayi={};
     (H.sorular||[]).forEach(function(s){ sayi[s[1]]=(sayi[s[1]]||0)+1; });
-    var L=(H.konular||[]).map(function(ad,i){ if(!ad||(!sayi[i]&&!(SN==='sgs'&&KD&&KD.dersler&&KD.dersler[D.ad]&&KD.dersler[D.ad][ad]))) return null;
+    var L=(H.konular||[]).map(function(ad,i){ if(!ad||(!sayi[i]&&!(KD&&KD.dersler&&KD.dersler[D.ad]&&KD.dersler[D.ad][ad]))) return null;
       var dm={}, sira=[]; (KN[ad]||[]).forEach(function(p){ if(!dm[p[0]]){ dm[p[0]]=[]; sira.push(p[0]); } dm[p[0]].push(p[1]); });
       sira.sort(function(a,b){ return b.localeCompare(a,'tr',{numeric:true}); });
       var dr=(KD&&KD.dersler&&KD.dersler[D.ad]&&KD.dersler[D.ad][ad])||[];
       return { ad:ad, i:i, soru:sayi[i]||0, donem:sira.length, son:sira[0]||'', dm:dm, sira:sira, dersler:dr, dk:dr.reduce(function(t,x){ return t+(+x.dk||0); },0) }; }).filter(Boolean);
     L.sort(function(a,b){ return (b.donem-a.donem)||(a.i-b.i); });
-    KONU=L.filter(function(x){ return nrm(x.ad)===nrm(konuQ); })[0]||L[0];
+    KONU=L.filter(function(x){ return nrm(x.ad)===nrm(konuQ); })[0]; if(!KONU&&konuQ) BILINMEZ=D.kod; KONU=KONU||L[0];   /* 27.12: listede olmayan konu sessizce başka konuyu açıyordu */
     return L;
   }
   function ciz(){

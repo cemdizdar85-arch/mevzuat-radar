@@ -29,7 +29,7 @@ const HAZIRLA = path.join(__dirname, 'hazirla.js');
 
 /* --------- mutasyon kipi: kendini her kapı kör edilmiş olarak koşar, düşmesini bekler --------- */
 if (process.argv.includes('--mutasyon')) {
-  let tutan = 0; const MUT = ['kasa', 'sizinti', 'satis', 'yama', 'ucretsiz', 'ioskilit', 'sayfa'];
+  let tutan = 0; const MUT = ['kasa', 'sizinti', 'satis', 'yama', 'ucretsiz', 'ioskilit', 'sayfa', 'sesli'];
   for (const m of MUT) {
     const r = spawnSync(process.execPath, [__filename], { env: Object.assign({}, process.env, { HZ_MUTASYON: m }), encoding: 'utf8' });
     const dustu = r.status !== 0;
@@ -46,7 +46,7 @@ const KABUK = (yol, ek) => '<!doctype html><html data-kasa-sayfa="' + yol + '" l
   '<script type="text/x-tetikte-kasa" id="kasaAna">const SORULAR=window.__KASA_SORULAR||[];</script><script src="../../kasa-yukle.js"></script></body></html>';
 const VITRIN = (ek, adet) => {
   const d = []; for (let i = 0; i < (adet || 1); i++) d.push({ soru: 'Mal fiyatı artarsa? ' + i, ders: 'D' + (i % 3), dogru: 'B' });
-  return '<!doctype html><html lang="tr"><head><script src="../../paket-kapisi.js"></script></head><body>' +
+  return '<!doctype html><html lang="tr"><head><meta name="viewport" content="width=device-width, initial-scale=1"><script src="../../paket-kapisi.js"></script></head><body>' +
     '<script>const SORULAR=' + JSON.stringify(d) + ';' + (ek || '') + '</script></body></html>';
 };
 
@@ -60,7 +60,7 @@ const SEVIYE = (ek, eksik) => {
     fiyat: '<script src="fiyat-motoru.js?v=20261028z"></script>', uye: '<script src="uye-durumu.js?v=20261028z"></script>'
   };
   if (eksik) delete satir[eksik];
-  return '<!doctype html><html lang="tr"><head>' + satir.canonical + '<link rel="stylesheet" href="stil.css"></head><body>' +
+  return '<!doctype html><html lang="tr"><head><meta name="viewport" content="width=device-width, initial-scale=1">' + satir.canonical + '<link rel="stylesheet" href="stil.css"></head><body>' +
     '<div id="svTeklif"><a href="satin-al.html?paket=sgs">Tam bankayı aç →</a></div><a href="ogrenci.html?sonra=x#uye-ol">Hesap</a><a href="kvkk.html">KVKK</a>' +
     '<script>' + "fetch('veri/seviye/sgs-havuz.json'); var al='fiyat.html';" + (ek || '') + '</script>' +
     [satir.fiyat, satir.uye, satir.sayac, satir.menu, satir.komutcss, satir.komut].filter(Boolean).join('') + '</body></html>';
@@ -72,31 +72,45 @@ const SINAV_GIBI = (ek, kapisiz) => SEVIYE(ek).replace('<link rel="stylesheet" h
   .replace('<a href="ogrenci.html', '<a href="sorular.html#sgs">Soru çöz</a><a href="ogrenci.html');
 /* 31.10 1.9.1 Son 20 Gün: yalnız canonical sökülür; sayfaya özgü satış/giriş bağları hazirla.js `degis` ile çevrilir (gerçek sayfanın biçimi) */
 const ONIZLEME = " var satinAl = KOK + 'satin-al.html?paket=' + (yet ? 'yeterlilik-1' : 'sgs-2027'); /* Yeterlilik'te \"Paketi al\" o dersi seçili; (satin-al ?dersler=) */ var d = dugAna(satinAl, 'Paketi al, bütün soruları aç'); var m = 'Paketi aldığın anda devam';";
-const SON20 = () => '<!doctype html><html lang="tr"><head><link rel="canonical" href="https://tetikte.com/son-20-gun.html"><link rel="stylesheet" href="stil.css"></head><body>' +
+const SON20 = () => '<!doctype html><html lang="tr"><head><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://tetikte.com/son-20-gun.html"><link rel="stylesheet" href="stil.css"></head><body>' +
   '<a href="kampanya-son-20-gun.html">Koşullar</a><script>' + String.raw`
   k.innerHTML='<a class="dg" href="ogrenci.html?sonra='+encodeURIComponent('son-20-gun.html')+'">Giriş yap</a><a class="dg iki" href="smmm-staja-giris-sorulari.html">SGS 2027\'ye hazırlan →</a>';
   k.innerHTML='<a class="dg" href="smmm-staja-giris-sorulari.html">SGS 2027\'ye hazırlan →</a>';
   k.innerHTML='<a class="dg" href="satin-al.html?paket=son20-yet">Sadece Denemeler</a><a class="dg iki" href="ogrenci.html?sonra='+encodeURIComponent('son-20-gun.html?sinav=yeterlilik')+'">Giriş yap</a>';
   k.innerHTML='<h2>Denemeler paketinde yok</h2><a class="dg" href="satin-al.html?paket=son20-yet">Sadece Denemeler</a>';
 ` + '</script></body></html>';
+/* 27.12 sesli ders: gerçek dosyalardaki yama yerleri (biçim değişirse KAPI-SESLI) */
+const KONU_GIT = " location.replace('../../konu.html?' + (p[1] === 'sgs' ? 'sinav=sgs&' : '') + 'ders=' + p[2] + '&konu=' + m[1] + '&sorusuz=1');";
+const TAHTA = "var KOK = 'tahta/'; var T = (function(){ return new URL('kaydir/vitrin/tahta/', document.currentScript ? document.currentScript.src : location.href).href; })(); if (/\\/vitrin\\/ornek-sgs/.test(location.pathname)) { var ko = 1; }";
+const SORU_DERSI = "if (!t) { dugme.__eski = true; dersAc(k, q, dugme, not, sessiz); return; } function basla() { listeAl(0); konuAl(); }";
+/* 27.12 1.9.4 konu sayfaları: gerçek konular.html + konu.html'deki çevrilecek yerler */
+const ISTEMCI = "var sb=null; try{ sb=window.supabase.createClient('https://x.supabase.co','sb_x'); }catch(e){}";
+const KONU_ORTAK = (govde) => '<!doctype html><html lang="tr"><head><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="stil.css"></head><body><script src="kutuphane/supabase-9.9.9.js"></script><script>' + ISTEMCI + govde + '</script>' +
+  '<script data-goatcounter="https://x.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script src="menu.js" defer></script><link rel="stylesheet" href="komut.css"><script src="komut.js" defer></script></body></html>';
+const KONULAR = () => KONU_ORTAK(`a='<a href="ogrenci.html?sonra=konular.html%3F'+(SN==='sgs'?'sinav%3Dsgs%26':'')+'ders%3D'+esc(D.kod)+'">Giriş yap</a>'; ts.href='sorular.html#'+SN;`);
+const KONU = () => KONU_ORTAK(`y0.href='sorular.html#'+SN; t0.href='sorular.html#'+SN; var p='fiyat.html', gir='ogrenci.html?sonra='+encodeURIComponent('konu.html'+location.search); a='<a href="'+p+'">Paketleri gör</a>'; b='<a href="'+p+'">Paketleri gör</a>'; s.src='canli-tahta.js?v=38';`)
+  .replace('<head>', '<head><meta http-equiv="Content-Security-Policy" content="media-src \'self\' blob: https://x.supabase.co; connect-src \'self\' https://x.supabase.co">');
 const SITE_EK_SAHTE = {};
 ['stil.css', 'stil-acik.css', 'tema-bas.js', 'seviye-model.js', 'seviye-model-yet.js', 'nobetci-oynatici.js', 'kutu-esitle.js', 'sinav-sonucu.js',
-  'calisma-ozet.js', 'ayrinti.js', 'tema.js', 'nobetci-sor.js', 'nobetci-notu.js', 'ilerleme-web.js'].forEach((a) => { SITE_EK_SAHTE[a] = '/* ' + a + ' */'; });
+  'calisma-ozet.js', 'ayrinti.js', 'tema.js', 'nobetci-sor.js', 'nobetci-notu.js', 'ders-ilerleme.js', 'ilerleme-web.js', 'acik-dersler.js', 'konu-kapak.js'].forEach((a) => { SITE_EK_SAHTE[a] = '/* ' + a + ' */'; });
 
 function kur(degisiklik) {
   const k = fs.mkdtempSync(path.join(os.tmpdir(), 'hz-sinav-'));
   const d = Object.assign({
     'seviye-testi.html': SEVIYE(),
     'sinav-gibi.html': SINAV_GIBI(),
-    /* 18.10: en çok çıkan konulardan sorular sayfası (iPhone'da gizlenen satış kartı #ecSatis) */
-    'en-cok-cikan-sorular.html': SEVIYE().replace('id="svTeklif"', 'id="ecSatis"'),
-    'son-20-gun.html': SON20()
+    'son-20-gun.html': SON20(),
+    'konular.html': KONULAR(),
+    'konu.html': KONU(),
+    'gorsel/konu/x-kucuk.webp': 'r'
   }, SITE_EK_SAHTE, Object.fromEntries(SITE_DIGER.map((y) => [y, SEVIYE()])), {
     'arac/kasa-modu.json': JSON.stringify({ sayfalar: ['kaydir/sgs/turkce.html'] }),
     'paket-kapisi.js': "s.src = KOK + 'kutuphane/supabase-9.9.9.js';",
     'kutuphane/supabase-9.9.9.js': '/* kütüphane */',
     /* 24.11: önizleme kartı (onizlemeAc) parçaları da gerçek dosyadaki gibi tam 1 kez */
-    'kasa-yukle.js': "var PARCA = 100; async function cek(sb) {} mesaj('x','y', dugme('../../satin-al.html', 'Paketi güncelle'));" + ONIZLEME,
+    'kasa-yukle.js': "var PARCA = 100; async function cek(sb) {} mesaj('x','y', dugme('../../satin-al.html', 'Paketi güncelle'));" + ONIZLEME + KONU_GIT,
+    'canli-tahta.js': TAHTA,
+    'soru-dersi.js': SORU_DERSI,
     'cihaz-kapisi.js': '/* cihaz */',
     'icerik-koruma.js': '/* koruma (09.10) */',
     'captcha.js': '/* captcha */',
@@ -172,6 +186,21 @@ const VAKALAR = [
     d: { 'seviye-testi.html': SEVIYE().replace('id="svTeklif"', 'id="baska"') } },
   { ad: 'yanlışlarım sayfası yok → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*yanlislarim\.html yok/, d: { 'yanlislarim.html': null } },
   { ad: 'canlı deneme yardımcısı (tema.js) yok → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*tema\.js yok/, d: { 'tema.js': null } },
+  { ad: 'canlı tahta ders kökü değişmiş (sesli ders 404 olur) → KAPI-SESLI', bekle: 1, desen: /KAPI-SESLI.*canli-tahta\.js/,
+    d: { 'canli-tahta.js': TAHTA.replace("'tahta/'", "'dersler/'") } },
+  { ad: 'sesli ders betiğinin eski oynatıcı çağrısı değişmiş → KAPI-SESLI', bekle: 1, desen: /KAPI-SESLI.*soru-dersi\.js/,
+    d: { 'soru-dersi.js': SORU_DERSI.replace('dersAc(k,', 'dersAc2(k,') } },
+  /* 27.12 1.9.4 konu sayfaları */
+  { ad: 'konu dersi sayfası yok → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*konu\.html yok/, d: { 'konu.html': null } },
+  { ad: 'konu dersi oturum istemcisi değişmiş (üye girişsiz görünür) → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*konu\.html.*değişim deseni/,
+    d: { 'konu.html': KONU().replace('sb=window.supabase', 'sb=self.supabase') } },
+  { ad: 'konu listesi giriş bağı değişmiş (site hesabına gider) → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*konular\.html.*değişim deseni/,
+    d: { 'konular.html': KONULAR().replace('sonra=konular', 'sonra=liste') } },
+  { ad: 'konu dersinde "Paketleri gör" sayısı değişmiş → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*konu\.html.*değişim deseni/,
+    d: { 'konu.html': KONU().replace('>Paketleri gör<', '>Paketleri göster<') } },
+  { ad: 'konu dersi viewport etiketi değişmiş (✕ saat çubuğunun altında kalır) → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*konu\.html.*viewport/,
+    d: { 'konu.html': KONU().replace('initial-scale=1"', 'initial-scale=1.0"') } },
+  { ad: 'konu kapakları yok → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*kapak yok/, d: { 'gorsel/konu/x-kucuk.webp': null } },
   /* 31.10 1.9.1 Son 20 Gün */
   { ad: 'Son 20 Gün sayfası yok → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*son-20-gun\.html yok/, d: { 'son-20-gun.html': null } },
   { ad: 'Son 20 Gün "SGS 2027\'ye hazırlan" bağı değişmiş (site sayfasına gider) → KAPI-SAYFA', bekle: 1, desen: /KAPI-SAYFA.*son-20-gun\.html.*değişim deseni/,

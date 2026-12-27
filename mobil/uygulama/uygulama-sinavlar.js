@@ -162,6 +162,11 @@
       h += '<a class="ilerKart" href="canli-deneme.html"><span class="iUst"><span class="iAd">Sınav provası<small>' +
         'Herkesle aynı anda, sınav saatinde · ücretsiz</small></span><span class="iDugme">Aç' + ik('ok') + '</span></span></a>';
     }
+    /* 27.12 1.9.4 konu dersleri (sitedeki konular.html + konu.html): liste herkese açık, işaretli ders ücretsiz, kalanı pakette */
+    if (!yu && s !== 'kgk' && sayfaVar('konular.html')) {
+      h += '<a class="ilerKart" href="konular.html' + (s === 'sgs' ? '?sinav=sgs' : '') + '"><span class="iUst"><span class="iAd">Sesli konu dersleri<small>' +
+        (acik ? 'Konunu seç; Nöbetçi tahtada çizerek anlatsın' : 'Tahtada çizerek anlatım · bir konu ücretsiz') + '</small></span><span class="iDugme">Aç' + ik('ok') + '</span></span></a>';
+    }
     if (yu) { $('sinavUst').innerHTML = h; return; }
 
     /* çalışma yolları: 2×2 kart ızgarası, her yolun kendi renkli ikonu; kilit ve "yakında" köşe rozeti */
@@ -184,7 +189,7 @@
     /* 31.10 1.9.1: Son 20 Gün denemeleri (son-20-gun.html; SGS 1 Kasım, Yeterlilik 8 Kasım). Erişimi sayfa sunucudan okur
        (s20_erisim: "Sadece 7 Deneme" alan da açılır, uygulamada paketsiz görünse bile) → satır kilitsiz. */
     /* 24.11 Cem: SGS Son 20 Gün kapandı (sınav 21 Kasım) → SGS'de satır yok */
-    if (s !== 'kgk' && sayfaVar('son-20-gun.html') && !(s !== 'yeterlilik' && Date.now() >= Date.parse('2026-11-22T00:00:00+03:00'))) {
+    if (s !== 'kgk' && sayfaVar('son-20-gun.html') && Date.now() < Date.parse(s === 'yeterlilik' ? '2026-11-29T00:00:00+03:00' : '2026-11-22T00:00:00+03:00')) {
       var yetS = s === 'yeterlilik', acT = Date.parse(yetS ? '2026-11-08T00:00:00+03:00' : '2026-11-01T00:00:00+03:00');
       h += '<a class="srt" href="son-20-gun.html' + (yetS ? '?sinav=yeterlilik' : '') + '">' + ik('takvim') + '<span class="ad">Son 20 Gün denemeleri<small>' +
         (Date.now() < acT ? (yetS ? '8' : '1') + ' Kasım\'da açılıyor · takvimin hazır' : (yetS ? 'Ders ders denemeler' : '7 deneme') + ', çalışma görevleri, takvimin') + '</small></span>' + OK + '</a>';
@@ -244,7 +249,7 @@
     var kilitli = o.paket.filter(function (d) { return o.acik.indexOf(d.yol) < 0; });
     if (!kilitli.length && !o.yakin.length) { kl.innerHTML = ''; kl.classList.add('gizle'); return; }
     kl.classList.remove('gizle');
-    var k = '<span class="etk">' + (o.acik.length ? 'Paketinde olmayanlar' : 'Tam soru bankası') + '</span><div class="satirlar">';
+    var k = '<span class="etk">' + (o.acik.length ? 'Paketinde olmayanlar' : 'Tam paket') + '</span><div class="satirlar">';
     kilitli.forEach(function (d) {
       k += '<button type="button" class="srt kilit" data-kilitac="1">' + ik('kilit') + '<span class="ad">' + esc(d.baslik) +
         '<small>Pakette</small></span>' + OK + '</button>';

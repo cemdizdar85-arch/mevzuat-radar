@@ -12,6 +12,9 @@
   window.addEventListener('unhandledrejection', function (e) { yolla('/hata', { h: String(e.reason && e.reason.message || e.reason).slice(0, 160), s: location.pathname }); });
   /* dokunuş sayacı: prova her gerçek dokunuştan sonra bakar → dokunuş sayfaya ULAŞTI mı (araç mı uygulama mı ayrımı) */
   window.__ttDok = 0;
+  /* 27.12: iOS 26'da "Başla"ya dokunuldu, ekran ilerlemedi → hangi olay geldi, hangisi gelmedi (touchstart var, click yok mu) */
+  window.__ttOlay = [];
+  ['touchstart', 'touchend', 'touchcancel', 'pointercancel', 'click'].forEach(function (t) { window.addEventListener(t, function (e) { __ttOlay.push(t + '@' + Math.round(performance.now()) + (e.target && e.target.className ? '.' + String(e.target.className).slice(0, 12) : '')); if (__ttOlay.length > 40) __ttOlay.shift(); }, true); });
   ['touchstart', 'pointerdown', 'click'].forEach(function (t) { window.addEventListener(t, function () { window.__ttDok++; }, true); });
   var sayfa = Math.random().toString(36).slice(2);
   function dongu() {

@@ -20,17 +20,17 @@
 
   /* ---- SAF İŞLEVLER (Node öz-sınavı bunları çağırır) ---- */
   /* durum {n, son:[[id, 1|0]...] (en çok 10), davet} + yeni cevap → {durum, goster} */
-  function ilerle(durum, id, dogru) {
+  function ilerle(durum, id, dogru, bos) {   /* 27.12: bos = "Bilmiyorum"; 10 cevaba sayılır, yanlış değil boş yazılır */
     var d = { n: (durum && +durum.n) || 0, son: ((durum && durum.son) || []).slice(), davet: !!(durum && durum.davet) };
-    d.n++; d.son.push([String(id), dogru ? 1 : 0]); if (d.son.length > ARA) d.son = d.son.slice(-ARA);
+    d.n++; d.son.push(bos ? [String(id), 0, 1] : [String(id), dogru ? 1 : 0]); if (d.son.length > ARA) d.son = d.son.slice(-ARA);
     var goster = MUT === 'her-cevap' ? true : d.n % ARA === 0;
     return { durum: d, goster: goster, davet: goster && d.n >= DAVET && !d.davet };
   }
   /* son 10 → {dogru, toplam, zayif:{konu, yanlis}|null}. zayıf = en çok yanlış; eşitlikte kanıtı çok olan (sınavda sık) */
   function ozet(son, idKonu, kanit) {
-    var dogru = 0, yan = {};
+    var dogru = 0, bosSay = 0, yan = {};
     son.forEach(function (x) {
-      if (x[1]) { dogru++; return; }
+      if (x[1]) { dogru++; return; } if (x[2]) bosSay++;
       var k = idKonu[x[0]]; if (!k) return;
       yan[k] = (yan[k] || 0) + 1;
     });
@@ -39,7 +39,7 @@
       var kd = donemSay(kanit && kanit[k]);
       if (!z || yan[k] > z.yanlis || (MUT !== 'esitlik' && yan[k] === z.yanlis && kd > z.kd)) z = { konu: k, yanlis: yan[k], kd: kd };
     });
-    return { dogru: dogru, toplam: son.length, zayif: z ? { konu: z.konu, yanlis: z.yanlis } : null };
+    var s = { dogru: dogru, toplam: son.length, zayif: z ? { konu: z.konu, yanlis: z.yanlis } : null }; if (bosSay) s.bos = bosSay; return s;
   }
   /* kanıt [[dönem, soru]...] → farklı dönem sayısı (rakamın TEK kaynağı) */
   function donemSay(liste) {
@@ -72,14 +72,14 @@
     if (veri) return Promise.resolve(veri);
     if (bekle) return bekle;
     bekle = Promise.all([jsonAl(A.kok + 'veri/deneme/smmm-ders-havuz.json'), jsonAl(A.kok + 'veri/deneme/smmm-konu-kanit.json')]).then(function (r) {
-      var hv = r[0], kn = r[1], idKonu = {}, kanit = {}, ders = A.ders, pencere = '', donem = 0, ad = '';
+      var hv = r[0], kn = r[1], idKonu = {}, sayi = {}, kanit = {}, ders = A.ders, pencere = '', donem = 0, ad = '';
       if (hv && hv.dersler) {
         ad = Object.keys(hv.dersler).filter(function (x) { return trk(x) === trk(ders); })[0] || '';
         var h = ad && hv.dersler[ad];
-        if (h) h.sorular.forEach(function (x) { var k = h.konular[x[1]]; if (k) idKonu[String(x[0])] = k; });
+        if (h) h.sorular.forEach(function (x) { var k = h.konular[x[1]]; if (k) { idKonu[String(x[0])] = k; sayi[k] = (sayi[k] || 0) + 1; } });
       }
       if (kn && kn.dersler && ad) { kanit = kn.dersler[ad] || {}; pencere = kn.pencere || ''; donem = +kn.donem || 0; }
-      veri = { idKonu: idKonu, kanit: kanit, pencere: pencere, donem: donem, ders: ad || ders };
+      veri = { idKonu: idKonu, sayi: sayi, kanit: kanit, pencere: pencere, donem: donem, ders: ad || ders };
       bekle = null; return veri;
     });
     return bekle;
@@ -126,19 +126,20 @@
       var deneme = A.kok + 'sinav-gibi.html?tur=ders&sinav=smmm&ders=' + encodeURIComponent(v.ders);
       h += '<div class="etk">🧭 Nöbetçi notu · bu derste ' + d.n + ' cevap</div>';
       h += '<div class="buyuk">' + o.toplam + '\'da ' + o.dogru + ' doğru</div>';
+      if (o.dogru < o.toplam) { var ynl = o.toplam - o.dogru - (o.bos || 0); h += '<p>Son ' + o.toplam + ' cevabın: ' + [ynl ? ynl + ' yanlış' : '', o.bos ? o.bos + ' boş' : ''].filter(Boolean).join(', ') + '.</p>'; }
       if (z) {
         var kl = v.kanit[z.konu], ds = donemSay(kl);
-        h += '<p>Bu ' + o.toplam + ' soruda en çok <b>' + esc(window.ttKonuAdi ? window.ttKonuAdi(z.konu) : z.konu) + '</b> konusunda zorlandın (' + z.yanlis + ' yanlış).</p>';
+        h += '<p>Bu ' + o.toplam + ' soruda en çok <b>' + esc(window.ttKonuAdi ? window.ttKonuAdi(z.konu) : z.konu) + '</b> konusunda zorlandın (' + z.yanlis + ' soru kaçırdın).</p>';
         if (ds && v.pencere && v.donem) {
           h += '<p>Bu konu ' + esc(v.pencere.replace('-', '–')) + ' arasındaki ' + v.donem + ' sınavın <b>' + ds + '</b>\'' + ek(ds) + ' soruldu.</p>';
           h += '<details><summary>Kanıt: hangi sınav, kaçıncı soru</summary>' + esc(kanitMetni(kl)) + '</details>';
         }
       } else if (o.dogru === o.toplam) h += '<p>Bu ' + o.toplam + ' soruda yanlışın yok. Böyle devam.</p>';
-      else h += '<p>Yanlışların farklı konulara dağılmış; tek bir konuda yığılma yok.</p>';
+      else h += '<p>Kaçırdığın sorular farklı konulara dağılmış; tek bir konuda yığılma yok.</p>';
       if (davet && !A.ios) h += '<div class="dav"><p style="margin:0 0 8px"><b>Ders denemesine hazırsın.</b> Biçim: 20 soru, 45 dakika, yanlış doğrunun 0,25\'ini götürür.</p>'
         + '<div class="d" style="margin:0"><a class="ana" href="' + esc(deneme) + '">Ders denemesini başlat →</a></div></div>';
       h += '<div class="d">';
-      if (z && !A.ios) h += '<a class="' + (davet ? '' : 'ana') + '" href="' + esc(deneme + '&konu=' + encodeURIComponent(z.konu) + '&adet=10') + '">Bu konudan 10 soru →</a>';
+      if (z && !A.ios) h += '<a class="' + (davet ? '' : 'ana') + '" href="' + esc(deneme + '&konu=' + encodeURIComponent(z.konu) + '&adet=10') + '">' + ((v.sayi || {})[z.konu] < 10 ? 'Bu konunun bütün soruları' : 'Bu konudan 10 soru') + ' →</a>';
       if (o.dogru < o.toplam && typeof A.tekrar === 'function') h += '<button type="button" data-nn="tekrar">Yanlışlarımı yeniden çöz</button>';
       h += '<button type="button" data-nn="devam"' + (z || davet ? '' : ' class="ana"') + '>Devam</button></div>';
       stil();
@@ -162,9 +163,9 @@
       A = { yol: o.yol, kok: o.kok || '', ders: o.ders || '', tekrar: o.tekrar || null, ios: !!o.ios };
       veriAl();
     },
-    cevap: function (id, dogru) {
+    cevap: function (id, dogru, bos) {
       if (!A || id == null) return;
-      var r = ilerle(oku(), id, dogru);
+      var r = ilerle(oku(), id, dogru, bos);
       if (r.davet) r.durum.davet = true;
       yaz(r.durum);
       if (r.goster) setTimeout(function () { goster(r.durum, r.davet); }, 1400);

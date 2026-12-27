@@ -33,6 +33,8 @@ t('doğru sayısı ve toplam', o1.dogru === 1 && o1.toplam === 5);
 t('zayıf konu = en çok yanlış (A 2 > B 1); konusuz yanlış sayılmaz', o1.zayif.konu === 'A' && o1.zayif.yanlis === 2);
 const o2 = S.ozet([['a1', 0], ['b1', 0]], idKonu, kanit);
 t('eşitlikte sınavda daha sık sorulan konu (B 3 dönem > A 2)', o2.zayif.konu === 'B');
+/* 27.12: 8 doğru 1 yanlış 1 "Bilmiyorum" → not 10'da 8 yazar, boş ayrı sayılır (eskiden Bilmiyorum hiç sayılmıyordu) */
+{ let e = null, r; for (let i = 0; i < 10; i++) { r = S.ilerle(e, 'z' + i, i < 8, i === 9); e = r.durum; } const o = S.ozet(e.son, idKonu, kanit); t('Bilmiyorum 10 cevaba sayılır, boş yazılır', r.goster && o.dogru === 8 && o.toplam === 10 && o.bos === 1); }
 t('hepsi doğruysa zayıf konu yok', S.ozet([['a1', 1], ['b1', 1]], idKonu, kanit).zayif === null);
 t('dönem sayısı FARKLI dönemdir (4 satır, 3 dönem)', S.donemSay(kanit.B) === 3 && S.donemSay([]) === 0 && S.donemSay(null) === 0);
 t('kanıt metni dönem dönem gruplanır', S.kanitMetni(kanit.B) === '2026/1: soru 2 · 2025/3: soru 5 · 2024/1: soru 3, 7');

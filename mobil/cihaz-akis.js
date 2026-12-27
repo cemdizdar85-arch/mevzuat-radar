@@ -221,7 +221,10 @@ async function sekme(ad) {
   // 4b) 31.10 1.9.1 (Ders ders çöz’den ÖNCE: o adım Sınavlar sekmesini ders listesinde bırakıyor, ilk koşu 41214243165 satırı bulamadı): Son 20 Gün (Sınavlar → "Son 20 Gün denemeleri" → son-20-gun.html; denemeler sunucudan s20_liste)
   await anaSayfa(); await sekme('Sınavlar');
   if (!(await bekleBul('a', /Son 20 Gün denemeleri/, 10))) console.log('BILGI Son 20 Gün yok · sınavlar ekranı: ' + String(await js('(document.getElementById("sinavUst")||{}).innerText||""')).replace(/\s+/g, ' ').slice(0, 300));
-  if (await bas('Son 20 Gün satırı', 'a', /Son 20 Gün denemeleri/, 10)) {
+  /* 27.12: iki sınav da geçti (21 ve 28 Kasım) → satır görünmemeli */
+  if (Date.now() >= Date.parse('2026-11-29T00:00:00+03:00')) {
+    sonuc('Sınavı geçmiş Son 20 Gün satırı görünmüyor', !(await bul('a', /Son 20 Gün denemeleri/)), await adres());
+  } else if (await bas('Son 20 Gün satırı', 'a', /Son 20 Gün denemeleri/, 10)) {
     const dn = await bekleBul('#denemeler .dn', null, 30);
     await bekle(1500); goruntu('son-20-gun');
     const d = await js(`({a:location.pathname.replace(/^.*\\//,''), dn:document.querySelectorAll('#denemeler .dn').length,
@@ -231,6 +234,23 @@ async function sekme(ad) {
     sonuc('Son 20 Gün: site satış bağı yok, giriş/paket uygulama içinde', d.satis === 0 && /index\.html#giris/.test(d.paket) && /index\.html#paketler/.test(d.paket), d.paket);
     await donma('Son 20 Gün');
     await xler('Son 20 Gün');
+  }
+
+  // 4c) 27.12 1.9.4 konu dersi: Sınavlar → "Sesli konu dersleri" → ücretsiz konu → ders tahtası açılır, ✕ ile kapanır
+  await anaSayfa(); await sekme('Sınavlar');
+  if (await bas('Sesli konu dersleri kartı', 'a', /Sesli konu dersleri/, 10)) {
+    const ilk = await bekleBul('#kListe .konu .ad', null, 30); goruntu('konu-listesi');
+    const l = await js('({a:location.pathname.replace(/^.*\\//,""),n:document.querySelectorAll("#kListe .konu").length,u:document.querySelectorAll("#kListe .ucr").length})');
+    sonuc('konu listesi açıldı, konular siteden geldi', !!ilk && l.a === 'konular.html' && l.n > 10 && l.u === 1, JSON.stringify(l));
+    await js('(function(){var u=document.querySelector("#kListe .ucr");if(u)location.href=u.closest(".konu").querySelector(".ad").href;})()'); await bekle(4000);
+    if (await bas('konuyu öğren düğmesi', '#kCalis', null, 30)) {
+      await bekle(9000); goruntu('konu-dersi');
+      const p = await js('({p:!!document.querySelector(".ctPerde"),y:((document.querySelector(".ctPerde")||{}).innerText||"").length,g:getComputedStyle(document.getElementById("ttGeri")).display})');
+      sonuc('ücretsiz konu dersi tahtada açıldı', p.p && p.y > 20 && p.g === 'none', JSON.stringify(p));
+      await bas('ders ✕', '.ctPerde button', /✕|×|Kapat/, 10);
+      sonuc('konu dersi ✕ ile kapandı', !(await js('!!document.querySelector(".ctPerde")')));
+    }
+    await donma('konu dersi'); await xler('konu dersi');
   }
 
   // 5) Ders ders çöz → Denetim (girişsiz)

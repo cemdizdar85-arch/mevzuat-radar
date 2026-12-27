@@ -90,7 +90,7 @@
 
     var ks = kartlar(), a = akis();
     /* 12.10 NÖBETÇİ NOTU (nobetci-notu.js): bitirme ders sayfasında her 10 cevapta bir kart. Tek kartta yok. İnmezse sayfa aynen. */
-    if (/^kaydir\/smmm\//.test(YOL) && !tek && !yalnizKutu) yukle(KOK + 'nobetci-notu.js?v=20261226a').then(function () {
+    if (/^kaydir\/smmm\//.test(YOL) && !tek && !yalnizKutu) yukle(KOK + 'nobetci-notu.js?v=20261227a').then(function () {
       var s0 = (typeof SORULAR !== 'undefined' && SORULAR[0]) || {};
       if (window.ttNobetciNotu) window.ttNobetciNotu.kur({ yol: YOL, kok: KOK, ders: String(s0.ders || ''), tekrar: typeof kutuEkraniAc === 'function' ? kutuEkraniAc : null });
     }).catch(function () {});
@@ -111,6 +111,13 @@
       if (!tek && !derin) yereGit();
     });
     function cevapBagla(k, i) {
+      /* 27.12 (dış rapor): "Bilmiyorum" Nöbetçi notuna sayılmıyordu; set raporu 8 doğru 1 yanlış 1 boş derken not "10'da 9" diyordu */
+      var bm = k.querySelector('.bilmiyorum');
+      if (bm) bm.addEventListener('click', function () { if (k.__ttcevap) return; setTimeout(function () {
+        var q = (typeof SORULAR !== 'undefined' && SORULAR[i]) || {};
+        if (k.__ttcevap || !k.querySelector('.sik.dogru')) return;
+        k.__ttcevap = 1; if (window.ttNobetciNotu && q.id != null) window.ttNobetciNotu.cevap(q.id, false, true);
+      }, 0); });
       [].forEach.call(k.querySelectorAll('.sik'), function (s) {
         s.addEventListener('click', function () {
           if (k.__ttcevap) return;

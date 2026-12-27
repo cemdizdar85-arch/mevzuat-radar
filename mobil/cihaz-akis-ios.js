@@ -169,9 +169,10 @@ async function bekleBul(secici, metin, sn) {
   while (Date.now() < son) { try { const o = await bul(secici, metin); if (o) return o; } catch (e) { } await bekle(700); }
   return null;
 }
+async function olayYaz() { try { console.log('BILGI son dokunuş olayları: ' + (await jsBir('(window.__ttOlay||[]).slice(-12).join(" ")+" · şimdi "+Math.round(performance.now())', 10))); } catch (e) { console.log('BILGI dokunuş olayları okunamadı'); } }
 async function bas(ad, secici, metin, sn) {
   const o = await bekleBul(secici, metin, sn || 20);
-  if (!o) { sonuc(ad + ' bulundu', false, secici); return false; }
+  if (!o) { sonuc(ad + ' bulundu', false, secici); await olayYaz(); return false; }
   if (!o.ustte) { sonuc(ad + ' dokunulabilir (örtülü değil)', false, 'üstünde ' + o.ortu); return false; }
   await dokun(o); await bekle(1500); return true;
 }
@@ -244,7 +245,8 @@ async function altDugmeler(ad) {
   }
   /* "Sonraki" gerçekten ilerletiyor mu (üstteki "1/5" sayacı) */
   /* ekrandaki kartın sayacı (16.10: ekran dışındaki önceki kartın "1/5"i okunuyordu; görüntüde 2/5'e geçmişti) */
-  const sayac = () => js(`(function(){var e=[].slice.call(document.querySelectorAll('body *')).filter(function(e){var r=e.getBoundingClientRect();return e.children.length===0&&/^\\d+\\/\\d+$/.test((e.textContent||'').trim())&&r.height>0&&r.top>=0&&r.bottom<=innerHeight;})[0];return e?e.textContent.trim():null;})()`);
+  /* 27.12: site sayaci "1/5" yerine "Soru 1/5" yaziyor; eski desen bulamayip null → null ile DUSTU verdi (dugme calisiyordu, 393x852 olculdu) */
+  const sayac = () => js(`(function(){var e=[].slice.call(document.querySelectorAll('body *')).filter(function(e){var r=e.getBoundingClientRect();return e.children.length===0&&/^(Soru )?\\d+\\/\\d+$/.test((e.textContent||'').trim())&&r.height>0&&r.top>=0&&r.bottom<=innerHeight;})[0];return e?e.textContent.trim():null;})()`);
   const once = await sayac();
   const s = await olc('/^Sonraki/');
   if (s && s.ustte && s.tasma === 0) {
@@ -376,6 +378,25 @@ async function kartDugmesi(desen, dugme) {
     await xler('seviye testi');
   }
 
+  // 4c) 27.12 1.9.4 konu dersi: Sınavlar → "Sesli konu dersleri" → ücretsiz konu → ders tahtası açılır, ✕ ile kapanır
+  await anaSayfa(); await sekme('Sınavlar');
+  if (await bas('Sesli konu dersleri kartı', 'a', /Sesli konu dersleri/, 10)) {
+    const ilk = await bekleBul('#kListe .konu .ad', null, 30); await goruntu('konu-listesi');
+    const l = await js('({a:location.pathname.replace(/^.*\\//,""),n:document.querySelectorAll("#kListe .konu").length,u:document.querySelectorAll("#kListe .ucr").length})');
+    sonuc('konu listesi açıldı, konular siteden geldi', !!ilk && l.a === 'konular.html' && l.n > 10 && l.u === 1, JSON.stringify(l));
+    await js('(function(){var u=document.querySelector("#kListe .ucr");if(u)location.href=u.closest(".konu").querySelector(".ad").href;})()'); await bekle(4000);
+    if (await bas('konuyu öğren düğmesi', '#kCalis', null, 30)) {
+      await bekle(9000); await goruntu('konu-dersi');
+      const p = await js('({p:!!document.querySelector(".ctPerde"),y:((document.querySelector(".ctPerde")||{}).innerText||"").length,g:getComputedStyle(document.getElementById("ttGeri")).display})');
+      sonuc('ücretsiz konu dersi tahtada açıldı', p.p && p.y > 20 && p.g === 'none', JSON.stringify(p));
+      const y0 = yedekSay; await bas('ders ✕', '.ctPerde button', /✕|×|Kapat/, 10);
+      sonuc('konu dersi ✕ GERÇEK dokunuşla kapandı', yedekSay === y0 && !(await js('!!document.querySelector(".ctPerde")')), 'yedek tıklama ' + (yedekSay - y0));
+      const y1 = yedekSay; await bas('konu sayfası ‹', '#ttGeri', null, 10); await bekle(2500);
+      sonuc('konu sayfasında ‹ GERÇEK dokunuşla çalıştı', yedekSay === y1 && !/konu\.html/.test(await adres()), 'yedek tıklama ' + (yedekSay - y1) + ' · adres ' + (await adres()));
+    }
+    await donma('konu dersi'); await xler('konu dersi');
+  }
+
   // 5) Ders ders çöz (iPhone'da kilitli dersler gizli olabilir → yoksa bilgi)
   await anaSayfa(); await sekme('Sınavlar');
   if (await bekleBul('button,a', /Ders ders çöz/, 6)) {
@@ -418,6 +439,20 @@ async function kartDugmesi(desen, dugme) {
       await goruntu('paketli-ders');
       sonuc('paketli ders: soru kasadan 45 sn içinde geldi', !!sik, 'adres ' + (await adres()));
       if (sik) { await donma('paketli ders sayfası'); await satisYok('paketli ders sayfası'); await xler('paketli ders sayfası'); }
+    }
+    // 27.12 (Cem "bunların hepsini sen denetleyeceksin"): ÜYE KONU DERSİ — iki sınavda da pakete bağlı (Ücretsiz etiketsiz) ders açılır, sesi gelir
+    for (const [sinavAd, yol] of [['Yeterlilik', 'konular.html?ders=finansal-muhasebe'], ['SGS', 'konular.html?sinav=sgs']]) {
+      await anaSayfa(); await js('(location.href=' + JSON.stringify(yol) + ',1)'); await bekle(3000);
+      if (!(await bekleBul('#kListe .konu .ad', null, 30))) { sonuc('üye konu dersi ' + sinavAd + ': liste açıldı', false); continue; }
+      const secim = await js('(function(){var l=[].slice.call(document.querySelectorAll("#kListe .konu")).filter(function(k){return k.querySelector(".sure")&&!/^Amortisman$|^Gelecek aylara/.test(k.querySelector(".ad").innerText.trim());});var k=l[l.length>2?2:0];if(!k)return null;var a=k.querySelector(".ad").innerText.trim(),h=k.querySelector("a.kapak").href;location.href=h;return a+" ("+l.length+" sesli konu)";})()');
+      if (!secim) { sonuc('üye konu dersi ' + sinavAd + ': sesli konu var', false); continue; }
+      await bekle(4000);
+      if (!(await bas('üye konu dersi ' + sinavAd + ' düğmesi', '#kCalis', null, 30))) continue;
+      await bekle(10000); await goruntu('uye-konu-' + sinavAd);
+      const u = await js('({p:!!document.querySelector(".ctPerde"),y:((document.querySelector(".ctPerde")||{}).innerText||"").length,k:((document.getElementById("kKilit")||{}).innerText||"").slice(0,40),s:performance.getEntriesByType("resource").filter(function(r){return /\\.mp3/.test(r.name)}).length})');
+      sonuc('üye konu dersi ' + sinavAd + ': pakete bağlı ders tahtada açıldı, kilit yok', u.p && u.y > 20 && !u.k, secim + ' ' + JSON.stringify(u));
+      sonuc('üye konu dersi ' + sinavAd + ': ses dosyası istendi', u.s > 0, u.s + ' dosya');
+      await xler('üye konu dersi ' + sinavAd);
     }
     // temizlik: yalnız BU cihazın oturumu kapanır (scope local); hesabın başka cihazlardaki oturumları kalır
     await anaSayfa();
