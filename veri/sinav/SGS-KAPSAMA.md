@@ -3,24 +3,24 @@
 > Türetilmiştir (`arac/sgs-konu-kapsama.js`), **elle düzenlenmez**. Hedef: sitede **1 kat** (son 10 yılda çıkan soru sayısı kadar × 1). Pencere: 2016+ (32 dönem).
 > Eşleme sözlüğü: `veri/sinav/sgs-konu-es.json` (aynı konunun farklı arşiv adları tek kümede). Tam liste: `veri/fabrika/sgs-konu-kapsama.csv`.
 
-Sitede sayfadan okunan soru: **4.906** (kasa modundaki sayfa seçim dosyasından) · konu kümesi: 2.450 · sözlükte olmayan arşiv etiketi: **0**
+Sitede sayfadan okunan soru: **4.985** (kasa modundaki sayfa seçim dosyasından) · konu kümesi: 2.450 · sözlükte olmayan arşiv etiketi: **0**
 
 | Ders | Çıkmış konu | Son 10 yılda çıkan soru | Sınav başı | Sitede | VAR | AZ | Hiç yok (2+ dönem) | Hiç yok (1 dönem) | 3+ dönem konularda hedefe eksik |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Finansal Muhasebe | 483 | 897 | 28,0 | 1057 | 268 | 40 | 8 | 167 | 46 |
-| Denetim | 284 | 495 | 15,5 | 687 | 169 | 17 | 2 | 96 | 11 |
+| Finansal Muhasebe | 483 | 897 | 28,0 | 1070 | 272 | 38 | 7 | 166 | 42 |
+| Denetim | 284 | 495 | 15,5 | 705 | 174 | 15 | 2 | 93 | 10 |
 | Yabancı Dil | 85 | 321 | 10,0 | 374 | 63 | 1 | 0 | 21 | 1 |
-| Maliyet Muhasebesi | 139 | 266 | 8,3 | 391 | 102 | 5 | 1 | 31 | 1 |
+| Maliyet Muhasebesi | 139 | 266 | 8,3 | 395 | 103 | 4 | 1 | 31 | 0 |
 | Matematik | 115 | 254 | 7,9 | 474 | 61 | 3 | 1 | 50 | 3 |
 | Türkçe | 127 | 225 | 7,0 | 164 | 41 | 5 | 1 | 80 | 7 |
-| Vergi Hukuku | 162 | 206 | 6,4 | 172 | 48 | 8 | 1 | 105 | 4 |
-| Ticaret Hukuku | 120 | 205 | 6,4 | 210 | 53 | 10 | 0 | 57 | 6 |
-| Mali Tablolar Analizi | 94 | 192 | 6,0 | 233 | 54 | 12 | 4 | 24 | 6 |
-| Ekonomi | 137 | 190 | 5,9 | 171 | 54 | 5 | 1 | 77 | 3 |
-| İş ve Sosyal Güvenlik Hukuku | 97 | 187 | 5,8 | 193 | 46 | 9 | 1 | 41 | 4 |
+| Vergi Hukuku | 162 | 206 | 6,4 | 180 | 51 | 6 | 1 | 104 | 3 |
+| Ticaret Hukuku | 120 | 205 | 6,4 | 227 | 57 | 6 | 0 | 57 | 4 |
+| Mali Tablolar Analizi | 94 | 192 | 6,0 | 236 | 54 | 12 | 4 | 24 | 6 |
+| Ekonomi | 137 | 190 | 5,9 | 173 | 54 | 5 | 1 | 77 | 3 |
+| İş ve Sosyal Güvenlik Hukuku | 97 | 187 | 5,8 | 198 | 48 | 9 | 0 | 40 | 4 |
 | Meslek Hukuku | 91 | 187 | 5,8 | 183 | 46 | 5 | 0 | 40 | 18 |
-| Borçlar Hukuku | 92 | 178 | 5,6 | 240 | 62 | 6 | 0 | 24 | 4 |
-| Maliye | 120 | 172 | 5,4 | 178 | 34 | 8 | 4 | 74 | 6 |
+| Borçlar Hukuku | 92 | 178 | 5,6 | 246 | 63 | 5 | 0 | 24 | 3 |
+| Maliye | 120 | 172 | 5,4 | 181 | 36 | 7 | 4 | 73 | 5 |
 | Atatürk İlkeleri ve İnkılap Tarihi | 114 | 159 | 5,0 | 176 | 36 | 1 | 0 | 77 | 2 |
 | Muhasebe (ders ayrılmadı) | 2 | 3 | 0,1 | 2 | 0 | 1 | 0 | 1 | 0 |
 | Genel Kultur-Genel Yetenek (ders ayrılmadı) | 0 | 0 | 0,0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -28,9 +28,9 @@ Sitede sayfadan okunan soru: **4.906** (kasa modundaki sayfa seçim dosyasından
 
 ## Hedefe eksik
 
-- 3+ dönem çıkmış: **74 konu / 122 soru**
-- 2 dönem çıkmış: 84 konu / 107 soru
-- 1 dönem çıkmış: 967 konu / 969 soru
+- 3+ dönem çıkmış: **65 konu / 111 soru**
+- 2 dönem çıkmış: 78 konu / 99 soru
+- 1 dönem çıkmış: 960 konu / 962 soru
 
 ## Birden çok dönem çıkmış, sitede hiç sorusu olmayan
 
@@ -47,8 +47,6 @@ Sitede sayfadan okunan soru: **4.906** (kasa modundaki sayfa seçim dosyasından
 | Finansal Muhasebe | tms 16 yeniden degerleme modeli | 2 / 2 | 2022/3 |
 | Finansal Muhasebe | gelir vergisi kanunu | 2 / 2 | 2016/2 |
 | Finansal Muhasebe | gayrimenkul sermaye iradi | 2 / 2 | 2020/2 |
-| Finansal Muhasebe | tasima gideri kaydi | 2 / 2 | 2020/1 |
-| İş ve Sosyal Güvenlik Hukuku | is kanunu calisma sureleri | 2 / 2 | 2024/2 |
 | Mali Tablolar Analizi | cari islemler hesabi | 2 / 2 | 2026/1 |
 | Mali Tablolar Analizi | mali tablo standart oranlar | 2 / 2 | 2025/1 |
 | Mali Tablolar Analizi | piyasa degeri-defter degeri orani | 2 / 2 | 2023/2 |
@@ -77,21 +75,21 @@ Sitede sayfadan okunan soru: **4.906** (kasa modundaki sayfa seçim dosyasından
 | Denetim | menkul kiymet denetimi | 3 / 3 | 1 | 2 |
 | Finansal Muhasebe | tfrs 15 hasilat adimlari | 8 / 7 | 6 | 2 |
 | Finansal Muhasebe | kar dagitimi kaydi | 6 / 6 | 4 | 2 |
-| Finansal Muhasebe | donem ayirici hesaplar | 5 / 5 | 3 | 2 |
 | Finansal Muhasebe | gelir-gider hesaplari isleyisi | 4 / 4 | 2 | 2 |
 | Finansal Muhasebe | isletmenin surekliligi | 3 / 3 | 1 | 2 |
 | Matematik | yas problemi | 4 / 4 | 2 | 2 |
-| Ticaret Hukuku | haksiz rekabet davalari | 7 / 7 | 5 | 2 |
 | Vergi Hukuku | menkul sermaye iradi sayilmayanlar | 3 / 3 | 1 | 2 |
 | Borçlar Hukuku | genel islem kosullari | 9 / 9 | 8 | 1 |
 | Borçlar Hukuku | sozlesmenin kurulmasi | 6 / 6 | 5 | 1 |
 | Borçlar Hukuku | sorumsuzluk anlasmalari | 3 / 3 | 2 | 1 |
-| Borçlar Hukuku | borclu temerrudu | 3 / 3 | 2 | 1 |
 | Denetim | denetci raporu | 7 / 7 | 6 | 1 |
-| Denetim | kasa denetimi | 6 / 6 | 5 | 1 |
 | Denetim | maddi duran varlik denetimi | 4 / 4 | 3 | 1 |
 | Denetim | denetim tamamlama asamasi | 4 / 4 | 3 | 1 |
 | Denetim | ornekleme yontemleri | 3 / 3 | 2 | 1 |
 | Ekonomi | marjinal fayda | 4 / 4 | 3 | 1 |
 | Ekonomi | rasyonel beklentiler hipotezi | 3 / 3 | 2 | 1 |
 | Ekonomi | para politikasi araclari | 3 / 3 | 2 | 1 |
+| Finansal Muhasebe | hisse senedi satisi | 11 / 10 | 10 | 1 |
+| Finansal Muhasebe | depozito iadesi kaydi | 10 / 10 | 9 | 1 |
+| Finansal Muhasebe | tms 28 istirakler | 6 / 6 | 5 | 1 |
+| Finansal Muhasebe | stok deger dusuklugu | 5 / 5 | 4 | 1 |
