@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261228165934
+Start time: 20261228222737
 Username: runnervmee2he\runner
 RunAs User: runnervmee2he\runner
 Configuration Name: 
 Machine: runnervmee2he (Unix 7.0.0.1024)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/82f24922-e573-476e-a4ec-1df60ad25eb4.ps1'
-Process ID: 2385
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/5fd275dd-a85f-490c-a395-1e1923bfaa75.ps1'
+Process ID: 2575
 PSVersion: 7.6.11
 PSEdition: Core
 GitCommitId: 7.6.11
@@ -17,17 +17,22 @@ PSRemotingProtocolVersion: 2.4
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-RG gunu      : 26-12-2026
-Kart sayisi  : 7
+RG gunu      : 29-12-2026
+Kart sayisi  : 6
 Izlenen dosya: 12
 
 ======================================================================
-  RG'DE ILGILI YAYIN VAR - 1 ARAC VERISI ESKIMIS OLABILIR
+  RG'DE ILGILI YAYIN VAR - 2 ARAC VERISI ESKIMIS OLABILIR
 ======================================================================
+  veri/gtip-durum.json   (arac: gtip.html)
+      dayanak: Gozetim / korunma / kayda bagli ithalat tebligleri
+      hasat  : motor/tablo-hasat.ps1
+      <- Sağlık tesisleri ve aracı kuruluşların denetiminde gözetim sistemi ve yaptırım usulü
+      <- Polietilen Tereftalat Cips ithalatında tarife kontenjanı yönetimi ve başvuru usulleri
   veri/vergi-sabitleri.json   (arac: coklu (asgari ucret, kidem tavani, SGK esikleri))
       dayanak: Asgari ucret tespit komisyonu karari + SGK genelgeleri + kidem tavani
       hasat  : elle kurulmus
-      <- 2027 bilirkişilik asgari ücret tarifesi yayımlandı
+      <- 2027 yılı arabuluculuk asgari ücret tarifesi yayımlandı
 
   YAPILACAK: ilgili kaynagin GUNCEL halini indirip hasat betigini
   yeniden kosmak. Bu dosyalar otomatik beslenmiyor - elle tazelenir.
@@ -36,5 +41,5 @@ Izlenen dosya: 12
   KOSU BILEREK KIRMIZI: sessiz rapor okunmaz.
 **********************
 PowerShell transcript end
-End time: 20261228165934
+End time: 20261228222737
 **********************
