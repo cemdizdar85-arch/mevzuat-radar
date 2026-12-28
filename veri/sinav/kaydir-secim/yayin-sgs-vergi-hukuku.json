@@ -40,6 +40,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-p-vergi-cokzor-r4-a",
+        "id":  "kp-02",
+        "ders":  "Vergi Hukuku",
+        "konu":  "kurumlar vergisi mukellefleri",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-d5-vergi-zor-r1",
         "id":  "kp-03",
         "ders":  "Vergi Hukuku",
@@ -77,14 +85,6 @@
         "ders":  "Vergi Hukuku",
         "konu":  "kdv vergiyi doguran olay",
         "donem":  4,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-p-vergi-cokzor-r3-a",
-        "id":  "kp-02",
-        "ders":  "Vergi Hukuku",
-        "konu":  "kurumlar vergisi mukellefleri",
-        "donem":  3,
         "kurtarma":  false
     },
     {
@@ -384,6 +384,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-p-vergi-cokzor-r3-a",
+        "id":  "kp-02",
+        "ders":  "Vergi Hukuku",
+        "konu":  "kurumlar vergisi mukellefleri",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-d5-vergi-zor-r1",
         "id":  "kp-07",
         "ders":  "Vergi Hukuku",
@@ -464,14 +472,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2-vergi-kolay",
-        "id":  "kp-08",
-        "ders":  "Vergi Hukuku",
-        "konu":  "sermaye azaltimi kvk 32b",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t4-vergi-kolay",
         "id":  "kp-08",
         "ders":  "Vergi Hukuku",
@@ -504,14 +504,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k7-vergi-zor",
-        "id":  "kp-01",
-        "ders":  "Vergi Hukuku",
-        "konu":  "kurumlar vergisi mukellefleri",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t4-vergi-zor",
         "id":  "kp-18",
         "ders":  "Vergi Hukuku",
@@ -536,10 +528,26 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t2-vergi-kolay",
+        "id":  "kp-08",
+        "ders":  "Vergi Hukuku",
+        "konu":  "sermaye azaltimi kvk 32b",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-kb-vergi-veraset-zor",
         "id":  "kp-02",
         "ders":  "Vergi Hukuku",
         "konu":  "veraset gaiplikte beyan suresinin baslangici",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-c5-vergi-cokzor-r2",
+        "id":  "kp-01",
+        "ders":  "Vergi Hukuku",
+        "konu":  "VUK: değerleme ve amortisman",
         "donem":  1,
         "kurtarma":  false
     },
@@ -556,14 +564,6 @@
         "id":  "kp-28",
         "ders":  "Vergi Hukuku",
         "konu":  "tacir siniflari",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-kb-vergi-veraset-zor",
-        "id":  "kp-01",
-        "ders":  "Vergi Hukuku",
-        "konu":  "veraset degerleme gunu ivazsiz intikalde",
         "donem":  1,
         "kurtarma":  false
     },
@@ -589,6 +589,14 @@
         "ders":  "Vergi Hukuku",
         "konu":  "kdv istisnalari",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-kb-vergi-veraset-zor",
+        "id":  "kp-01",
+        "ders":  "Vergi Hukuku",
+        "konu":  "veraset degerleme gunu ivazsiz intikalde",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -720,6 +728,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-k7-vergi-zor",
+        "id":  "kp-01",
+        "ders":  "Vergi Hukuku",
+        "konu":  "kurumlar vergisi mukellefleri",
+        "donem":  3,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-d5-vergi-cokzor-r2",
         "id":  "kp-06",
         "ders":  "Vergi Hukuku",
@@ -776,19 +792,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k5-vergi-cokzor",
-        "id":  "kp-01",
-        "ders":  "Vergi Hukuku",
-        "konu":  "kamu alacagi guvence onlemleri",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-bosluk-vergihukuku",
         "id":  "kp-01",
         "ders":  "Vergi Hukuku",
         "konu":  "damga vergisi",
         "donem":  5,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-k5-vergi-cokzor",
+        "id":  "kp-01",
+        "ders":  "Vergi Hukuku",
+        "konu":  "kamu alacagi guvence onlemleri",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -840,14 +856,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t4-vergi-kolay",
-        "id":  "kp-16",
-        "ders":  "Vergi Hukuku",
-        "konu":  "gelir vergisi-yurt disi kazanc istisnasi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t4-vergi-cokzor",
         "id":  "kp-10",
         "ders":  "Vergi Hukuku",
@@ -869,6 +877,14 @@
         "ders":  "Vergi Hukuku",
         "konu":  "kdv istisnalari",
         "donem":  3,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t4-vergi-kolay",
+        "id":  "kp-16",
+        "ders":  "Vergi Hukuku",
+        "konu":  "gelir vergisi-yurt disi kazanc istisnasi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -896,19 +912,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-kb-vergi-m73-zor",
-        "id":  "kp-01",
-        "ders":  "Vergi Hukuku",
-        "konu":  "vergilendirmede genellik ilkesi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-p-vergi-kolay-r2",
         "id":  "kp-01",
         "ders":  "Vergi Hukuku",
         "konu":  "damga vergisi",
         "donem":  5,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-kb-vergi-m73-zor",
+        "id":  "kp-01",
+        "ders":  "Vergi Hukuku",
+        "konu":  "vergilendirmede genellik ilkesi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -932,14 +948,6 @@
         "id":  "kp-01",
         "ders":  "Vergi Hukuku",
         "konu":  "veraset ivazsiz intikal tabiri",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-kb-vergi-veraset-cokzor",
-        "id":  "kp-03",
-        "ders":  "Vergi Hukuku",
-        "konu":  "veraset beyanname suresi yabanci memlekette olum",
         "donem":  1,
         "kurtarma":  false
     },
@@ -976,14 +984,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t2-vergi-cokzor",
-        "id":  "kp-02",
-        "ders":  "Vergi Hukuku",
-        "konu":  "kurumlar vergisi mukellefleri",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t4-vergi-kolay",
         "id":  "kp-18",
         "ders":  "Vergi Hukuku",
@@ -996,6 +996,14 @@
         "id":  "kp-09",
         "ders":  "Vergi Hukuku",
         "konu":  "vuk vergi mukellefiyeti",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-kb-vergi-veraset-cokzor",
+        "id":  "kp-03",
+        "ders":  "Vergi Hukuku",
+        "konu":  "veraset beyanname suresi yabanci memlekette olum",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1037,6 +1045,14 @@
         "ders":  "Vergi Hukuku",
         "konu":  "kdv vergiye tabi islemler",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t2-vergi-cokzor",
+        "id":  "kp-02",
+        "ders":  "Vergi Hukuku",
+        "konu":  "kurumlar vergisi mukellefleri",
+        "donem":  3,
         "kurtarma":  false
     },
     {
@@ -1128,18 +1144,18 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t4-vergi-zor",
-        "id":  "kp-16",
-        "ders":  "Vergi Hukuku",
-        "konu":  "gelir vergisi mukellefiyeti",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-c5-vergi-zor-r1",
         "id":  "kp-09",
         "ders":  "Vergi Hukuku",
         "konu":  "Damga vergisi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t4-vergi-zor",
+        "id":  "kp-16",
+        "ders":  "Vergi Hukuku",
+        "konu":  "gelir vergisi mukellefiyeti",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1256,18 +1272,18 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t4-vergi-cokzor",
-        "id":  "kp-05",
-        "ders":  "Vergi Hukuku",
-        "konu":  "vergi ziyai cezasi zamanasimi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-c5-vergi-kolay-r2",
         "id":  "kp-10",
         "ders":  "Vergi Hukuku",
         "konu":  "Damga vergisi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t4-vergi-cokzor",
+        "id":  "kp-05",
+        "ders":  "Vergi Hukuku",
+        "konu":  "vergi ziyai cezasi zamanasimi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1352,14 +1368,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-vergi-zor-r1",
-        "id":  "kp-02",
-        "ders":  "Vergi Hukuku",
-        "konu":  "kurumlar vergisi mukellefleri",
-        "donem":  3,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-vergi-cokzor",
         "id":  "kp-27",
         "ders":  "Vergi Hukuku",
@@ -1381,6 +1389,14 @@
         "ders":  "Vergi Hukuku",
         "konu":  "kdv vergiye tabi islemler",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-vergi-zor-r1",
+        "id":  "kp-02",
+        "ders":  "Vergi Hukuku",
+        "konu":  "kurumlar vergisi mukellefleri",
+        "donem":  3,
         "kurtarma":  false
     },
     {

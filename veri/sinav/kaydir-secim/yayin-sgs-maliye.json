@@ -40,6 +40,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-c2-maliye-zor-r1",
+        "id":  "kp-01",
+        "ders":  "Maliye",
+        "konu":  "vergi yansimasi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-genel-maliye-kolay",
         "id":  "kp-06",
         "ders":  "Maliye",
@@ -96,11 +104,11 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c2-maliye-zor-r1",
-        "id":  "kp-01",
+        "etiket":  "sgs-t1-genel-maliye-zor",
+        "id":  "kp-09",
         "ders":  "Maliye",
-        "konu":  "vergi yansimasi",
-        "donem":  2,
+        "konu":  "transfer harcamalari siniflandirma",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -144,14 +152,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k2-maliye-zor",
-        "id":  "kp-05",
-        "ders":  "Maliye",
-        "konu":  "transfer harcamalari siniflandirma",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t1-genel-maliye-cokzor",
         "id":  "kp-17",
         "ders":  "Maliye",
@@ -176,6 +176,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t4-maliye-kolay",
+        "id":  "kp-09",
+        "ders":  "Maliye",
+        "konu":  "stagflasyon gelir politikasi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-genel-maliye-cokzor",
         "id":  "kp-15",
         "ders":  "Maliye",
@@ -192,19 +200,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t4-maliye-kolay",
-        "id":  "kp-04",
-        "ders":  "Maliye",
-        "konu":  "kamu harcamalari reel artis",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-a6-maliye-zor-r1",
         "id":  "kp-01",
         "ders":  "Maliye",
         "konu":  "butce ilkeleri",
         "donem":  4,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t4-maliye-kolay",
+        "id":  "kp-04",
+        "ders":  "Maliye",
+        "konu":  "kamu harcamalari reel artis",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -344,10 +352,10 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t4-maliye-kolay",
-        "id":  "kp-09",
+        "etiket":  "sgs-kb-maliye-devlet-kolay",
+        "id":  "kp-01",
         "ders":  "Maliye",
-        "konu":  "stagflasyon gelir politikasi",
+        "konu":  "jandarma devlet anlayisi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -376,18 +384,18 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-k2-maliye-zor",
+        "id":  "kp-03",
+        "ders":  "Maliye",
+        "konu":  "vergi yansimasi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t4-maliye-cokzor",
         "id":  "kp-07",
         "ders":  "Maliye",
         "konu":  "vergi siniflandirmasi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-kb-maliye-devlet-kolay",
-        "id":  "kp-01",
-        "ders":  "Maliye",
-        "konu":  "jandarma devlet anlayisi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -521,10 +529,10 @@
     },
     {
         "etiket":  "sgs-k2-maliye-zor",
-        "id":  "kp-03",
+        "id":  "kp-05",
         "ders":  "Maliye",
-        "konu":  "vergi yansimasi",
-        "donem":  2,
+        "konu":  "transfer harcamalari siniflandirma",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -704,11 +712,11 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-a6-maliye-zor-r1",
-        "id":  "kp-08",
+        "etiket":  "sgs-kb-maliye-kavram-zor",
+        "id":  "kp-04",
         "ders":  "Maliye",
-        "konu":  "parafiskal gelirler",
-        "donem":  2,
+        "konu":  "verginin kanunla konulmasi",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -736,11 +744,27 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-k7-maliye-cokzor",
+        "id":  "kp-01",
+        "ders":  "Maliye",
+        "konu":  "vergi yansimasi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t4-maliye-zor",
         "id":  "kp-07",
         "ders":  "Maliye",
         "konu":  "vergi siniflandirmasi",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-a6-maliye-zor-r1",
+        "id":  "kp-08",
+        "ders":  "Maliye",
+        "konu":  "parafiskal gelirler",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -776,14 +800,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-maliye-kolay",
-        "id":  "kp-09",
-        "ders":  "Maliye",
-        "konu":  "transfer harcamalari siniflandirma",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t4-maliye-kolay",
         "id":  "kp-14",
         "ders":  "Maliye",
@@ -804,14 +820,6 @@
         "id":  "kp-02",
         "ders":  "Maliye",
         "konu":  "klasik iktisat ve liberal maliye politikasi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-kb-maliye-kavram-zor",
-        "id":  "kp-04",
-        "ders":  "Maliye",
-        "konu":  "verginin kanunla konulmasi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -848,6 +856,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-kb-maliye-devlet-cokzor",
+        "id":  "kp-02",
+        "ders":  "Maliye",
+        "konu":  "merkantilist politika onerileri",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-a6-maliye-cokzor-r1",
         "id":  "kp-02",
         "ders":  "Maliye",
@@ -860,14 +876,6 @@
         "id":  "kp-21",
         "ders":  "Maliye",
         "konu":  "dolayli vergiler ozellikleri",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-kb-maliye-devlet-cokzor",
-        "id":  "kp-02",
-        "ders":  "Maliye",
-        "konu":  "merkantilist politika onerileri",
         "donem":  1,
         "kurtarma":  false
     },
@@ -888,19 +896,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-maliye-zor",
-        "id":  "kp-01",
-        "ders":  "Maliye",
-        "konu":  "butce ilkeleri",
-        "donem":  4,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-kb-maliye-ilke-zor",
         "id":  "kp-02",
         "ders":  "Maliye",
         "konu":  "vergilemede uygunluk ilkesi",
         "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-genel-maliye-zor",
+        "id":  "kp-01",
+        "ders":  "Maliye",
+        "konu":  "butce ilkeleri",
+        "donem":  4,
         "kurtarma":  false
     },
     {
@@ -940,6 +948,14 @@
         "id":  "kp-01",
         "ders":  "Maliye",
         "konu":  "kamu tercihinin devlet mudahalesine bakisi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-kb-maliye-devlet-zor",
+        "id":  "kp-01",
+        "ders":  "Maliye",
+        "konu":  "kameralizm ve maliye bilimi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -992,18 +1008,10 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k7-maliye-cokzor",
-        "id":  "kp-01",
+        "etiket":  "sgs-t1-genel-maliye-kolay",
+        "id":  "kp-09",
         "ders":  "Maliye",
-        "konu":  "vergi yansimasi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-kb-maliye-devlet-zor",
-        "id":  "kp-01",
-        "ders":  "Maliye",
-        "konu":  "kameralizm ve maliye bilimi",
+        "konu":  "transfer harcamalari siniflandirma",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1064,6 +1072,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-kb-maliye-kamumal-kolay",
+        "id":  "kp-02",
+        "ders":  "Maliye",
+        "konu":  "tam kamusal mal ornegi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-a6-maliye-cokzor-r1",
         "id":  "kp-01",
         "ders":  "Maliye",
@@ -1088,18 +1104,18 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-p-maliye-kolay-r1-a",
+        "id":  "kp-03",
+        "ders":  "Maliye",
+        "konu":  "vergi yansimasi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-t1-genel-maliye-zor",
         "id":  "kp-06",
         "ders":  "Maliye",
         "konu":  "vergi siniflandirmasi",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-kb-maliye-kamumal-kolay",
-        "id":  "kp-02",
-        "ders":  "Maliye",
-        "konu":  "tam kamusal mal ornegi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1124,6 +1140,14 @@
         "id":  "kp-17",
         "ders":  "Maliye",
         "konu":  "dolayli vergiler ozellikleri",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t4-maliye-zor",
+        "id":  "kp-09",
+        "ders":  "Maliye",
+        "konu":  "stagflasyon gelir politikasi",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1288,14 +1312,6 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-maliye-cokzor",
-        "id":  "kp-09",
-        "ders":  "Maliye",
-        "konu":  "transfer harcamalari siniflandirma",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
         "etiket":  "sgs-t4-maliye-zor",
         "id":  "kp-14",
         "ders":  "Maliye",
@@ -1368,10 +1384,10 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t4-maliye-zor",
-        "id":  "kp-06",
+        "etiket":  "sgs-t1-genel-maliye-cokzor",
+        "id":  "kp-09",
         "ders":  "Maliye",
-        "konu":  "vergi yansimasi",
+        "konu":  "transfer harcamalari siniflandirma",
         "donem":  1,
         "kurtarma":  false
     },
@@ -1389,6 +1405,14 @@
         "ders":  "Maliye",
         "konu":  "laffer egrisi",
         "donem":  4,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t4-maliye-zor",
+        "id":  "kp-06",
+        "ders":  "Maliye",
+        "konu":  "vergi yansimasi",
+        "donem":  1,
         "kurtarma":  false
     },
     {

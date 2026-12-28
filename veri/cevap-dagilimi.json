@@ -1,5 +1,5 @@
 {
-    "olcum":  "2026-12-27 23:41",
+    "olcum":  "2026-12-28 00:58",
     "kaynak":  "kaydir/sgs/*.html (basili sayfalar)",
     "hedef_pay":  0.2,
     "gercek_sgs_kiyas":  {
@@ -13,15 +13,15 @@
                              "not":  "veri/sgs-arsiv kitapciklarinin sonundaki anahtar tablosu (5 kitapcik)"
                          },
     "genel":  {
-                  "n":  4961,
+                  "n":  4984,
                   "say":  {
-                              "E":  948,
-                              "D":  1008,
-                              "B":  1010,
-                              "C":  1041,
-                              "A":  954
+                              "E":  950,
+                              "D":  1011,
+                              "B":  1015,
+                              "C":  1044,
+                              "A":  964
                           },
-                  "kikare":  6.4
+                  "kikare":  6
               },
     "dersler":  {
                     "Ataturk Ilkeleri ve Inkilap Tarihi":  {
@@ -51,41 +51,41 @@
                                            "taban":  0.1
                                        },
                     "Denetim":  {
-                                    "n":  699,
+                                    "n":  705,
                                     "say":  {
-                                                "A":  147,
-                                                "B":  138,
+                                                "A":  151,
+                                                "B":  140,
                                                 "C":  137,
                                                 "D":  137,
                                                 "E":  140
                                             },
-                                    "kikare":  0.5,
+                                    "kikare":  1,
                                     "hukum":  "dengeli",
                                     "taban":  0.5
                                 },
                     "Ekonomi":  {
-                                    "n":  166,
+                                    "n":  173,
                                     "say":  {
-                                                "A":  29,
+                                                "A":  32,
                                                 "B":  33,
-                                                "C":  35,
-                                                "D":  35,
-                                                "E":  34
+                                                "C":  37,
+                                                "D":  36,
+                                                "E":  35
                                             },
-                                    "kikare":  0.7,
+                                    "kikare":  0.5,
                                     "hukum":  "dengeli",
                                     "taban":  0.3
                                 },
                     "Finansal Muhasebe":  {
-                                              "n":  1069,
+                                              "n":  1070,
                                               "say":  {
                                                           "A":  209,
                                                           "B":  228,
                                                           "C":  229,
-                                                          "D":  204,
+                                                          "D":  205,
                                                           "E":  199
                                                       },
-                                              "kikare":  3.6,
+                                              "kikare":  3.5,
                                               "hukum":  "dengeli",
                                               "taban":  3.1
                                           },
@@ -116,28 +116,28 @@
                                                   "taban":  5.8
                                               },
                     "Maliye":  {
-                                   "n":  178,
+                                   "n":  181,
                                    "say":  {
                                                "A":  37,
-                                               "B":  31,
+                                               "B":  34,
                                                "C":  34,
                                                "D":  41,
                                                "E":  35
                                            },
-                                   "kikare":  1.6,
+                                   "kikare":  1,
                                    "hukum":  "dengeli",
                                    "taban":  0.4
                                },
                     "Maliyet Muhasebesi":  {
-                                               "n":  393,
+                                               "n":  396,
                                                "say":  {
-                                                           "A":  53,
+                                                           "A":  55,
                                                            "B":  81,
-                                                           "C":  111,
+                                                           "C":  112,
                                                            "D":  91,
                                                            "E":  57
                                                        },
-                                               "kikare":  29.7,
+                                               "kikare":  29,
                                                "hukum":  "DENGESIZ",
                                                "taban":  28
                                            },
@@ -168,13 +168,13 @@
                                           "taban":  0
                                       },
                     "Ticaret Hukuku":  {
-                                           "n":  226,
+                                           "n":  227,
                                            "say":  {
                                                        "A":  44,
                                                        "B":  45,
                                                        "C":  46,
                                                        "D":  44,
-                                                       "E":  47
+                                                       "E":  48
                                                    },
                                            "kikare":  0.2,
                                            "hukum":  "dengeli",
@@ -194,15 +194,15 @@
                                    "taban":  0.2
                                },
                     "Vergi Hukuku":  {
-                                         "n":  178,
+                                         "n":  180,
                                          "say":  {
-                                                     "A":  36,
+                                                     "A":  37,
                                                      "B":  34,
                                                      "C":  36,
-                                                     "D":  37,
+                                                     "D":  38,
                                                      "E":  35
                                                  },
-                                         "kikare":  0.1,
+                                         "kikare":  0.3,
                                          "hukum":  "dengeli",
                                          "taban":  0.1
                                      },

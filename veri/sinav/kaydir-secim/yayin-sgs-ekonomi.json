@@ -1,14 +1,14 @@
 [
     {
-        "etiket":  "sgs-d2-ekonomi-zor-r2",
-        "id":  "kp-01",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "id":  "kp-02",
         "ders":  "Ekonomi",
         "konu":  "taylor prensibi",
         "donem":  3,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c2-ekonomi-kolay-r3",
+        "etiket":  "sgs-c2-ekonomi-kolay-r2",
         "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "likidite tuzagi",
@@ -16,7 +16,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-ekonomi-kolay-r2-a",
+        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
         "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "talep esnekligi",
@@ -24,15 +24,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
-        "id":  "kp-09",
-        "ders":  "Ekonomi",
-        "konu":  "tam rekabet kisa donem denge",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
         "id":  "kp-03",
         "ders":  "Ekonomi",
         "konu":  "talep fiyat esnekligi",
@@ -40,7 +32,15 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "etiket":  "sgs-k2-ekonomi-zor",
+        "id":  "kp-05",
+        "ders":  "Ekonomi",
+        "konu":  "tam rekabet kisa donem denge",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
         "id":  "kp-23",
         "ders":  "Ekonomi",
         "konu":  "gsyh deflator",
@@ -56,15 +56,23 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k12-ekonomi-cokzor",
-        "id":  "kp-01",
+        "etiket":  "sgs-c2-ekonomi-zor-r1",
+        "id":  "kp-02",
+        "ders":  "Ekonomi",
+        "konu":  "j egrisi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-k2-ekonomi-zor",
+        "id":  "kp-03",
         "ders":  "Ekonomi",
         "konu":  "keynesyen tuketim fonksiyonu",
         "donem":  2,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-ekonomi-kolay-r1-a",
+        "etiket":  "sgs-d2-ekonomi-cokzor-r1",
         "id":  "kp-04",
         "ders":  "Ekonomi",
         "konu":  "mukayeseli ustunluk firsat maliyeti",
@@ -72,8 +80,16 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-ekonomi-cokzor",
-        "id":  "kp-01",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "id":  "kp-06",
+        "ders":  "Ekonomi",
+        "konu":  "farksizlik egrileri",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-e16-ekonomi-zor",
+        "id":  "kp-10",
         "ders":  "Ekonomi",
         "konu":  "mutlak ustunlukler teorisi",
         "donem":  1,
@@ -88,7 +104,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
         "id":  "kp-10",
         "ders":  "Ekonomi",
         "konu":  "tekelci rekabet piyasasi",
@@ -96,7 +112,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
         "id":  "kp-25",
         "ders":  "Ekonomi",
         "konu":  "fiyat farklilastirmasi",
@@ -136,7 +152,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
         "id":  "kp-14",
         "ders":  "Ekonomi",
         "konu":  "piyasa yapilari oligopol",
@@ -144,15 +160,15 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-ekonomi-kolay",
-        "id":  "kp-20",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "id":  "kp-24",
         "ders":  "Ekonomi",
         "konu":  "gsyih hesaplama",
         "donem":  1,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
         "id":  "kp-19",
         "ders":  "Ekonomi",
         "konu":  "tobin vergisi",
@@ -160,7 +176,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
         "id":  "kp-15",
         "ders":  "Ekonomi",
         "konu":  "uyarlayici bekleyisler modeli",
@@ -192,7 +208,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-ekonomi-kolay-r2-a",
+        "etiket":  "sgs-p-ekonomi-kolay-r3-a",
         "id":  "kp-02",
         "ders":  "Ekonomi",
         "konu":  "marjinal fayda",
@@ -208,15 +224,15 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-ekonomi-zor",
-        "id":  "kp-07",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "id":  "kp-26",
         "ders":  "Ekonomi",
         "konu":  "denge geliri-carpan etkisi",
         "donem":  1,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
         "id":  "kp-22",
         "ders":  "Ekonomi",
         "konu":  "genisletici para politikasi",
@@ -224,7 +240,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
         "id":  "kp-29",
         "ders":  "Ekonomi",
         "konu":  "monopol piyasasi ozellikleri",
@@ -232,16 +248,16 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "etiket":  "sgs-c5-ekonomi-zor-r1",
         "id":  "kp-06",
         "ders":  "Ekonomi",
-        "konu":  "farksizlik egrileri",
-        "donem":  2,
+        "konu":  "yapisal issizlik nedenleri",
+        "donem":  1,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-ekonomi-zor-r3",
-        "id":  "kp-04",
+        "etiket":  "sgs-d2-ekonomi-zor-r2",
+        "id":  "kp-05",
         "ders":  "Ekonomi",
         "konu":  "denge geliri carpan etkisi",
         "donem":  2,
@@ -252,6 +268,14 @@
         "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "tuketim duzlestirmesi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d2-ekonomi-cokzor-r2",
+        "id":  "kp-05",
+        "ders":  "Ekonomi",
+        "konu":  "stolper-samuelson teoremi",
         "donem":  2,
         "kurtarma":  false
     },
@@ -280,7 +304,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
         "id":  "kp-16",
         "ders":  "Ekonomi",
         "konu":  "yapisal issizlik",
@@ -304,7 +328,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-ekonomi-cokzor-r1",
+        "etiket":  "sgs-c5-ekonomi-cokzor-r2",
         "id":  "kp-04",
         "ders":  "Ekonomi",
         "konu":  "talep egrisini kaydiran faktorler",
@@ -320,15 +344,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
-        "id":  "kp-20",
-        "ders":  "Ekonomi",
-        "konu":  "tufe gsyh deflator farki",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-ekonomi-kolay-r3",
+        "etiket":  "sgs-c5-ekonomi-kolay-r1",
         "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "taylor prensibi",
@@ -336,7 +352,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c2-ekonomi-kolay-r2",
+        "etiket":  "sgs-p-ekonomi-zor-r1-a",
         "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "likidite tuzagi",
@@ -349,6 +365,22 @@
         "ders":  "Ekonomi",
         "konu":  "talep esnekligi",
         "donem":  4,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "id":  "kp-03",
+        "ders":  "Ekonomi",
+        "konu":  "talep fiyat esnekligi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d5-ekonomi-cokzor-r2",
+        "id":  "kp-02",
+        "ders":  "Ekonomi",
+        "konu":  "tufe gsyh deflator farki",
+        "donem":  1,
         "kurtarma":  false
     },
     {
@@ -384,7 +416,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
         "id":  "kp-07",
         "ders":  "Ekonomi",
         "konu":  "genisletici para politikasi araclari",
@@ -392,23 +424,15 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k2-ekonomi-zor",
-        "id":  "kp-04",
-        "ders":  "Ekonomi",
-        "konu":  "j egrisi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-ekonomi-zor-r1",
-        "id":  "kp-08",
+        "etiket":  "sgs-c5-ekonomi-zor-r2",
+        "id":  "kp-06",
         "ders":  "Ekonomi",
         "konu":  "marjinal tuketim egilimi",
         "donem":  1,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16b-ekonomi-kolay",
+        "etiket":  "sgs-e16b-ekonomi-zor",
         "id":  "kp-02",
         "ders":  "Ekonomi",
         "konu":  "politika etkinsizligi onermesi",
@@ -416,32 +440,24 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k2-ekonomi-zor",
-        "id":  "kp-05",
+        "etiket":  "sgs-k7-ekonomi-kolay",
+        "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "tam rekabet kisa donem denge",
         "donem":  1,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-ekonomi-zor",
-        "id":  "kp-02",
+        "etiket":  "sgs-kb-eko-faktor-cokzor",
+        "id":  "kp-01",
         "ders":  "Ekonomi",
-        "konu":  "talep fiyat esnekligi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-ekonomi-zor-r1",
-        "id":  "kp-06",
-        "ders":  "Ekonomi",
-        "konu":  "yapisal issizlik nedenleri",
+        "konu":  "tam rekabette optimal emek miktari",
         "donem":  1,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-ekonomi-kolay",
-        "id":  "kp-13",
+        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "id":  "kp-23",
         "ders":  "Ekonomi",
         "konu":  "gsyh deflator",
         "donem":  1,
@@ -456,19 +472,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k5-ekonomi-cokzor",
-        "id":  "kp-02",
+        "etiket":  "sgs-k2-ekonomi-zor",
+        "id":  "kp-04",
         "ders":  "Ekonomi",
-        "konu":  "keynesyen tuketim fonksiyonu",
+        "konu":  "j egrisi",
         "donem":  2,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-kb-eko-faktor-cokzor",
+        "etiket":  "sgs-k12-ekonomi-cokzor",
         "id":  "kp-01",
         "ders":  "Ekonomi",
-        "konu":  "tam rekabette optimal emek miktari",
-        "donem":  1,
+        "konu":  "keynesyen tuketim fonksiyonu",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -528,6 +544,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-kb-eko-faktor-zor",
+        "id":  "kp-01",
+        "ders":  "Ekonomi",
+        "konu":  "emek talebi azalinca uzun donem",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-bosluk-ekonomi",
         "id":  "kp-02",
         "ders":  "Ekonomi",
@@ -536,7 +560,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-ekonomi-zor-r1-a",
+        "etiket":  "sgs-c2-ekonomi-kolay-r3",
         "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "likidite tuzagi",
@@ -544,7 +568,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d3-ekonomi-kolay-r1",
+        "etiket":  "sgs-p-ekonomi-kolay-r2-a",
         "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "talep esnekligi",
@@ -552,11 +576,11 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-kb-eko-faktor-zor",
-        "id":  "kp-01",
+        "etiket":  "sgs-e16-ekonomi-zor",
+        "id":  "kp-02",
         "ders":  "Ekonomi",
-        "konu":  "emek talebi azalinca uzun donem",
-        "donem":  1,
+        "konu":  "talep fiyat esnekligi",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -656,7 +680,23 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-ekonomi-cokzor-r1",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "id":  "kp-18",
+        "ders":  "Ekonomi",
+        "konu":  "uretici fazlasi",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-k11-ekonomi-kolay",
+        "id":  "kp-01",
+        "ders":  "Ekonomi",
+        "konu":  "tam rekabet kisa donem denge",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-ekonomi-kolay-r1-a",
         "id":  "kp-04",
         "ders":  "Ekonomi",
         "konu":  "mukayeseli ustunluk firsat maliyeti",
@@ -664,31 +704,23 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-ekonomi-zor",
-        "id":  "kp-04",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "id":  "kp-06",
         "ders":  "Ekonomi",
-        "konu":  "tam rekabet kisa donem denge",
-        "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-e16-ekonomi-kolay",
-        "id":  "kp-03",
-        "ders":  "Ekonomi",
-        "konu":  "talep fiyat esnekligi",
+        "konu":  "farksizlik egrileri",
         "donem":  2,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-ekonomi-zor",
-        "id":  "kp-10",
+        "etiket":  "sgs-e16-ekonomi-kolay",
+        "id":  "kp-17",
         "ders":  "Ekonomi",
         "konu":  "mutlak ustunlukler teorisi",
         "donem":  1,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
         "id":  "kp-17",
         "ders":  "Ekonomi",
         "konu":  "yeni klasik model parasal politika",
@@ -696,7 +728,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
         "id":  "kp-10",
         "ders":  "Ekonomi",
         "konu":  "tekelci rekabet piyasasi",
@@ -712,8 +744,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-ekonomi-zor",
-        "id":  "kp-06",
+        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "id":  "kp-35",
         "ders":  "Ekonomi",
         "konu":  "klasik iktisat yaklasimi",
         "donem":  1,
@@ -736,7 +768,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
         "id":  "kp-33",
         "ders":  "Ekonomi",
         "konu":  "ikame ve tamamlayici mallar",
@@ -744,7 +776,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
         "id":  "kp-14",
         "ders":  "Ekonomi",
         "konu":  "piyasa yapilari oligopol",
@@ -752,8 +784,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
-        "id":  "kp-24",
+        "etiket":  "sgs-e16-ekonomi-kolay",
+        "id":  "kp-20",
         "ders":  "Ekonomi",
         "konu":  "gsyih hesaplama",
         "donem":  1,
@@ -768,7 +800,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
         "id":  "kp-15",
         "ders":  "Ekonomi",
         "konu":  "uyarlayici bekleyisler modeli",
@@ -776,7 +808,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-ekonomi-cokzor-r4-a",
+        "etiket":  "sgs-d3-ekonomi-cokzor-r1",
         "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "Para teorisi ve para politikası",
@@ -800,8 +832,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-p-ekonomi-kolay-r3-a",
-        "id":  "kp-02",
+        "etiket":  "sgs-d2-ekonomi-cokzor-r2",
+        "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "marjinal fayda",
         "donem":  3,
@@ -816,8 +848,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k2-ekonomi-zor",
-        "id":  "kp-06",
+        "etiket":  "sgs-e16-ekonomi-zor",
+        "id":  "kp-07",
         "ders":  "Ekonomi",
         "konu":  "denge geliri-carpan etkisi",
         "donem":  1,
@@ -832,7 +864,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
         "id":  "kp-29",
         "ders":  "Ekonomi",
         "konu":  "monopol piyasasi ozellikleri",
@@ -840,7 +872,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-ekonomi-kolay-r1",
+        "etiket":  "sgs-c5-ekonomi-kolay-r3",
         "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "taylor prensibi",
@@ -864,16 +896,16 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
-        "id":  "kp-18",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "id":  "kp-03",
         "ders":  "Ekonomi",
-        "konu":  "uretici fazlasi",
-        "donem":  1,
+        "konu":  "talep fiyat esnekligi",
+        "donem":  2,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
-        "id":  "kp-23",
+        "etiket":  "sgs-e16-ekonomi-kolay",
+        "id":  "kp-13",
         "ders":  "Ekonomi",
         "konu":  "gsyh deflator",
         "donem":  1,
@@ -888,6 +920,14 @@
         "kurtarma":  false
     },
     {
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "id":  "kp-05",
+        "ders":  "Ekonomi",
+        "konu":  "j egrisi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
         "etiket":  "sgs-k5-ekonomi-zor",
         "id":  "kp-02",
         "ders":  "Ekonomi",
@@ -896,32 +936,24 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k7-ekonomi-kolay",
-        "id":  "kp-01",
+        "etiket":  "sgs-e16-ekonomi-zor",
+        "id":  "kp-04",
         "ders":  "Ekonomi",
         "konu":  "tam rekabet kisa donem denge",
         "donem":  1,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
-        "id":  "kp-03",
-        "ders":  "Ekonomi",
-        "konu":  "talep fiyat esnekligi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
-        "id":  "kp-06",
-        "ders":  "Ekonomi",
-        "konu":  "farksizlik egrileri",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-d2-ekonomi-zor-r2",
+        "etiket":  "sgs-c5-ekonomi-zor-r2",
         "id":  "kp-05",
+        "ders":  "Ekonomi",
+        "konu":  "yapisal issizlik nedenleri",
+        "donem":  1,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d2-ekonomi-zor-r3",
+        "id":  "kp-04",
         "ders":  "Ekonomi",
         "konu":  "denge geliri carpan etkisi",
         "donem":  2,
@@ -932,6 +964,14 @@
         "id":  "kp-04",
         "ders":  "Ekonomi",
         "konu":  "tuketim duzlestirmesi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-d2-ekonomi-cokzor-r1",
+        "id":  "kp-05",
+        "ders":  "Ekonomi",
+        "konu":  "stolper-samuelson teoremi",
         "donem":  2,
         "kurtarma":  false
     },
@@ -960,7 +1000,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
         "id":  "kp-16",
         "ders":  "Ekonomi",
         "konu":  "yapisal issizlik",
@@ -984,7 +1024,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-c5-ekonomi-cokzor-r2",
+        "etiket":  "sgs-c5-ekonomi-cokzor-r1",
         "id":  "kp-04",
         "ders":  "Ekonomi",
         "konu":  "talep egrisini kaydiran faktorler",
@@ -992,15 +1032,15 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
-        "id":  "kp-02",
+        "etiket":  "sgs-d2-ekonomi-zor-r2",
+        "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "taylor prensibi",
         "donem":  3,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-ekonomi-zor-r1",
+        "etiket":  "sgs-d3-ekonomi-cokzor-r2",
         "id":  "kp-03",
         "ders":  "Ekonomi",
         "konu":  "likidite tuzagi",
@@ -1008,11 +1048,19 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "etiket":  "sgs-d3-ekonomi-kolay-r1",
         "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "talep esnekligi",
         "donem":  4,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-e16-ekonomi-kolay",
+        "id":  "kp-03",
+        "ders":  "Ekonomi",
+        "konu":  "talep fiyat esnekligi",
+        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -1024,8 +1072,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d5-ekonomi-cokzor-r2",
-        "id":  "kp-02",
+        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "id":  "kp-20",
         "ders":  "Ekonomi",
         "konu":  "tufe gsyh deflator farki",
         "donem":  1,
@@ -1064,7 +1112,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
         "id":  "kp-07",
         "ders":  "Ekonomi",
         "konu":  "genisletici para politikasi araclari",
@@ -1072,23 +1120,15 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
-        "id":  "kp-05",
-        "ders":  "Ekonomi",
-        "konu":  "j egrisi",
-        "donem":  2,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-c5-ekonomi-zor-r2",
-        "id":  "kp-06",
+        "etiket":  "sgs-c5-ekonomi-zor-r1",
+        "id":  "kp-08",
         "ders":  "Ekonomi",
         "konu":  "marjinal tuketim egilimi",
         "donem":  1,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16b-ekonomi-zor",
+        "etiket":  "sgs-e16b-ekonomi-kolay",
         "id":  "kp-02",
         "ders":  "Ekonomi",
         "konu":  "politika etkinsizligi onermesi",
@@ -1104,15 +1144,23 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-e16-ekonomi-kolay",
-        "id":  "kp-17",
+        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "id":  "kp-06",
+        "ders":  "Ekonomi",
+        "konu":  "farksizlik egrileri",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-e16-ekonomi-cokzor",
+        "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "mutlak ustunlukler teorisi",
         "donem":  1,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
         "id":  "kp-17",
         "ders":  "Ekonomi",
         "konu":  "yeni klasik model parasal politika",
@@ -1128,7 +1176,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
         "id":  "kp-25",
         "ders":  "Ekonomi",
         "konu":  "fiyat farklilastirmasi",
@@ -1136,8 +1184,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
-        "id":  "kp-35",
+        "etiket":  "sgs-e16-ekonomi-zor",
+        "id":  "kp-06",
         "ders":  "Ekonomi",
         "konu":  "klasik iktisat yaklasimi",
         "donem":  1,
@@ -1160,7 +1208,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
         "id":  "kp-33",
         "ders":  "Ekonomi",
         "konu":  "ikame ve tamamlayici mallar",
@@ -1168,7 +1216,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
         "id":  "kp-14",
         "ders":  "Ekonomi",
         "konu":  "piyasa yapilari oligopol",
@@ -1184,7 +1232,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
         "id":  "kp-19",
         "ders":  "Ekonomi",
         "konu":  "tobin vergisi",
@@ -1192,7 +1240,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
         "id":  "kp-15",
         "ders":  "Ekonomi",
         "konu":  "uyarlayici bekleyisler modeli",
@@ -1200,7 +1248,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d3-ekonomi-cokzor-r1",
+        "etiket":  "sgs-p-ekonomi-cokzor-r4-a",
         "id":  "kp-01",
         "ders":  "Ekonomi",
         "konu":  "Para teorisi ve para politikası",
@@ -1224,8 +1272,8 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d2-ekonomi-cokzor-r2",
-        "id":  "kp-01",
+        "etiket":  "sgs-p-ekonomi-kolay-r2-a",
+        "id":  "kp-02",
         "ders":  "Ekonomi",
         "konu":  "marjinal fayda",
         "donem":  3,
@@ -1240,15 +1288,15 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
-        "id":  "kp-26",
+        "etiket":  "sgs-k2-ekonomi-zor",
+        "id":  "kp-06",
         "ders":  "Ekonomi",
         "konu":  "denge geliri-carpan etkisi",
         "donem":  1,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "etiket":  "sgs-t1-genel-ekonomi-zor",
         "id":  "kp-22",
         "ders":  "Ekonomi",
         "konu":  "genisletici para politikasi",
@@ -1256,7 +1304,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
         "id":  "kp-29",
         "ders":  "Ekonomi",
         "konu":  "monopol piyasasi ozellikleri",
@@ -1280,27 +1328,27 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k2-ekonomi-zor",
-        "id":  "kp-03",
+        "etiket":  "sgs-t1-genel-ekonomi-kolay",
+        "id":  "kp-05",
+        "ders":  "Ekonomi",
+        "konu":  "j egrisi",
+        "donem":  2,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-k5-ekonomi-cokzor",
+        "id":  "kp-02",
         "ders":  "Ekonomi",
         "konu":  "keynesyen tuketim fonksiyonu",
         "donem":  2,
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-k11-ekonomi-kolay",
-        "id":  "kp-01",
+        "etiket":  "sgs-t1-genel-ekonomi-cokzor",
+        "id":  "kp-09",
         "ders":  "Ekonomi",
         "konu":  "tam rekabet kisa donem denge",
         "donem":  1,
-        "kurtarma":  false
-    },
-    {
-        "etiket":  "sgs-t1-genel-ekonomi-zor",
-        "id":  "kp-03",
-        "ders":  "Ekonomi",
-        "konu":  "talep fiyat esnekligi",
-        "donem":  2,
         "kurtarma":  false
     },
     {
@@ -1312,7 +1360,7 @@
         "kurtarma":  false
     },
     {
-        "etiket":  "sgs-d3-ekonomi-cokzor-r2",
+        "etiket":  "sgs-d2-ekonomi-zor-r1",
         "id":  "kp-03",
         "ders":  "Ekonomi",
         "konu":  "likidite tuzagi",
@@ -1325,6 +1373,14 @@
         "ders":  "Ekonomi",
         "konu":  "talep esnekligi",
         "donem":  4,
+        "kurtarma":  false
+    },
+    {
+        "etiket":  "sgs-p-ekonomi-kolay-r1-a",
+        "id":  "kp-03",
+        "ders":  "Ekonomi",
+        "konu":  "talep fiyat esnekligi",
+        "donem":  2,
         "kurtarma":  false
     }
 ]
