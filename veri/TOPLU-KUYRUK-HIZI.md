@@ -1,14 +1,14 @@
 # TOPLU KUYRUK HIZI — gönderildiği saate göre bekleme
 
-> Türetilmiştir (`arac/toplu-kuyruk-hizi.ps1`), elle düzenlenmez. Ölçüm: 2026-12-29 07:33 · son 7 gün · biten parti 4005 · bedel 0
+> Türetilmiştir (`arac/toplu-kuyruk-hizi.ps1`), elle düzenlenmez. Ölçüm: 2026-12-29 23:52 · son 7 gün · biten parti 4010 · bedel 0
 > Kaynak: Anthropic toplu parti kaydı (created_at → ended_at). Saat = partinin gönderildiği **TR** saati.
 > 🚫 Parti büyüklüğünü ayırmaz; yalnız bizim hesabımızın partilerine bakar.
 
 | TR saat | parti | istek | medyan dk | %90 dk | en uzun dk |
 |---:|---:|---:|---:|---:|---:|
-| 00:00 | 123 | 562 | 1 | 2 | 2 |
-| 01:00 | 208 | 516 | 1 | 2 | 2 |
-| 02:00 | 229 | 424 | 1 | 1 | 2 |
+| 00:00 | 124 | 582 | 1 | 2 | 2 |
+| 01:00 | 210 | 556 | 1 | 2 | 2 |
+| 02:00 | 231 | 464 | 1 | 1 | 2 |
 | 03:00 | 110 | 413 | 1 | 2 | 2 |
 | 04:00 | 331 | 1005 | 1 | 2 | 2 |
 | 05:00 | 253 | 659 | 1 | 2 | 2 |
@@ -16,23 +16,23 @@
 | 07:00 | 631 | 2040 | 1 | 2 | 11 |
 | 08:00 | 645 | 1334 | 1 | 1 | 2 |
 | 09:00 | 167 | 895 | 1 | 2 | 2 |
-| 10:00 | 62 | 456 | 1 | 2 | 2 |
-| 11:00 | 81 | 262 | 1 | 2 | 2 |
-| 12:00 | 131 | 359 | 1 | 2 | 2 |
-| 13:00 | 126 | 450 | 1 | 2 | 2 |
+| 10:00 | 63 | 476 | 1 | 2 | 2 |
+| 11:00 | 82 | 282 | 1 | 2 | 2 |
+| 12:00 | 132 | 379 | 1 | 2 | 2 |
+| 13:00 | 128 | 490 | 1 | 2 | 2 |
 | 14:00 | 31 | 292 | 1 | 2 | 2 |
-| 15:00 | 85 | 311 | 1 | 1 | 2 |
+| 15:00 | 84 | 291 | 1 | 1 | 2 |
 | 16:00 | 67 | 434 | 1 | 2 | 2 |
 | 17:00 | 56 | 234 | 1 | 1 | 2 |
 | 18:00 | 56 | 434 | 1 | 2 | 2 |
 | 19:00 | 57 | 300 | 1 | 2 | 2 |
-| 20:00 | 109 | 345 | 1 | 2 | 2 |
-| 21:00 | 151 | 409 | 1 | 2 | 2 |
-| 22:00 | 179 | 469 | 1 | 1 | 2 |
+| 20:00 | 108 | 325 | 1 | 2 | 2 |
+| 21:00 | 149 | 369 | 1 | 2 | 2 |
+| 22:00 | 178 | 449 | 1 | 2 | 2 |
 | 23:00 | 99 | 466 | 1 | 2 | 3 |
 
-**Son 24 saat:** biten parti 41 · medyan 1 dk · %90 2 dk · **şu an bekleyen 1 parti, en eskisi 1 dk** (liste sınırı: son 60 sayfa)
+**Son 24 saat:** biten parti 32 · medyan 1 dk · %90 2 dk · **şu an bekleyen 0 parti, en eskisi 0 dk** (liste sınırı: son 60 sayfa)
 **Kuyruk durumu: NORMAL**
-**Genel:** medyan 1 dk · %90 2 dk · parti 4005
+**Genel:** medyan 1 dk · %90 2 dk · parti 4010
 
 Kural koymak için: bir saat diliminin medyanı ötekilerden **belirgin ve birkaç gün üst üste** düşükse o saat "tercih" olur. Tek gecelik veri kural değildir.
