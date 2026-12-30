@@ -1,37 +1,24 @@
 {
-  "tarih": "29.12.2026 19:54",
-  "rg_gun": "29-12-2026",
-  "kart": 6,
-  "etkilenen_dosya": 2,
+  "tarih": "30.12.2026 02:49",
+  "rg_gun": "30-12-2026",
+  "kart": 13,
+  "etkilenen_dosya": 1,
   "not": "TRIPWIRE - anahtar kelime eslesmesi. Yanlis alarm verebilir, farkli yazilmis basligi kacirabilir. GM her satiri tek tek okur.",
   "uyarilar": [
-    {
-      "dosya": "veri/gtip-durum.json",
-      "arac": "gtip.html",
-      "kaynak_ad": "Gozetim / korunma / kayda bagli ithalat tebligleri",
-      "hasat": "motor/tablo-hasat.ps1",
-      "eslesme_sayisi": 2,
-      "eslesmeler": [
-        {
-          "anahtar": "gozetim",
-          "kart_basligi": "Sağlık tesisleri ve aracı kuruluşların denetiminde gözetim sistemi ve yaptırım usulü"
-        },
-        {
-          "anahtar": "korunma onlemi",
-          "kart_basligi": "Polietilen Tereftalat Cips ithalatında tarife kontenjanı yönetimi ve başvuru usulleri"
-        }
-      ]
-    },
     {
       "dosya": "veri/vergi-sabitleri.json",
       "arac": "coklu (asgari ucret, kidem tavani, SGK esikleri)",
       "kaynak_ad": "Asgari ucret tespit komisyonu karari + SGK genelgeleri + kidem tavani",
       "hasat": "elle kurulmus",
-      "eslesme_sayisi": 1,
+      "eslesme_sayisi": 2,
       "eslesmeler": [
         {
           "anahtar": "asgari ucret",
-          "kart_basligi": "2027 yılı arabuluculuk asgari ücret tarifesi yayımlandı"
+          "kart_basligi": "Gümrük müşavirliği asgari ücret tarifesi oranı ve tutarları güncellendi"
+        },
+        {
+          "anahtar": "asgari ucret",
+          "kart_basligi": "2027 yılı muhasebe meslek mensupları asgari ücret tarifesi belirlendi"
         }
       ]
     }

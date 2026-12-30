@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261229195452
+Start time: 20261230024902
 Username: runnervmee2he\runner
 RunAs User: runnervmee2he\runner
 Configuration Name: 
 Machine: runnervmee2he (Unix 7.0.0.1024)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/7d5b73be-4488-48aa-98ef-1fb1e1b348ff.ps1'
-Process ID: 2628
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/f4170114-62bc-4577-a23e-64c275aace9c.ps1'
+Process ID: 2870
 PSVersion: 7.6.11
 PSEdition: Core
 GitCommitId: 7.6.11
@@ -17,22 +17,18 @@ PSRemotingProtocolVersion: 2.4
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-RG gunu      : 29-12-2026
-Kart sayisi  : 6
+RG gunu      : 30-12-2026
+Kart sayisi  : 13
 Izlenen dosya: 12
 
 ======================================================================
-  RG'DE ILGILI YAYIN VAR - 2 ARAC VERISI ESKIMIS OLABILIR
+  RG'DE ILGILI YAYIN VAR - 1 ARAC VERISI ESKIMIS OLABILIR
 ======================================================================
-  veri/gtip-durum.json   (arac: gtip.html)
-      dayanak: Gozetim / korunma / kayda bagli ithalat tebligleri
-      hasat  : motor/tablo-hasat.ps1
-      <- Sağlık tesisleri ve aracı kuruluşların denetiminde gözetim sistemi ve yaptırım usulü
-      <- Polietilen Tereftalat Cips ithalatında tarife kontenjanı yönetimi ve başvuru usulleri
   veri/vergi-sabitleri.json   (arac: coklu (asgari ucret, kidem tavani, SGK esikleri))
       dayanak: Asgari ucret tespit komisyonu karari + SGK genelgeleri + kidem tavani
       hasat  : elle kurulmus
-      <- 2027 yılı arabuluculuk asgari ücret tarifesi yayımlandı
+      <- Gümrük müşavirliği asgari ücret tarifesi oranı ve tutarları güncellendi
+      <- 2027 yılı muhasebe meslek mensupları asgari ücret tarifesi belirlendi
 
   YAPILACAK: ilgili kaynagin GUNCEL halini indirip hasat betigini
   yeniden kosmak. Bu dosyalar otomatik beslenmiyor - elle tazelenir.
@@ -41,5 +37,5 @@ Izlenen dosya: 12
   KOSU BILEREK KIRMIZI: sessiz rapor okunmaz.
 **********************
 PowerShell transcript end
-End time: 20261229195453
+End time: 20261230024902
 **********************

@@ -1,145 +1,225 @@
 ﻿{
-  "gun": "29-12-2026",
-  "guncelleme": "Günün hap kartları — 29.12.2026",
+  "gun": "30-12-2026",
+  "guncelleme": "Günün hap kartları — 30.12.2026",
   "kartlar": [
     {
-      "baslik": "Polietilen Tereftalat Cips ithalatında tarife kontenjanı yönetimi ve başvuru usulleri",
-      "ne_oldu": "Ticaret Bakanlığı, polietilen tereftalat cips (PET cips) ithalatında korunma önlemi kapsamında açılan tarife kontenjanının kullanım kurallarını düzenlemektedir. Toplam 10.926 ton'luk kontenjan, menşe ülkelere göre en fazla 3.642 ton olacak şekilde, ilk gelen ilk alır esasına göre dağıtılacak; her lisansta azami 20 ton tahsis edilecektir.",
-      "gtip": [
-        "3907.69.00.00.00"
-      ],
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-6.htm",
-      "etki": null,
+      "baslik": "Gayrimenkul değerleme raporlarının elektronik veri tabanına aktarımı zorunlu hale geldi",
+      "ne_oldu": "Tapu ve Kadastro Genel Müdürlüğü, bankaların, sigorta şirketlerinin, gayrimenkul yatırım ortaklıklarının ve kamu kurumlarının yaptırdığı değerleme raporlarındaki verilerin bedelsiz olarak Değer Bilgi Merkezi'ne gönderilmesini zorunlu kılıyor. Veriler belirli standartları karşılamalı; gönderenler hatalı verileri yedi gün içinde düzeltmelidir.",
+      "gtip": [],
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-1.htm",
+      "etki": "notr",
       "firsat": false,
       "yururluk": "yayımı tarihinde",
-      "kiymetler": {
-        "3907.69.00.00.00": "10.926 ton (toplam kontenjan miktarı)"
-      },
-      "ne_yapmali": "Kontenjan talebiniz varsa Ticaret Bakanlığı portalındaki e-İşlemler > İthalat Belge İşlemleri bölümünden 'TPS-0951-İthal Lisansı (Korunma)' belge türüyle başvurunuzu yapın. Başvuru formunda Ek-2'de belirtilen tüm belgeleri yükleyin; elektronik imza atıldıktan sonra sistem başvurunuzu otomatik olarak işleme alacaktır. Lisansı aldıktan sonra gümrük beyannamesinin 44 nolu kutusuna aldığınız 23 haneli belge numarasını ve tarihini yazarak beyanda bulunun."
+      "ne_yapmali": "Değerleme raporlarının onaylandığı tarihten itibaren en geç yedi gün içinde veriler Tapu ve Kadastro Genel Müdürlüğüne gönderilmelidir. Teknik altyapının yürürlük tarihinden itibaren altı ay içinde hazır hale getirilmesi gerekir. Hatalı veri bildirimi alınması durumunda, veriler yedi gün içinde düzeltilerek yeniden gönderilmelidir."
     },
     {
-      "baslik": "İcra satışlarında teminat, bildirim ve ceza usulü güncellendi",
-      "ne_oldu": "Adalet Bakanlığı, elektronik ortamda yapılan icra satışlarının kurallarını yeniden düzenledi. Teminat hesaplama yöntemi değişti, satış isteyen alacaklılar için muafiyet getirildi, ihale bedelini ödemeyen alıcılara idari para cezası uygulanmasına ilişkin usul yeni bir maddeyle tanımlandı ve bazı bildirim prosedürleri detaylandırıldı.",
+      "baslik": "Gümrük müşavirliği asgari ücret tarifesi oranı ve tutarları güncellendi",
+      "ne_oldu": "Ticaret Bakanlığı, gümrük müşavirliği hizmetlerine uygulanan asgari ücret tarifesinde değişikliğe gitti. Belirli işlemler için yüzde 20 olan oran yüzde 15'e indirildi; buna karşılık iki tutar da yukarı yönlü güncellendi.",
       "gtip": [],
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-1.htm",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-10.htm",
       "etki": null,
       "firsat": false,
       "eski_yeni": [
         {
           "konu": "5 inci madde",
-          "eski": "taşınır üzerinde hakkı olan alacaklı veya ilgiliden teminat aranıp aranmayacağı,",
-          "yeni": "taşınırın satışını talep ederek artırmaya katılmak isteyen alacaklıdan alacağını karşıladığı miktar kadar teminat alınmayacağı, ayrıca",
+          "eski": "26.000",
+          "yeni": "33.800",
           "kaynak": null,
           "tekrar": 1,
-          "onem": 0,
+          "onem": 1,
           "sira": 0
-        },
-        {
-          "konu": "Değişen ibare",
-          "eski": "üzerinde hakkı olan alacaklı veya ilgiliden teminat aranıp aranmayacağı",
-          "yeni": "satışını talep ederek artırmaya katılmak isteyen alacaklıdan alacağını karşıladığı miktar kadar teminat alınmayacağı",
-          "kaynak": null,
-          "tekrar": 1,
-          "onem": 0,
-          "sira": 1
-        },
-        {
-          "konu": "11 inci madde",
-          "eski": "adı ve soyadı",
-          "yeni": "adının ve soyadının ilk harfi",
-          "kaynak": null,
-          "tekrar": 1,
-          "onem": 0,
-          "sira": 2
         }
       ],
-      "degistirilen_teblig": "İcra ve İflâs Kanunu Uyarınca Elektronik Ortamda Yapılacak Satışların Usulü Hakkında Yönetmelik",
-      "degisen_maddeler": [
-        "MADDE 11/A eklendi"
-      ],
-      "yururluk": "yayımı tarihinde",
-      "ne_yapmali": "Mevcut satışlarınızda teminat tutarını yeniden hesaplayın; satış isteyen alacaklılar için muafiyet hükmünü uygulamaya başlayın. İhale bedelini ödemeyen alıcılar için ceza tutanağı düzenleme prosedürünü hazırlayın. Elektronik Satış Portalında yayımlanan örnek formları (50, 51, 52, 53, 60) güncelleyin."
+      "degistirilen_teblig": "Gümrük Müşavirliği ve Yetkilendirilmiş Gümrük Müşavirliği Asgari Ücret Tarifesine İlişkin Tebliğ",
+      "yururluk": "01.01.2027",
+      "ne_yapmali": "Yeni yıldan itibaren geçerli olacak oran ve tutarları hizmet fiyatlandırmanıza yansıtın; eski tarife esas alınarak hazırlanmış müşteri beyanlarını ve belgelerini gözden geçirin."
     },
     {
-      "baslik": "Sağlık tesisleri ve aracı kuruluşların denetiminde gözetim sistemi ve yaptırım usulü",
-      "ne_oldu": "Sağlık Bakanlığı, sağlık tesislerinin, hizmet sunumunun ve uluslararası sağlık turizmi aracı kuruluşlarının denetlenmesine ilişkin kapsamlı bir yönetmelik yayımladı. Yönetmelik; risk esaslı denetim, olağan/olağan dışı denetim türleri, itiraz-savunma süreci ve idari yaptırımlara dair yeni usul ve esasları düzenliyor.",
+      "baslik": "Sivil havacılık ihlallerine uygulanan idari para cezaları 2027'de %27,83 artırılıyor",
+      "ne_oldu": "2920 sayılı Türk Sivil Havacılık Kanunu'na aykırı davranışlara uygulanacak idari para cezaları, 2026 yılı yeniden değerleme oranı olan %27,83 oranında artırılmış ve yeni tutarlar 1 Ocak 2027 tarihinden itibaren geçerli olacak şekilde belirlenmiştir.",
       "gtip": [],
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-2.htm",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-12.htm",
       "etki": null,
       "firsat": false,
-      "degisen_maddeler": [
-        "bir madde yürürlükten kaldırıldı"
-      ],
-      "yururluk": "01.01.2027",
-      "ne_yapmali": "Tesislerinizin risk puanı ve gruplaması Aralık 2026'da Den-İz Sisteminde güncellenecektir. Ocak 2027'ye kadar güvenli elektronik imza temin ediniz ve öz denetim formunuzu Den-İz Sistemine yükleyiniz. Mevcut uygunsuzlukları mevzuatta öngörülen sürelere uyarak gideriniz. Denetim çağrısı gelmesi halinde 7 gün içinde yazılı savunmanızı hazırlayınız. Yönetmeliğin geçiş hükümleri uyarınca devam eden denetimler eski usule göre sonuçlandırılacaktır."
+      "degistirilen_teblig": "2920 sayılı Türk Sivil Havacılık Kanunu (m.143-144)",
+      "ne_yapmali": "İç ceza yönetmeliğinizi veya şirkete özgü ceza cetvelinizi güncelleyin; personeli yeni ceza tutarları konusunda bilgilendirin; uyum kontrollerini gözden geçirin."
     },
     {
-      "baslik": "Sağlık turizmi aracı kuruluşlarının yetki belgesi ve denetim kuralları güncellendi",
-      "ne_oldu": "Sağlık Bakanlığı, uluslararası sağlık turizmi alanında hizmet veren aracı kuruluşların yetki belgesi alma, yenileme, personel eğitimi ve Portal üzerinden bilgi güncelleme süreçlerinde değişikliğe gitti. Mevcut aracı kuruluşlara geçiş için ek süreler tanındı.",
+      "baslik": "Sivil Havacılık idari para cezaları 2027'de %27,83 oranında artırılıyor",
+      "ne_oldu": "Hazine ve Maliye Bakanlığı tarafından ilan edilen 2026 yılı yeniden değerleme oranı (%27,83) uyarınca Sivil Havacılık Genel Müdürlüğü'nün uygulayacağı idari para cezası tutarları güncellenmiştir. Yeni ceza miktarları 1 Ocak 2027 tarihinden itibaren yürürlüğe girecektir.",
       "gtip": [],
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-3.htm",
-      "etki": "ithalatci aleyhine",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-13.htm",
+      "etki": null,
+      "firsat": false,
+      "degistirilen_teblig": "Sivil Havacılık Genel Müdürlüğü Tarafından Verilecek İdari Para Cezaları Hakkında Yönetmelik (SHY-İPC)",
+      "ne_yapmali": "İçerik bakımından Ek-1 ve Ek-2 tablolarını inceleyin. Şirketinizin maruz kalabileceği ceza kategorilerini belirleyip ihlal risklerine karşı uyum kontrollerinizi güncelleyin. 1 Ocak 2027 tarihinden önce, mevcut ceza tutarları üzerinden planladığınız işlemleri gözden geçirin."
+    },
+    {
+      "baslik": "Helal Akreditasyon Kurumu idari para cezaları 2027 yılı için %27,83 artırıldı",
+      "ne_oldu": "Helal Akreditasyon Kurumu'nun idari para cezalarının alt ve üst limitleri, 2026 yılı yeniden değerleme oranı olan %27,83 oranında artırılmıştır. Yeni limitler 30 Aralık 2026 ile 31 Aralık 2027 tarihleri arasında geçerli olacaktır.",
+      "gtip": [],
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-14.htm",
+      "etki": null,
+      "firsat": false,
+      "yururluk": "yayımı tarihinde",
+      "ne_yapmali": "İdari para cezası riski altındaysanız, yeni ceza limitlerini inceleyip uyum durumunuzu gözden geçirmenizi öneririz."
+    },
+    {
+      "baslik": "Hasta Hakları Yönetmeliği'nde çalışan hakları ve başvuru sistemi genişletildi",
+      "ne_oldu": "Sağlık Bakanlığı, 1998'den beri yürürlükte olan Hasta Hakları Yönetmeliği'ni köklü biçimde yeniden düzenledi. Yönetmelik artık hasta haklarının yanı sıra çalışan haklarını da kapsamına aldı; başvuru mekanizmasını kurumsallaştırdı (iletişim birimleri, komisyonlar, koordinatörlükler, kurul) ve çalışanlara şiddete maruz kalmaları halinde hizmetten çekilme, hukuki yardım alma ve psikososyal destek alma imkânı tanıdı.",
+      "gtip": [],
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-2.htm",
+      "etki": "karisik",
       "firsat": false,
       "eski_yeni": [
         {
           "konu": "Değişen ibare",
-          "eski": "Yetki belgesi",
-          "yeni": "EK-4 ve EK-5’te yer alan idari yaptırımlar neticesinde yetki belgesi",
-          "kaynak": null,
-          "tekrar": 1,
-          "onem": 1,
-          "sira": 1
-        },
-        {
-          "konu": "geçici 1 inci madde",
-          "eski": "31/12/2026",
-          "yeni": "1/7/2028",
-          "kaynak": null,
-          "tekrar": 1,
-          "onem": 1,
-          "sira": 2
-        },
-        {
-          "konu": "Değişen ibare",
-          "eski": "Portala",
-          "yeni": "EKİP ve Portal üzerinden",
+          "eski": "hasta hakları birimine",
+          "yeni": "hasta ve çalışan hakları iletişim birimine",
           "kaynak": null,
           "tekrar": 1,
           "onem": 0,
           "sira": 0
         }
       ],
-      "degistirilen_teblig": "Uluslararası Sağlık Turizmi ve Turistin Sağlığı Hakkında Yönetmelik",
+      "degistirilen_teblig": "Hasta Hakları Yönetmeliği",
       "degisen_maddeler": [
-        "GEÇİCİ MADDE 2 eklendi",
+        "Madde 42/Ç eklendi",
+        "Madde 42/D eklendi",
+        "Madde 42/E eklendi",
+        "Madde 42/F eklendi",
+        "Madde 42/G eklendi",
+        "Madde 43/A eklendi",
+        "Madde 43/B eklendi",
+        "Madde 43/C eklendi",
+        "bir madde yürürlükten kaldırıldı",
         "bir madde yürürlükten kaldırıldı"
       ],
       "yururluk": "yayımı tarihinde",
-      "ne_yapmali": "Mevcut yetki belgesi bulunanlar: (1) 1.7.2027 tarihine kadar personel eğitim şartını yerine getirmeli ve (2) elektronik posta adresini Portal'a bildirerek güncel tutmalı. 1.7.2028 tarihine kadar Portal'daki tüm bilgiler (personel, adres, iletişim, internet adresi) doğru ve güncel olmalı. Yetki belgesi 1.1.2032'den önce yenilenmeli; süre dolmadan 60 gün önce başvuru hazırlanmalı."
+      "ne_yapmali": "Kurum yöneticileri: hasta ve çalışan hakları iletişim birimlerini ve (200+ yatak/50+ ünite için) komisyonları altı ay içinde oluşturmalı; bu birimlerin sorumlularının niteliklerini Bakanlık rehberine göre belirlemelidir. Personel bölümleri: çalışan haklarına ilişkin yılda en az bir kez eğitim programı hazırlayıp uygulamalıdır. İnsan Kaynakları: hizmetten çekilme taleplerinin değerlendirilmesine ilişkin prosedürü ve hukuki yardım akış şemasını belirlemelidir."
     },
     {
-      "baslik": "2027 yılı arabuluculuk asgari ücret tarifesi yayımlandı",
-      "ne_oldu": "Adalet Bakanlığı, özel hukuk uyuşmazlıklarında arabulucu ücretlerinin asgari sınırlarını belirleyen 2027 Arabuluculuk Asgari Ücret Tarifesi'ni yayımladı. Tarife, arabulucu ile taraflar arasında sözleşme bulunmadığında veya ücret konusunda anlaşmazlık yaşandığında uygulanacak.",
+      "baslik": "Oda ve borsa üyelerine disiplin cezası kurallarında değişiklik",
+      "ne_oldu": "Yüksek Disiplin Kurulu'nun karar alma yetkisine ilişkin hüküm düzeltildi. Yürürlük için Kanun'un 85. maddesine yapılan atıf eklendi; dört yıllık görev süresi sınırlaması kaldırıldı.",
       "gtip": [],
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-4.htm",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-3.htm",
       "etki": "notr",
       "firsat": false,
-      "yururluk": "01.01.2027",
-      "ne_yapmali": "Mevcut arabuluculuk sözleşmelerinizdeki ücret maddelerini 1 Ocak 2027 itibarıyla yeni tarifenin asgari sınırlarıyla karşılaştırın. Tarife ekindeki (Arabuluculuk Ücret Tarifesi) parayla ölçülebilen ve ölçülemeyen uyuşmazlıklara ilişkin detaylı ücret tablolarını inceleyin; hukuk müşaviri veya arabulucu ile işleme başlamadan önce taraflar arasında ücret konusunda yazılı mutabakat sağlayın."
-    },
-    {
-      "baslik": "Kamu konutları 2027 aylık kira bedelleri güncellendi",
-      "ne_oldu": "Çevre Bakanlığı, kamu konutlarının 2027 yılı kira tarifelerini yeniden belirledi. Konut tipi, kalorifer sistemi, su-elektrik ve yakıt durumuna göre metrekare başına aylık bedeller tanımlandı.",
-      "gtip": [],
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-5.htm",
-      "etki": "ithalatci aleyhine",
-      "firsat": false,
-      "degistirilen_teblig": "Milli Emlak Genel Tebliği (Sıra No: 423)",
+      "degistirilen_teblig": "Oda ve Borsa Üyelerine Verilecek Disiplin ve Para Cezaları ile Disiplin Kurulu ve Yüksek Disiplin Kurulu Hakkında Yönetmelik",
       "degisen_maddeler": [
         "bir madde yürürlükten kaldırıldı"
       ],
-      "yururluk": "15.01.2027",
-      "ne_yapmali": "Mevcut kiracılarınızın kira bedellerini 15 Ocak 2027 tarihinden itibaren yeni tarifelere göre hesaplayın. Konutunuzun tipine (kaloriferli/kalorifersiz) ve ek hizmetlere (su-elektrik sayacı durumu, yakıt sistemi) ilişkin bilgileri İnsan Kaynakları veya İdari biriminize sorarak 15 Ocak itibarıyla uygulanacak bedeli hesaplayın."
+      "yururluk": "yayımı tarihinde",
+      "ne_yapmali": "Yüksek Disiplin Kurulu üyelerinin görev süresine ilişkin iç yönergeler güncellenmeli; 85. madde hükmü kurumsal prosedürlere dahil edilmeli."
+    },
+    {
+      "baslik": "Odalar ve Borsalar Birliği Genel Kurul Çalışma Esasları değişti",
+      "ne_oldu": "Türkiye Odalar ve Borsalar Birliği'nin Genel Kurul işleyişine ilişkin yönetmelik güncellenmiştir. Delegelerin görev süresi, komisyon yapısı, başkanlık görev devirleri ve toplantı duyuru usulü yeniden düzenlenmiştir.",
+      "gtip": [],
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-4.htm",
+      "etki": "notr",
+      "firsat": false,
+      "eski_yeni": [
+        {
+          "konu": "5 inci madde",
+          "eski": "oda ve borsa meclislerinin kendi üyeleri arasından dört yıl için seçtikleri delegeler ile oda ve borsa yönetim kurulu başkanlarından",
+          "yeni": "görev dönemi için seçilen ve 6 ncı maddede belirtilen delegelerden",
+          "kaynak": null,
+          "tekrar": 1,
+          "onem": 1,
+          "sira": 0
+        },
+        {
+          "konu": "49 uncu madde",
+          "eski": "her yıl Mayıs ayı içinde",
+          "yeni": "yılın başından itibaren Mayıs ayının sonuna kadar",
+          "kaynak": null,
+          "tekrar": 1,
+          "onem": 0,
+          "sira": 1
+        }
+      ],
+      "degistirilen_teblig": "Türkiye Odalar ve Borsalar Birliği Genel Kurul Çalışma Esasları Yönetmeliği",
+      "degisen_maddeler": [
+        "bir madde yürürlükten kaldırıldı"
+      ],
+      "yururluk": "yayımı tarihinde",
+      "ne_yapmali": "Kuruluşunuz Birliğe bağlı bir oda veya borsaysa, Genel Kurul delegelerinin seçimini görev dönemine uygun şekilde yeniden değerlendirin. Toplantı duyurularında otuz günlük ilan süresine ve on beş günlük davetiye gönderim süresine dikkat edin."
+    },
+    {
+      "baslik": "Odalar ve Borsalar Organ Seçimleri Yönetmeliğinde Görev Süresi Değişiklikleri",
+      "ne_oldu": "Türkiye Odalar ve Borsalar Birliği ile odalar ve borsalar organ seçimleri yönetmeliğinde görev sürelerinin hesaplanmasına ilişkin üç madde değiştirildi. Seçim takvimi 'mayıs içinde' ifadesinden 'yılın başından mayıs sonuna kadar' şeklinde genişletildi; görev süresinin başlangıç ve bitiş koşulları yeniden tanımlandı; 'dört yıl için' ifadeleri üç maddeden çıkarıldı.",
+      "gtip": [],
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-5.htm",
+      "etki": "notr",
+      "firsat": false,
+      "eski_yeni": [
+        {
+          "konu": "10 uncu madde",
+          "eski": "üyeleri ile Genel Kurul delegelerinin",
+          "yeni": "üyelerinin",
+          "kaynak": null,
+          "tekrar": 1,
+          "onem": 0,
+          "sira": 0
+        }
+      ],
+      "degistirilen_teblig": "Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Organ Seçimleri Hakkında Yönetmelik",
+      "degisen_maddeler": [
+        "bir madde yürürlükten kaldırıldı",
+        "bir madde yürürlükten kaldırıldı",
+        "bir madde yürürlükten kaldırıldı"
+      ],
+      "yururluk": "yayımı tarihinde",
+      "ne_yapmali": "Görevdeki başkan ve yönetim kurulu üyeleri, mayıs sonuna kadar uzayan yeni seçim takvimine uyum sağlamalı. Yönetmelik değişikliğinin seçim öncesinde tüm paydaşlara duyurulduğundan emin olunmalı."
+    },
+    {
+      "baslik": "İklim Kanunu cezaları 2027'de %27,83 oranında artırılıyor",
+      "ne_oldu": "İklim Kanunu uyarınca uygulanacak idari para cezaları, 2026 yılı yeniden değerleme oranı %27,83 esas alınarak 1 Ocak 2027 tarihinden itibaren yeniden hesaplanıyor. Yeni ceza tutarları, Resmî Gazete'nin 30 Aralık 2026 tarihli sayısında yayımlandı.",
+      "gtip": [],
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-6.htm",
+      "etki": null,
+      "firsat": false,
+      "yururluk": "01.01.2027",
+      "ne_yapmali": "Mevcut ceza tutarlarını, 1 Ocak 2027'den sonra gerçekleşecek ihlaller için %27,83 oranında güncelleyin; Resmî Gazete ekindeki tabloyu kontrol edin."
+    },
+    {
+      "baslik": "Enerji verimliliği yetki belgesi ve sertifika bedelleri 2027'de yenilendi",
+      "ne_oldu": "Enerji ve Tabii Kaynaklar Bakanlığı, 2027 yılında yapılacak yetkilendirme ve sertifikalandırma işlemlerine ilişkin ücretleri güncellemiştir. Önceki tebliğ (2026/2) yürürlükten kaldırılmıştır.",
+      "gtip": [],
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-7.htm",
+      "etki": null,
+      "firsat": false,
+      "degistirilen_teblig": "Yetki Belgesi ve Sertifika Bedelleri Hakkında Tebliğ (Sıra Numarası: 2026/2)",
+      "degisen_maddeler": [
+        "bir madde yürürlükten kaldırıldı"
+      ],
+      "yururluk": "01.01.2027",
+      "ne_yapmali": "Enerji Bakanlığından 2027 bedel tarifesini (Ek-1) temin edin ve yetkilendirme/sertifikalandırma başvurularında yeni ücretleri uygulayın."
+    },
+    {
+      "baslik": "Enerji Verimliliği Kanunu ihlallerine uygulanacak cezalar %27,83 arttı",
+      "ne_oldu": "Enerji ve Tabii Kaynaklar Bakanlığı, 5627 sayılı Kanun'un 10. maddesinde yer alan idari para cezalarını 2026 yılı enflasyon oranı (%27,83) kadar artırdı. Yeni ceza tutarları 1 Ocak 2027 itibarıyla yürürlüğe girecek.",
+      "gtip": [],
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-8.htm",
+      "etki": null,
+      "firsat": false,
+      "degistirilen_teblig": "5627 Sayılı Enerji Verimliliği Kanununun 10 uncu Maddesine Göre 2026 Yılında Uygulanacak Olan İdari Para Cezalarına İlişkin Tebliğ (Sıra Numarası: 2026/1)",
+      "degisen_maddeler": [
+        "bir madde yürürlükten kaldırıldı"
+      ],
+      "yururluk": "01.01.2027",
+      "ne_yapmali": "Mevcut ceza tarifelerini güncelleyin, personeli yeni tutarlar konusunda bilgilendirin ve uyum kontrollerinde enflasyon etkisini dikkate alın."
+    },
+    {
+      "baslik": "2027 yılı muhasebe meslek mensupları asgari ücret tarifesi belirlendi",
+      "ne_oldu": "Hazine ve Maliye Bakanlığı, serbest muhasebeci, serbest muhasebeci mali müşavir ve yeminli mali müşavir meslek grupları için 2027 yılında geçerli olacak asgari ücret tarifesini yayımladı. Tarife, 1 Ocak 2027 tarihinden itibaren uygulanacaktır.",
+      "gtip": [],
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-9.htm",
+      "etki": "notr",
+      "firsat": false,
+      "yururluk": "01.01.2027",
+      "ne_yapmali": "Mevcut hizmet tarifelerinizi 1 Ocak 2027 tarihinden önce yeni asgari ücret tarifesine göre güncelleyin; devam eden hizmet sözleşmeleriniz varsa asgari ücret artışının yansıtılacağı tarihi not edin."
     }
   ]
 }
