@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261230063123
+Start time: 20261230080319
 Username: runnervmee2he\runner
 RunAs User: runnervmee2he\runner
 Configuration Name: 
 Machine: runnervmee2he (Unix 7.0.0.1024)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/57339279-5e28-424d-806d-47626696c57d.ps1'
-Process ID: 11790
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/4df7bda2-8fe8-4c97-b338-b05e26fe93e8.ps1'
+Process ID: 11696
 PSVersion: 7.6.11
 PSEdition: Core
 GitCommitId: 7.6.11
@@ -19,15 +19,14 @@ WSManStackVersion: 3.0
 **********************
 Izlenecek teblig: 172 mevzuatNo  (175 teblig no)
   ...10/172
+PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
   ...20/172
   ...30/172
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
   ...40/172
   ...50/172
   ...60/172
   ...70/172
   ...80/172
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
   ...90/172
   ...100/172
   ...110/172
@@ -37,16 +36,15 @@ PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the con
   ...150/172
   ...160/172
   ...170/172
-  gercekten olculen (PDF geldi) : 170
+  gercekten olculen (PDF geldi) : 171
   OLCULEMEDI (PDF gelmedi)      : 0
-  inemeyen (istek dustu)        : 2
-     13304 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
-     34376 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
+  inemeyen (istek dustu)        : 1
+     11147 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
   yazildi: teblig-damga.json
 -> veri/teblig-damga.json
 
-TEMIZ: olculen 170 tebligin hicbiri degismemis - gtip-durum.json guncel.
+TEMIZ: olculen 171 tebligin hicbiri degismemis - gtip-durum.json guncel.
 **********************
 PowerShell transcript end
-End time: 20261230071112
+End time: 20261230083443
 **********************
