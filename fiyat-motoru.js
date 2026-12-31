@@ -54,12 +54,12 @@ var HARC = {
   /* KGK sınavı a-g konu yapısındadır. TEMEL ALAN = a-d (4 konu); e/f/g
      (sermaye piyasası · bankacılık · sigortacılık) EK ALANLARDIR ve ayrı
      yetki içindir. Ürünümüz temel alandır → çapa 4 konu, 7 değil.
-     ⚠️ KGK'da harç ÇAPA OLARAK ZAYIFTIR (4 konu e-sınav 3.800 TL, bizim
+     ⚠️ KGK'da harç ÇAPA OLARAK ZAYIFTIR (4 konu e-sınav 4.200 TL, 31.12.2026 kılavuzu; bizim
      tüm modüller 3.990 TL). Bu yüzden KGK'nın satış çapası harç değil KURS
      fiyatıdır: 29.08 ölçümü — Suat Hoca tam paket 13.500, modül 5.250;
      Deha online full 15.120. Harç bilgi olarak yazılır, "ucuzuz" iddiası
      KURULMAZ. Yeterlilik'te tersi geçerli: orada her basamak harçtan ucuz. */
-  kgk:        { konu:565, konuESinav:950, belge:1885, temelAlanKonu:4, ekAlanKonu:3 },
+  kgk:        { konu:565, konuESinav:1050, belge:1885, temelAlanKonu:4, ekAlanKonu:3 },
   diger:      { stajDosya:10500, zorunluEgitim:7890, stajyerKimlik:1540 }
 };
 var HARC_KAYNAK = {
@@ -296,7 +296,7 @@ var FIYAT = {
   yet2027:        { baslangic:1795456200000, gecis:1801429200000,   /* 21.12 Cem: açılış 31 Ocak 2027 23:59'a kadar (eski 31.12.2026) */
                     acilis:[0, 1425.6, 2289.6, 3009.6, 3585.6], son:[0, 3585.6, 5745.6, 7545.6, 8985.6],
                     acilisTum:4161.6, sonTum:10425.6 },
-  /* KGK modül merdiveni — çapa e-sınav harcı: 7 konu × 950 = 6.650 TL */
+  /* KGK modül merdiveni — çapa e-sınav harcı: 7 modül × 1.050 = 7.350 TL (31.12.2026 kılavuzu) */
   kgk:            [ null, {kurulus:1490,liste:1990}, {kurulus:2490,liste:3290},
                           {kurulus:3190,liste:4190} ],
   kgkTum:         { kurulus:3990, liste:5490 },

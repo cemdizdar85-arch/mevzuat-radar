@@ -1022,7 +1022,7 @@
         $('ogDokunmaUst').textContent=yet?kapsam+': hepsinden en az bir soru çözdün. Şimdi zayıf olduklarına dön.':kg?'Bağımsız Denetçilik\'in bütün modüllerinden soru çözdün. Şimdi doğruluğu düşük olanlara dön.':'Staja Giriş\'in bütün derslerinden soru çözdün.';
         $('ogDokunmaListe').innerHTML='';
       } else if(kg){
-        $('ogDokunmaUst').textContent='Bağımsız Denetçilik\'in '+r.toplamSik+' modülünden '+r.dokunulanSik+' tanesinde soru çözdün. Hiç başlamadıkların (sınav ilanı sırasıyla):';
+        $('ogDokunmaUst').textContent='Bağımsız Denetçilik\'in '+r.toplamSik+' modülünden '+r.dokunulanSik+' tanesinde soru çözdün. Hiç başlamadıkların (sınav kılavuzu sırasıyla):';
         $('ogDokunmaListe').innerHTML=r.liste.map(function(x){
           return '<div class="og-satir"><b>'+esc(x.ders)+'</b><a class="og-btn og-kucuk" href="'+esc(x.sayfa)+'">Çöz →</a></div>'; }).join('');
       } else if(yet){
@@ -1045,7 +1045,7 @@
       }
       $('ogDokunmaAlt').innerHTML=yet
         ?'Sayım, çıkmış soruların metni tek tek okunarak yapıldı. '+(r.hesap?'Liste hesabındaki bütün cevaplarına göre (telefon ve bilgisayar birlikte). ':'Liste bu cihazdaki son 500 cevabına göre. ')+'<a class="og-link" href="'+(ys?'en-cok-cikan-konular-yeterlilik.html">Ders ders en sık çıkan konular →':'en-cok-cikan-konular-sgs.html">En sık çıkan konular →')+'</a>'
-        :kg?'Liste bu cihazdaki son 500 cevabına göre. Modül listesi KGK Bağımsız Denetçilik sınav ilanından; sınav günü KGK ilanıyla duyurulur.'
+        :kg?'Liste bu cihazdaki son 500 cevabına göre. Modül listesi KGK Bağımsız Denetçilik sınav kılavuzundan; sınav tarihini SPL\'nin başvuru ekranından kendin seçersin.'
         :'Liste bu cihazdaki son 500 cevabına göre. Hangi konuların sık çıktığını görmek için: <a class="og-link" href="en-cok-cikan-konular-sgs.html">En sık çıkan konular →</a>';
       kap.classList.remove('og-gizli');
     });
@@ -1398,7 +1398,7 @@
     $('ogBosKutu').classList.add('og-gizli');
     if(!ilerlemeVar && kutu.length){ $('ogBosKutu').classList.remove('og-gizli'); $('ogBosKutu').textContent='Yanlış kutunda '+kutu.length+' soru var'+(vadeli?'; bugün '+vadeli+' tanesini tekrar etme sırası.':'.'); }
     /* geri sayım: takvimde SGS 'SGS', Yeterlilik 'SMMM' (veri/sinav-takvimi.json). 13.10 KGK: anahtar 'KGK' — takvimde yoksa
-       (13.10 ölçüldü: 2026 ikinci dönem günü KGK'da ilan edilmemiş) "Sınav günü KGK ilanıyla"; gün yok -> evre yok. */
+       (31.12 kılavuz: e-sınavda tarihi aday seçer) "Sınav gününü sen seçersin"; gün yok -> evre yok. */
     $('ogGeriSayim').textContent='';
     /* 07.10 Nöbetçi planı: kalan gün bulununca öneri + görev o sınava göre yeniden çizilir; dokunulmamış konular seçili sınava göre */
     ILR.gun=null;
@@ -1410,12 +1410,12 @@
       var bugun=new Date(new Date().toDateString()), k=kgk?'KGK':yet?'SMMM':'SGS', don=d&&d.sinavlar&&d.sinavlar[k]&&d.sinavlar[k].donemler||[];
       for(var i=0;i<don.length;i++){ var t=new Date(don[i].tarih+'T00:00:00'); if(t>=bugun){ var gun=Math.round((t-bugun)/86400000); $('ogGun').textContent=gun; $('ogTarih').textContent=don[i].tarihYazi;
         $('ogGeriSayim').textContent='Sınava '+gun+' gün · '+don[i].tarihYazi; gunKoy(gun); return; } }
-      if(kgk) $('ogGeriSayim').textContent='Sınav günü KGK ilanıyla';
+      if(kgk) $('ogGeriSayim').textContent='Sınav gününü sen seçersin';
       gunKoy(null);
     };
     if(ILR.takvim) return gunYaz(ILR.takvim);
     fetch('veri/sinav-takvimi.json',{cache:'no-store'}).then(function(y){return y.ok?y.json():null;}).then(function(d){ ILR.takvim=d; gunYaz(d); })
-      .catch(function(){ if(ILR.secili!==s) return; if(kgk){ $('ogGeriSayim').textContent='Sınav günü KGK ilanıyla'; gunKoy(null); return; }
+      .catch(function(){ if(ILR.secili!==s) return; if(kgk){ $('ogGeriSayim').textContent='Sınav gününü sen seçersin'; gunKoy(null); return; }
         var t=new Date((yet?SINAV_TARIHI_YET:SINAV_TARIHI)+'T00:00:00'), gun=Math.round((t-new Date(new Date().toDateString()))/86400000); $('ogGun').textContent=Math.max(0,gun); $('ogTarih').textContent=t.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}); gunKoy(gun>=0?gun:null); });
   }
 
@@ -1761,7 +1761,7 @@
       kutu.forEach(function(x){ var k=ad(x); if(!KGK_DERS[k]) return; var m=M[k]||(M[k]={soru:0,dogru:0,kutu:0}); m.kutu++; });
       var dok=dersler.filter(function(x){ return M[x.ad.toLocaleLowerCase('tr-TR').trim()]; });
       var top=dok.reduce(function(t,x){ var m=M[x.ad.toLocaleLowerCase('tr-TR').trim()]; return {soru:t.soru+m.soru,dogru:t.dogru+m.dogru}; },{soru:0,dogru:0});
-      if(!dok.length){ kap.innerHTML='<p class="og-alt" style="margin:0;font-size:13.5px">'+dersler.length+' modül var; henüz hiçbirinden soru çözmedin. Aşağıda modüller sınav ilanı sırasıyla.</p>'; return; }
+      if(!dok.length){ kap.innerHTML='<p class="og-alt" style="margin:0;font-size:13.5px">'+dersler.length+' modül var; henüz hiçbirinden soru çözmedin. Aşağıda modüller sınav kılavuzu sırasıyla.</p>'; return; }
       kap.innerHTML='<p class="og-alt" style="margin:0 0 6px;font-size:13.5px">'+dersler.length+' modülün '+dok.length+' tanesine dokundun · son '+top.soru+' cevabının '+top.dogru+' tanesi doğru:</p>'
         +dok.map(function(x){ var m=M[x.ad.toLocaleLowerCase('tr-TR').trim()];
           return '<div class="og-satir"><div><b>'+esc(x.ad)+'</b><br><span style="font-size:13px;color:var(--muted)">'+(m.soru?m.soru+' cevap · %'+Math.round(100*m.dogru/m.soru)+' doğru':'cevap yok')+(m.kutu?' · kutuda '+m.kutu:'')+'</span></div><a class="og-btn og-kucuk" href="'+esc(x.sayfa)+'">Çöz →</a></div>'; }).join('');

@@ -471,9 +471,9 @@
       h+='<section class="sc-bolum">'+(sira.length>1&&baslik?'<h3>'+esc(baslik)+(toplam?'<s>· sınavda '+toplam+' soru</s>':'')+'</h3>':'')
         +'<div class="sc-dersler">'+liste.map(function(d){return dersKart(d,sinavToplam,acik);}).join('')+'</div></section>';
     });
-    /* 13.10 KGK: ders satırlarında TESMER payı yok (sinav_soru 0), modül listesi KGK sınav ilanından (veri/kgk-sinav-yapisi.json) */
+    /* 13.10 KGK: ders satırlarında TESMER payı yok (sinav_soru 0), modül listesi KGK sınav kılavuzundan (veri/kgk-sinav-yapisi.json) */
     h+='<p class="sc-not">'+(s.kod==='kgk'
-      ?'Modüller KGK Bağımsız Denetçilik sınav ilanındaki konu listesinden; sınav günü KGK ilanıyla duyurulur.'
+      ?'Modüller KGK Bağımsız Denetçilik sınav kılavuzundaki listeden; sınav tarihini SPL\'nin başvuru ekranından kendin seçersin.'
       :'Sınavdaki soru sayıları TESMER yönergesindeki ders dağılımından; sınav tarihi TÜRMOB resmî takviminden.')+'</p>';
     if(panel) h+='</div></div>';
     derslerEl.innerHTML=h;
