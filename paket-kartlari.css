@@ -64,3 +64,9 @@ html body .pk-al{background:var(--amber-dolgu);color:var(--amber-uzeri)!importan
    Cayma hakkı erişim başlayınca biter (teslimat-iade.html) -> "koşulsuz iade" YAZILMAZ, yalnız koşullara bağlantı. */
 html body .pk-guven{margin:10px 0 0;font-size:14px;line-height:1.45;color:var(--muted);text-align:center}
 html body .pk-guven a{color:inherit;text-decoration:underline}
+
+/* 31.12 Cem: paketi açık üyenin kartı (paket-kartlari.js uyeCiz): fiyat, artış uyarısı ve ödeme satırı gizlenir */
+html body .pk-acik{margin:0 0 12px;padding:10px 12px;border-radius:10px;border-left:4px solid var(--green);background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--ink);font-size:16px;font-weight:750;line-height:1.45}
+.pk-sahip [data-fiyat],.pk-sahip [data-dahil],.pk-sahip [data-taksit],.pk-sahip [data-artis],.pk-sahip [data-sonra],.pk-sahip .pk-guven,.pk-sahip .pk-ders{display:none!important}
+html body .pk-ekle{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border:1.5px solid var(--line2);border-radius:12px;color:var(--ink)!important;font-size:15px;font-weight:750;text-decoration:none}
+html body .pk-ekle:hover{border-color:var(--ink)}

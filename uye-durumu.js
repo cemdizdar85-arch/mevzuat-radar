@@ -88,7 +88,7 @@
         var o = d.sinavlar[k];
         if (o.durum === 'aktif' && (!aktif || !o.bitis || (r.bitis && o.bitis >= r.bitis))) return;  /* aktif olan kalır; ikisi aktifse geç biten */
         if (o.durum === 'bitmis' && !aktif && o.bitis && r.bitis && o.bitis >= r.bitis) return;
-        d.sinavlar[k] = { durum: aktif ? 'aktif' : 'bitmis', bitis: r.bitis || null, dersler: r.dersler || null };
+        d.sinavlar[k] = { durum: aktif ? 'aktif' : 'bitmis', bitis: r.bitis || null, dersler: r.dersler || null, paket: String(r.paket || 'tam').trim().toLowerCase() };   /* 31.12 paket: fiyat kartı 2026 SGS ile SGS 2027'yi ayırsın */
       });
     });
     return d;
@@ -123,7 +123,7 @@
       var d = bos(true, ''), bugun = new Date().toISOString().slice(0, 10);
       SIRA.forEach(function (k) { var x = o.sinavlar[k]; if (!x) return;
         var durum = x.durum === 'aktif' && x.bitis && x.bitis < bugun ? 'bitmis' : x.durum;   /* önbellekteyken süresi dolduysa */
-        d.sinavlar[k] = { durum: durum, bitis: x.bitis || null, dersler: x.dersler || null }; });
+        d.sinavlar[k] = { durum: durum, bitis: x.bitis || null, dersler: x.dersler || null, paket: x.paket || null }; });
       d.onbellek = true; return d;
     } catch (e) { return null; }
   }
@@ -131,7 +131,7 @@
     try {
       if (!d || !d.oturum) { localStorage.removeItem(ONB); return; }
       if (d.hata || d.onbellek) return;   /* okunamadıysa eski önbellek kalır; önbellekten dönen tazelenmiş sayılmaz (süresi uzamasın) */
-      var s = {}; SIRA.forEach(function (k) { var x = d.sinavlar[k]; s[k] = { durum: x.durum, bitis: x.bitis, dersler: x.dersler }; });
+      var s = {}; SIRA.forEach(function (k) { var x = d.sinavlar[k]; s[k] = { durum: x.durum, bitis: x.bitis, dersler: x.dersler, paket: x.paket || null }; });
       localStorage.setItem(ONB, JSON.stringify({ sinavlar: s, zaman: Date.now() }));
     } catch (e) {}
   }

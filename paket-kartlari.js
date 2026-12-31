@@ -29,8 +29,45 @@
 
   function tlx(n){ return typeof tl === 'function' ? tl(n) : String(n); }
 
+  /* 31.12 Cem ("Düzelt, yayına al": paketi alan üye fiyat sayfasında hâlâ "Satın al" görüp "satın aldım, niye böyle görünüyor"
+     diye yazdı): paketi AÇIK üyede kart "Paketin açık · … kadar" + "Derslere git" olur. Kural sunucudaki _paket_kapsar ile aynı:
+     SGS 2027'yi yalnız sgs-2027/tam/kurucu kapsar (süren 2026 SGS paketi kapsamaz, üye yeni yılı alabilir); Yeterlilik'te ders
+     listesi yoksa hepsi kapsanır, ders ders alan üye ders ekleyebilir ya da tüm derslere geçebilir. Kaynak uye-durumu.js.
+     🚫 GÖRMEZ: girişsiz tarayıcı (kim olduğu bilinmez, normal kart) · Son 20 Gün kartı · yalnız görünümdür, kilit sunucuda. */
+  var UYE = null;
+  function sahiplik(id){
+    var x = UYE && UYE.sinavlar && UYE.sinavlar[sinavi(id)]; if(!x || x.durum !== 'aktif' || !x.paket || /^son20-/.test(id)) return '';
+    var v = x.paket; if(v === 'tam' || v === 'kurucu') return 'tam';
+    if(id === 'sgs-2027') return v === 'sgs-2027' ? 'tam' : '';
+    if(!/^yeterlilik/.test(id)) return '';
+    if(!x.dersler || !x.dersler.length) return 'tam';
+    return id === 'yeterlilik-tum' ? '' : 'ders';
+  }
+  function kadar(t){
+    var y = window.TetikteUye && TetikteUye.tarihYazi ? TetikteUye.tarihYazi(t) : ''; if(!y) return '';
+    var ek = { 2026:'ya', 2027:'ye', 2028:'e', 2029:'a', 2030:'a', 2031:'e' }[String(t).slice(0, 4)];
+    return ' · ' + y + (ek ? "'" + ek + ' kadar' : ' tarihine kadar');
+  }
+  function uyeCiz(k){
+    [].forEach.call(k.querySelectorAll('.pk-acik,.pk-ekle'), function(e){ e.remove(); }); k.classList.remove('pk-sahip');
+    var id = k.getAttribute('data-paket'), s = sahiplik(id); if(!s) return;
+    var sn = sinavi(id), x = UYE.sinavlar[sn], a = k.querySelector('.pk-al'), p = document.createElement('p');
+    p.className = 'pk-acik'; p.textContent = '✓ Paketin açık' + (s === 'ders' ? ' · ' + x.dersler.join(', ') : '') + kadar(x.bitis);
+    k.querySelector('h3').insertAdjacentElement('afterend', p);
+    if(s === 'tam') k.classList.add('pk-sahip');
+    else { var e = document.createElement('a'); e.className = 'pk-ekle'; e.href = 'satin-al.html?paket=' + id + '&ekle=1'; e.textContent = 'Paketine ders ekle'; a.insertAdjacentElement('afterend', e); }
+    a.textContent = 'Derslere git'; a.setAttribute('href', TetikteUye.SINAVLAR[sn].gir); a.removeAttribute('aria-disabled');
+  }
+  function uye(d){
+    UYE = d && d.oturum ? d : null;
+    [].forEach.call(document.querySelectorAll('.pk-kart[data-paket]'), function(k){ try{ ciz(k); }catch(e){} });
+  }
+  document.addEventListener('tetikte-uye', function(e){ uye(e.detail); });
+
+  function ciz(k){ kartCiz(k); if(k.parentNode) uyeCiz(k); }
+
   /* kart çizimi (17.10 ana sayfadan taşındı): ana rakam + KDV yazımı, erken kayıt, ön satış */
-  function ciz(k){
+  function kartCiz(k){
     var p = paketBul(k.getAttribute('data-paket')); if(!p){ k.hidden = true; return; }
     if(!p.acik && /^son20-/.test(p.id)){ k.remove(); return; }   /* 23.11: süresi geçen Son 20 Gün kartı hiç görünmez (suz() geri açmasın) */
     var hr = KDV_HARIC_GOSTER[p.id], a = k.querySelector('.pk-al');
@@ -83,6 +120,7 @@
   /* seçili sınavın kartları; başlık ve Yeterlilik Son 20 Gün kalan günü */
   function suz(sec){
     var bol = document.getElementById('paketler'); if(!bol) return; var gor = 0;
+    if(!UYE && window.TetikteUye && TetikteUye.onbellek) uye(TetikteUye.onbellek);   /* 31.12: üye ilk çizimde "Satın al" görmesin */
     [].forEach.call(bol.querySelectorAll('.pk-kart[data-paket]'), function(k){
       k.hidden = sinavi(k.getAttribute('data-paket')) !== sec; if(!k.hidden) gor++; });
     var g = bol.querySelector('[data-yet20-gun]');
