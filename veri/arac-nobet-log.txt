@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261230192716
-Username: runnervmee2he\runner
-RunAs User: runnervmee2he\runner
+Start time: 20261231024207
+Username: runnervmtxfie\runner
+RunAs User: runnervmtxfie\runner
 Configuration Name: 
-Machine: runnervmee2he (Unix 7.0.0.1024)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/84dc255b-6964-4de0-9087-33d8595eb1bd.ps1'
-Process ID: 2599
+Machine: runnervmtxfie (Unix 7.0.0.1024)
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/5e2a953d-d0c0-428f-b973-c260397bc665.ps1'
+Process ID: 2636
 PSVersion: 7.6.11
 PSEdition: Core
 GitCommitId: 7.6.11
@@ -17,18 +17,23 @@ PSRemotingProtocolVersion: 2.4
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-RG gunu      : 30-12-2026
-Kart sayisi  : 13
+RG gunu      : 31-12-2026
+Kart sayisi  : 7
 Izlenen dosya: 12
 
 ======================================================================
-  RG'DE ILGILI YAYIN VAR - 1 ARAC VERISI ESKIMIS OLABILIR
+  RG'DE ILGILI YAYIN VAR - 2 ARAC VERISI ESKIMIS OLABILIR
 ======================================================================
-  veri/vergi-sabitleri.json   (arac: coklu (asgari ucret, kidem tavani, SGK esikleri))
-      dayanak: Asgari ucret tespit komisyonu karari + SGK genelgeleri + kidem tavani
-      hasat  : elle kurulmus
-      <- Gümrük müşavirliği asgari ücret tarifesi oranı ve tutarları güncellendi
-      <- 2027 yılı muhasebe meslek mensupları asgari ücret tarifesi belirlendi
+  veri/gtip-damping.json   (arac: gtip.html)
+      dayanak: Ticaret Bakanligi - Yururlukteki damping/subvansiyon onlemleri
+      hasat  : motor/damping-hasat.ps1 (yerel damping.xlsx)
+      <- Çelik ürünlerine yönelik dampinge karşı önlemlerde muafiyet koşulları değiştirildi
+  veri/gtip-durum.json   (arac: gtip.html)
+      dayanak: Gozetim / korunma / kayda bagli ithalat tebligleri
+      hasat  : motor/tablo-hasat.ps1
+      <- İthalatta Gözetim Uygulamasına İlişkin Tebliğ'in Ek 1 ve Ek 2'sinde Yapılan Değişiklikler
+      <- Otomotiv ürünleri gözetimi yönetmeliğinde kurum ve tanım güncellemeleri
+      <- İthalatta Gözetim Uygulanması Tebliği yürürlükten kaldırıldı
 
   YAPILACAK: ilgili kaynagin GUNCEL halini indirip hasat betigini
   yeniden kosmak. Bu dosyalar otomatik beslenmiyor - elle tazelenir.
@@ -37,5 +42,5 @@ Izlenen dosya: 12
   KOSU BILEREK KIRMIZI: sessiz rapor okunmaz.
 **********************
 PowerShell transcript end
-End time: 20261230192717
+End time: 20261231024207
 **********************

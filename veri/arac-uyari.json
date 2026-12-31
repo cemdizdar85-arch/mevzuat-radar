@@ -1,24 +1,41 @@
 {
-  "tarih": "30.12.2026 19:27",
-  "rg_gun": "30-12-2026",
-  "kart": 13,
-  "etkilenen_dosya": 1,
+  "tarih": "31.12.2026 02:42",
+  "rg_gun": "31-12-2026",
+  "kart": 7,
+  "etkilenen_dosya": 2,
   "not": "TRIPWIRE - anahtar kelime eslesmesi. Yanlis alarm verebilir, farkli yazilmis basligi kacirabilir. GM her satiri tek tek okur.",
   "uyarilar": [
     {
-      "dosya": "veri/vergi-sabitleri.json",
-      "arac": "coklu (asgari ucret, kidem tavani, SGK esikleri)",
-      "kaynak_ad": "Asgari ucret tespit komisyonu karari + SGK genelgeleri + kidem tavani",
-      "hasat": "elle kurulmus",
-      "eslesme_sayisi": 2,
+      "dosya": "veri/gtip-damping.json",
+      "arac": "gtip.html",
+      "kaynak_ad": "Ticaret Bakanligi - Yururlukteki damping/subvansiyon onlemleri",
+      "hasat": "motor/damping-hasat.ps1 (yerel damping.xlsx)",
+      "eslesme_sayisi": 1,
       "eslesmeler": [
         {
-          "anahtar": "asgari ucret",
-          "kart_basligi": "Gümrük müşavirliği asgari ücret tarifesi oranı ve tutarları güncellendi"
+          "anahtar": "damping",
+          "kart_basligi": "Çelik ürünlerine yönelik dampinge karşı önlemlerde muafiyet koşulları değiştirildi"
+        }
+      ]
+    },
+    {
+      "dosya": "veri/gtip-durum.json",
+      "arac": "gtip.html",
+      "kaynak_ad": "Gozetim / korunma / kayda bagli ithalat tebligleri",
+      "hasat": "motor/tablo-hasat.ps1",
+      "eslesme_sayisi": 3,
+      "eslesmeler": [
+        {
+          "anahtar": "gozetim",
+          "kart_basligi": "İthalatta Gözetim Uygulamasına İlişkin Tebliğ'in Ek 1 ve Ek 2'sinde Yapılan Değişiklikler"
         },
         {
-          "anahtar": "asgari ucret",
-          "kart_basligi": "2027 yılı muhasebe meslek mensupları asgari ücret tarifesi belirlendi"
+          "anahtar": "gozetim",
+          "kart_basligi": "Otomotiv ürünleri gözetimi yönetmeliğinde kurum ve tanım güncellemeleri"
+        },
+        {
+          "anahtar": "gozetim",
+          "kart_basligi": "İthalatta Gözetim Uygulanması Tebliği yürürlükten kaldırıldı"
         }
       ]
     }
