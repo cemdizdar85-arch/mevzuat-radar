@@ -1,9 +1,9 @@
 # AMBAR ENVANTERİ — TEK DOĞRU SAYFA
 
-> Üretim: **30.12.2026 15:59** (makine; elle düzenlenmez — motor/ambar-envanteri.ps1, günlük görevle tazelenir)
+> Üretim: **31.12.2026 16:15** (makine; elle düzenlenmez — motor/ambar-envanteri.ps1, günlük görevle tazelenir)
 > **KURAL:** "Eksik var mı?" sorusunun cevabı YALNIZ bu sayfadan verilir. "Var" üç sorudur: VAR MI (canlı sayım) · TAM MI (bütünlük kapısı) · GÜNCEL Mİ (sürüm kapısı). ÖLÇÜLMEDİ hücresi "yok" sayılmaz — dürüstçe ölçülmemiştir.
 
-**ÖZET:** 51988 parça · 2830 tekil kaynak | Bütünlük ölçülen: 2830 (delikli: 412; son ölçüm: 30.12.2026) | Sürüm ölçülen: 50 (sorunlu: 1; son ölçüm: 30.12.2026 15:57)
+**ÖZET:** 51987 parça · 2830 tekil kaynak | Bütünlük ölçülen: 2830 (delikli: 412; son ölçüm: 31.12.2026) | Sürüm ölçülen: 50 (sorunlu: 1; son ölçüm: 31.12.2026 16:13)
 
 ## ÇIKMIŞ SINAV ARŞİVİ DÖKÜMÜ (üç sınav kuralı)
 
@@ -1810,7 +1810,7 @@
 | ÖZEL TÜKETİM VERGİSİ (III) SAYILI LİSTE UYGULAMA GENEL TEBLİĞİ | kanun-madde | 138 | DELİK-İNCELE(par:0/kesik:3/oksuz:0) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
 | ÖZEL TÜKETİM VERGİSİ (IV) SAYILI LİSTE UYGULAMA GENEL TEBLİĞİ | kanun-madde | 88 | DELİK-İNCELE(par:0/kesik:1/oksuz:0) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
 | Pay Tebligi (VII-128.1) | kanun-madde | 110 | DELİK-İNCELE(par:0/kesik:15/oksuz:0) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
-| Perakende Ticaret K. (6585 s.K.) | kanun-madde | 43 | DELİK-İNCELE(par:1/kesik:0/oksuz:0) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
+| Perakende Ticaret K. (6585 s.K.) | kanun-madde | 42 | DELİK-İNCELE(par:1/kesik:0/oksuz:0) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
 | Portfoy Saklama Hizmetine ve Bu Hizmette Bulunacak Kuruluslara Iliskin Esaslar Tebligi (III-56.1) | kanun-madde | 35 | DELİK-İNCELE(par:0/kesik:0/oksuz:1) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
 | Portfoy Yonetim Sirketleri ve Bu Sirketlerin Faaliyetlerine Iliskin Esaslar Tebligi (III-55.1) | kanun-madde | 83 | DELİK-İNCELE(par:0/kesik:0/oksuz:1) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
 | Rekabet K. (4054 s.K.) | kanun-madde | 82 | DELİK-İNCELE(par:2/kesik:0/oksuz:0) | KAPSAM-DIŞI(kanun/tebliğ: günlük ayna+damga kollar) |
