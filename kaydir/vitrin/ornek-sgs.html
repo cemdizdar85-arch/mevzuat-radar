@@ -322,6 +322,7 @@ details.konuTani,details.soruGoster{margin:12px 0 0;border:1px solid var(--cizgi
 .terimKim{color:var(--dim);font-size:.9em}
 .yanlisYol{color:var(--kirmizi);font-size:.9em;margin:2px 0 4px;font-variant-numeric:tabular-nums}
 .tt td.haricH{text-decoration:line-through;color:var(--dim)}.mat.haric .matAd{color:var(--kirmizi)}.haricListe{display:flex;flex-direction:column;gap:4px}.haricKalem{text-decoration:line-through;color:var(--dim)}
+body:has(.kagit.acik) #temaB,body:has(.kagit.acik) #evB{display:none}   /* 31.12: kâğıdın sol altına biniyordu; yazarken el değince sayfadan çıkarıyordu */
 .kart .kagit.acik.ustte{z-index:30}   /* 07.09: Nöbetçi (z 21) üstünde hesap kâğıdı */
 .terimT{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:4px 0}.terimT td{padding:5px 6px;border-bottom:1px solid var(--cizgi);vertical-align:top;line-height:1.35}.terimT .tOp{width:1.4em;color:var(--dim);text-align:right;font-weight:700}.terimT .tIf{color:var(--dim);font-style:italic}.terimT .tIf:nth-child(3){color:var(--yazi);font-style:normal}.terimT .tDeg{text-align:right;white-space:nowrap;font-weight:700}.terimT .tToplam td{border-bottom:0;padding-top:8px}   /* 07.09 terim tablosu (çarpımların toplamı) */
 .tahminSoru{margin:6px 0 10px;font-size:.92em}.tahminSoru summary{cursor:pointer;color:var(--mavi)}.tahminSoru p{margin:6px 0 0;color:var(--dim);line-height:1.5}
@@ -907,14 +908,30 @@ function kartKur(s,i){   /* 07.10: döngü gövdesi fonksiyon - parça yüklemed
   const KAG_KEY='kc_kagit'; const kagitOku=()=>{ try{ return JSON.parse(localStorage.getItem(KAG_KEY)||'{}'); }catch(e){ return {}; } };
   let kagitDurum=kagitOku()[s.id]||null, cizimVar=false, kaydetZ=null, cizKur=false;
   const ctx=kCiz.getContext('2d');
-  const kagitKaydet=()=>{ clearTimeout(kaydetZ); kaydetZ=setTimeout(()=>{ try{ const h=kagitOku(); const c=cizimVar?kCiz.toDataURL('image/png'):((kagitDurum&&kagitDurum.c)||''); if(kYaz.value.trim()||c){ h[s.id]={m:kYaz.value,c:(c.length<250000?c:''),t:Date.now()}; } else { delete h[s.id]; } localStorage.setItem(KAG_KEY,JSON.stringify(h)); kagitDurum=h[s.id]||null; kAc.classList.toggle('var',!!kagitDurum); }catch(e){} },400); };
+  /* 31.12 iPhone: 3x ekranda dolu sayfa PNG'si 250.000 sınırını aşınca çizim SESSİZCE siliniyordu → sığana kadar küçültülür; tarayıcı deposu dolarsa en eski çizimler (yazılar değil) yer açar. */
+  const cizimMetni=()=>{ let c=kCiz.toDataURL('image/png'); for(const o of [.67,.5,.33,.25]){ if(c.length<250000) return c; const t=document.createElement('canvas'); t.width=Math.max(1,Math.round(kCiz.width*o)); t.height=Math.max(1,Math.round(kCiz.height*o)); t.getContext('2d').drawImage(kCiz,0,0,t.width,t.height); c=t.toDataURL('image/png'); } return c.length<250000?c:''; };
+  const kagitDepola=h=>{ for(;;){ try{ localStorage.setItem(KAG_KEY,JSON.stringify(h)); return; }catch(e){ const eski=Object.keys(h).filter(i=>i!==String(s.id)&&h[i]&&h[i].c).sort((a,b)=>(h[a].t||0)-(h[b].t||0))[0]; if(!eski) throw e; if(h[eski].m) h[eski].c=''; else delete h[eski]; } } };
+  const kagitKaydet=()=>{ clearTimeout(kaydetZ); kaydetZ=setTimeout(()=>{ try{ const h=kagitOku(); const c=cizimVar?cizimMetni():((kagitDurum&&kagitDurum.c)||''); if(kYaz.value.trim()||c){ h[s.id]={m:kYaz.value,c:c,t:Date.now()}; } else { delete h[s.id]; } kagitDepola(h); kagitDurum=h[s.id]||null; kAc.classList.toggle('var',!!kagitDurum); }catch(e){} },400); };
   if(kagitDurum){ kYaz.value=kagitDurum.m||''; kAc.classList.add('var'); if(Date.now()-kagitDurum.t>3600000){ const gun=Math.floor((Date.now()-kagitDurum.t)/GUN); kNot.textContent='Geçen seferki kâğıdın ('+(gun>0?gun+' gün önce':'bugün')+'). Nerede takıldığına bak, sonra temizleyip yeniden dene.'; } }
   function kanvasBoyut(){ const r=kCiz.getBoundingClientRect(); if(!r.width||!r.height) return; const dpr=window.devicePixelRatio||1; const eski=cizKur&&cizimVar?kCiz.toDataURL():null; kCiz.width=Math.round(r.width*dpr); kCiz.height=Math.round(r.height*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=2.2; ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--yazi').trim()||'currentColor'; const src=eski||((!cizKur&&kagitDurum&&kagitDurum.c)||null); if(src){ const im=new Image(); im.onload=()=>{ ctx.drawImage(im,0,0,r.width,r.height); }; im.src=src; cizimVar=true; } cizKur=true; }
-  let ciziyor=false, sonN=null, cizId=null, cizTur='', kalemVar=false;   // 21.12 iPad kalemi: tek parmak/kalem izlenir, kalem varken avuç (touch) çizmez
+  /* 31.12 iPhone kalemi: iPhone'da kalem de el de "touch" gelir, tür AYIRT ETMEZ. 21.12'deki "ilk dokunan izlenir" kuralında ekrana dayanan el
+     ilk dokunan olunca kalem hiç çizmiyordu (canlıda ölçüldü: 0 piksel). Şimdi: iki dokunuş varsa ÜSTTEKİ kalemdir (el altta durur), alttaki kalkana
+     kadar yok sayılır; tek dokunuş 6 px kımıldayınca ya da kalkınca çizer (el dayanırken leke bırakmaz). Gerçek "pen" (iPad) gelince parmak/avuç çizmez. */
+  let kalemVar=false; const izler=new Map();
   ['touchstart','touchmove'].forEach(t=>kCiz.addEventListener(t,e=>{ if(e.cancelable) e.preventDefault(); },{passive:false}));   // iPadOS Karalama (Scribble) kalem darbesini sayfadan alıp pointercancel atmasın
-  kCiz.addEventListener('pointerdown',e=>{ if(e.pointerType==='pen') kalemVar=true; if(kalemVar&&e.pointerType==='touch') return; if(ciziyor&&!(e.pointerType==='pen'&&cizTur!=='pen')) return; ciziyor=true; cizId=e.pointerId; cizTur=e.pointerType; try{ kCiz.setPointerCapture(e.pointerId); }catch(x){} ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--yazi').trim()||'#888'; const r=kCiz.getBoundingClientRect(); sonN=[e.clientX-r.left,e.clientY-r.top]; e.preventDefault(); });
-  kCiz.addEventListener('pointermove',e=>{ if(!ciziyor||e.pointerId!==cizId) return; const r=kCiz.getBoundingClientRect(); const p=[e.clientX-r.left,e.clientY-r.top]; ctx.beginPath(); ctx.moveTo(sonN[0],sonN[1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); sonN=p; cizimVar=true; });
-  const cizBitti=e=>{ if(!ciziyor||(e&&e.pointerId!==cizId)) return; ciziyor=false; kagitKaydet(); }; kCiz.addEventListener('pointerup',cizBitti); kCiz.addEventListener('pointercancel',cizBitti);
+  const cizYer=e=>{ const r=kCiz.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+  const cizHat=(a,b)=>{ ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); cizimVar=true; };
+  const cizBasla=z=>{ z.ciziyor=true; for(let i=1;i<z.bek.length;i++) cizHat(z.bek[i-1],z.bek[i]); z.son=z.bek[z.bek.length-1]; };
+  kCiz.addEventListener('pointerdown',e=>{ e.preventDefault(); if(e.pointerType==='mouse'&&e.button!==0) return; const kalem=e.pointerType==='pen', p=cizYer(e); if(kalem) kalemVar=true;
+    const z={tur:e.pointerType,bek:[p],son:p,ciziyor:false,avuc:kalemVar&&e.pointerType==='touch'};
+    izler.forEach(o=>{ if(o.avuc||z.avuc) return; if(kalem||(o.tur==='touch'&&p[1]<o.son[1])) o.avuc=true; else z.avuc=true; });
+    izler.set(e.pointerId,z); try{ kCiz.setPointerCapture(e.pointerId); }catch(x){}
+    ctx.strokeStyle=ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--yazi').trim()||'#888'; if(!z.avuc&&(e.pointerType!=='touch'||izler.size>1)) cizBasla(z); });
+  kCiz.addEventListener('pointermove',e=>{ const z=izler.get(e.pointerId); if(!z) return; const p=cizYer(e); if(z.avuc){ z.son=p; return; }
+    if(z.ciziyor){ cizHat(z.son,p); z.son=p; return; } z.bek.push(p); z.son=p; if(Math.hypot(p[0]-z.bek[0][0],p[1]-z.bek[0][1])>6) cizBasla(z); });
+  const cizBitti=e=>{ const z=izler.get(e.pointerId); if(!z) return; izler.delete(e.pointerId); if(z.avuc) return;
+    if(e.type==='pointerup'){ if(!z.ciziyor) cizBasla(z); if(z.son===z.bek[0]){ ctx.beginPath(); ctx.arc(z.son[0],z.son[1],1.6,0,7); ctx.fill(); cizimVar=true; } }   // nokta (i, virgül)
+    if(cizimVar) kagitKaydet(); }; kCiz.addEventListener('pointerup',cizBitti); kCiz.addEventListener('pointercancel',cizBitti);
   kYaz.addEventListener('input',kagitKaydet);
   // 06.09 GM-2: işleç tuşları imlecin olduğu yere yazar, odak kâğıtta kalır (telefon rakam klavyesinde + − × / yok)
   kagit.querySelectorAll('.kagitTus button').forEach(b=>b.addEventListener('pointerdown',e=>{ e.preventDefault(); const t=b.dataset.t==='\n'||b.classList.contains('kagitSatirTus')?'\n':b.dataset.t; const a=kYaz.selectionStart||0, z=kYaz.selectionEnd||0; const ek=(t==='\n'||/[()\n.,%]/.test(t))?t:(' '+t+' '); kYaz.value=kYaz.value.slice(0,a)+ek+kYaz.value.slice(z); const c=a+ek.length; kYaz.focus(); try{ kYaz.setSelectionRange(c,c); }catch(x){} kagitKaydet(); }));
