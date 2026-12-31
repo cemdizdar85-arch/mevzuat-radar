@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261230065809
-Username: runnervmee2he\runner
-RunAs User: runnervmee2he\runner
+Start time: 20261231070133
+Username: ip-10-0-132-86\runner
+RunAs User: ip-10-0-132-86\runner
 Configuration Name: 
-Machine: runnervmee2he (Unix 7.0.0.1024)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/77d81106-b7c0-4b2b-8c80-bba68fa764b1.ps1'
-Process ID: 2111
+Machine: ip-10-0-132-86 (Unix 7.0.0.1021)
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/8a066729-3b11-4b6b-a1cf-0aa6edb074c1.ps1'
+Process ID: 2297
 PSVersion: 7.6.11
 PSEdition: Core
 GitCommitId: 7.6.11
@@ -33,6 +33,20 @@ Parti listesi cekiliyor (GET /v1/messages/batches)...
 TOPLAM 1000 parti bulundu.
 
 KIMLIK                         DURUM           BITEN     HATA OLUSTURULDU
+msgbatch_01QmceY1WipPGxeAj25n28EW ended              20        0 12/31/2026 06:32:17
+msgbatch_01RYTX9ABKAWqQKM2JJM6hbt ended              20        0 12/31/2026 02:02:18
+msgbatch_01BFwPMx5x7Ysf5aTLTHbjFn ended              20        0 12/31/2026 01:32:18
+msgbatch_01UtM5V1xWDWouA3j5a2KbPo ended              20        0 12/31/2026 01:02:18
+msgbatch_01CPEmyHa27QQm1ijeyFzu1n ended              20        0 12/31/2026 00:32:40
+msgbatch_01JpbKQg9XSKGEv6E73Mcqbd ended              20        0 12/31/2026 00:02:18
+msgbatch_016J72U8oF7aNzaSdtFqKRTk ended              20        0 12/30/2026 23:32:19
+msgbatch_01PERTAq9KrBQtoqwLgqtXuP ended              20        0 12/30/2026 23:02:18
+msgbatch_01Gr6QsYbXgYZyxJCu9TmqkZ ended              20        0 12/30/2026 22:32:18
+msgbatch_01JcyqVd9VVoyQDU2qp79Gk2 ended              20        0 12/30/2026 17:39:35
+msgbatch_01E4WGQQE4MJtkgdbspaPcUn ended              20        0 12/30/2026 12:02:17
+msgbatch_01C49Ea5KU2DhezsZwgWmHDQ ended              20        0 12/30/2026 11:40:27
+msgbatch_01B21VqUV8bKjdCnkPz5Hy2Y ended              20        0 12/30/2026 11:02:50
+msgbatch_01EZ12jjzYxhAAzNde543vKL ended              20        0 12/30/2026 10:59:36
 msgbatch_01Xbqk8q565yCYy7RX6VZuis ended              20        0 12/29/2026 23:32:20
 msgbatch_01DfKAhdGu7982CJ6ueSjvmY ended              20        0 12/29/2026 23:02:18
 msgbatch_013sfSega7RGQNuYPsxUYKsK ended              20        0 12/29/2026 22:32:17
@@ -1019,24 +1033,10 @@ msgbatch_01BpYvT6SyhjRLVnbJmeRokb ended               2        0 12/26/2026 22:3
 msgbatch_01UEyfjq2jiC6U1ZWm5hHnqP ended               1        0 12/26/2026 22:38:52
 msgbatch_017bDbViGVgWLmYh9Ki1pwn4 ended               1        0 12/26/2026 22:38:47
 msgbatch_01V1e3gYXBwSfcHnZzXMWjpf ended               4        0 12/26/2026 22:38:33
-msgbatch_01VrJKvYCwm7TVd35C4kE9LZ ended               1        0 12/26/2026 22:38:32
-msgbatch_01YByRA7ghBUAAugbDGZvayk ended               3        0 12/26/2026 22:38:14
-msgbatch_01DfAqc5v9f2jA98ZvTzrRRW ended               1        0 12/26/2026 22:37:00
-msgbatch_01XxWBLFUPjEzFWrfbgJV8V3 ended               1        0 12/26/2026 22:34:38
-msgbatch_01KeSEw84zRYmJyhpfeUgEpA ended               1        0 12/26/2026 22:34:22
-msgbatch_01KUxXbLzSemjKhC8nejBQy3 ended               3        0 12/26/2026 22:33:59
-msgbatch_01QTGEarKC98hm2UJtNBAkMm ended               1        0 12/26/2026 22:33:39
-msgbatch_012hQPVuX8SFG7CTAB63LMzp ended               1        0 12/26/2026 22:33:38
-msgbatch_01HYAQWcoQctegyRr6L56XTa ended               3        0 12/26/2026 22:32:43
-msgbatch_01CwofGrxNpiM7ZhJePz9K1H ended               4        0 12/26/2026 22:32:33
-msgbatch_01PcLqm5tMqUi5Sq6iRSC9uh ended               1        0 12/26/2026 22:32:30
-msgbatch_01Uz4YhuarWstU1ssuoi7bq2 ended              20        0 12/26/2026 22:32:16
-msgbatch_01YWtK4fiA3uZogrbgDXXPy7 ended               1        0 12/26/2026 22:32:01
-msgbatch_016ChWTjhMHQ9vPKyQGXjM7N ended               3        0 12/26/2026 22:31:05
 
 -> veri/parti-listesi.json (1000 kayit)
 HASADA HAZIR (ended + basarili>0): 1000 parti,  sonuc
 **********************
 PowerShell transcript end
-End time: 20261230065811
+End time: 20261231070137
 **********************
