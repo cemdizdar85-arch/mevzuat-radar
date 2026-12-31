@@ -1,0 +1,53 @@
+# Bu dosyanin GitHub'daki yolu: .github/workflows/almayan-uye-maili.yml
+# NEDEN VAR (31.12.2026, Cem "bize uye olup siparis vermeyenlere yazalim"): tek seferlik mail. YALNIZ ELLE tetiklenir.
+# kip=say (varsayilan): yalniz sayi. kip=gonder: onay + imza + tavan sart; betik 01.01.2027 14:45-20:00 TR disinda durur.
+# Gunluk PUBLIC: betik e-posta/ad basmaz. Oz-sinav once kosar; duserse gonderim yok.
+name: Almayan uyeye mail (tek seferlik)
+on:
+  workflow_dispatch:
+    inputs:
+      kip:
+        description: "say | gonder"
+        required: true
+        default: say
+        type: choice
+        options: [say, gonder]
+      onay:
+        description: "kip=gonder icin Cem onay cumlesi"
+        required: false
+        default: ""
+      imza:
+        description: "onaylanan metnin imzasi"
+        required: false
+        default: ""
+      tavan:
+        description: "onaylanan en cok alici sayisi"
+        required: false
+        default: "0"
+permissions:
+  contents: read
+concurrency:
+  group: hatirlatma-dizisi
+  cancel-in-progress: false
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Oz-sinav
+        run: node motor/almayan-uye-maili.mjs --sinav
+      - name: Say ya da gonder
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          RESEND_KEY: ${{ secrets.RESEND_KEY }}
+          RESEND_FROM: ${{ secrets.RESEND_FROM }}
+          KIP: ${{ inputs.kip }}
+          ONAY: ${{ inputs.onay }}
+          IMZA: ${{ inputs.imza }}
+          TAVAN: ${{ inputs.tavan }}
+        run: |
+          if [ "$KIP" = "gonder" ]; then node motor/almayan-uye-maili.mjs --gonder; else node motor/almayan-uye-maili.mjs; fi
