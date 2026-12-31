@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261231062628
+Start time: 20261231172423
 Username: runnervmee2he\runner
 RunAs User: runnervmee2he\runner
 Configuration Name: 
 Machine: runnervmee2he (Unix 7.0.0.1024)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/df910c75-8e7a-4428-a237-1f145f9359a6.ps1'
-Process ID: 12369
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/297e8239-74aa-4426-8ef1-ab2f178f9341.ps1'
+Process ID: 11852
 PSVersion: 7.6.11
 PSEdition: Core
 GitCommitId: 7.6.11
@@ -18,47 +18,33 @@ SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
 Izlenecek teblig: 172 mevzuatNo  (175 teblig no)
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
   ...10/172
   ...20/172
   ...30/172
   ...40/172
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
   ...50/172
   ...60/172
   ...70/172
   ...80/172
   ...100/172
   ...110/172
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
   ...120/172
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
   ...130/172
   ...140/172
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
   ...150/172
   ...160/172
   ...170/172
-  gercekten olculen (PDF geldi) : 162
+  gercekten olculen (PDF geldi) : 171
   OLCULEMEDI (PDF gelmedi)      : 1
-  inemeyen (istek dustu)        : 9
+  inemeyen (istek dustu)        : 0
      34520  ctype=text/html; charset=utf-8  64854 bayt  bas='<!DOCTYPE html>  <html lang="tr">  <hea'
-     8823 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
-     8824 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
-     8826 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
-     8942 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
-     8950 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
   yazildi: teblig-damga.json
 -> veri/teblig-damga.json
 
 ======================================================================
   KOR: 1/172 teblig OLCULEMEDI - govde PDF degil (yumusak 404).
 ======================================================================
-  Gercekten olculen ve degismeyen: 162
+  Gercekten olculen ve degismeyen: 171
 
   Bu kayitlar icin 'degismedi' DENEMEZ - bakilamadi. Kok sebep
   URL kalibidir; MevzuatMetin/yonetmelik/9.5.<no>.pdf ucu ana sayfa
@@ -66,5 +52,5 @@ PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the con
   Ayrinti: veri/teblig-damga.json -> olculemeyen
 **********************
 PowerShell transcript end
-End time: 20261231071047
+End time: 20261231175838
 **********************
