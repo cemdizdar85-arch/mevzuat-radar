@@ -328,6 +328,50 @@ async function kartDugmesi(desen, dugme) {
     sonuc('örnek soru 45 sn içinde yüklendi', !!sik, 'adres ' + (await adres()));
     if (sik) {
       await donma('örnek soru');
+      /* 31.12 (Cem "iPhone'da kalemle not alma hâlâ sıkıntılı"): HESAP KÂĞIDI - iki GERÇEK dokunuş: önce el dayanır, sonra kalem yazar.
+         21.12'deki iPad yamasında el önce değince kalem hiç çizmiyordu ve iPhone'da ölçülmemişti.
+         GÖRMEZ: kalem ucunun kapasitesi, iOS'un kendi avuç süzmesi, gerçek iPad kalemi ("pen"). */
+      if (await bas('hesap kâğıdı düğmesi', '.kagitAc', null, 5)) {
+        await bekle(900); await bas('hesap kâğıdı Çiz', '.kagit.acik .kagitSekCiz', null, 5); await bekle(900);
+        const kutu = await js('(function(){var c=document.querySelector(".kagit.acik .kagitCiz");if(!c)return null;var r=c.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height};})()');
+        if (!kutu) sonuc('hesap kâğıdı çizim alanı açıldı', false);
+        else {
+          /* İlk koşuda (52984472576) "geçti" yazdı ama ekran görüntüsünde kalem (0,0)'a gitmişti: WebDriverAgent bekleme (pause) adımlarında
+             konumu yitiriyor. Artık her adım açık koordinatlı pointerMove; geçme şartı çizginin SONUNA varması + tam boyu. */
+          const nok = (x, y, ms) => ({ type: 'pointerMove', duration: ms || 0, origin: 'viewport', x: Math.round((kutu.x + x) * olcek), y: Math.round((kutu.y + y) * olcek) });
+          const parmak = (id, actions) => ({ type: 'pointer', id, parameters: { pointerType: 'touch' }, actions });
+          const in_ = { type: 'pointerDown', button: 0 }, kalk = { type: 'pointerUp', button: 0 };
+          const olayKur = () => js('(function(){var c=document.querySelector(".kagit.acik .kagitCiz"),r=c.getBoundingClientRect();window.__kagOlay=[];if(!c.__izli){c.__izli=1;["pointerdown","pointermove","pointerup","pointercancel"].forEach(function(t){c.addEventListener(t,function(e){window.__kagOlay.push(t.slice(7)+"#"+e.pointerId+"("+Math.round(e.clientX-r.left)+","+Math.round(e.clientY-r.top)+")");});});}return 1;})()');
+          const olayOku = async (ad) => console.log('BILGI ' + ad + ' olayları: ' + (await js('(function(){var o=window.__kagOlay;return o.length+" · "+o.filter(function(x,i){return i<6||i>o.length-7||!/^move/.test(x)||i%8===0;}).slice(0,60).join(" ");})()')));
+          const say = (x0, y0, x1, y1) => js('(function(){var c=document.querySelector(".kagit.acik .kagitCiz"),q=c.width/c.getBoundingClientRect().width,d=c.getContext("2d").getImageData(' + Math.round(x0) + '*q,' + Math.round(y0) + '*q,' + Math.round(x1 - x0) + '*q,' + Math.round(y1 - y0) + '*q).data,n=0;for(var i=3;i<d.length;i+=4)if(d[i])n++;return Math.round(n/q/q);})()');
+          // a) yalnız kalem: tek dokunuşla düz çizgi
+          await olayKur();
+          await wd('POST', '/actions', { actions: [parmak('kalem', [nok(50, 60), in_, nok(110, 100, 400), nok(170, 60, 400), kalk])] });
+          await bekle(900); await olayOku('yalnız kalem'); await goruntu('hesap-kagidi-yalniz-kalem');
+          const tek = await say(40, 40, 180, 115), tekSon = await say(150, 50, 180, 80);
+          sonuc('hesap kâğıdı: kalem tek başına çizgiyi sonuna kadar çiziyor', tek > 220 && tekSon > 20, 'boya ' + tek + ' css px², sonunda ' + tekSon);
+          await bas('hesap kâğıdı Temizle', '.kagit.acik .kagitTemizle', null, 5);
+          // b) el dayalı + kalem yazar: iki GERÇEK dokunuş
+          const elX = kutu.w - 60, elY = kutu.h - 60; await olayKur();
+          await wd('POST', '/actions', { actions: [
+            /* 52987380315: parmaklar AYRI anda basılınca WebDriverAgent kalemin yolunu EL parmağına yürüttü (olay kaydı) → ikisi aynı anda basar, aynı anda kalkar. */
+            parmak('el', [nok(elX, elY), in_, nok(elX + 1, elY, 400), nok(elX, elY, 400), kalk]),
+            parmak('kalem', [nok(50, 60), in_, nok(110, 100, 400), nok(170, 60, 400), kalk])] });
+          await bekle(900); await olayOku('el + kalem'); await goruntu('hesap-kagidi-el-dayali');
+          const ust = await say(40, 40, 180, 115), son = await say(150, 50, 180, 80), alt = await say(elX - 40, elY - 40, elX + 40, elY + 40);
+          sonuc('hesap kâğıdı: el dayalıyken kalem çizgiyi sonuna kadar çiziyor, el leke bırakmıyor', ust > 220 && son > 20 && alt === 0, 'boya ' + ust + ' css px², sonunda ' + son + ', el ' + alt);
+          // c) sıra: ÖNCE el, 0,3 sn sonra kalem, kalem kalkar, ikinci satır, en son el kalkar. Araç bunu gerçek dokunuşla yapamıyor → olaylar sayfada (WebKit) üretilir.
+          await bas('hesap kâğıdı Temizle 2', '.kagit.acik .kagitTemizle', null, 5);
+          await js('(function(){var c=document.querySelector(".kagit.acik .kagitCiz"),r=c.getBoundingClientRect(),b=function(ms){return new Promise(function(z){setTimeout(z,ms);});};function e(t,i,x,y){c.dispatchEvent(new PointerEvent(t,{pointerId:i,pointerType:"touch",bubbles:true,cancelable:true,clientX:r.left+x,clientY:r.top+y}));}' +
+            'async function s(y){e("pointerdown",902,50,y);for(var i=1;i<=24;i++){e("pointermove",902,50+i*5,y);e("pointermove",901,r.width-60+i%2,r.height-60);await b(8);}e("pointerup",902,170,y);}' +
+            'return (async function(){e("pointerdown",901,r.width-60,r.height-60);await b(300);await s(60);await b(80);await s(110);e("pointerup",901,r.width-60,r.height-60);return 1;})();})()');
+          await bekle(900); await goruntu('hesap-kagidi-once-el');
+          const s1 = await say(40, 50, 180, 70), s2 = await say(40, 100, 180, 120), ara = await say(40, 72, 180, 98), el2 = await say(elX - 40, elY - 40, elX + 40, elY + 40);
+          sonuc('hesap kâğıdı: önce el değse de iki satır ayrı ayrı yazılıyor', s1 > 200 && s2 > 200 && ara === 0 && el2 === 0, 'satır ' + s1 + ' + ' + s2 + ', arası ' + ara + ', el ' + el2);
+          console.log('BILGI kâğıt kaydı ' + (await js('(localStorage.getItem("kc_kagit")||"").length')) + ' karakter');
+        }
+        await bas('hesap kâğıdı kapat', '.kagit.acik .kagitKapat', null, 5); await bekle(700);
+      } else sonuc('hesap kâğıdı düğmesi bulundu', false);
       const durum = '(function(){var s=document.querySelector(".sik");return s.parentElement.innerHTML.length+"|"+document.querySelectorAll(".dogru,.yanlis,.secildi,.acik").length;})()';
       const once = await js(durum);
       const ok = await bas('şık A', '.sik[data-h="A"]', null, 5);
