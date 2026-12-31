@@ -1,74 +1,74 @@
 {
-  "olcum": "2026-12-30T01:49:42.606Z",
-  "gun": "2026-12-30",
+  "olcum": "2026-12-31T01:36:39.859Z",
+  "gun": "2026-12-31",
   "sinavlar": {
     "sgs": {
       "ad": "SMMM Staja Giriş (SGS)",
-      "sira": 3,
+      "sira": 4,
       "toplam": 10,
-      "id": "sgs-t1-maliyet-cokzor/kp-01",
-      "ders": "Maliyet Muhasebesi",
-      "konu": "ortak maliyet dağıtımı",
-      "donem": 13,
+      "id": "sgs-t1-mta-cokzor/kp-01",
+      "ders": "Mali Tablolar Analizi",
+      "konu": "dikey yüzde analizi",
+      "donem": 11,
       "teori": false,
       "rakamSik": true,
-      "soru": "Bir tekstil işletmesinde A ve B ana ürünleri ile Z yan ürünü aynı ortak üretim sürecinden elde edilmektedir. Ayrılma noktasından sonra A ürününe 100.000 TL, B ürününe 30.000 TL ek işleme maliyeti yüklenmekte; A ürününün nihai satış değeri 300.000 TL, B ürününün nihai satış değeri 150.000 TL'dir. Z yan ürününün satış geliri 20.000 TL olup yan ürüne ortak maliyetten pay verilmemekte, bu tutar ortak maliyetten düşülmektedir. Net gerçekleşebilir değer yöntemine göre yapılan dağıtım sonucunda B ürününe isabet eden ortak maliyet payı 96.000 TL olarak hesaplanmıştır. Buna göre işletmenin toplam birleşik (ortak) üretim maliyeti kaç TL'dir?",
+      "soru": "İşletmenin 2026 yılı gelir tablosu dikey yüzde analizinde satılan malın maliyeti net satışların %65'i, faaliyet giderleri toplamı ise net satışların %20'sidir. Aynı döneme ait satılan malın maliyeti 520.000 TL, finansman gideri ise 30.000 TL olarak gerçekleşmiştir. Bu verilere göre işletmenin faaliyet karı kaç TL'dir?",
       "siklar": {
-        "A": "236.000",
-        "B": "256.000",
-        "C": "276.000",
-        "D": "288.000",
-        "E": "308.000"
+        "A": "50.700",
+        "B": "90.000",
+        "C": "120.000",
+        "D": "176.000",
+        "E": "640.000"
       },
       "dogru": "C",
       "tuzak": {
         "D": {
-          "ad": "Ölçüt Karışıklığı Tuzağı",
-          "metin": "NGD hesaplarken ek işleme maliyetlerini düşmeden doğrudan nihai satış değerlerini oranladın, ayrıca yan ürün gelirini eklemedin. Doğrusu: dağıtım anahtarı ek işleme maliyeti düşülmüş NGD'dir, nihai satış değeri değildir."
+          "ad": "Taban Karıştırma Tuzağı",
+          "metin": "Faaliyet giderleri yüzdesini net satış yerine SMM tutarı üzerinden uygularsın (520.000x0,20=104.000), böylece faaliyet karını olduğundan yüksek (176.000) bulursun. Doğrusu: Gelir tablosu dikey yüzdeleri net satışlara gö…"
         },
         "E": {
-          "ad": "Bileşik Hata Tuzağı",
-          "metin": "hem yanlış oranla (ek işleme maliyetini düşmeden) net tutarı buldun hem de sonuna Z'yi ekleyerek iki hatayı birleştirdin. Doğrusu: doğru oran NGD'den, doğru toplam ise Z'nin doğru orana dayalı net tutara eklenmesinden g…"
+          "ad": "SMM'yi Dışlama Tuzağı",
+          "metin": "Faaliyet karını hesaplarken brüt satış karı adımını atlayıp doğrudan net satıştan yalnız faaliyet giderini düşersin, SMM'yi unutursun. Doğrusu: Faaliyet karına ulaşmadan önce SMM net satıştan düşülüp brüt satış karı bul…"
         },
         "A": {
-          "ad": "Ters İşaret Tuzağı",
-          "metin": "Yan ürün satış gelirinin ortak maliyetten düşüldüğünü gördüğün için toplam ortak maliyeti bulurken bu tutarı dağıtılacak net tutardan bir kez daha çıkardın. Doğrusu: Z'nin satış geliri, net dağıtılacak tutara geri EKLEN…"
+          "ad": "Ters Oran Tuzağı",
+          "metin": "Net satışı bulmak için SMM tutarını yüzdesine bölmen gerekirken yüzdesiyle çarparsın, böylece net satışı olduğundan küçük (338.000) hesaplarsın. Doğrusu: Net satış 520.000/0,65=800.000'dir, faaliyet karı da buradan 120.…"
         },
         "B": {
-          "ad": "Atlanan Adım Tuzağı",
-          "metin": "96.000 TL'yi 0,375 orana bölerek bulduğun 256.000'i doğrudan toplam ortak maliyet sandın, yan ürünün düşülmüş olan satış gelirini geri eklemeyi unuttun. Doğrusu: 256.000, Z düşüldükten SONRAKİ net dağıtılabilir tutardır…"
+          "ad": "Finansman Giderini Faaliyet Karına Dahil Etme Tuzağı",
+          "metin": "Finansman giderini de faaliyet giderleri gibi düşüp 120.000'den 30.000'i çıkarırsın. Doğrusu: Finansman gideri faaliyet karı hesabına girmez, gelir tablosunda faaliyet karından sonra, olağan kâra geçişte düşülür."
         }
       },
-      "hap": "Net gerçekleşebilir değer yönteminde dağıtım anahtarı, nihai satış değerinden ek işleme maliyeti ve varsa satış maliyeti düşülerek bulunan NGD'dir; toplam birleşik maliyet, dağıtılan net tutara yan ürünün düşülmüş satış geliri geri eklener…",
+      "hap": "Gelir tablosunda bir kalemin tutarı ve dikey yüzdesi biliniyorsa net satış = tutar / (yüzde/100) ile bulunur; yüzdesi bilinen öteki kalemlerin tutarı net satış × yüzde ile hesaplanır.",
       "satirlar": [
         [
-          "B ürünü net gerçekleşebilir değeri (150.000-30.000)",
+          "Net Satışlar (520.000 / 0,65)",
+          "800.000"
+        ],
+        [
+          "Satılan Malın Maliyeti",
+          "520.000"
+        ],
+        [
+          "Brüt Satış Karı (800.000 - 520.000)",
+          "280.000"
+        ],
+        [
+          "Faaliyet Giderleri (800.000 x 0,20)",
+          "160.000"
+        ],
+        [
+          "Faaliyet Karı (280.000 - 160.000)",
           "120.000"
-        ],
-        [
-          "Toplam net gerçekleşebilir değer",
-          "320.000"
-        ],
-        [
-          "B ürünü dağıtım oranı (120.000/320.000)",
-          "%37,5"
-        ],
-        [
-          "Dağıtılacak net ortak maliyet (96.000/0,375)",
-          "256.000"
-        ],
-        [
-          "Toplam birleşik (ortak) üretim maliyeti (256.000+20.000)",
-          "276.000"
         ]
       ],
-      "dayanak": "Maliyet Muhasebesi - Ortak maliyet dağıtımı: net gerçekleşebilir değer yöntemi ve yan ürün maliyetlendirmesi; net gerçekleşebilir değerin tanımı TMS 2 Stoklar paragraf 6, yan ürünün ölçümü TMS 2 Stoklar paragraf 14",
-      "baglanti": "kaydir/vitrin/sgs.html?vitrin=1&tema=acik#s=3",
+      "dayanak": "SGS 2024/2 Soru 69 resmî cevabı (net satışlar = satışların maliyeti tutarı / dikey yüzdesi); SGS 2022/3 Soru 70 resmî cevabı (faaliyet kârı yüzdesi = 100 − satışların maliyeti yüzdesi − faaliyet giderleri yüzdesi); MSUG…",
+      "baglanti": "kaydir/vitrin/sgs.html?vitrin=1&tema=acik#s=4",
       "havuz": {
         "adet": 10,
         "ilk_gun": "2026-10-04",
         "bitis": "2026-10-14",
-        "kalan_gun": -77,
+        "kalan_gun": -78,
         "durum": "DONGU",
         "mail_gunu": false
       },
@@ -81,71 +81,71 @@
     },
     "smmm": {
       "ad": "SMMM Yeterlilik",
-      "sira": 3,
+      "sira": 4,
       "toplam": 9,
-      "id": "smmm-4k-a-ydenetim-kolay-r10/kp-02",
-      "ders": "Muhasebe Denetimi",
-      "konu": "etik ilkeler",
-      "donem": 8,
+      "id": "smmm-4k-a-ymeslek-kolay-r4/kp-02",
+      "ders": "Meslek Hukuku",
+      "konu": "meslekten çıkarma cezası",
+      "donem": 6,
       "teori": true,
       "rakamSik": false,
-      "soru": "TÜRMOB Etik İlkeler Yönetmeliği EK'inin 1 inci maddesinde düzenlenen gizlilik ilkesi uyarınca, meslek mensubunun mesleki ilişkisi sonucunda öğrendiği bilgiyi üçüncü kişiye açıklaması kural olarak yasaktır. Aşağıdaki durumlardan hangisinde yapılan açıklama gizlilik ilkesine aykırılık oluşturmaz?",
+      "soru": "Serbest muhasebeci mali müşavir Ahmet, mükellefiyle birlikte kasten vergi ziyaına sebebiyet vermiş ve bu husus mahkeme kararı ile kesinleşmiştir. 3568 sayılı Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu'na göre Ahmet hakkında hangi disiplin cezası uygulanır?",
       "siklar": {
-        "A": "Meslek mensubu, bilgiyi açıklamasını gerektiren kanuni bir hak veya görevi bulunduğu için, yetkili bir merciin talebi üzerine paylaşmıştır.",
-        "B": "Meslek mensubu, müşterisinin ticari sırlarını yeni bir iş teklifi alma umuduyla rakip firmaya aktarmıştır.",
-        "C": "Meslek mensubu, edindiği mali bilgileri kendi kişisel yatırım kararlarında kullanarak çıkar sağlamıştır.",
-        "D": "Meslek mensubu, bir müşterisine ait bilgileri başka bir müşterisiyle yaptığı kıyaslama sohbetinde örnek olarak paylaşmıştır.",
-        "E": "Meslek mensubu, mesleki ilişkisi sona erdikten sonra da eski müşterisine ait bilgileri sosyal ortamda anlatmaya devam etmiştir."
+        "A": "Uyarma",
+        "B": "Kınama",
+        "C": "Geçici olarak mesleki faaliyetten alıkoyma",
+        "D": "Yeminli sıfatını kaldırma",
+        "E": "Meslekten çıkarma"
       },
-      "dogru": "A",
+      "dogru": "E",
       "tuzak": {
         "C": {
-          "ad": "Kişisel Kullanım Tuzağı",
-          "metin": "öğrenci 'üçüncü kişiye açıklanmadı, kendisi kullandı' diye ilkeyi ihlal edilmemiş sanır. Doğrusu: madde, bilginin yalnız üçüncü kişiye açıklanmasını değil, üçüncü kişi VEYA kendi çıkarı için kullanılmasını da yasaklar; …"
+          "ad": "Geçici Alıkoyma Tuzağı",
+          "metin": "Öğrenci bunu, tasdik yetkisinin gerçeğe aykırı kullanıldığının Maliye Bakanlığınca ilk tespiti hâlindeki cezayla karıştırıyor; o kural yalnız yeminli mali müşavirlere ve farklı bir fiile ilişkindir. Doğrusu: kasten verg…"
         },
-        "E": {
-          "ad": "Süre Sınırı Tuzağı",
-          "metin": "öğrenci 'ilişki bitti, artık gizlilik de biter' diye düşünür. Doğrusu: gizlilik yükümlülüğü mesleki ilişkinin sona ermesinden sonra da devam eder; ilişki bittikten sonraki açıklama da ihlaldir."
+        "A": {
+          "ad": "Uyarma Tuzağı",
+          "metin": "Öğrenci bu cezayı 'mesleğin vakar ve onuruna aykırı ilk fiil' kuralıyla karıştırıyor. Doğrusu: mükellefle birlikte kasten vergi ziyaına sebebiyet verilip mahkeme kararı kesinleşmesi hali doğrudan meslekten çıkarmayı ger…"
         },
         "D": {
-          "ad": "Karşılaştırma Amacı Tuzağı",
-          "metin": "öğrenci 'meslek içi bir konuşma, kötü niyet yok' diye bunu istisna sanır. Doğrusu: amaç ne olursa olsun, açıklamayı gerektiren bir hak veya görev yoksa bilginin başka bir müşteriyle paylaşılması ihlaldir."
+          "ad": "Yeminli Sıfatını Kaldırma Tuzağı",
+          "metin": "Öğrenci bunu, tasdik yetkisinin gerçeğe aykırı kullanılmasının tekerrür edip mahkeme kararıyla kesinleşmesi hâlindeki cezayla karıştırıyor; bu ceza yalnız yeminli mali müşavire ve tasdik fiiline özgüdür. Doğrusu: burada…"
         },
         "B": {
-          "ad": "Rekabet Çıkarı Tuzağı",
-          "metin": "öğrenci burada 'bilgi paylaşılmış ama iş teklifi almak için' diye düşünüp bunu meşru bir gerekçe sanır. Doğrusu: kişisel/ticari menfaat, gizliliği kaldıran bir hak veya görev değildir; bu açıklama ihlaldir."
+          "ad": "Kınama Tuzağı",
+          "metin": "Öğrenci 'ilk defasında uyarma, tekrarında kınama' kuralını bu olaya uyguluyor; oysa bu kural vakar ve onura aykırı genel davranışlar içindir. Doğrusu: kasten vergi ziyaı fiilinde tekerrür şartı aranmaz, doğrudan meslekt…"
         }
       },
-      "hap": "Gizlilik ilkesi, açıklamayı gerektiren bir hak veya görev bulunmadıkça hem üçüncü kişiye açıklamayı hem de kendi çıkarı için kullanmayı yasaklar ve mesleki ilişki sona erse bile devam eder.",
+      "hap": "Mükellefle birlikte kasten vergi ziyaına sebebiyet verip bu husus mahkeme kararı ile kesinleşen meslek mensubuna, tekerrür şartı olmaksızın doğrudan meslekten çıkarma cezası verilir.",
       "satirlar": [
         [
-          "A) Meslek mensubu, bilgiyi açıklamasını gerektiren kanuni b…",
-          "EK m.1/1-ç"
+          "A) Uyarma",
+          "p.48/2"
         ],
         [
-          "B) Meslek mensubu, müşterisinin ticari sırlarını yeni bir i…",
-          "EK m.1/1-ç"
+          "B) Kınama",
+          "p.48/2"
         ],
         [
-          "C) Meslek mensubu, edindiği mali bilgileri kendi kişisel ya…",
-          "EK m.1/1-ç"
+          "C) Geçici olarak mesleki faaliyetten alıkoyma",
+          "p.48/3-4"
         ],
         [
-          "D) Meslek mensubu, bir müşterisine ait bilgileri başka bir …",
-          "EK m.1/1-ç"
+          "D) Yeminli sıfatını kaldırma",
+          "p.48/4"
         ],
         [
-          "E) Meslek mensubu, mesleki ilişkisi sona erdikten sonra da …",
-          "EK m.1/1-ç"
+          "E) Meslekten çıkarma",
+          "p.48/5"
         ]
       ],
-      "dayanak": "TÜRMOB Etik İlkeler Yönetmeliği EK, GİRİŞ ve m.1/1-ç (Gizlilik)",
-      "baglanti": "kaydir/vitrin/smmm.html?vitrin=1&tema=acik#s=3",
+      "dayanak": "3568 sayılı SMMM ve YMM Kanunu m.48, fıkra 5",
+      "baglanti": "kaydir/vitrin/smmm.html?vitrin=1&tema=acik#s=4",
       "havuz": {
         "adet": 9,
         "ilk_gun": "2026-10-11",
         "bitis": "2026-10-20",
-        "kalan_gun": -71,
+        "kalan_gun": -72,
         "durum": "DONGU",
         "mail_gunu": false
       },
