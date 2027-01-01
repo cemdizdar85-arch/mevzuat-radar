@@ -1,74 +1,74 @@
 {
-  "olcum": "2026-12-31T01:36:39.859Z",
-  "gun": "2026-12-31",
+  "olcum": "2027-01-01T01:51:15.448Z",
+  "gun": "2027-01-01",
   "sinavlar": {
     "sgs": {
       "ad": "SMMM Staja Giriş (SGS)",
-      "sira": 4,
+      "sira": 0,
       "toplam": 10,
-      "id": "sgs-t1-mta-cokzor/kp-01",
-      "ders": "Mali Tablolar Analizi",
-      "konu": "dikey yüzde analizi",
-      "donem": 11,
-      "teori": false,
-      "rakamSik": true,
-      "soru": "İşletmenin 2026 yılı gelir tablosu dikey yüzde analizinde satılan malın maliyeti net satışların %65'i, faaliyet giderleri toplamı ise net satışların %20'sidir. Aynı döneme ait satılan malın maliyeti 520.000 TL, finansman gideri ise 30.000 TL olarak gerçekleşmiştir. Bu verilere göre işletmenin faaliyet karı kaç TL'dir?",
+      "id": "sgs-t2-fmuh-cokzor/kp-01",
+      "ders": "Finansal Muhasebe",
+      "konu": "muhasebe bilgi sistemi",
+      "donem": 10,
+      "teori": true,
+      "rakamSik": false,
+      "soru": "İşletmenin muhasebe departmanı 2026 yılı Aralık ayında şu işlemleri gerçekleştirmiştir: Yevmiyede 153 Ticari Mallar hesabına kaydedilmesi gereken 18.000 TL'lik mal alışı sehven 255 Demirbaşlar hesabına borç kaydedilmiş, karşılığında 100 Kasa hesabı doğru tutarla alacaklandırılmıştır; ayrıca dönem sonu envanter ve değerleme işlemleri tamamlanmıştır. Bu bilgilere göre aşağıdakilerden hangisi her zaman doğrudur?",
       "siklar": {
-        "A": "50.700",
-        "B": "90.000",
-        "C": "120.000",
-        "D": "176.000",
-        "E": "640.000"
+        "A": "Genel geçici mizan, hatalı kayda rağmen borç ve alacak toplamları eşit çıkacağı için bu hata söz konusu mizanda tespit edilemez.",
+        "B": "Kesin mizan, envanter işlemlerinden önce düzenlenen mizandır ve mali tablolar doğrudan bu mizandan çıkarılır.",
+        "C": "Yanlış hesaba yapılan kayıt, borç ve alacak toplamlarını eşitsiz hale getireceğinden ilk düzenlenecek mizanda ortaya çıkar.",
+        "D": "Mali tablolar genel geçici mizandan düzenlenir, çünkü bu mizan dönem sonu envanter işlemlerini de kapsar.",
+        "E": "Kapanış mizanı düzenlenmeden önce hazırlanan kesin mizanda hesap kalanları sıfırlanmış olarak görünür."
       },
-      "dogru": "C",
+      "dogru": "A",
       "tuzak": {
-        "D": {
-          "ad": "Taban Karıştırma Tuzağı",
-          "metin": "Faaliyet giderleri yüzdesini net satış yerine SMM tutarı üzerinden uygularsın (520.000x0,20=104.000), böylece faaliyet karını olduğundan yüksek (176.000) bulursun. Doğrusu: Gelir tablosu dikey yüzdeleri net satışlara gö…"
+        "C": {
+          "ad": "Mizan Sınırı Tuzağı",
+          "metin": "öğrenci mizanın her kayıt hatasını yakaladığını sanır, her yanlış kaydın mizanda görüneceğini düşünür. Doğrusu: mizan yalnız iki tarafın toplam eşitliğini denetler; doğru tutarla ama yanlış hesaba yapılan kayıt eşitliği…"
         },
         "E": {
-          "ad": "SMM'yi Dışlama Tuzağı",
-          "metin": "Faaliyet karını hesaplarken brüt satış karı adımını atlayıp doğrudan net satıştan yalnız faaliyet giderini düşersin, SMM'yi unutursun. Doğrusu: Faaliyet karına ulaşmadan önce SMM net satıştan düşülüp brüt satış karı bul…"
+          "ad": "Mizan Türü Karıştırma Tuzağı",
+          "metin": "öğrenci kesin mizanda bilanço hesaplarının da kalan vermediğini sanır. Doğrusu: kesin mizanda bilanço hesapları kalan verebilir (SGS 2014/2 Soru 33, 2025/3 Soru 37); bu kalanlar kesin mizandan sonra kapanış kaydıyla kap…"
         },
-        "A": {
-          "ad": "Ters Oran Tuzağı",
-          "metin": "Net satışı bulmak için SMM tutarını yüzdesine bölmen gerekirken yüzdesiyle çarparsın, böylece net satışı olduğundan küçük (338.000) hesaplarsın. Doğrusu: Net satış 520.000/0,65=800.000'dir, faaliyet karı da buradan 120.…"
+        "D": {
+          "ad": "Kapsam-Sıra Karışımı Tuzağı",
+          "metin": "öğrenci genel geçici mizanın dönem sonu envanter işlemlerini de kapsadığını sanarak mali tabloları bu mizandan çıkarır. Doğrusu: SGS resmî cevapları genel geçici mizanın envanter işlemlerinden (hemen) sonra çıkarıldığın…"
         },
         "B": {
-          "ad": "Finansman Giderini Faaliyet Karına Dahil Etme Tuzağı",
-          "metin": "Finansman giderini de faaliyet giderleri gibi düşüp 120.000'den 30.000'i çıkarırsın. Doğrusu: Finansman gideri faaliyet karı hesabına girmez, gelir tablosunda faaliyet karından sonra, olağan kâra geçişte düşülür."
+          "ad": "Sıra Tuzağı",
+          "metin": "öğrenci kesin mizanı envanter işlemlerinden önceye koyar. Doğrusu: genel kesin mizan sonuç hesaplarının kapatılmasından sonra düzenlenir, kapanış kayıtları ve finansal tablolar ondan sonra gelir (2021/2 Soru 34); ayrıca…"
         }
       },
-      "hap": "Gelir tablosunda bir kalemin tutarı ve dikey yüzdesi biliniyorsa net satış = tutar / (yüzde/100) ile bulunur; yüzdesi bilinen öteki kalemlerin tutarı net satış × yüzde ile hesaplanır.",
+      "hap": "Mizan yalnız borç toplamı = alacak toplamı eşitliğini denetler; yanlış hesaba doğru tutarla yapılan kayıt bu eşitliği bozmadığı için hiçbir mizan türünde görünmez.",
       "satirlar": [
         [
-          "Net Satışlar (520.000 / 0,65)",
-          "800.000"
+          "A) Genel geçici mizan, hatalı kayda rağmen borç ve alacak t…",
+          "Mizan eşitliği: SGS 2023/3 Soru 32 ve kökteki kayıt"
         ],
         [
-          "Satılan Malın Maliyeti",
-          "520.000"
+          "B) Kesin mizan, envanter işlemlerinden önce düzenlenen miza…",
+          "Genel kesin mizanın yeri: SGS 2021/2 Soru 34"
         ],
         [
-          "Brüt Satış Karı (800.000 - 520.000)",
-          "280.000"
+          "C) Yanlış hesaba yapılan kayıt, borç ve alacak toplamlarını…",
+          "Mizan eşitliği: SGS 2023/3 Soru 32 ve kökteki kayıt"
         ],
         [
-          "Faaliyet Giderleri (800.000 x 0,20)",
-          "160.000"
+          "D) Mali tablolar genel geçici mizandan düzenlenir, çünkü bu…",
+          "Genel geçici mizan: SGS 2022/2 Soru 43, 2023/3 Soru 32, 2025/1 Soru 34 · genel kesin mizan: SGS 2021/2 Soru 34, 2025/1 Soru 34"
         ],
         [
-          "Faaliyet Karı (280.000 - 160.000)",
-          "120.000"
+          "E) Kapanış mizanı düzenlenmeden önce hazırlanan kesin mizan…",
+          "Kesin mizanda bilanço hesapları kalan verir: SGS 2014/2 Soru 33, 2025/3 Soru 37"
         ]
       ],
-      "dayanak": "SGS 2024/2 Soru 69 resmî cevabı (net satışlar = satışların maliyeti tutarı / dikey yüzdesi); SGS 2022/3 Soru 70 resmî cevabı (faaliyet kârı yüzdesi = 100 − satışların maliyeti yüzdesi − faaliyet giderleri yüzdesi); MSUG…",
-      "baglanti": "kaydir/vitrin/sgs.html?vitrin=1&tema=acik#s=4",
+      "dayanak": "Mizanın tanımı ve türleri Tekdüzen Hesap Planı metninde yer almaz; kural SGS'de çıkmış soruların resmî cevaplarına dayanır: mizanda borç toplamı alacak toplamına eşittir (2023/3 Soru 32), genel kesin mizan sonuç hesapla…",
+      "baglanti": "kaydir/vitrin/sgs.html?vitrin=1&tema=acik#s=0",
       "havuz": {
         "adet": 10,
         "ilk_gun": "2026-10-04",
         "bitis": "2026-10-14",
-        "kalan_gun": -78,
+        "kalan_gun": -79,
         "durum": "DONGU",
         "mail_gunu": false
       },
@@ -81,71 +81,67 @@
     },
     "smmm": {
       "ad": "SMMM Yeterlilik",
-      "sira": 4,
+      "sira": 0,
       "toplam": 9,
-      "id": "smmm-4k-a-ymeslek-kolay-r4/kp-02",
-      "ders": "Meslek Hukuku",
-      "konu": "meslekten çıkarma cezası",
-      "donem": 6,
-      "teori": true,
-      "rakamSik": false,
-      "soru": "Serbest muhasebeci mali müşavir Ahmet, mükellefiyle birlikte kasten vergi ziyaına sebebiyet vermiş ve bu husus mahkeme kararı ile kesinleşmiştir. 3568 sayılı Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu'na göre Ahmet hakkında hangi disiplin cezası uygulanır?",
+      "id": "smmm-w3-fmuh-zor/kp-01",
+      "ders": "Finansal Muhasebe",
+      "konu": "amortisman ayırma",
+      "donem": 42,
+      "teori": false,
+      "rakamSik": true,
+      "soru": "İşletme, üretimde kullanmak üzere bir makine satın almıştır. Makinenin fatura bedeli 780.000 ₺, nakliye ve montaj gideri 45.000 ₺'dir. Maliyet bedeli üzerinden %20 normal amortisman uygulanmakta, ayrılan amortismanın %70'i 730 Genel Üretim Giderleri'ne, %30'u 770 Genel Yönetim Giderleri'ne yüklenmektedir. Buna göre, 730 hesabına borç kaydedilecek amortisman tutarı kaç ₺'dir?",
       "siklar": {
-        "A": "Uyarma",
-        "B": "Kınama",
-        "C": "Geçici olarak mesleki faaliyetten alıkoyma",
-        "D": "Yeminli sıfatını kaldırma",
-        "E": "Meslekten çıkarma"
+        "A": "46.800",
+        "B": "49.500",
+        "C": "109.200",
+        "D": "115.500",
+        "E": "165.000"
       },
-      "dogru": "E",
+      "dogru": "D",
       "tuzak": {
         "C": {
-          "ad": "Geçici Alıkoyma Tuzağı",
-          "metin": "Öğrenci bunu, tasdik yetkisinin gerçeğe aykırı kullanıldığının Maliye Bakanlığınca ilk tespiti hâlindeki cezayla karıştırıyor; o kural yalnız yeminli mali müşavirlere ve farklı bir fiile ilişkindir. Doğrusu: kasten verg…"
+          "ad": "Maliyete Ekleme Atlama Tuzağı",
+          "metin": "Nakliye ve montaj gideri (45.000) maliyete eklenmeden sadece fatura bedeli (780.000) üzerinden hesaplama yapılırsa bu sonuca ulaşılır. Doğrusu: Varlığı kullanıma hazır hale getirme giderleri maliyet bedeline dahildir, t…"
+        },
+        "E": {
+          "ad": "Dağıtımsız Yükleme Tuzağı",
+          "metin": "Amortismanın tamamının üretime ait olduğu düşünülüp dağıtım hiç yapılmazsa toplam tutar (165.000) 730 hesabına yazılır. Doğrusu: Amortismanın sadece %70'i üretime aittir, tutar 115.500'dür."
         },
         "A": {
-          "ad": "Uyarma Tuzağı",
-          "metin": "Öğrenci bu cezayı 'mesleğin vakar ve onuruna aykırı ilk fiil' kuralıyla karıştırıyor. Doğrusu: mükellefle birlikte kasten vergi ziyaına sebebiyet verilip mahkeme kararı kesinleşmesi hali doğrudan meslekten çıkarmayı ger…"
-        },
-        "D": {
-          "ad": "Yeminli Sıfatını Kaldırma Tuzağı",
-          "metin": "Öğrenci bunu, tasdik yetkisinin gerçeğe aykırı kullanılmasının tekerrür edip mahkeme kararıyla kesinleşmesi hâlindeki cezayla karıştırıyor; bu ceza yalnız yeminli mali müşavire ve tasdik fiiline özgüdür. Doğrusu: burada…"
+          "ad": "Dağıtım Oranı Ters Kullanma Tuzağı",
+          "metin": "Maliyete nakliye-montaj gideri eklenmeden (780.000) ve dağıtım oranları ters uygulanarak (%30) hesaplama yapıldığında bu tutara ulaşılır. Doğrusu: Maliyet 825.000 üzerinden %20 amortisman ayrılıp %70'i üretime yüklenir,…"
         },
         "B": {
-          "ad": "Kınama Tuzağı",
-          "metin": "Öğrenci 'ilk defasında uyarma, tekrarında kınama' kuralını bu olaya uyguluyor; oysa bu kural vakar ve onura aykırı genel davranışlar içindir. Doğrusu: kasten vergi ziyaı fiilinde tekerrür şartı aranmaz, doğrudan meslekt…"
+          "ad": "Pay Karıştırma Tuzağı",
+          "metin": "Doğru maliyet (825.000) üzerinden hesaplanan amortismanın üretim yerine yönetim payı (%30) alınırsa bu tutar çıkar. Doğrusu: 730 hesabına yüklenecek pay üretim oranına (%70) göre 115.500'dür."
         }
       },
-      "hap": "Mükellefle birlikte kasten vergi ziyaına sebebiyet verip bu husus mahkeme kararı ile kesinleşen meslek mensubuna, tekerrür şartı olmaksızın doğrudan meslekten çıkarma cezası verilir.",
+      "hap": "Amortismana esas maliyet bedeli, varlığı kullanıma hazır hale getirmek için yapılan tüm giderleri kapsar ve ayrılan amortisman kullanım alanına göre ilgili gider hesaplarına dağıtılarak 257 hesaba alacak kaydedilir.",
       "satirlar": [
         [
-          "A) Uyarma",
-          "p.48/2"
+          "Maliyet bedeli (780.000+45.000)",
+          "825.000"
         ],
         [
-          "B) Kınama",
-          "p.48/2"
+          "Yıllık amortisman tutarı (825.000x%20)",
+          "165.000"
         ],
         [
-          "C) Geçici olarak mesleki faaliyetten alıkoyma",
-          "p.48/3-4"
+          "770 Genel Yönetim Giderleri payı (165.000x%30)",
+          "49.500"
         ],
         [
-          "D) Yeminli sıfatını kaldırma",
-          "p.48/4"
-        ],
-        [
-          "E) Meslekten çıkarma",
-          "p.48/5"
+          "730 Genel Üretim Giderleri hesabına borç kaydedilecek tutar (165.000x%70)",
+          "115.500"
         ]
       ],
-      "dayanak": "3568 sayılı SMMM ve YMM Kanunu m.48, fıkra 5",
-      "baglanti": "kaydir/vitrin/smmm.html?vitrin=1&tema=acik#s=4",
+      "dayanak": "VUK m.315",
+      "baglanti": "kaydir/vitrin/smmm.html?vitrin=1&tema=acik#s=0",
       "havuz": {
         "adet": 9,
         "ilk_gun": "2026-10-11",
         "bitis": "2026-10-20",
-        "kalan_gun": -72,
+        "kalan_gun": -73,
         "durum": "DONGU",
         "mail_gunu": false
       },
