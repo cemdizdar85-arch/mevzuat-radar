@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20270101074058
+Start time: 20270101173333
 Username: runnervmtxfie\runner
 RunAs User: runnervmtxfie\runner
 Configuration Name: 
 Machine: runnervmtxfie (Unix 7.0.0.1024)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/9eac9d14-cfe3-4e40-b1a9-76037a13d668.ps1'
-Process ID: 12471
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/a36f731d-0186-4d33-b017-886708706446.ps1'
+Process ID: 12459
 PSVersion: 7.6.11
 PSEdition: Core
 GitCommitId: 7.6.11
@@ -20,7 +20,6 @@ WSManStackVersion: 3.0
 Izlenecek teblig: 172 mevzuatNo  (175 teblig no)
   ...10/172
   ...20/172
-PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing."
   ...30/172
   ...40/172
   ...50/172
@@ -35,18 +34,17 @@ PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the con
   ...150/172
   ...160/172
   ...170/172
-  gercekten olculen (PDF geldi) : 170
+  gercekten olculen (PDF geldi) : 171
   OLCULEMEDI (PDF gelmedi)      : 1
-  inemeyen (istek dustu)        : 1
+  inemeyen (istek dustu)        : 0
      34520  ctype=text/html; charset=utf-8  64854 bayt  bas='<!DOCTYPE html>  <html lang="tr">  <hea'
-     12227 (The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.)
   yazildi: teblig-damga.json
 -> veri/teblig-damga.json
 
 ======================================================================
   KOR: 1/172 teblig OLCULEMEDI - govde PDF degil (yumusak 404).
 ======================================================================
-  Gercekten olculen ve degismeyen: 170
+  Gercekten olculen ve degismeyen: 171
 
   Bu kayitlar icin 'degismedi' DENEMEZ - bakilamadi. Kok sebep
   URL kalibidir; MevzuatMetin/yonetmelik/9.5.<no>.pdf ucu ana sayfa
@@ -54,5 +52,5 @@ PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the con
   Ayrinti: veri/teblig-damga.json -> olculemeyen
 **********************
 PowerShell transcript end
-End time: 20270101082146
+End time: 20270101181240
 **********************
