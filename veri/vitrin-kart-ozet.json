@@ -1,74 +1,62 @@
 {
-  "olcum": "2027-01-01T01:51:15.448Z",
-  "gun": "2027-01-01",
+  "olcum": "2027-01-02T01:55:01.829Z",
+  "gun": "2027-01-02",
   "sinavlar": {
     "sgs": {
       "ad": "SMMM Staja Giriş (SGS)",
-      "sira": 0,
+      "sira": 1,
       "toplam": 10,
-      "id": "sgs-t2-fmuh-cokzor/kp-01",
-      "ders": "Finansal Muhasebe",
-      "konu": "muhasebe bilgi sistemi",
-      "donem": 10,
-      "teori": true,
+      "id": "sgs-t1-denetim-cokzor/kp-01",
+      "ders": "Denetim",
+      "konu": "denetim kanıtı yeterliliği",
+      "donem": 9,
+      "teori": false,
       "rakamSik": false,
-      "soru": "İşletmenin muhasebe departmanı 2026 yılı Aralık ayında şu işlemleri gerçekleştirmiştir: Yevmiyede 153 Ticari Mallar hesabına kaydedilmesi gereken 18.000 TL'lik mal alışı sehven 255 Demirbaşlar hesabına borç kaydedilmiş, karşılığında 100 Kasa hesabı doğru tutarla alacaklandırılmıştır; ayrıca dönem sonu envanter ve değerleme işlemleri tamamlanmıştır. Bu bilgilere göre aşağıdakilerden hangisi her zaman doğrudur?",
+      "soru": "İşletmenin kayıtlı ticari borç tutarı 940.000 TL'dir. Tedarikçi teyitlerinden 900.000 TL borç doğrulanmıştır. Teyide yanıt vermeyen tedarikçilere olan borcun tamamı, ödenmemiş faturalardan 75.000 TL olarak belirlenmiştir. Dönem içinde iptal edilen sipariş tutarı 5.000 TL'dir. Tespit edilen sapmanın tutarı ve yönü nedir?",
       "siklar": {
-        "A": "Genel geçici mizan, hatalı kayda rağmen borç ve alacak toplamları eşit çıkacağı için bu hata söz konusu mizanda tespit edilemez.",
-        "B": "Kesin mizan, envanter işlemlerinden önce düzenlenen mizandır ve mali tablolar doğrudan bu mizandan çıkarılır.",
-        "C": "Yanlış hesaba yapılan kayıt, borç ve alacak toplamlarını eşitsiz hale getireceğinden ilk düzenlenecek mizanda ortaya çıkar.",
-        "D": "Mali tablolar genel geçici mizandan düzenlenir, çünkü bu mizan dönem sonu envanter işlemlerini de kapsar.",
-        "E": "Kapanış mizanı düzenlenmeden önce hazırlanan kesin mizanda hesap kalanları sıfırlanmış olarak görünür."
+        "A": "35.000 az gösterme",
+        "B": "35.000 fazla gösterme",
+        "C": "40.000 az gösterme",
+        "D": "40.000 fazla gösterme",
+        "E": "Sapma yok"
       },
       "dogru": "A",
       "tuzak": {
         "C": {
-          "ad": "Mizan Sınırı Tuzağı",
-          "metin": "öğrenci mizanın her kayıt hatasını yakaladığını sanır, her yanlış kaydın mizanda görüneceğini düşünür. Doğrusu: mizan yalnız iki tarafın toplam eşitliğini denetler; doğru tutarla ama yanlış hesaba yapılan kayıt eşitliği…"
+          "ad": "Çeldirici Veri Yükleme Tuzağı",
+          "metin": "Soruda geçen iptal edilen sipariş tutarını hesaba dahil ederek 900.000+75.000+5.000-940.000 işlemiyle 40.000 TL bulursun; oysa iptal edilen sipariş kayıtlı borçla ilgisiz bir veridir. Doğrusu: İptal edilen sipariş hesab…"
         },
         "E": {
-          "ad": "Mizan Türü Karıştırma Tuzağı",
-          "metin": "öğrenci kesin mizanda bilanço hesaplarının da kalan vermediğini sanır. Doğrusu: kesin mizanda bilanço hesapları kalan verebilir (SGS 2014/2 Soru 33, 2025/3 Soru 37); bu kalanlar kesin mizandan sonra kapanış kaydıyla kap…"
+          "ad": "Kanıt Karıştırma Tuzağı",
+          "metin": "Teyit ile ödenmemiş fatura farklı kaynaklardan geldiği için birbirini dengeleyip sapmayı sıfırladığını düşünürsün; oysa bu iki tutar farklı tedarikçilere olan borçtur: 900.000 TL teyitle doğrulanan, 75.000 TL teyide yan…"
         },
         "D": {
-          "ad": "Kapsam-Sıra Karışımı Tuzağı",
-          "metin": "öğrenci genel geçici mizanın dönem sonu envanter işlemlerini de kapsadığını sanarak mali tabloları bu mizandan çıkarır. Doğrusu: SGS resmî cevapları genel geçici mizanın envanter işlemlerinden (hemen) sonra çıkarıldığın…"
+          "ad": "Çift Tuzak (Tutar+Yön) Tuzağı",
+          "metin": "Hem çeldirici sipariş tutarını hesaba katıp hem de yönü ters çevirerek 40.000 TL fazla gösterme dersin; bu iki ayrı hatanın üst üste binmesidir. Doğrusu: Doğru hesapta çeldirici veri dışlanır ve yön az göstermedir, sonu…"
         },
         "B": {
-          "ad": "Sıra Tuzağı",
-          "metin": "öğrenci kesin mizanı envanter işlemlerinden önceye koyar. Doğrusu: genel kesin mizan sonuç hesaplarının kapatılmasından sonra düzenlenir, kapanış kayıtları ve finansal tablolar ondan sonra gelir (2021/2 Soru 34); ayrıca…"
+          "ad": "Yön Tersleme Tuzağı",
+          "metin": "Kayıtlı tutarın gerçek tutardan düşük çıktığını görünce bunu 'fazla gösterme' sanırsın, oysa kayıtlı tutarın düşük kalması az gösterme demektir. Doğrusu: Aynı 35.000 TL fark az gösterme yönündedir, fazla gösterme değild…"
         }
       },
-      "hap": "Mizan yalnız borç toplamı = alacak toplamı eşitliğini denetler; yanlış hesaba doğru tutarla yapılan kayıt bu eşitliği bozmadığı için hiçbir mizan türünde görünmez.",
+      "hap": "İhtiyaca uygunluk testin yönünden etkilenebilir: ticari borçların az gösterilip gösterilmediği test edilirken kayıtlı borçların test edilmesi ihtiyaca uygun olmaz; ödenmemiş faturalar ve tedarikçilerin beyanları gibi bilgilerin test edilme…",
       "satirlar": [
         [
-          "A) Genel geçici mizan, hatalı kayda rağmen borç ve alacak t…",
-          "Mizan eşitliği: SGS 2023/3 Soru 32 ve kökteki kayıt"
+          "Gerçek borç toplamı (900.000 + 75.000)",
+          "975.000"
         ],
         [
-          "B) Kesin mizan, envanter işlemlerinden önce düzenlenen miza…",
-          "Genel kesin mizanın yeri: SGS 2021/2 Soru 34"
-        ],
-        [
-          "C) Yanlış hesaba yapılan kayıt, borç ve alacak toplamlarını…",
-          "Mizan eşitliği: SGS 2023/3 Soru 32 ve kökteki kayıt"
-        ],
-        [
-          "D) Mali tablolar genel geçici mizandan düzenlenir, çünkü bu…",
-          "Genel geçici mizan: SGS 2022/2 Soru 43, 2023/3 Soru 32, 2025/1 Soru 34 · genel kesin mizan: SGS 2021/2 Soru 34, 2025/1 Soru 34"
-        ],
-        [
-          "E) Kapanış mizanı düzenlenmeden önce hazırlanan kesin mizan…",
-          "Kesin mizanda bilanço hesapları kalan verir: SGS 2014/2 Soru 33, 2025/3 Soru 37"
+          "Gerçek toplam - Kayıtlı borç (975.000 - 940.000)",
+          "35.000 (az gösterme)"
         ]
       ],
-      "dayanak": "Mizanın tanımı ve türleri Tekdüzen Hesap Planı metninde yer almaz; kural SGS'de çıkmış soruların resmî cevaplarına dayanır: mizanda borç toplamı alacak toplamına eşittir (2023/3 Soru 32), genel kesin mizan sonuç hesapla…",
-      "baglanti": "kaydir/vitrin/sgs.html?vitrin=1&tema=acik#s=0",
+      "dayanak": "BDS 500 p.A31 (ihtiyaca uygunluk ve testin yönü); BDS 505 paragraf 12 (yanıtsız teyitte alternatif denetim prosedürleri)",
+      "baglanti": "kaydir/vitrin/sgs.html?vitrin=1&tema=acik#s=1",
       "havuz": {
         "adet": 10,
         "ilk_gun": "2026-10-04",
         "bitis": "2026-10-14",
-        "kalan_gun": -79,
+        "kalan_gun": -80,
         "durum": "DONGU",
         "mail_gunu": false
       },
@@ -81,67 +69,71 @@
     },
     "smmm": {
       "ad": "SMMM Yeterlilik",
-      "sira": 0,
+      "sira": 1,
       "toplam": 9,
-      "id": "smmm-w3-fmuh-zor/kp-01",
-      "ders": "Finansal Muhasebe",
-      "konu": "amortisman ayırma",
-      "donem": 42,
+      "id": "smmm-4k-a-yfta-zor-r6/kp-01",
+      "ders": "Finansal Tablolar ve Analizi",
+      "konu": "dikey yüzde analizi",
+      "donem": 14,
       "teori": false,
       "rakamSik": true,
-      "soru": "İşletme, üretimde kullanmak üzere bir makine satın almıştır. Makinenin fatura bedeli 780.000 ₺, nakliye ve montaj gideri 45.000 ₺'dir. Maliyet bedeli üzerinden %20 normal amortisman uygulanmakta, ayrılan amortismanın %70'i 730 Genel Üretim Giderleri'ne, %30'u 770 Genel Yönetim Giderleri'ne yüklenmektedir. Buna göre, 730 hesabına borç kaydedilecek amortisman tutarı kaç ₺'dir?",
+      "soru": "İşletme, gelir tablosunun dikey yüzde analizinde net satışları taban almaktadır. Satılan malın maliyeti 720.000 ₺ ve net satışların %60'ı, brüt satış kârı net satışların %40'ı, faaliyet giderleri net satışların %25'idir. Faaliyet kârı kaç ₺'dir?",
       "siklar": {
-        "A": "46.800",
-        "B": "49.500",
-        "C": "109.200",
-        "D": "115.500",
-        "E": "165.000"
+        "A": "180.000",
+        "B": "270.000",
+        "C": "288.000",
+        "D": "300.000",
+        "E": "480.000"
       },
-      "dogru": "D",
+      "dogru": "A",
       "tuzak": {
         "C": {
-          "ad": "Maliyete Ekleme Atlama Tuzağı",
-          "metin": "Nakliye ve montaj gideri (45.000) maliyete eklenmeden sadece fatura bedeli (780.000) üzerinden hesaplama yapılırsa bu sonuca ulaşılır. Doğrusu: Varlığı kullanıma hazır hale getirme giderleri maliyet bedeline dahildir, t…"
+          "ad": "Kademe Atlama Tuzağı",
+          "metin": "SMM tutarını net satış sanıp doğrudan brüt kâr yüzdesiyle çarptın (720.000x0,40). Doğrusu: önce net satış 1.200.000 bulunur, faaliyet kârı bu tutarın %15'idir, yani 180.000 ₺'dir."
         },
         "E": {
-          "ad": "Dağıtımsız Yükleme Tuzağı",
-          "metin": "Amortismanın tamamının üretime ait olduğu düşünülüp dağıtım hiç yapılmazsa toplam tutar (165.000) 730 hesabına yazılır. Doğrusu: Amortismanın sadece %70'i üretime aittir, tutar 115.500'dür."
+          "ad": "Katman Eksik Tuzağı",
+          "metin": "brüt satış kârını faaliyet giderlerini hiç düşmeden faaliyet kârı sandın (1.200.000x0,40). Doğrusu: faaliyet giderleri brüt kârdan düşülmeden faaliyet kârına ulaşılmaz; sonuç 180.000 ₺'dir."
         },
-        "A": {
-          "ad": "Dağıtım Oranı Ters Kullanma Tuzağı",
-          "metin": "Maliyete nakliye-montaj gideri eklenmeden (780.000) ve dağıtım oranları ters uygulanarak (%30) hesaplama yapıldığında bu tutara ulaşılır. Doğrusu: Maliyet 825.000 üzerinden %20 amortisman ayrılıp %70'i üretime yüklenir,…"
+        "D": {
+          "ad": "Yön Karıştırma Tuzağı",
+          "metin": "faaliyet giderleri tutarını brüt kârdan düşmeyi atlayıp onu tek başına faaliyet kârı sandın (1.200.000x0,25). Doğrusu: faaliyet kârı, brüt kâr yüzdesinden faaliyet gideri yüzdesi düşülerek (%15) hesaplanan tutardır, 180…"
         },
         "B": {
-          "ad": "Pay Karıştırma Tuzağı",
-          "metin": "Doğru maliyet (825.000) üzerinden hesaplanan amortismanın üretim yerine yönetim payı (%30) alınırsa bu tutar çıkar. Doğrusu: 730 hesabına yüklenecek pay üretim oranına (%70) göre 115.500'dür."
+          "ad": "Taban Karıştırma Tuzağı",
+          "metin": "SMM tutarını net satış yerine (1-SMM yüzdesi) ile bölerek net satışı 1.800.000 buldun, halbuki doğru işlem tutarın kendi yüzdesine bölünmesidir. Doğrusu: net satış 720.000/0,60=1.200.000 olup faaliyet kârı 180.000 ₺'dir."
         }
       },
-      "hap": "Amortismana esas maliyet bedeli, varlığı kullanıma hazır hale getirmek için yapılan tüm giderleri kapsar ve ayrılan amortisman kullanım alanına göre ilgili gider hesaplarına dağıtılarak 257 hesaba alacak kaydedilir.",
+      "hap": "Gelir tablosu dikey yüzdelerinde taban net satışlardır; bilinen bir kalemin tutarı kendi yüzdesine bölünerek net satış, faaliyet kârı yüzdesi ise brüt kâr yüzdesinden faaliyet gideri yüzdesi düşülerek bulunur.",
       "satirlar": [
         [
-          "Maliyet bedeli (780.000+45.000)",
-          "825.000"
+          "Net Satışlar",
+          "720.000/0,60"
         ],
         [
-          "Yıllık amortisman tutarı (825.000x%20)",
-          "165.000"
+          "Brüt Satış Kârı",
+          "1.200.000x0,40"
         ],
         [
-          "770 Genel Yönetim Giderleri payı (165.000x%30)",
-          "49.500"
+          "Faaliyet Giderleri",
+          "1.200.000x0,25"
         ],
         [
-          "730 Genel Üretim Giderleri hesabına borç kaydedilecek tutar (165.000x%70)",
-          "115.500"
+          "Faaliyet Kârı Yüzdesi",
+          "%40-%25"
+        ],
+        [
+          "Faaliyet Kârı",
+          "1.200.000x0,15"
         ]
       ],
-      "dayanak": "VUK m.315",
-      "baglanti": "kaydir/vitrin/smmm.html?vitrin=1&tema=acik#s=0",
+      "dayanak": "Mali Tablolar Analizi - Dikey yüzde analizi: gelir tablosunda net satışlar taban (%100) alınır; faaliyet kârı = brüt satış kârı - faaliyet giderleri",
+      "baglanti": "kaydir/vitrin/smmm.html?vitrin=1&tema=acik#s=1",
       "havuz": {
         "adet": 9,
         "ilk_gun": "2026-10-11",
         "bitis": "2026-10-20",
-        "kalan_gun": -73,
+        "kalan_gun": -74,
         "durum": "DONGU",
         "mail_gunu": false
       },
