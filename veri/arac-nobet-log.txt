@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20270101194621
+Start time: 20270102024326
 Username: runnervmtxfie\runner
 RunAs User: runnervmtxfie\runner
 Configuration Name: 
 Machine: runnervmtxfie (Unix 7.0.0.1024)
-Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/e178573a-9c5f-4916-87c2-80a96b1daa4d.ps1'
-Process ID: 2772
+Host Application: /opt/microsoft/powershell/7/pwsh.dll -command . '/home/runner/work/_temp/55c5e52b-b7b7-4f09-8094-ba08eaf3f3eb.ps1'
+Process ID: 2669
 PSVersion: 7.6.11
 PSEdition: Core
 GitCommitId: 7.6.11
@@ -17,30 +17,12 @@ PSRemotingProtocolVersion: 2.4
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-RG gunu      : 31-12-2026
-Kart sayisi  : 7
+RG gunu      : 02-01-2027
+Kart sayisi  : 1
 Izlenen dosya: 12
 
-======================================================================
-  RG'DE ILGILI YAYIN VAR - 2 ARAC VERISI ESKIMIS OLABILIR
-======================================================================
-  veri/gtip-damping.json   (arac: gtip.html)
-      dayanak: Ticaret Bakanligi - Yururlukteki damping/subvansiyon onlemleri
-      hasat  : motor/damping-hasat.ps1 (yerel damping.xlsx)
-      <- Çelik ürünlerine yönelik dampinge karşı önlemlerde muafiyet koşulları değiştirildi
-  veri/gtip-durum.json   (arac: gtip.html)
-      dayanak: Gozetim / korunma / kayda bagli ithalat tebligleri
-      hasat  : motor/tablo-hasat.ps1
-      <- İthalatta Gözetim Uygulamasına İlişkin Tebliğ'in Ek 1 ve Ek 2'sinde Yapılan Değişiklikler
-      <- Otomotiv ürünleri gözetimi yönetmeliğinde kurum ve tanım güncellemeleri
-      <- İthalatta Gözetim Uygulanması Tebliği yürürlükten kaldırıldı
-
-  YAPILACAK: ilgili kaynagin GUNCEL halini indirip hasat betigini
-  yeniden kosmak. Bu dosyalar otomatik beslenmiyor - elle tazelenir.
-  -> veri/arac-uyari.json
-
-  KOSU BILEREK KIRMIZI: sessiz rapor okunmaz.
+TEMIZ: bugunku RG kartlarinda hicbir arac verisini ilgilendiren anahtar gecmiyor.
 **********************
 PowerShell transcript end
-End time: 20270101194621
+End time: 20270102024326
 **********************

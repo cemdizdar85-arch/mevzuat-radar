@@ -1,43 +1,8 @@
 {
-  "tarih": "01.01.2027 19:46",
-  "rg_gun": "31-12-2026",
-  "kart": 7,
-  "etkilenen_dosya": 2,
+  "tarih": "02.01.2027 02:43",
+  "rg_gun": "02-01-2027",
+  "kart": 1,
+  "etkilenen_dosya": 0,
   "not": "TRIPWIRE - anahtar kelime eslesmesi. Yanlis alarm verebilir, farkli yazilmis basligi kacirabilir. GM her satiri tek tek okur.",
-  "uyarilar": [
-    {
-      "dosya": "veri/gtip-damping.json",
-      "arac": "gtip.html",
-      "kaynak_ad": "Ticaret Bakanligi - Yururlukteki damping/subvansiyon onlemleri",
-      "hasat": "motor/damping-hasat.ps1 (yerel damping.xlsx)",
-      "eslesme_sayisi": 1,
-      "eslesmeler": [
-        {
-          "anahtar": "damping",
-          "kart_basligi": "Çelik ürünlerine yönelik dampinge karşı önlemlerde muafiyet koşulları değiştirildi"
-        }
-      ]
-    },
-    {
-      "dosya": "veri/gtip-durum.json",
-      "arac": "gtip.html",
-      "kaynak_ad": "Gozetim / korunma / kayda bagli ithalat tebligleri",
-      "hasat": "motor/tablo-hasat.ps1",
-      "eslesme_sayisi": 3,
-      "eslesmeler": [
-        {
-          "anahtar": "gozetim",
-          "kart_basligi": "İthalatta Gözetim Uygulamasına İlişkin Tebliğ'in Ek 1 ve Ek 2'sinde Yapılan Değişiklikler"
-        },
-        {
-          "anahtar": "gozetim",
-          "kart_basligi": "Otomotiv ürünleri gözetimi yönetmeliğinde kurum ve tanım güncellemeleri"
-        },
-        {
-          "anahtar": "gozetim",
-          "kart_basligi": "İthalatta Gözetim Uygulanması Tebliği yürürlükten kaldırıldı"
-        }
-      ]
-    }
-  ]
+  "uyarilar": []
 }
